@@ -1,0 +1,99 @@
+{
+ "id": "orange-tree",
+ "name": "orange tree (choppable)",
+ "about": "The orchard's own orange tree, made choppable: the kit's orange tree (world/kit/trees/orange-tree.js makeOrangeTree, seed 11, the grove's first tree variant): its signed-distance sculpt, bark, leaf and frost paint and leaf material, the ones world/places/orchard/place.js builds its grove from, scaled to the big end of the REF height range. The trunk is split at the notch height: a stump stays, the upper part turns about a hinge on the far side of the trunk, so the tree falls away from the notch face (+x of faceRad points at the chopper). Notch depth and fall angle are not here: they are shot data (shots/<id>.json worldProps[].fell).",
+ "realSize": {
+  "axis": "y",
+  "length": 4.5
+ },
+ "dims": {
+  "height": {
+   "m": 4.5,
+   "src": "world/places/orchard/REF.md row 'Tree height (mature, hedged)': ~250-450 cm, the set used 360 cm; here the larger end, 450 cm"
+  },
+  "canopyWidth": {
+   "m": 4.1,
+   "src": "world/places/orchard/REF.md row 'Canopy width': 10-14 ft (305-427 cm); the sculpt's 3.37 m crown scaled by 4.5 / 3.7 measures about 4.1 m"
+  },
+  "skirt": {
+   "m": 0.67,
+   "src": "world/places/orchard/REF.md row 'Skirt (canopy bottom above ground)': 50 cm in the set (0.55 sculpt units cut); scaled with the tree"
+  },
+  "notchHeight": {
+   "m": 0.72,
+   "src": "a standing chop at about thigh height on the clean stretch of trunk below the first scaffold limbs (the limbs leave the trunk at 0.85 m on the scaled sculpt; the re-meshed band reaches 0.84 m); chopping a standing tree at a comfortable working height, USDA Forest Service MTDC 'An Ax to Grind' (1999)"
+  },
+  "trunkDiameter": {
+   "m": 0.24,
+   "src": "the sculpt's trunk (rcone radius 0.12 to 0.09 over 0.8 sculpt units) scaled 1.216: about 24 cm across at the notch, a mature grove citrus trunk (UF/IFAS HS1302 tree size)"
+  }
+ },
+ "sculpt": {
+  "about": "treeField(seed) from world/kit/trees/orange-tree.js: the set builds its trees with seeds 11, 23 and 37; topM is the sculpt's top in its own units (measured on a 1 cm probe of the field), so the scale is realSize / topM",
+  "seed": 11,
+  "topM": 3.7,
+  "halfWidthM": 2.6,
+  "marginM": 0.04,
+  "crownTris": 24000,
+  "cellM": 0.05
+ },
+ "chop": {
+  "about": "faceRad: direction (radians from +x toward +z, tree-local) the notch opens to and the chopper stands at; this is the side where the sculpt's skirt is highest (canopy bottom 2.2-3.1 m from 1.2-1.5 m out), so a 1.95 m chopper stands clear of the leaves. heightM: notch height; openRad: notch opening angle; bandM: half height of the trunk band that is re-meshed per notch depth; depthStepM: notch depths are meshed in these steps",
+  "faceRad": -0.785,
+  "heightM": 0.72,
+  "openRad": 0.9,
+  "bandM": 0.12,
+  "capBlendM": 0.004,
+  "trunkHalfM": 0.22,
+  "cellM": 0.007,
+  "trunkTris": 14000,
+  "depthStepM": 0.005
+ },
+ "look": {
+  "about": "ink hull widths (thin lit side, thick shadow side, metres: 2.5:1 as STYLE.md section 2 asks, wide enough to be a pixel on the lit side at 9 m in a 480x854 frame, where the orchard's 6/15 mm hull measured an outline ratio of 0.95-1.4) and the vertex paint of the orchard tree (inkAt, step, light: the same as world/kit/trees/orange-tree.json mesh.paint)",
+  "ink": [
+   0.004,
+   0.03
+  ],
+  "paint": {
+   "inkAt": 0.5,
+   "step": 0.06,
+   "light": 0.18
+  }
+ },
+ "fruit": {
+  "about": "oranges hung on the crown's outer surface (REF row 'Orange (Valencia / Hamlin)', 7.6 cm), peel colour from the orchard palette's subject",
+  "count": 46,
+  "radiusM": 0.038,
+  "outM": 0.02,
+  "maxNormalY": 0.55,
+  "minY": 1.2,
+  "seed": 19,
+  "color": "#f08a1c"
+ },
+ "fall": {
+  "about": "measured from the built sculpt by node my-styles/why-toon/characters/tools/lib/treefit.mjs: comM is the distance from the hinge to the centre of the upper part's volume (4 cm grid); landRad the fall angle at which the lowest vertex of the upper mesh first reaches the ground (bisection, 52 deg: the bushy 4.1 m crown touches first); past it the crown crushes: every crown vertex and orange that would go below crushFloorM (a 3 cm leaf bed on the grass) is pressed up onto it, so the crown no longer props the trunk; restRad 1.48 rad (85 deg) is where the trunk comes to rest, nearly flat (the review asked 80-90 deg); slide: from first contact to rest the butt breaks off the hinge, moves outM away from the stump and, from downFrom of the way on, drops downM: at restRad the lowest trunk-band vertex is 0.706 m up, so 0.676 m puts it on the leaf bed (measured by treefit.mjs)",
+  "comM": 2.136,
+  "landRad": 0.9154,
+  "restRad": 1.48,
+  "crushFloorM": 0.03,
+  "slide": {
+   "outM": 0.2,
+   "downM": 0.676,
+   "downFrom": 0.5
+  },
+  "squash": {
+   "about": "as the felled crown settles (the slide's progress) its branches spread: from fromM to toM metres out from the hinge the crown is squashed to k of its height above the leaf bed and spread 1/sqrt(k) across, so its volume stays (style squash keeps sx*sy*sz = 1), and the trunk at the hinge keeps its shape",
+   "k": 0.55,
+   "fromM": 0.4,
+   "toM": 1.4
+  }
+ },
+ "sockets": {
+  "notch": [
+   0.1222,
+   0.72,
+   -0.0648
+  ]
+ }
+}

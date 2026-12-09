@@ -1,0 +1,10 @@
+{
+ "id": "shell",
+ "kind": "hair",
+ "builder": "shell",
+ "socket": "head",
+ "slots": {
+  "color": "hair-brown"
+ },
+ "params": {}
+}

@@ -1,0 +1,10 @@
+{
+ "id": "bare",
+ "kind": "hands",
+ "builder": "hands",
+ "socket": "hands",
+ "slots": {
+  "color": "hand-bare"
+ },
+ "params": {}
+}

@@ -1,0 +1,69 @@
+{
+  "name": "orchard",
+  "about": "A Florida orange grove the morning after a frost-protection night: microsprinklers ran all night, the low fruit is cased in clear ice, the upper canopy is frosted. One flight, no cuts: wide establishing shot at night → down the row into the first warm sun → push-in to one navel orange in ice.",
+  "duration": 10,
+  "ref": "REF.md",
+  "era": {
+    "when": "present day (2026), a still, clear radiation-frost night in central Florida, from blue night to the first warm sun",
+    "materials": "sculpted citrus crowns with painted leaf cards, Valencia/Hamlin oranges with pores and a navel, silvered cypress board fence, pine field boxes, green garden hose with a brass nozzle, galvanised standpipe, glass thermometer on a board, microsprinkler stakes, steel wind-machine towers, clear ice"
+  },
+  "sizes": {
+    "rowSpacing": { "cm": 650, "ref": "Row spacing (centre to centre)" },
+    "treeSpacing": { "cm": 360, "ref": "Tree spacing in the row" },
+    "canopyWidth": { "cm": 340, "ref": "Canopy width" },
+    "treeHeight": { "cm": 360, "ref": "Tree height (mature, hedged)" },
+    "skirt": { "cm": 50, "ref": "Skirt (canopy bottom above ground)" },
+    "orange": { "cm": 7.6, "ref": "Orange (Valencia / Hamlin)" },
+    "fieldBox": { "cm": 80, "ref": "Field box (crate)" },
+    "riser": { "cm": 30, "ref": "Microsprinkler riser" },
+    "hose": { "cm": 2.2, "ref": "Garden hose" },
+    "thermometer": { "cm": 30, "ref": "Glass orchard thermometer" },
+    "windMachine": { "cm": 900, "ref": "Wind machine" },
+    "fence": { "cm": 120, "ref": "Board fence" },
+    "poleLamp": { "cm": 400, "ref": "Pole lamp" }
+  },
+  "timeOfDay": {
+    "from": "night", "to": "sun",
+    "dawn": [2.2, 6.2], "sun": [4.3, 7.6], "disc": [4.8, 5.8],
+    "sunDir": [0.1, 0.15, -0.97],
+    "exposure": [[0, 1.24], [3.6, 1.24], [6.4, 0.64], [7.8, 0.64], [9.2, 0.736]]
+  },
+  "palette": {
+    "colors": ["#1a2866", "#2e5a3a", "#7f9a86", "#5a4a46", "#dc9a70"],
+    "accents": ["#f08a1c", "#bfe2ff"],
+    "subjects": [{ "name": "orange peel", "hex": "#f08a1c" }]
+  },
+  "bands": {
+    "fore": ["hero orange in ice (glass)", "field box", "hose", "standpipe", "thermometer on a post", "fence board", "fence post", "gate", "microsprinkler with ice", "ice-cased low orange", "icicle", "branch over the aisle"],
+    "mid": ["orange tree", "leaf sprig cards", "orange on the tree", "pole lamp"],
+    "back": ["orange tree", "wind machine"]
+  },
+  "hero": { "name": "a navel orange cased in clear ice, on an outer shoot", "kind": "hero orange in ice (glass)", "pos": [-1.56, 1.24, -12.95], "sizeCm": 7.6, "sizeRef": "Orange (Valencia / Hamlin)" },
+  "story": [
+    { "item": "hose", "tells": "the farmer ran water all night; coiled where he dropped it" },
+    { "item": "thermometer on a post", "tells": "it is below freezing at dawn: the column reads −2 °C" },
+    { "item": "field box", "tells": "a full box of picked fruit: the crop is what is at stake" },
+    { "item": "microsprinkler with ice", "tells": "the ice grew on the emitters that protected the trees" },
+    { "item": "wind machine", "tells": "a radiation-frost grove: towers that only work on still, clear nights" }
+  ],
+  "camera": {
+    "keys": [
+      [0.0, [1.7, 4.7, 20.5], [0.1, 1.1, -22], 46],
+      [3.0, [1.0, 3.1, 16.2], [0.0, 1.3, -22], 44],
+      [4.4, [0.35, 1.72, 11.2], [0.0, 1.45, -22], 42],
+      [6.0, [0.15, 1.6, 2.0], [-0.3, 1.4, -22], 41],
+      [7.5, [0.15, 1.5, -7.0], [-1.0, 1.32, -15.0], 40],
+      [8.9, [-0.3, 1.39, -12.5], "hero", 40],
+      [10.0, "hero-end", "hero", 40]
+    ],
+    "end": { "dir": [0.86, 0.12, 0.5], "dist": 0.58 },
+    "phases": { "establish": [0, 3], "flight": [3, 7.5], "push": [7.5, 10] },
+    "dof": [7.6, 9.4],
+    "shadowClose": [8.0, 9.4],
+    "focusMax": 18
+  },
+  "practicals": [
+    { "name": "pole lamp by the gate", "pos": [2.15, 3.85, 10.6], "target": [0.2, 0, 7.2], "color": "#ffbe6a", "intensity": 40, "angle": 0.95, "penumbra": 0.6, "fade": [5.5, 8.0] }
+  ],
+  "backdrop": { "hills": [[-70, -170, 80, 18], [20, -190, 90, 26], [100, -160, 70, 16], [-150, -110, 60, 14]] }
+}

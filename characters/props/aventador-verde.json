@@ -1,0 +1,8 @@
+{
+ "extends": "aventador",
+ "id": "aventador-verde",
+ "name": "Lamborghini Aventador LP700-4, Verde Mantis",
+ "paint": {
+  "base": {"value": "#7DC21E", "unit": "srgb", "measured": false, "src": "Verde Mantis: screen match of the factory colour (no official hex)"}
+ }
+}

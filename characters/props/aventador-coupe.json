@@ -1,0 +1,6 @@
+{
+ "extends": "aventador",
+ "id": "aventador-coupe",
+ "name": "Lamborghini Aventador LP700-4 Coupe",
+ "body": {"roof": {"value": "on", "unit": "state on|off", "src": "the coupe: fixed roof (P3 base before Kai 09/12)"}, "engineCover": {"value": "louvres", "unit": "state spine|louvres", "src": "the coupe engine cover (P3, review F5)"}}
+}

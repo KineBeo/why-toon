@@ -1,0 +1,21 @@
+{
+ "about": "Loudness and peak rules of the film master.",
+ "lufs": {
+  "value": -14,
+  "unit": "LUFS",
+  "range": [
+   -16,
+   -12
+  ],
+  "src": "STYLE.md section 7: master -14 LUFS"
+ },
+ "truePeakMaxDb": {
+  "value": -1.5,
+  "unit": "dBFS",
+  "range": [
+   -3,
+   -0.5
+  ],
+  "src": "STYLE.md section 7: true peak at most -1.5 dBFS"
+ }
+}

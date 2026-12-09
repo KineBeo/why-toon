@@ -1,0 +1,36 @@
+{
+ "id": "m-child-hair-black-casual-rick",
+ "name": "child, hair-black, casual, rick",
+ "archetype": "child",
+ "body": {},
+ "face": {
+  "part": "rick"
+ },
+ "hair": {
+  "part": "shell",
+  "slots": {
+   "color": "hair-black"
+  }
+ },
+ "limbs": {
+  "part": "sleeve"
+ },
+ "shirt": {
+  "part": "solid"
+ },
+ "pants": {
+  "part": "plain"
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots"
+ },
+ "headwear": {
+  "part": "bandana",
+  "slots": {
+   "color": "bandana-blue"
+  }
+ }
+}

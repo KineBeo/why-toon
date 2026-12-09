@@ -1,0 +1,110 @@
+{
+ "id": "camo",
+ "kind": "shirt",
+ "builder": "shirt",
+ "socket": "torso",
+ "slots": {
+  "base": "camo-olive",
+  "blobs": [
+   "camo-dark",
+   "camo-brown",
+   "camo-black",
+   "camo-light"
+  ]
+ },
+ "params": {
+  "pattern": "camo",
+  "seamColor": "rgba(20,18,14,0.55)"
+ },
+ "sizesSrc": "Dutch camo shirt of char-ak/look/gunman.js; fractions of the 1024 texture (px / 1024); range half to double: outside it the pattern stops reading as camo at 480x854",
+ "sizes": {
+  "hemV": {
+   "value": 0.66,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.33,
+    1.32
+   ]
+  },
+  "waistV": {
+   "value": 0.7,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.35,
+    1.4
+   ]
+  },
+  "blobCount": {
+   "value": 150,
+   "unit": "count",
+   "range": [
+    75.0,
+    300
+   ]
+  },
+  "blobSizeMin": {
+   "value": 0.017578125,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.0087890625,
+    0.03515625
+   ]
+  },
+  "blobSizeSpan": {
+   "value": 0.044921875,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.0224609375,
+    0.08984375
+   ]
+  },
+  "blobSides": {
+   "value": 7,
+   "unit": "count",
+   "range": [
+    3.5,
+    14
+   ]
+  },
+  "blobAspect": {
+   "value": 1.5,
+   "unit": "ratio",
+   "range": [
+    0.75,
+    3.0
+   ]
+  },
+  "blobRadiusMin": {
+   "value": 0.55,
+   "unit": "ratio",
+   "range": [
+    0.275,
+    1.1
+   ]
+  },
+  "blobRadiusSpan": {
+   "value": 0.6,
+   "unit": "ratio",
+   "range": [
+    0.3,
+    1.2
+   ]
+  },
+  "seamTop": {
+   "value": 0.0390625,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.01953125,
+    0.078125
+   ]
+  },
+  "seamWidth": {
+   "value": 0.00390625,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.001953125,
+    0.0078125
+   ]
+  }
+ }
+}

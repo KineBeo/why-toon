@@ -1,0 +1,695 @@
+{
+ "about": "What the literal lint and the census share. scope lists every code file that is parsed. geometryModules is empty: authored coordinates (GEOMETRY) are declared only per function or per module-level table in overrides, never for a whole file. mathValues and mathContexts are the unit and format constants that stay in code (MATH). overrides name a literal by file plus function (fn or fns) or table, optionally key and value, never by line, and say what class it is and why. A declared DATA or RULE literal outside engineFiles is reported by the census but allowed; inside engineFiles every RULE and DATA literal fails L1.",
+ "scope": {
+  "js": [
+   "engine/rig.js",
+   "engine/toon.js",
+   "engine/resolve.js",
+   "engine/player.js",
+   "engine/build.js",
+   "props/ak.js",
+   "engine/camera.js",
+   "engine/fx.js",
+   "engine/main.js",
+   "tools/gate.mjs",
+   "tools/compare.mjs",
+   "tools/proof.mjs",
+   "tools/lib/audio.mjs",
+   "tools/lib/l0.mjs",
+   "tools/lib/l1.mjs",
+   "tools/lib/l2.mjs",
+   "tools/lib/literals.mjs",
+   "tools/lib/measure.mjs",
+   "tools/lib/proofmd.mjs",
+   "tools/lib/render.mjs",
+   "tools/lib/schema.mjs",
+   "tools/lib/sim.mjs",
+   "tools/lib/specs.mjs",
+   "engine/vehicle.js",
+   "engine/wheelfx.js",
+   "engine/compose.js",
+   "props/aventador.js",
+   "props/aventador-rig.js",
+   "engine/overlay.js",
+   "engine/fell.js",
+   "engine/chopfx.js",
+   "props/felling-axe.js",
+   "props/orange-tree.js",
+   "tools/lib/fell.mjs",
+   "tools/lib/treefit.mjs"
+  ],
+  "py": [
+   "audio/mix.py",
+   "voice/timeline.py",
+   "faces/src/export.py",
+   "faces/src/faces.py",
+   "tools/lib/compare.py",
+   "tools/lib/probe.py",
+   "audio/drive-drift.py",
+   "audio/axe-chop.py"
+  ]
+ },
+ "geometryModules": {},
+ "mathValues": [
+  0,
+  1,
+  -1,
+  2,
+  -2,
+  0.5,
+  3,
+  4,
+  1e-09,
+  1e-12,
+  1e-06,
+  255,
+  180,
+  360,
+  1000,
+  100,
+  0.001
+ ],
+ "mathContexts": [
+  "index",
+  "toFixed",
+  "toExponential",
+  "padEnd",
+  "padStart",
+  "slice",
+  "substring",
+  "exit",
+  "indent",
+  "stringify",
+  "ecmaVersion",
+  "fixedDigits"
+ ],
+ "overrides": [
+  {
+   "file": "engine/rig.js",
+   "fn": "arcCurve",
+   "value": 16,
+   "class": "MATH",
+   "why": "quadratic Bezier sagitta constant 3/16"
+  },
+  {
+   "file": "engine/player.js",
+   "fn": "hash",
+   "class": "MATH",
+   "why": "shader-style hash constants"
+  },
+  {
+   "file": "engine/camera.js",
+   "fn": "hs",
+   "class": "MATH",
+   "why": "shader-style hash constants"
+  },
+  {
+   "file": "tools/gate.mjs",
+   "fn": "print",
+   "class": "MATH",
+   "why": "column widths of the printed table"
+  },
+  {
+   "file": "tools/lib/audio.mjs",
+   "fn": "readWav",
+   "class": "MATH",
+   "why": "RIFF/WAVE header layout and 16-bit scale"
+  },
+  {
+   "file": "tools/lib/audio.mjs",
+   "fn": "onsetsOf",
+   "value": 1e-06,
+   "class": "MATH",
+   "why": "divide-by-zero guard"
+  },
+  {
+   "file": "tools/lib/compare.py",
+   "value": 999,
+   "class": "MATH",
+   "why": "sentinel for a missing still"
+  },
+  {
+   "file": "tools/lib/compare.py",
+   "value": 10,
+   "class": "MATH",
+   "why": "sentinel for a missing still"
+  },
+  {
+   "file": "tools/lib/compare.py",
+   "value": 9,
+   "class": "MATH",
+   "why": "sentinel for a missing still"
+  },
+  {
+   "file": "tools/lib/probe.py",
+   "value": 0.2126,
+   "class": "MATH",
+   "why": "Rec.709 luma weight"
+  },
+  {
+   "file": "tools/lib/probe.py",
+   "value": 0.7152,
+   "class": "MATH",
+   "why": "Rec.709 luma weight"
+  },
+  {
+   "file": "tools/lib/probe.py",
+   "value": 0.0722,
+   "class": "MATH",
+   "why": "Rec.709 luma weight"
+  },
+  {
+   "file": "tools/lib/probe.py",
+   "value": 0.0001,
+   "class": "MATH",
+   "why": "divide-by-zero guard"
+  },
+  {
+   "file": "tools/lib/literals.mjs",
+   "fn": "jsLiterals",
+   "value": 160,
+   "class": "MATH",
+   "why": "length of the source excerpt shown in the census"
+  },
+  {
+   "file": "engine/build.js",
+   "table": "RESOLUTION",
+   "class": "GEOMETRY",
+   "why": "mesh and texture resolution counts (segments, texture pixels, anisotropy, camo seed): tessellation of the authored meshes"
+  },
+  {
+   "file": "engine/build.js",
+   "table": "MIN_TORSO_RADIUS",
+   "class": "MATH",
+   "why": "numerical floor so the torso lathe profile never has a zero radius"
+  },
+  {
+   "file": "engine/build.js",
+   "table": "HAT_CROWN_PROFILE",
+   "class": "GEOMETRY",
+   "why": "authored sculpt: the crown profile of the straw hat"
+  },
+  {
+   "file": "engine/build.js",
+   "table": "BANDANA_TAIL_PATH",
+   "class": "GEOMETRY",
+   "why": "authored sculpt: the centre line of the bandana tail"
+  },
+  {
+   "file": "engine/build.js",
+   "fns": [
+    "hairGeo",
+    "edge"
+   ],
+   "class": "GEOMETRY",
+   "why": "authored sculpt: the hair shell edge and thickness profile"
+  },
+  {
+   "file": "engine/build.js",
+   "fn": "bandGeo",
+   "class": "GEOMETRY",
+   "why": "authored sculpt: the bandana band cross-section (bulge)"
+  },
+  {
+   "file": "engine/build.js",
+   "fn": "seeded",
+   "class": "MATH",
+   "why": "Lehmer pseudo-random generator constants (16807, 2^31-1)"
+  },
+  {
+   "file": "engine/build.js",
+   "fn": "buildLook",
+   "value": 16777215,
+   "class": "MATH",
+   "why": "white: the torso material is untinted because the texture carries the colour"
+  },
+  {
+   "file": "props/ak.js",
+   "fns": [
+    "makeAK",
+    "stock",
+    "mag",
+    "wood",
+    "steel",
+    "cl"
+   ],
+   "class": "GEOMETRY",
+   "why": "authored signed-distance sculpt of the AK-47 (props/ak.json holds its sockets and size)"
+  },
+  {
+   "file": "props/ak.js",
+   "table": "GRIP",
+   "class": "GEOMETRY",
+   "why": "authored position of the grip in gun-local metres"
+  },
+  {
+   "file": "engine/fx.js",
+   "fn": "hash",
+   "class": "MATH",
+   "why": "shader-style hash constants"
+  },
+  {
+   "file": "engine/fx.js",
+   "fns": [
+    "flashStar",
+    "flashSide",
+    "puffTex",
+    "strokesTex",
+    "leafTex"
+   ],
+   "class": "GEOMETRY",
+   "why": "authored drawings of the muzzle flash, smoke, shell stroke and leaf sprites"
+  },
+  {
+   "file": "engine/fx.js",
+   "fns": [
+    "makeFX",
+    "spr",
+    "update",
+    "applyTick",
+    "casingAt"
+   ],
+   "class": "DATA",
+   "why": "sizes, timings and ballistics of this shot's muzzle flash, smoke, casing and leaves: still in code, not yet a data file"
+  },
+  {
+   "file": "audio/mix.py",
+   "fns": [
+    "chirp",
+    "flutter",
+    "rustle",
+    "cloth",
+    "metal",
+    "shot",
+    "tink"
+   ],
+   "class": "GEOMETRY",
+   "why": "authored synthesis recipe of one sound (the shape of the waveform)"
+  },
+  {
+   "file": "audio/mix.py",
+   "fn": "(module)",
+   "class": "DATA",
+   "why": "cue sheet and mix levels of this shot (when each sound plays, how loud): still in code, not yet a data file"
+  },
+  {
+   "file": "voice/timeline.py",
+   "fn": "(module)",
+   "class": "DATA",
+   "why": "analysis settings of this shot's voice take: still in code"
+  },
+  {
+   "file": "faces/src/export.py",
+   "fn": "(module)",
+   "class": "DATA",
+   "why": "export resolution and sizes of the face texture set: still in code"
+  },
+  {
+   "file": "tools/proof.mjs",
+   "table": "MUTANTS",
+   "class": "DATA",
+   "why": "mutation fixtures: each number is the seeded fault itself"
+  },
+  {
+   "file": "faces/src/faces.py",
+   "fns": [
+    "use_shape",
+    "qbez",
+    "spline",
+    "eye_lidded",
+    "eye_arc",
+    "eye_shut",
+    "eye_squeeze",
+    "eye_slit",
+    "eye_cry",
+    "brow",
+    "m_dash",
+    "m_smirk",
+    "m_smile",
+    "m_frown",
+    "m_wavy",
+    "m_o",
+    "_lips",
+    "_teeth_stroke",
+    "_tongue",
+    "_mouth_curves",
+    "m_talk",
+    "m_grin",
+    "m_open",
+    "m_box",
+    "m_tongue",
+    "sweat",
+    "blush",
+    "tears",
+    "vein",
+    "deadpan",
+    "neutral",
+    "smile",
+    "grin",
+    "laugh",
+    "smug",
+    "surprised",
+    "shocked",
+    "scared",
+    "worried",
+    "sad",
+    "crying",
+    "angry",
+    "yelling",
+    "suspicious",
+    "bored",
+    "embarrassed",
+    "determined",
+    "manic",
+    "deadtalk",
+    "goofy",
+    "strain",
+    "_mean",
+    "talk_a",
+    "talk_i",
+    "m_bilabial",
+    "talk_ch",
+    "fire",
+    "fire2",
+    "hmm"
+   ],
+   "class": "GEOMETRY",
+   "why": "authored stroke drawing of one mark or expression (the eye part proportions in use_shape scale with eyeSize from style/face.json)"
+  },
+  {
+   "file": "faces/src/faces.py",
+   "fn": "(module)",
+   "class": "DATA",
+   "why": "canvas size of the decal and the asserted layout of the adult face (a regression check that keeps the 29 adult textures identical)"
+  },
+  {
+   "file": "engine/camera.js",
+   "table": "HANDHELD_SEEDS",
+   "class": "MATH",
+   "why": "noise stream seeds: any distinct integers give the same handheld style"
+  },
+  {
+   "file": "engine/camera.js",
+   "table": "HANDHELD_PHASE",
+   "class": "MATH",
+   "why": "noise phase offsets: any distinct values give the same handheld style"
+  },
+  {
+   "file": "engine/player.js",
+   "table": "EASE_BACK",
+   "class": "MATH",
+   "why": "easeOutBack overshoot constants (the standard 1.70158 curve, rounded)"
+  },
+  {
+   "file": "engine/player.js",
+   "table": "DEFAULT_DURATION_S",
+   "class": "MATH",
+   "why": "clip length when the clip does not declare one: a named constant, not a parameter: no style rule governs it and it has no second plausible value"
+  },
+  {
+   "file": "engine/player.js",
+   "table": "RECOIL_JITTER_SEED_OFFSET",
+   "class": "MATH",
+   "why": "second noise stream offset: any distinct integer gives the same jitter style"
+  },
+  {
+   "file": "engine/player.js",
+   "table": "TAIL_SIDE_PHASE",
+   "class": "MATH",
+   "why": "phase offset of the tail side sway: any value gives the same style"
+  },
+  {
+   "file": "tools/lib/specs.mjs",
+   "table": "FPS",
+   "class": "MATH",
+   "why": "the film is 30 fps (STYLE.md section 5, the shot spec)"
+  },
+  {
+   "file": "tools/lib/measure.mjs",
+   "table": "GATE_FRUSTUM",
+   "class": "MATH",
+   "why": "clip planes and fallback field of view of the gate view: a named constant, not a parameter: no style rule governs it and it has no second plausible value"
+  },
+  {
+   "file": "engine/main.js",
+   "table": "FPS",
+   "class": "MATH",
+   "why": "the film is 30 fps (STYLE.md section 5, the shot spec)"
+  },
+  {
+   "file": "engine/main.js",
+   "table": "SUBTITLE_TYPE",
+   "class": "MATH",
+   "why": "subtitle type size and stroke at the 1080 design width: a named constant, not a parameter: no style rule governs it and it has no second plausible value"
+  },
+  {
+   "file": "engine/main.js",
+   "table": "REVIEW_LABEL",
+   "class": "MATH",
+   "why": "position and type of the review label drawn on swap clips: a named constant, not a parameter: no style rule governs it and it has no second plausible value"
+  },
+  {
+   "file": "engine/main.js",
+   "table": "STUDIO_FLOOR_M",
+   "class": "MATH",
+   "why": "size of the studio shadow floor, larger than any shot: a named constant, not a parameter: no style rule governs it and it has no second plausible value"
+  },
+  {
+   "file": "engine/main.js",
+   "table": "SHEET_CAMERA",
+   "class": "MATH",
+   "why": "camera and depth-of-field of the model-sheet views, a review tool: a named constant, not a parameter: no style rule governs it and it has no second plausible value"
+  },
+  {
+   "file": "engine/vehicle.js",
+   "table": "GRAVITY",
+   "class": "MATH",
+   "why": "standard gravity in m/s^2, to express lateral and longitudinal acceleration in g"
+  },
+  {
+   "file": "engine/wheelfx.js",
+   "fn": "hash",
+   "class": "MATH",
+   "why": "shader-style hash constants"
+  },
+  {
+   "file": "engine/wheelfx.js",
+   "fn": "puffTex",
+   "class": "GEOMETRY",
+   "why": "authored drawing of the smoke puff sprite (the same drawing as the gun smoke in engine/fx.js)"
+  },
+  {
+   "file": "audio/drive-drift.py",
+   "fns": [
+    "engine",
+    "chirp",
+    "screech",
+    "thunk",
+    "blip",
+    "bite"
+   ],
+   "class": "GEOMETRY",
+   "why": "authored synthesis recipe of one sound (the shape of the waveform)"
+  },
+  {
+   "file": "audio/drive-drift.py",
+   "fn": "(module)",
+   "class": "DATA",
+   "why": "cue sheet and mix levels of this shot (when each sound plays, how loud): still in code, not yet a data file"
+  },
+  {
+   "file": "engine/wheelfx.js",
+   "table": "DRAW",
+   "class": "MATH",
+   "why": "draw order, polygon offset and texture seed step of the smoke and skid sprites: any distinct values give the same look"
+  },
+  {
+   "file": "audio/drive-drift.py",
+   "fn": "rpm_at",
+   "class": "DATA",
+   "why": "engine speed cue sheet of this shot (rpm at each beat): still in code, not yet a data file"
+  },
+  {
+   "file": "engine/fell.js",
+   "table": "GRAVITY",
+   "class": "MATH",
+   "why": "standard gravity in m/s^2 (the same constant as engine/vehicle.js GRAVITY)"
+  },
+  {
+   "file": "engine/chopfx.js",
+   "table": "GRAVITY",
+   "class": "MATH",
+   "why": "standard gravity in m/s^2 for the chips' ballistic arcs"
+  },
+  {
+   "file": "engine/chopfx.js",
+   "table": "DRAW",
+   "class": "MATH",
+   "why": "sprite draw-order slot and the hash seed step between sprite drawings: named constants with no style rule and no second plausible value"
+  },
+  {
+   "file": "engine/chopfx.js",
+   "fns": [
+    "hash",
+    "crownPoint"
+   ],
+   "class": "MATH",
+   "why": "shader-style hash constants and hash seed offsets"
+  },
+  {
+   "file": "engine/chopfx.js",
+   "fns": [
+    "chipTex",
+    "leafTex",
+    "puffTex",
+    "soft"
+   ],
+   "class": "GEOMETRY",
+   "why": "authored drawings of the wood chip, leaf and dust puff sprites"
+  },
+  {
+   "file": "engine/chopfx.js",
+   "fns": [
+    "makeChopFX",
+    "update"
+   ],
+   "class": "DATA",
+   "why": "random spreads of the chips, leaves and dust around the sizes and speeds in shots/<id>.json chopFx: still in code, not yet a data file"
+  },
+  {
+   "file": "props/felling-axe.js",
+   "fns": [
+    "build",
+    "handle",
+    "head"
+   ],
+   "class": "GEOMETRY",
+   "why": "authored signed-distance sculpt of the felling axe (props/felling-axe.json holds its sockets and real sizes)"
+  },
+  {
+   "file": "props/felling-axe.js",
+   "table": "WOOD",
+   "class": "GEOMETRY",
+   "why": "authored shape and paint tables of the axe sculpt"
+  },
+  {
+   "file": "props/felling-axe.js",
+   "table": "STEEL",
+   "class": "GEOMETRY",
+   "why": "authored shape and paint tables of the axe sculpt"
+  },
+  {
+   "file": "props/felling-axe.js",
+   "table": "EDGE",
+   "class": "GEOMETRY",
+   "why": "authored shape and paint tables of the axe sculpt"
+  },
+  {
+   "file": "props/felling-axe.js",
+   "table": "HANDLE",
+   "class": "GEOMETRY",
+   "why": "authored shape and paint tables of the axe sculpt"
+  },
+  {
+   "file": "props/felling-axe.js",
+   "table": "HEAD",
+   "class": "GEOMETRY",
+   "why": "authored shape and paint tables of the axe sculpt"
+  },
+  {
+   "file": "props/orange-tree.js",
+   "fns": [
+    "build"
+   ],
+   "class": "GEOMETRY",
+   "why": "build's fruit sphere segments, white fallback colour and sampling guard; the tree's sculpt, paint and leaf texture are imported from world/kit/trees/orange-tree.js"
+  },
+  {
+   "file": "props/orange-tree.js",
+   "fn": "march",
+   "class": "MATH",
+   "why": "0.5 mm marching step that finds the trunk surface at the notch height"
+  },
+  {
+   "file": "tools/lib/fell.mjs",
+   "table": "SAMPLE",
+   "class": "MATH",
+   "why": "points sampled along each body capsule"
+  },
+  {
+   "file": "tools/lib/fell.mjs",
+   "table": "APEX",
+   "class": "MATH",
+   "why": "mesh bands that pick the notch apex and the axe edge vertices: below the 7 mm cut-mesh cell (props/orange-tree.json chop.cellM)"
+  },
+  {
+   "file": "tools/lib/treefit.mjs",
+   "fns": [
+    "(module)",
+    "landAngle"
+   ],
+   "class": "MATH",
+   "why": "probe grid, search box and bisection steps of the tree measuring tool (sculpt top 1 cm probe, 4 cm volume grid, canopy probes 0.9-1.5 m out)"
+  },
+  {
+   "file": "audio/axe-chop.py",
+   "fns": [
+    "chop",
+    "chips",
+    "groan",
+    "snap",
+    "rustle",
+    "birds",
+    "creak"
+   ],
+   "class": "GEOMETRY",
+   "why": "authored synthesis recipe of one sound (the shape of the waveform)"
+  },
+  {
+   "file": "audio/axe-chop.py",
+   "fn": "(module)",
+   "class": "DATA",
+   "why": "cue sheet and mix levels of this shot (when each sound plays, how loud): still in code, not yet a data file"
+  },
+  {
+   "file": "audio/axe-chop.py",
+   "fn": "landings",
+   "class": "MATH",
+   "why": "standard gravity in m/s^2, the same rigid fall with crush drag as engine/fell.js, to place the trunk's rest thump and its bounce"
+  },
+  {
+   "file": "props/orange-tree.js",
+   "class": "MATH",
+   "why": "column-major Matrix4 element slots (16 per instance matrix, translation at 12-14) and xyz triples, for crushing the crown and fruit onto the ground",
+   "fns": [
+    "crush",
+    "press"
+   ]
+  },
+  {
+   "file": "tools/lib/fell.mjs",
+   "table": "GRAVITY",
+   "class": "MATH",
+   "why": "standard gravity in m/s^2 (the same constant as engine/fell.js GRAVITY), for the bounce height a restitution gives"
+  },
+  {
+   "file": "tools/lib/render.mjs",
+   "table": "PIPE",
+   "class": "MATH",
+   "why": "64 MiB output buffer for the visibility probe's JSON (one line per sampled frame)"
+  }
+ ],
+ "engineFiles": [
+  "engine/rig.js",
+  "engine/toon.js",
+  "engine/resolve.js",
+  "engine/player.js",
+  "engine/build.js",
+  "engine/camera.js",
+  "engine/main.js",
+  "engine/vehicle.js",
+  "engine/compose.js",
+  "engine/overlay.js",
+  "engine/fell.js"
+ ]
+}

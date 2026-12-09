@@ -1,0 +1,40 @@
+{
+ "id": "m-adult-hair-grey-farm-rick-tan",
+ "name": "adult, hair-grey, farm, rick-tan",
+ "archetype": "adult",
+ "body": {},
+ "face": {
+  "part": "rick-tan"
+ },
+ "hair": {
+  "part": "shell",
+  "slots": {
+   "color": "hair-grey"
+  }
+ },
+ "limbs": {
+  "part": "sleeve"
+ },
+ "shirt": {
+  "part": "check-overalls"
+ },
+ "pants": {
+  "part": "denim"
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots",
+  "slots": {
+   "color": "boot-tan",
+   "sole": "sole-dark"
+  }
+ },
+ "headwear": {
+  "part": "straw-hat"
+ },
+ "accessory": {
+  "part": "neckerchief"
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "about": "Face shapes: the layout of the face decals (faces/src/faces.py draws every expression from these numbers; faces/src/export.py writes one texture set per shape to faces/tex/<shape>/). An archetype names its shape in style/body.json; a cast may override it with face.shape. baby and elder extend adult.",
+ "shapes": {
+  "adult": {
+   "src": "faces/src/faces.py census of the Ricks-Clips face grammar (FACE-GUIDE.md); every value is the value the adult decals were always drawn with",
+   "measured": true,
+   "params": {
+    "eyeSpacing": {
+     "value": 0.263,
+     "unit": "fraction of head diameter, centre to centre",
+     "range": [
+      0.22,
+      0.34
+     ],
+     "src": "faces/src/faces.py census: eye-to-eye distance 0.263 of the head diameter, measured on the Ricks-Clips face (FACE-GUIDE.md)"
+    },
+    "eyeHeight": {
+     "value": 0.004,
+     "unit": "fraction of head diameter, eye centre above the head centre (negative = below)",
+     "range": [
+      -0.06,
+      0.04
+     ],
+     "src": "faces/src/faces.py census: eye centre 0.004 of the head diameter above the centre line, measured on the Ricks-Clips face (FACE-GUIDE.md)"
+    },
+    "eyeSize": {
+     "value": 1,
+     "unit": "multiplier of the adult eye (pupil, lid, ring, arc, slit, shut width)",
+     "range": [
+      0.7,
+      1.4
+     ],
+     "src": "1 is the adult eye measured on the Ricks-Clips face (FACE-GUIDE.md): pupil 0.094 x 0.130, lid 0.191 of the head diameter"
+    },
+    "browThickness": {
+     "value": 0.043,
+     "unit": "fraction of head diameter, brush width at the thickest point",
+     "range": [
+      0.03,
+      0.06
+     ],
+     "src": "faces/src/faces.py census: brow brush 0.043 of the head diameter at the middle, measured on the Ricks-Clips face (FACE-GUIDE.md)"
+    },
+    "browHeight": {
+     "value": 0.168,
+     "unit": "fraction of head diameter, brow centre above the head centre",
+     "range": [
+      0.1,
+      0.2
+     ],
+     "src": "faces/src/faces.py census: brow centre line 0.168 of the head diameter above the centre, measured on the Ricks-Clips face (FACE-GUIDE.md)"
+    },
+    "browLength": {
+     "value": 0.177,
+     "unit": "fraction of head diameter",
+     "range": [
+      0.13,
+      0.21
+     ],
+     "src": "faces/src/faces.py census: brow length 0.177 of the head diameter, measured on the Ricks-Clips face (FACE-GUIDE.md)"
+    },
+    "mouthHeight": {
+     "value": 0.18,
+     "unit": "fraction of head diameter, mouth centre below the head centre",
+     "range": [
+      0.15,
+      0.24
+     ],
+     "src": "faces/src/faces.py census: mouth centre line 0.18 of the head diameter below the centre, measured on the Ricks-Clips face (FACE-GUIDE.md)"
+    },
+    "mouthSize": {
+     "value": 1,
+     "unit": "multiplier of the adult mouth, scaled about the mouth centre",
+     "range": [
+      0.6,
+      1.2
+     ],
+     "src": "1 is the adult mouth measured on the Ricks-Clips face (FACE-GUIDE.md)"
+    }
+   }
+  },
+  "baby": {
+   "extends": "adult",
+   "src": "Konrad Lorenz, Kindchenschema (1943): infant faces carry large eyes set low on a rounded head and a small mouth; Andrew Loomis, Drawing the Head and Hands (1956), the child head; the numbers are an authored design convention, not measured on Rick",
+   "measured": false,
+   "params": {
+    "eyeSpacing": {
+     "value": 0.32,
+     "src": "baby eyes set wider apart (Lorenz Kindchenschema, Loomis child head); authored convention",
+     "measured": false
+    },
+    "eyeHeight": {
+     "value": -0.04,
+     "src": "baby eyes set below the centre line (Lorenz Kindchenschema, Loomis child head: eyes at or below the half line); authored convention",
+     "measured": false
+    },
+    "eyeSize": {
+     "value": 1.3,
+     "src": "baby eyes 30 % bigger (Lorenz Kindchenschema: large eyes); authored convention",
+     "measured": false
+    },
+    "browThickness": {
+     "value": 0.036,
+     "src": "baby brows finer than the adult; authored convention",
+     "measured": false
+    },
+    "browHeight": {
+     "value": 0.125,
+     "src": "baby brows follow the lower eyes; authored convention",
+     "measured": false
+    },
+    "browLength": {
+     "value": 0.15,
+     "src": "baby brows shorter than the adult; authored convention",
+     "measured": false
+    },
+    "mouthHeight": {
+     "value": 0.21,
+     "src": "baby mouth set lower on the face (Lorenz Kindchenschema); authored convention",
+     "measured": false
+    },
+    "mouthSize": {
+     "value": 0.7,
+     "src": "baby mouth smaller than the adult (Lorenz Kindchenschema: small mouth); authored convention",
+     "measured": false
+    }
+   }
+  },
+  "elder": {
+   "extends": "adult",
+   "src": "Andrew Loomis, Drawing the Head and Hands (1956), the aged head: smaller eyes under heavier brows; the numbers are an authored design convention, not measured on Rick",
+   "measured": false,
+   "params": {
+    "eyeSpacing": {
+     "value": 0.25,
+     "src": "elder eyes set a little closer; authored convention (Loomis aged head)",
+     "measured": false
+    },
+    "eyeHeight": {
+     "value": 0.0,
+     "src": "elder eyes sit on the centre line, a little lower than the adult; authored convention (Loomis aged head)",
+     "measured": false
+    },
+    "eyeSize": {
+     "value": 0.8,
+     "src": "elder eyes 20 % smaller (Loomis aged head: eyes sink under the brow); authored convention",
+     "measured": false
+    },
+    "browThickness": {
+     "value": 0.056,
+     "src": "elder brows thicker, about 30 % over the adult (Loomis aged head); authored convention",
+     "measured": false
+    },
+    "browHeight": {
+     "value": 0.185,
+     "src": "elder brows set higher on the face (Loomis aged head); authored convention",
+     "measured": false
+    },
+    "browLength": {
+     "value": 0.19,
+     "src": "elder brows a little longer (Loomis aged head); authored convention",
+     "measured": false
+    },
+    "mouthHeight": {
+     "value": 0.185,
+     "src": "elder mouth a little lower than the adult; authored convention (Loomis aged head)",
+     "measured": false
+    }
+   }
+  }
+ }
+}

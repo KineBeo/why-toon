@@ -1,0 +1,386 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "name",
+  "realSize",
+  "dims",
+  "sculpt",
+  "chop",
+  "look",
+  "fall"
+ ],
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "name": {
+   "type": "string"
+  },
+  "about": {
+   "type": "string"
+  },
+  "realSize": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "axis",
+    "length"
+   ],
+   "properties": {
+    "axis": {
+     "type": "string",
+     "enum": [
+      "x",
+      "y",
+      "z"
+     ]
+    },
+    "length": {
+     "type": "number",
+     "minimum": 0.02,
+     "maximum": 40
+    }
+   }
+  },
+  "dims": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "m",
+     "src"
+    ],
+    "properties": {
+     "m": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 40
+     },
+     "src": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "sculpt": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "seed",
+    "topM",
+    "halfWidthM",
+    "marginM",
+    "crownTris",
+    "cellM"
+   ],
+   "properties": {
+    "about": {
+     "type": "string"
+    },
+    "seed": {
+     "type": "integer"
+    },
+    "topM": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 40
+    },
+    "halfWidthM": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 20
+    },
+    "marginM": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "crownTris": {
+     "type": "integer",
+     "minimum": 100,
+     "maximum": 400000
+    },
+    "cellM": {
+     "type": "number",
+     "minimum": 0.002,
+     "maximum": 0.5
+    }
+   }
+  },
+  "chop": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "faceRad",
+    "heightM",
+    "openRad",
+    "bandM",
+    "capBlendM",
+    "trunkHalfM",
+    "cellM",
+    "trunkTris",
+    "depthStepM"
+   ],
+   "properties": {
+    "about": {
+     "type": "string"
+    },
+    "faceRad": {
+     "type": "number",
+     "minimum": -6.3,
+     "maximum": 6.3
+    },
+    "heightM": {
+     "type": "number",
+     "minimum": 0.05,
+     "maximum": 3
+    },
+    "openRad": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 2.5
+    },
+    "bandM": {
+     "type": "number",
+     "minimum": 0.02,
+     "maximum": 1
+    },
+    "capBlendM": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 0.05
+    },
+    "trunkHalfM": {
+     "type": "number",
+     "minimum": 0.05,
+     "maximum": 2
+    },
+    "cellM": {
+     "type": "number",
+     "minimum": 0.001,
+     "maximum": 0.1
+    },
+    "trunkTris": {
+     "type": "integer",
+     "minimum": 100,
+     "maximum": 200000
+    },
+    "depthStepM": {
+     "type": "number",
+     "minimum": 0.001,
+     "maximum": 0.1
+    }
+   }
+  },
+  "look": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "ink",
+    "paint"
+   ],
+   "properties": {
+    "about": {
+     "type": "string"
+    },
+    "ink": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.05
+     }
+    },
+    "paint": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "inkAt",
+      "step",
+      "light"
+     ],
+     "properties": {
+      "inkAt": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "step": {
+       "type": "number",
+       "minimum": 0.001,
+       "maximum": 0.5
+      },
+      "light": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     }
+    }
+   }
+  },
+  "fruit": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "count",
+    "radiusM",
+    "outM",
+    "maxNormalY",
+    "minY",
+    "seed",
+    "color"
+   ],
+   "properties": {
+    "about": {
+     "type": "string"
+    },
+    "count": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 2000
+    },
+    "radiusM": {
+     "type": "number",
+     "minimum": 0.005,
+     "maximum": 0.3
+    },
+    "outM": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 0.3
+    },
+    "maxNormalY": {
+     "type": "number",
+     "minimum": -1,
+     "maximum": 1
+    },
+    "minY": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 40
+    },
+    "seed": {
+     "type": "integer"
+    },
+    "color": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    }
+   }
+  },
+  "fall": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "comM",
+    "landRad",
+    "restRad",
+    "crushFloorM",
+    "slide",
+    "squash"
+   ],
+   "properties": {
+    "about": {
+     "type": "string"
+    },
+    "comM": {
+     "type": "number",
+     "minimum": 0.05,
+     "maximum": 40
+    },
+    "landRad": {
+     "type": "number",
+     "minimum": 0.05,
+     "maximum": 1.6
+    },
+    "restRad": {
+     "type": "number",
+     "minimum": 0.05,
+     "maximum": 1.6
+    },
+    "crushFloorM": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 0.5
+    },
+    "slide": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "outM",
+      "downM",
+      "downFrom"
+     ],
+     "properties": {
+      "about": {
+       "type": "string"
+      },
+      "outM": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 2
+      },
+      "downM": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 3
+      },
+      "downFrom": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     }
+    },
+    "squash": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "k",
+      "fromM",
+      "toM"
+     ],
+     "properties": {
+      "about": {
+       "type": "string"
+      },
+      "k": {
+       "type": "number",
+       "minimum": 0.2,
+       "maximum": 1
+      },
+      "fromM": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 5
+      },
+      "toM": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 8
+      }
+     }
+    }
+   }
+  },
+  "sockets": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "minItems": 3,
+    "maxItems": 3,
+    "items": {
+     "type": "number",
+     "minimum": -20,
+     "maximum": 20
+    }
+   }
+  }
+ }
+}

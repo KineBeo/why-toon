@@ -1,0 +1,55 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "take",
+  "offset",
+  "marks",
+  "words"
+ ],
+ "properties": {
+  "take": {
+   "type": "string"
+  },
+  "offset": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 60
+  },
+  "marks": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 60
+   }
+  },
+  "words": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "word",
+     "t0",
+     "t1"
+    ],
+    "properties": {
+     "word": {
+      "type": "string"
+     },
+     "t0": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 60
+     },
+     "t1": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 60
+     }
+    }
+   }
+  }
+ }
+}

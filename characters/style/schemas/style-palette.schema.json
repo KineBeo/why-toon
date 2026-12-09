@@ -1,0 +1,48 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "colors"
+ ],
+ "properties": {
+  "about": {
+   "type": "string"
+  },
+  "colors": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "value",
+     "unit",
+     "group",
+     "src"
+    ],
+    "properties": {
+     "value": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+     },
+     "unit": {
+      "type": "string",
+      "pattern": "^.{1,}$"
+     },
+     "group": {
+      "type": "string",
+      "enum": [
+       "hair",
+       "skin",
+       "cloth",
+       "accent"
+      ]
+     },
+     "src": {
+      "type": "string",
+      "pattern": "^.{24,}$"
+     }
+    }
+   }
+  }
+ }
+}

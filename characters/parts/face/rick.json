@@ -1,0 +1,13 @@
+{
+ "id": "rick",
+ "kind": "face",
+ "builder": "rick",
+ "socket": "head",
+ "slots": {
+  "skin": "skin-pale"
+ },
+ "params": {
+  "decals": "faces/",
+  "defaultFace": "R01"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "_about": "The gate's bar. Each number sits next to where it was measured. v2 = the approved orchard (films/why-toon-test/world10-v2), v1 = world10, test10 set = world10/old (test10's set flown on the same path). Re-measure with tools/gate-proof.sh.",
+ "luma_floor": {
+  "phase": ["establish", "flight", "flight", "push"],
+  "min": [37.6, 77.8, 94.6, 31.4],
+  "src": "v2 mp4 mean luma 39.6 / 81.9 / 99.6 / 33.1 at 1.5 / 5 / 6.5 / 9.5 s, x 0.95 (the regression band). v1 35.9 / 72.9 / 87.8 / 27.6 was 'too dark' (Kai) and fails all four"
+ },
+ "colourful_flight": {
+  "min": 30.0,
+  "src": "Hasler-Susstrunk colourfulness at 5 / 6.5 s: v2 35.1 / 38.8 (warm sunrise in the flight), v1 25.8 / 25.3 (the 'grey flat middle'). 30 = v2's lower value less 15 %"
+ },
+ "subject_hue": {
+  "probes": [3], "min_px": 1000, "max_drift": 8, "min_sat": 0.75,
+  "src": "the subject where it reads (push-in probe, >= 1000 px): v2 drift -1.5 deg, sat 0.99; v1 -5 deg, 0.90; test10 set -18.4 deg, sat 0.62 (oranges tinted salmon by the dawn light). At 5 s v2's own small far fruit drift -31 deg in cool shadow and haze: not gated (v2 is the bar), listed in GATE-PROOF.md"
+ },
+ "legacy_subjects": [{ "name": "orange peel", "hex": "#f08a1c" }],
+ "ink": {
+  "hue": [285, 335], "min_luma": 30,
+  "src": "the hull colour: v2 #352834 hue 305 deg (plum), test10 #3b2233 319 deg (plum), v1 #3d2a2c 354 deg (brown that read red next to green: fails). Luma >= 30: v2 45, black 0",
+  "black_luma": 12, "max_black_frac": 0.25,
+  "src_screen": "share of on-screen ink pixels (ink mask) darker than luma 12, all four probes: v2 9.4 %; the same world with the ink set to #000000 42.3 % (GATE-PROOF.md, counterfactual). 25 % is about the midpoint"
+ },
+ "depth_layers": {
+  "probes": [1, 2], "min": [0.14, 0.34, 0.05],
+  "src": "share of non-sky pixels by distance (fore < 6 m, mid 6-30 m, back > 30 m) in the flight: v2 0.34 / 0.57 / 0.09 at 5 s and 0.23 / 0.66 / 0.11 at 6.5 s. Floor = 0.6 x v2's lower value. No failing film measured (legacy films have no depth pass): doc-level confidence"
+ },
+ "hero_end": {
+  "min_width": 0.45,
+  "src": "the hero mask's width / frame width on the last frame: v2 0.60 (Kai approved). 0.45 = 0.75 x v2. No failing film measured: doc-level confidence"
+ },
+ "report": {
+  "tris_min": 2700000, "tris_src": "test10 set 822,604 (plain blocky shapes, fail), v2 9,128,956: 2.7 M is their geometric mean",
+  "kinds_min": 12, "kinds_src": "v2 placed 16 kinds (17 with the aisle branch counted). 12 = 0.75 x 16; test10 reports none",
+  "shaping_min": 4, "shaping_src": "craft-kit sculpt / mesh / bake tools called: v2 10, test10 0 (it imported only planks, glowTex, canvas, texOf, brushwork)",
+  "ao_src": "test10 turned GTAO off because glow sprites turned square; the engine keeps it on and hides sprites, cards and glass from its pass",
+  "shadow_src": "v2's sun casts shadows (the hero's leaf and twig shadows on the peel)",
+  "colliders_min": 1, "colliders_src": "with no collider the clearance checks measure nothing and pass; the orchard registers 228 (one per crown)",
+  "cam_clear_min": 0.30, "cam_clear_src": "the lens's least clearance from every crown over 300 frames: v2 0.489 m, v1 0.276 m (it flew into a tunnel carved in the hero crown, which read as an alcove)",
+  "hero_clear_min": 0.05, "hero_clear_src": "hero centre to its own crown: v2 0.072 m (on an outer shoot, 12 cm out along the aisle line), v1 placed it 0.02 m off a carved notch",
+  "hero_sun_min": 0.0, "hero_sun_src": "the sun's ray from the hero, least clearance from any crown: v2 0.072 m (real, shadowed sun). v1 lit the hero with a shadowless spotlight (not measurable; a place can no longer add a light: tools/lint.mjs)",
+  "bands_src": "STYLE.md §2: dense dressing in three bands (fore, mid, back) that tells what happened; every kind the spec lists must be placed in its band"
+ }
+}

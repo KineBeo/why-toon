@@ -1,0 +1,74 @@
+{
+ "id": "felling-axe",
+ "name": "felling axe",
+ "about": "A full-size felling axe: a straight-grained wooden handle with a swelled knob, a forged steel head with a flared bit. Frame: +z along the handle from the trail-hand grip (origin) to the head, +y the bit's edge side, +x across the head. The trail hand (right, on this right-handed chopper) holds the origin; the lead hand (left) holds gripLead at the knob end. No maker, model or brand is named or drawn.",
+ "realSize": {
+  "axis": "z",
+  "length": 0.91
+ },
+ "dims": {
+  "handle": {
+   "m": 0.91,
+   "src": "36 in (91 cm) handle, the common full-size felling axe handle: USDA Forest Service MTDC, 'An Ax to Grind: A Practical Ax Manual' (B. Weisgerber, 1999), handle lengths for felling axes"
+  },
+  "headMassKg": {
+   "m": 1.6,
+   "src": "3 1/2 lb (1.6 kg) head, the common felling axe head weight: same USDA Forest Service MTDC manual (head weights 3 to 4 lb for felling); the head sculpt measures 198 cm3 (2 mm grid), 1.55 kg at steel 7850 kg/m3"
+  },
+  "headLength": {
+   "m": 0.19,
+   "src": "poll to edge about 7 1/2 in (19 cm) on a 3 1/2 lb felling head (typical forged pattern heads measure 7 to 8 in), same manual's head drawings"
+  },
+  "bitWidth": {
+   "m": 0.11,
+   "src": "cutting edge about 4 1/4 in (11 cm) on a 3 1/2 lb felling head, same manual's head drawings"
+  },
+  "gripSpan": {
+   "m": 0.14,
+   "src": "the two hands touch at impact on a felling swing: one hand width (about 9 cm) plus a little gap between the knob-end hand and the trail hand, hand breadth from NASA-STD-3000 anthropometry (50th percentile male hand breadth 8.9 cm)"
+  }
+ },
+ "sockets": {
+  "gripTrail": [
+   0,
+   0,
+   0
+  ],
+  "gripLead": [
+   0,
+   -0.004,
+   -0.14
+  ],
+  "knob": [
+   0,
+   -0.006,
+   -0.2
+  ],
+  "head": [
+   0,
+   0.02,
+   0.645
+  ],
+  "blade": [
+   0,
+   0.138,
+   0.624
+  ]
+ },
+ "gripPoints": [
+  "gripTrail",
+  "gripLead"
+ ],
+ "collision": [
+  {
+   "from": "knob",
+   "to": "head",
+   "radius": 0.018
+  }
+ ],
+ "allowedArchetypes": [
+  "adult",
+  "elder"
+ ],
+ "minBodyHeight": 1.5
+}

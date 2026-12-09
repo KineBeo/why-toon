@@ -1,0 +1,184 @@
+{
+ "items": [
+  {
+   "code": "R01",
+   "key": "deadpan",
+   "name": "Deadpan",
+   "file": "R01-deadpan"
+  },
+  {
+   "code": "R02",
+   "key": "neutral",
+   "name": "Neutral",
+   "file": "R02-neutral"
+  },
+  {
+   "code": "R03",
+   "key": "smile",
+   "name": "Smile",
+   "file": "R03-smile"
+  },
+  {
+   "code": "R04",
+   "key": "grin",
+   "name": "Grin",
+   "file": "R04-grin"
+  },
+  {
+   "code": "R05",
+   "key": "laugh",
+   "name": "Laugh",
+   "file": "R05-laugh"
+  },
+  {
+   "code": "R06",
+   "key": "smug",
+   "name": "Smug",
+   "file": "R06-smug"
+  },
+  {
+   "code": "R07",
+   "key": "surprised",
+   "name": "Surprised",
+   "file": "R07-surprised"
+  },
+  {
+   "code": "R08",
+   "key": "shocked",
+   "name": "Shocked",
+   "file": "R08-shocked"
+  },
+  {
+   "code": "R09",
+   "key": "scared",
+   "name": "Scared",
+   "file": "R09-scared"
+  },
+  {
+   "code": "R10",
+   "key": "worried",
+   "name": "Worried",
+   "file": "R10-worried"
+  },
+  {
+   "code": "R11",
+   "key": "sad",
+   "name": "Sad",
+   "file": "R11-sad"
+  },
+  {
+   "code": "R12",
+   "key": "crying",
+   "name": "Crying",
+   "file": "R12-crying"
+  },
+  {
+   "code": "R13",
+   "key": "angry",
+   "name": "Angry",
+   "file": "R13-angry"
+  },
+  {
+   "code": "R14",
+   "key": "yelling",
+   "name": "Yelling",
+   "file": "R14-yelling",
+   "talk": true
+  },
+  {
+   "code": "R15",
+   "key": "suspicious",
+   "name": "Suspicious",
+   "file": "R15-suspicious"
+  },
+  {
+   "code": "R16",
+   "key": "bored",
+   "name": "Bored",
+   "file": "R16-bored"
+  },
+  {
+   "code": "R17",
+   "key": "embarrassed",
+   "name": "Embarrassed",
+   "file": "R17-embarrassed"
+  },
+  {
+   "code": "R18",
+   "key": "determined",
+   "name": "Determined",
+   "file": "R18-determined"
+  },
+  {
+   "code": "R19",
+   "key": "manic",
+   "name": "Manic grin",
+   "file": "R19-manic"
+  },
+  {
+   "code": "R20",
+   "key": "deadtalk",
+   "name": "Deadpan talk",
+   "file": "R20-deadtalk",
+   "talk": true
+  },
+  {
+   "code": "R21",
+   "key": "goofy",
+   "name": "Goofy (tongue)",
+   "file": "R21-goofy"
+  },
+  {
+   "code": "R22",
+   "key": "strain",
+   "name": "Strain",
+   "file": "R22-strain"
+  },
+  {
+   "code": "T01",
+   "key": "talk_a",
+   "name": "Talk A (Di-)",
+   "file": "T01-talk_a",
+   "talk": true
+  },
+  {
+   "code": "T02",
+   "key": "talk_i",
+   "name": "Talk I (-ie, -i-)",
+   "file": "T02-talk_i",
+   "talk": true
+  },
+  {
+   "code": "T03",
+   "key": "talk_b",
+   "name": "Talk B (b-)",
+   "file": "T03-talk_b",
+   "talk": true
+  },
+  {
+   "code": "T04",
+   "key": "talk_ch",
+   "name": "Talk CH (-tch)",
+   "file": "T04-talk_ch",
+   "talk": true
+  },
+  {
+   "code": "F01",
+   "key": "fire",
+   "name": "Fire (yell)",
+   "file": "F01-fire"
+  },
+  {
+   "code": "F02",
+   "key": "fire2",
+   "name": "Fire (manic)",
+   "file": "F02-fire2"
+  },
+  {
+   "code": "F03",
+   "key": "hmm",
+   "name": "Empty click",
+   "file": "F03-hmm"
+  }
+ ]
+}

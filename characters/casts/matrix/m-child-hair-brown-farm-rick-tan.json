@@ -1,0 +1,40 @@
+{
+ "id": "m-child-hair-brown-farm-rick-tan",
+ "name": "child, hair-brown, farm, rick-tan",
+ "archetype": "child",
+ "body": {},
+ "face": {
+  "part": "rick-tan"
+ },
+ "hair": {
+  "part": "shell",
+  "slots": {
+   "color": "hair-brown"
+  }
+ },
+ "limbs": {
+  "part": "sleeve"
+ },
+ "shirt": {
+  "part": "check-overalls"
+ },
+ "pants": {
+  "part": "denim"
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots",
+  "slots": {
+   "color": "boot-tan",
+   "sole": "sole-dark"
+  }
+ },
+ "headwear": {
+  "part": "straw-hat"
+ },
+ "accessory": {
+  "part": "neckerchief"
+ }
+}

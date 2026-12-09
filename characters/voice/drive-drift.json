@@ -1,0 +1,12 @@
+{
+ "take": "none",
+ "offset": 0,
+ "marks": {
+  "rev": 0.6,
+  "launch": 1.7,
+  "flick": 4.2,
+  "catch": 6.8,
+  "cruise": 8.0
+ },
+ "words": []
+}

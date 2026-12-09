@@ -1,0 +1,278 @@
+{
+ "about": "Camera, frame and subtitle-safe rules.",
+ "safeFrame": {
+  "xMin": {
+   "value": 0.1,
+   "unit": "fraction of width",
+   "range": [
+    0,
+    0.5
+   ],
+   "src": "STYLE.md section 4"
+  },
+  "xMax": {
+   "value": 0.9,
+   "unit": "fraction of width",
+   "range": [
+    0.5,
+    1
+   ],
+   "src": "STYLE.md section 4"
+  },
+  "yMin": {
+   "value": 0.05,
+   "unit": "fraction of height",
+   "range": [
+    0,
+    0.5
+   ],
+   "src": "STYLE.md section 4"
+  },
+  "yMax": {
+   "value": 0.65,
+   "unit": "fraction of height",
+   "range": [
+    0.5,
+    0.8
+   ],
+   "src": "STYLE.md section 4: subtitle top edge at 69 %, faces out of the band 65-74 %, so the head centre stays above 65 %"
+  }
+ },
+ "whipFrames": {
+  "min": {
+   "value": 8,
+   "unit": "frames",
+   "range": [
+    4,
+    16
+   ],
+   "src": "char-re/FINDINGS.md: fast camera moves median 8-16 frames"
+  },
+  "max": {
+   "value": 16,
+   "unit": "frames",
+   "range": [
+    8,
+    30
+   ],
+   "src": "char-re/FINDINGS.md: fast camera moves median 8-16 frames; STYLE.md section 5: a big move lasts 12-15 frames"
+  }
+ },
+ "faceToCameraMaxDeg": {
+  "value": 60,
+  "unit": "deg",
+  "range": [
+   30,
+   90
+  ],
+  "src": "STYLE.md section 6: a 2.5D card is never seen beyond 60 degrees of its facing"
+ },
+ "handheld": {
+  "azimuth": {
+   "amp": {
+    "value": 0.012,
+    "unit": "rad",
+    "range": [
+     0,
+     0.05
+    ],
+    "src": "char-ak/shot/camera.js"
+   },
+   "freq": {
+    "value": 0.9,
+    "unit": "rad/s",
+    "range": [
+     0.3,
+     3
+    ],
+    "src": "char-ak/shot/camera.js; range 0.3 to 3 Hz is the band of human postural sway (below it the camera drifts, above it it vibrates); design limit, not measured",
+    "measured": false
+   }
+  },
+  "elevation": {
+   "amp": {
+    "value": 0.008,
+    "unit": "rad",
+    "range": [
+     0,
+     0.05
+    ],
+    "src": "char-ak/shot/camera.js"
+   },
+   "freq": {
+    "value": 1.3,
+    "unit": "rad/s",
+    "range": [
+     0.3,
+     3
+    ],
+    "src": "char-ak/shot/camera.js; range 0.3 to 3 Hz is the band of human postural sway (below it the camera drifts, above it it vibrates); design limit, not measured",
+    "measured": false
+   }
+  },
+  "distance": {
+   "amp": {
+    "value": 0.01,
+    "unit": "fraction",
+    "range": [
+     0,
+     0.05
+    ],
+    "src": "char-ak/shot/camera.js"
+   },
+   "freq": {
+    "value": 0.7,
+    "unit": "rad/s",
+    "range": [
+     0.3,
+     3
+    ],
+    "src": "char-ak/shot/camera.js; range 0.3 to 3 Hz is the band of human postural sway (below it the camera drifts, above it it vibrates); design limit, not measured",
+    "measured": false
+   }
+  },
+  "primaryShare": {
+   "value": 0.6,
+   "unit": "fraction of the sway",
+   "range": [
+    0.5,
+    0.8
+   ],
+   "src": "char-ak/shot/camera.js; range 0.5 to 0.8: the first sine must dominate the second, otherwise the sway has no main rhythm; secondaryShare is derived as 1 - primaryShare; design limit, not measured",
+   "measured": false
+  },
+  "harmonic": {
+   "value": 2.3,
+   "unit": "ratio",
+   "range": [
+    1.5,
+    3.5
+   ],
+   "src": "char-ak/shot/camera.js; range 1.5 to 3.5 times the first frequency: below 1.5 the two sines beat as one wobble, above 3.5 the second reads as buzz; design limit, not measured",
+   "measured": false
+  },
+  "kickClamp": {
+   "value": 1.4,
+   "unit": "recoil units",
+   "range": [
+    1,
+    2.5
+   ],
+   "src": "char-ak/shot/camera.js: the shake saturates at 1.4 recoils; range 1 to 2.5 recoils: below 1 a single round never reaches the full shake, above 2.5 a burst piles into blur; design limit, not measured",
+   "measured": false
+  },
+  "shakeDepthShare": {
+   "value": 0.5,
+   "unit": "fraction",
+   "range": [
+    0,
+    1
+   ],
+   "src": "char-ak/shot/camera.js; range a share of the shake, bounded 0 to 1 by definition",
+   "measured": false
+  },
+  "shakeTargetShare": {
+   "value": 0.6,
+   "unit": "fraction",
+   "range": [
+    0,
+    1
+   ],
+   "src": "char-ak/shot/camera.js; range a share of the shake, bounded 0 to 1 by definition",
+   "measured": false
+  }
+ },
+ "dof": {
+  "shot": {
+   "apertureBase": {
+    "value": 1.1,
+    "unit": "lens units",
+    "range": [
+     0.5,
+     2
+    ],
+    "src": "char-ak/shot/main.js; range 0.5 to 2: below 0.5 the background stays sharp at every distance (no depth-of-field look), above 2 the subject itself blurs; design limit, not measured",
+    "measured": false
+   },
+   "apertureGain": {
+    "value": 2.2,
+    "unit": "lens units",
+    "range": [
+     1,
+     4
+    ],
+    "src": "char-ak/shot/main.js; range 1 to 4: below 1 the close-up gets no extra blur, above 4 the close-up background turns to fog; design limit, not measured",
+    "measured": false
+   },
+   "nearM": {
+    "value": 2.6,
+    "unit": "m",
+    "range": [
+     1.5,
+     4
+    ],
+    "src": "char-ak/shot/main.js; range 1.5 to 4 m: the camera sits 1.5 to 4 m from the head in the approved shots (camera keys dist); design limit, not measured",
+    "measured": false
+   },
+   "spanM": {
+    "value": 1.6,
+    "unit": "m",
+    "range": [
+     0.5,
+     3
+    ],
+    "src": "char-ak/shot/main.js; range 0.5 to 3 m: the distance over which the aperture gain fades out; under 0.5 m the blur pops, over 3 m it never reaches the wide shots; design limit, not measured",
+    "measured": false
+   },
+   "maxCoc": {
+    "value": 7,
+    "unit": "px",
+    "range": [
+     3,
+     12
+    ],
+    "src": "char-ak/shot/main.js; range 3 to 12 px: below 3 px the blur is not visible at 480x854, above 12 px the orchard dissolves; design limit, not measured",
+    "measured": false
+   }
+  }
+ },
+ "visibility": {
+  "about": "Is the subject seen, not only in frame: measured on rendered frames by tools/lib/visprobe.py from four mask passes (subject alone, nothing, full scene, full scene without the subject) and two for the face decal",
+  "subjectVisibleMin": {
+   "value": 0.7,
+   "unit": "fraction of the subject's own pixels",
+   "range": [
+    0.5,
+    0.95
+   ],
+   "src": "review of axe-chop (2026-12-09): Hollis read as hidden under the crown; a character with under 70 % of its silhouette in view reads as behind something, not as the subject (the held prop counts as the subject, a mount does not)"
+  },
+  "subjectHeightMin": {
+   "value": 0.25,
+   "unit": "fraction of the frame height",
+   "range": [
+    0.1,
+    0.6
+   ],
+   "src": "review of axe-chop: Hollis at about 18 % of the frame did not read at 480x854; a quarter of the 9:16 frame height is about 210 px, where the face decal's eyes are still several pixels (STYLE.md section 4: the subject is read at phone size)"
+  },
+  "faceVisibleMin": {
+   "value": 0.6,
+   "unit": "fraction of the face decal's own pixels",
+   "range": [
+    0.3,
+    0.95
+   ],
+   "src": "review of axe-chop: at the push-in the hat brim hid his eyes; with 60 % of the drawn eyes, brows and mouth in view an expression still reads (STYLE.md section 6: the face sells the beat). Counted on talking frames and acting-face frames, i.e. every frame whose face code is a talk face or differs from the clip's first (resting) face"
+  },
+  "frameShare": {
+   "value": 0.9,
+   "unit": "fraction of sampled frames",
+   "range": [
+    0.5,
+    1
+   ],
+   "src": "review of axe-chop: a short dip (a whip, a fast prop passing the lens) is allowed for one frame in ten; anything longer is a staging fault"
+  }
+ }
+}

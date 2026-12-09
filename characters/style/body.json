@@ -1,0 +1,829 @@
+{
+ "about": "Single source of truth for every body parameter. A leaf is { value, unit, range, src }. An archetype names one parent in extends and overrides single leaves; resolveBody (engine/resolve.js) merges the chain and records which archetype gave each value. A cast file only names its archetype and its scales.",
+ "archetypes": {
+  "adult": {
+   "src": "char-re/FINDINGS.md Proportions and char-ak/rig.js; scale ranges are the box the approved Dutch and Hollis bodies span, all 16 corners pass L3",
+   "measured": true,
+   "proportions": {
+    "headRadius": {
+     "value": 0.145,
+     "unit": "fraction of height",
+     "range": [
+      0.125,
+      0.165
+     ],
+     "src": "char-re/FINDINGS.md section 3 Proportions: head 29 % of height, so radius 14.5 %; char-ak/rig.js (approved Dutch, Kai 8.5/10) PROPORTIONS"
+    },
+    "hipHeight": {
+     "value": 0.46,
+     "unit": "fraction of height",
+     "range": [
+      0.4,
+      0.5
+     ],
+     "src": "char-re/FINDINGS.md Proportions: legs 46 % of height; char-ak/rig.js (approved Dutch, Kai 8.5/10) PROPORTIONS"
+    },
+    "torso": {
+     "value": 0.25,
+     "unit": "fraction of height",
+     "range": [
+      0.21,
+      0.29
+     ],
+     "src": "char-re/FINDINGS.md Proportions: torso 25 % of height; char-ak/rig.js (approved Dutch, Kai 8.5/10) PROPORTIONS"
+    },
+    "bodyRadius": {
+     "value": 0.088,
+     "unit": "fraction of height",
+     "range": [
+      0.07,
+      0.105
+     ],
+     "src": "char-ak/rig.js (approved Dutch, Kai 8.5/10) PROPORTIONS; bean half-width, scaled by girth"
+    },
+    "arm": {
+     "value": 0.3,
+     "unit": "fraction of height",
+     "range": [
+      0.26,
+      0.34
+     ],
+     "src": "char-ak/rig.js (approved Dutch, Kai 8.5/10) PROPORTIONS; arm length, scaled by armScale"
+    },
+    "hipHalfWidth": {
+     "value": 0.042,
+     "unit": "fraction of height",
+     "range": [
+      0.034,
+      0.05
+     ],
+     "src": "char-ak/rig.js (approved Dutch, Kai 8.5/10) PROPORTIONS"
+    },
+    "shoulderHalfWidth": {
+     "value": 0.082,
+     "unit": "fraction of height",
+     "range": [
+      0.068,
+      0.096
+     ],
+     "src": "char-ak/rig.js (approved Dutch, Kai 8.5/10) PROPORTIONS"
+    },
+    "referenceHeight": {
+     "value": 1.65,
+     "unit": "m",
+     "range": [
+      1.5,
+      1.8
+     ],
+     "src": "char-ak/rig.js (approved Dutch, Kai 8.5/10) PROPORTIONS REFERENCE_HEIGHT: the height the limb and foot sizes below are given at"
+    },
+    "bodyDepth": {
+     "value": 0.86,
+     "unit": "ratio front-to-back over width",
+     "range": [
+      0.7,
+      1
+     ],
+     "src": "char-ak/rig.js D.bodyDepth; torso is a flattened lathe"
+    },
+    "legLengthFactor": {
+     "value": 1.04,
+     "unit": "ratio of leg length to hip height",
+     "range": [
+      1,
+      1.1
+     ],
+     "src": "char-ak/rig.js D.legLen = hipY x 1.04; the leg arc is a little longer than the hip height so a knee can bend"
+    },
+    "shoulderLevel": {
+     "value": 0.8,
+     "unit": "fraction of torso height",
+     "range": [
+      0.7,
+      0.9
+     ],
+     "src": "char-ak/rig.js D.shoulderY"
+    },
+    "legRadius": {
+     "value": 0.0125,
+     "unit": "m at reference height",
+     "range": [
+      0.009,
+      0.016
+     ],
+     "src": "char-re/FINDINGS.md Limbs: legs about 5.5 % of head width; char-ak/rig.js legR"
+    },
+    "armRadius": {
+     "value": 0.0105,
+     "unit": "m at reference height",
+     "range": [
+      0.008,
+      0.014
+     ],
+     "src": "char-ak/rig.js armR"
+    },
+    "handRadius": {
+     "value": 0.031,
+     "unit": "m at reference height",
+     "range": [
+      0.024,
+      0.04
+     ],
+     "src": "char-re/FINDINGS.md Limbs: small round hands; char-ak/rig.js handR"
+    },
+    "headCenterRatio": {
+     "value": 0.985,
+     "unit": "fraction of head radius",
+     "range": [
+      0.9,
+      1
+     ],
+     "src": "char-ak/rig.js headCenter.position.y"
+    },
+    "chestPivot": {
+     "value": 0.45,
+     "unit": "fraction of torso height",
+     "range": [
+      0.3,
+      0.6
+     ],
+     "src": "char-ak/rig.js chest pivot; also the shoulder offset"
+    },
+    "neckPivot": {
+     "value": 0.55,
+     "unit": "fraction of torso height",
+     "range": [
+      0.4,
+      0.7
+     ],
+     "src": "char-ak/rig.js neck pivot"
+    },
+    "backSocketHeight": {
+     "value": 0.1,
+     "unit": "fraction of torso height",
+     "range": [
+      0,
+      0.3
+     ],
+     "src": "char-ak/rig.js back socket"
+    },
+    "hipTwistShare": {
+     "value": 0.4,
+     "unit": "fraction of body twist",
+     "range": [
+      0.2,
+      0.6
+     ],
+     "src": "char-ak/rig.js hips.rotation.y = twist x 0.4"
+    },
+    "chestTwistShare": {
+     "value": 0.6,
+     "unit": "fraction of body twist",
+     "range": [
+      0.4,
+      0.8
+     ],
+     "src": "char-ak/rig.js chest.rotation.y = twist x 0.6"
+    },
+    "hipJointHeight": {
+     "value": 0.02,
+     "unit": "m above the hip pivot",
+     "range": [
+      0,
+      0.05
+     ],
+     "src": "char-ak/rig.js hip joint point"
+    },
+    "armBendHint": {
+     "R": {
+      "value": [
+       0.8,
+       -0.5,
+       -0.6
+      ],
+      "unit": "body-local [side, up, forward]",
+      "range": [
+       [
+        0,
+        -1,
+        -1
+       ],
+       [
+        2,
+        1,
+        1
+       ]
+      ],
+      "src": "char-ak/rig.js default elbow hint"
+     },
+     "L": {
+      "value": [
+       0.8,
+       -0.5,
+       -0.6
+      ],
+      "unit": "body-local [side, up, forward]",
+      "range": [
+       [
+        0,
+        -1,
+        -1
+       ],
+       [
+        2,
+        1,
+        1
+       ]
+      ],
+      "src": "char-ak/rig.js default elbow hint"
+     }
+    },
+    "legBendSide": {
+     "value": 0.15,
+     "unit": "ratio of side to forward knee hint",
+     "range": [
+      0,
+      0.5
+     ],
+     "src": "char-ak/rig.js knee hint"
+    },
+    "stanceSpread": {
+     "value": 1.1,
+     "unit": "hip widths",
+     "range": [
+      0.5,
+      2
+     ],
+     "src": "char-ak/rig.js stance() default spread"
+    },
+    "stanceFootSpacing": {
+     "value": 1.6,
+     "unit": "ratio of foot offset to hip half width",
+     "range": [
+      1,
+      2
+     ],
+     "src": "char-ak/rig.js stance(): feet sit hipX x spread x 1.6 from the centre"
+    },
+    "stanceFootStagger": {
+     "value": 0.02,
+     "unit": "m",
+     "range": [
+      0,
+      0.05
+     ],
+     "src": "char-ak/rig.js stance(): the stagger leaves each foot 2 cm off the line"
+    }
+   },
+   "posture": {
+    "backStoop": {
+     "value": 0,
+     "unit": "rad of chest lean forward",
+     "range": [
+      -0.05,
+      0.1
+     ],
+     "src": "adult stands upright (char-ak/rig.js has no stoop)"
+    },
+    "headForward": {
+     "value": 0,
+     "unit": "rad of head pitch forward",
+     "range": [
+      -0.05,
+      0.1
+     ],
+     "src": "adult head sits level on the neck"
+    },
+    "stepLength": {
+     "value": 1,
+     "unit": "ratio of stance stagger",
+     "range": [
+      0.8,
+      1.2
+     ],
+     "src": "adult stagger is taken as 1"
+    }
+   },
+   "limits": {
+    "neck": {
+     "yaw": {
+      "value": 80,
+      "unit": "deg",
+      "range": [
+       60,
+       90
+      ],
+      "src": "AAOS: cervical rotation 80"
+     },
+     "pitchDown": {
+      "value": 50,
+      "unit": "deg",
+      "range": [
+       40,
+       60
+      ],
+      "src": "AAOS: cervical flexion 45-50"
+     },
+     "pitchUp": {
+      "value": 60,
+      "unit": "deg",
+      "range": [
+       50,
+       70
+      ],
+      "src": "AAOS: cervical extension 60"
+     },
+     "roll": {
+      "value": 45,
+      "unit": "deg",
+      "range": [
+       35,
+       55
+      ],
+      "src": "AAOS: lateral flexion 45"
+     }
+    },
+    "spine": {
+     "forward": {
+      "value": 80,
+      "unit": "deg",
+      "range": [
+       60,
+       90
+      ],
+      "src": "AAOS: trunk flexion 80"
+     },
+     "back": {
+      "value": 30,
+      "unit": "deg",
+      "range": [
+       20,
+       40
+      ],
+      "src": "AAOS: trunk extension 30"
+     },
+     "side": {
+      "value": 35,
+      "unit": "deg",
+      "range": [
+       25,
+       45
+      ],
+      "src": "AAOS: trunk lateral flexion 35"
+     },
+     "twist": {
+      "value": 45,
+      "unit": "deg",
+      "range": [
+       35,
+       55
+      ],
+      "src": "AAOS: trunk rotation 45"
+     }
+    },
+    "elbow": {
+     "minInterior": {
+      "value": 30,
+      "unit": "deg",
+      "range": [
+       20,
+       45
+      ],
+      "src": "elbow flexion about 150, interior angle at least 30"
+     }
+    },
+    "knee": {
+     "minInterior": {
+      "value": 30,
+      "unit": "deg",
+      "range": [
+       20,
+       45
+      ],
+      "src": "knee flexion about 150, interior angle at least 30"
+     }
+    }
+   },
+   "scales": {
+    "height": {
+     "value": 1.65,
+     "unit": "m",
+     "range": [
+      1.65,
+      1.95
+     ],
+     "src": "cast Dutch 1.65 and Hollis 1.95 (both approved); L3 corners pass"
+    },
+    "girth": {
+     "value": 1,
+     "unit": "ratio of body width",
+     "range": [
+      0.78,
+      1.08
+     ],
+     "src": "cast Hollis 0.78 and Dutch 1.08"
+    },
+    "headSize": {
+     "value": 1,
+     "unit": "ratio of head radius",
+     "range": [
+      0.86,
+      1
+     ],
+     "src": "cast Hollis 0.86 and Dutch 1.0"
+    },
+    "armScale": {
+     "value": 1.1,
+     "unit": "ratio of arm length",
+     "range": [
+      1.08,
+      1.15
+     ],
+     "src": "cast Hollis 1.08 and Dutch 1.15; the die-bitch support hand needs arms this long; the neutral default sits between them"
+    }
+   },
+   "faceShape": {
+    "value": "adult",
+    "unit": "face shape name in style/face.json",
+    "range": null,
+    "src": "the adult face layout is the measured Ricks-Clips face grammar (faces/src/faces.py), shape adult in style/face.json"
+   }
+  },
+  "child": {
+   "extends": "adult",
+   "measured": false,
+   "src": "Andrew Loomis, Figure Drawing for All It Is Worth (1943): adult about 7.5 heads tall, child of 6 to 7 years about 6 heads, one-year-old about 4 heads; head ratio 6 heads against 7.5 gives a head 1.25 x the adult fraction (published convention, not measured on Rick)",
+   "proportions": {
+    "headRadius": {
+     "value": 0.18125,
+     "range": [
+      0.17,
+      0.2
+     ],
+     "src": "Andrew Loomis, Figure Drawing for All It Is Worth (1943): adult about 7.5 heads tall, child of 6 to 7 years about 6 heads, one-year-old about 4 heads: 0.145 x 1.25",
+     "measured": false
+    },
+    "torso": {
+     "value": 0.28,
+     "range": [
+      0.24,
+      0.32
+     ],
+     "src": "Andrew Loomis, Figure Drawing for All It Is Worth (1943): adult about 7.5 heads tall, child of 6 to 7 years about 6 heads, one-year-old about 4 heads: shorter legs and longer trunk share; the three fractions sum to 1 with head diameter",
+     "measured": false
+    },
+    "hipHeight": {
+     "value": 0.3575,
+     "range": [
+      0.32,
+      0.4
+     ],
+     "src": "remainder so head diameter 0.3625 + torso 0.28 + hipHeight 0.3575 = 1",
+     "measured": false
+    },
+    "bodyRadius": {
+     "value": 0.095,
+     "range": [
+      0.08,
+      0.115
+     ],
+     "src": "Andrew Loomis, Figure Drawing for All It Is Worth (1943): adult about 7.5 heads tall, child of 6 to 7 years about 6 heads, one-year-old about 4 heads: rounder child trunk",
+     "measured": false
+    },
+    "arm": {
+     "value": 0.29,
+     "range": [
+      0.25,
+      0.33
+     ],
+     "src": "Andrew Loomis, Figure Drawing for All It Is Worth (1943): adult about 7.5 heads tall, child of 6 to 7 years about 6 heads, one-year-old about 4 heads: arms reach the upper thigh",
+     "measured": false
+    },
+    "handRadius": {
+     "value": 0.036,
+     "range": [
+      0.028,
+      0.045
+     ],
+     "src": "Andrew Loomis, Figure Drawing for All It Is Worth (1943): adult about 7.5 heads tall, child of 6 to 7 years about 6 heads, one-year-old about 4 heads: hands are larger against the body",
+     "measured": false
+    },
+    "hipJointHeight": {
+     "value": 0.0139,
+     "range": [
+      0,
+      0.05
+     ],
+     "src": "adult 0.02 m x (child 1.15 m / adult reference height 1.65 m): the hip joint sits at the same share of the leg",
+     "measured": false
+    },
+    "stanceFootStagger": {
+     "value": 0.0139,
+     "range": [
+      0,
+      0.05
+     ],
+     "src": "adult 0.02 m x (child 1.15 m / 1.65 m): the stagger is a share of the stride",
+     "measured": false
+    }
+   },
+   "scales": {
+    "height": {
+     "value": 1.15,
+     "range": [
+      1,
+      1.3
+     ],
+     "src": "CDC growth chart: median stature of a 6 to 7 year old about 1.15 m",
+     "measured": false
+    },
+    "girth": {
+     "range": [
+      0.8,
+      1.2
+     ],
+     "src": "same band as adult, widened",
+     "measured": false
+    },
+    "headSize": {
+     "range": [
+      0.9,
+      1.1
+     ],
+     "src": "same band as adult, widened",
+     "measured": false
+    },
+    "armScale": {
+     "range": [
+      1,
+      1.2
+     ],
+     "src": "child arms are in the style proportion already",
+     "measured": false
+    }
+   }
+  },
+  "baby": {
+   "extends": "child",
+   "measured": false,
+   "src": "Andrew Loomis, Figure Drawing for All It Is Worth (1943): adult about 7.5 heads tall, child of 6 to 7 years about 6 heads, one-year-old about 4 heads: about 4 heads, a head 1.875 x the adult fraction; WHO child growth standards: median length at 12 months about 0.75 m",
+   "proportions": {
+    "headRadius": {
+     "value": 0.271875,
+     "range": [
+      0.255,
+      0.29
+     ],
+     "src": "Andrew Loomis, Figure Drawing for All It Is Worth (1943): adult about 7.5 heads tall, child of 6 to 7 years about 6 heads, one-year-old about 4 heads: 0.145 x 1.875",
+     "measured": false
+    },
+    "torso": {
+     "value": 0.26,
+     "range": [
+      0.22,
+      0.3
+     ],
+     "src": "remainder split: trunk is short and round",
+     "measured": false
+    },
+    "hipHeight": {
+     "value": 0.19625,
+     "range": [
+      0.16,
+      0.24
+     ],
+     "src": "remainder so head diameter 0.54375 + torso 0.26 + hipHeight 0.19625 = 1",
+     "measured": false
+    },
+    "bodyRadius": {
+     "value": 0.12,
+     "range": [
+      0.1,
+      0.14
+     ],
+     "src": "Andrew Loomis, Figure Drawing for All It Is Worth (1943): adult about 7.5 heads tall, child of 6 to 7 years about 6 heads, one-year-old about 4 heads: round infant trunk",
+     "measured": false
+    },
+    "arm": {
+     "value": 0.22,
+     "range": [
+      0.18,
+      0.26
+     ],
+     "src": "Andrew Loomis, Figure Drawing for All It Is Worth (1943): adult about 7.5 heads tall, child of 6 to 7 years about 6 heads, one-year-old about 4 heads: short infant arms",
+     "measured": false
+    },
+    "handRadius": {
+     "value": 0.045,
+     "range": [
+      0.035,
+      0.055
+     ],
+     "src": "Andrew Loomis, Figure Drawing for All It Is Worth (1943): adult about 7.5 heads tall, child of 6 to 7 years about 6 heads, one-year-old about 4 heads: large infant hands",
+     "measured": false
+    },
+    "legRadius": {
+     "value": 0.016,
+     "range": [
+      0.012,
+      0.02
+     ],
+     "src": "thicker infant legs",
+     "measured": false
+    },
+    "armRadius": {
+     "value": 0.014,
+     "range": [
+      0.01,
+      0.018
+     ],
+     "src": "thicker infant arms",
+     "measured": false
+    },
+    "hipJointHeight": {
+     "value": 0.0091,
+     "range": [
+      0,
+      0.05
+     ],
+     "src": "adult 0.02 m x (baby 0.75 m / adult reference height 1.65 m): the hip joint sits at the same share of the leg",
+     "measured": false
+    },
+    "stanceFootStagger": {
+     "value": 0.0091,
+     "range": [
+      0,
+      0.05
+     ],
+     "src": "adult 0.02 m x (baby 0.75 m / 1.65 m): the stagger is a share of the stride",
+     "measured": false
+    },
+    "legLengthFactor": {
+     "value": 1.08,
+     "range": [
+      1,
+      1.1
+     ],
+     "src": "authored: an infant leg is short and folds at the knee, so the arc is 8 % longer than the hip height (adult 4 %)",
+     "measured": false
+    },
+    "shoulderHalfWidth": {
+     "value": 0.115,
+     "range": [
+      0.095,
+      0.135
+     ],
+     "src": "authored: the round infant trunk (bodyRadius 0.12) carries the shoulder at its edge, so the arms hang outside the torso",
+     "measured": false
+    }
+   },
+   "scales": {
+    "height": {
+     "value": 0.75,
+     "range": [
+      0.6,
+      0.9
+     ],
+     "src": "WHO child growth standards: median length at 12 months about 0.75 m",
+     "measured": false
+    },
+    "girth": {
+     "range": [
+      0.9,
+      1.1
+     ],
+     "src": "infants are round",
+     "measured": false
+    },
+    "headSize": {
+     "range": [
+      0.9,
+      1.1
+     ],
+     "src": "same band as child",
+     "measured": false
+    },
+    "armScale": {
+     "range": [
+      1,
+      1.2
+     ],
+     "src": "same band as child",
+     "measured": false
+    }
+   },
+   "faceShape": {
+    "value": "baby",
+    "unit": "face shape name in style/face.json",
+    "range": null,
+    "src": "a baby has its own face layout (big low wide eyes, small mouth), shape baby in style/face.json",
+    "measured": false
+   }
+  },
+  "elder": {
+   "extends": "adult",
+   "measured": false,
+   "src": "adult proportions with an aged posture: Loomis figure drawing for the adult frame; posture values are an authored estimate (stoop about 10 deg, forward head about 7 deg, step about 70 %) in line with clinical gait studies of older adults (shorter step length)",
+   "proportions": {},
+   "posture": {
+    "backStoop": {
+     "value": 0.1955,
+     "range": [
+      0.1,
+      0.3
+     ],
+     "src": "Kai 09/12: +15 % (0.17 rad x 1.15 = 0.1955 rad, about 11.2 degrees of thoracic stoop); authored, not measured on Rick",
+     "measured": false
+    },
+    "headForward": {
+     "value": 0.12,
+     "range": [
+      0.05,
+      0.25
+     ],
+     "src": "about 7 degrees forward head posture; authored, not measured on Rick",
+     "measured": false
+    },
+    "stepLength": {
+     "value": 0.7,
+     "range": [
+      0.5,
+      0.9
+     ],
+     "src": "older adults take shorter steps (clinical gait studies, about 70 % of a young adult step); authored",
+     "measured": false
+    }
+   },
+   "scales": {
+    "height": {
+     "value": 1.6,
+     "range": [
+      1.5,
+      1.8
+     ],
+     "src": "adults lose about 3 % of height by old age",
+     "measured": false
+    },
+    "girth": {
+     "range": [
+      0.78,
+      1.2
+     ],
+     "src": "same as adult, widened",
+     "measured": false
+    },
+    "headSize": {
+     "range": [
+      0.86,
+      1
+     ],
+     "src": "same as adult",
+     "measured": false
+    },
+    "armScale": {
+     "range": [
+      1,
+      1.15
+     ],
+     "src": "same as adult, widened",
+     "measured": false
+    }
+   },
+   "faceShape": {
+    "value": "elder",
+    "unit": "face shape name in style/face.json",
+    "range": null,
+    "src": "an elder has its own face layout (small eyes, heavy high brows), shape elder in style/face.json",
+    "measured": false
+   },
+   "partSlots": {
+    "hair": {
+     "color": {
+      "value": "hair-grey",
+      "unit": "palette colour name",
+      "range": null,
+      "src": "Kai 09/12: elders default to grey hair; a cast may override the slot (for example hair-white)",
+      "measured": false
+     }
+    }
+   }
+  },
+  "test-big-head": {
+   "extends": "adult",
+   "measured": false,
+   "src": "variant test only: adult with a head 1.5 x as large, declared purely in data",
+   "proportions": {
+    "headRadius": {
+     "mul": 1.5,
+     "range": [
+      0.2,
+      0.235
+     ],
+     "src": "variant test: adult headRadius x 1.5",
+     "measured": false
+    }
+   },
+   "scales": {}
+  }
+ }
+}

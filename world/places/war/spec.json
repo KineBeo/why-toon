@@ -1,0 +1,78 @@
+{
+  "name": "war",
+  "about": "A Kent fighter airfield at first light in August 1940: a Spitfire Mk I stands at readiness in its sandbag blast pen. Overnight the crew re-armed it (ammunition boxes open under the wing, red patches doped over the gun ports), plugged in the trolley accumulator and laid the parachute on the wing. One flight, no cuts: wide establishing shot at night under a hooded work lamp → low across the dewy grass, past the nose, round the wingtip into the first sun → push-in to the fuselage roundel's red centre.",
+  "duration": 10,
+  "ref": "REF.md",
+  "era": {
+    "when": "August 1940, the Battle of Britain: a clear still night at a Kent fighter airfield, from blackout night to the first warm sun",
+    "materials": "a Supermarine Spitfire Mk I in Dark Earth / Dark Green over Sky, doped red gun-port patches, Type A1 roundels; hessian sandbags filled with earth; tarred timber dispersal hut; pine ammunition boxes with rope handles and brass .303 belts; a steel trolley accumulator with rubber tyres; striped canvas deckchairs; steel 45-gallon drums; corrugated-iron Bellman hangars; English oak hedgerows"
+  },
+  "sizes": {
+    "length": { "cm": 912, "ref": "Spitfire Mk I length" },
+    "span": { "cm": 1123, "ref": "Spitfire Mk I wingspan" },
+    "height": { "cm": 348, "ref": "Spitfire Mk I height (tail down, to the propeller tip)" },
+    "rootChord": { "cm": 254, "ref": "Wing root chord" },
+    "prop": { "cm": 330, "ref": "Propeller diameter (three-blade)" },
+    "track": { "cm": 168, "ref": "Main wheel track (narrow track)" },
+    "roundel": { "cm": 124, "ref": "Fuselage roundel Type A1" },
+    "roundelRed": { "cm": 17.8, "ref": "Roundel red centre" },
+    "cartridge": { "cm": 7.8, "ref": ".303 British cartridge" },
+    "ammoBox": { "cm": 42, "ref": "Ammunition box (wooden, rope handles)" },
+    "sandbag": { "cm": 50, "ref": "Sandbag, filled" },
+    "penWall": { "cm": 240, "ref": "Blast pen wall" },
+    "trolley": { "cm": 120, "ref": "Trolley accumulator" },
+    "drum": { "cm": 86, "ref": "45-gallon oil drum" },
+    "deckchair": { "cm": 100, "ref": "Deckchair" },
+    "hut": { "cm": 600, "ref": "Dispersal hut (timber)" },
+    "lamp": { "cm": 260, "ref": "Hooded work lamp on a stand" },
+    "oak": { "cm": 1500, "ref": "Hedgerow oak" },
+    "hangar": { "cm": 2670, "ref": "Bellman hangar span" },
+    "windsock": { "cm": 600, "ref": "Windsock mast" }
+  },
+  "timeOfDay": {
+    "from": "night", "to": "sun",
+    "dawn": [2.2, 6.2], "sun": [4.3, 7.6], "disc": [4.8, 5.8],
+    "sunDir": [0.35, 0.26, -0.9],
+    "exposure": [[0, 1.72], [2.4, 1.72], [3.6, 1.42], [6.4, 0.64], [7.8, 0.64], [9.2, 0.736]]
+  },
+  "palette": {
+    "colors": ["#1a2866", "#55703c", "#6b5a3e", "#3b4a30", "#a89470"],
+    "accents": ["#c0282a", "#e8c030"],
+    "subjects": [{ "name": "roundel red", "hex": "#c0282a" }]
+  },
+  "bands": {
+    "fore": ["Spitfire Mk I (hero)", "red gun-port patch", "trolley accumulator", "starter cable", "ammunition box", "cartridge belt", "gun-bay panel", "wheel chock", "parachute pack", "oil drum", "work lamp", "sandbag", "grass tuft"],
+    "mid": ["sandbag", "dispersal hut", "deckchair", "scramble bell", "Spitfire at dispersal"],
+    "back": ["hedgerow oak", "Bellman hangar", "windsock"]
+  },
+  "hero": { "name": "a Spitfire Mk I at readiness; the push-in ends on its port fuselage roundel", "kind": "Spitfire Mk I (hero)", "pos": [0.44, 0.84, -11.35], "sizeCm": 912, "sizeRef": "Spitfire Mk I length" },
+  "story": [
+    { "item": "ammunition box", "tells": "the guns were re-armed overnight after yesterday's fighting: boxes open, belts run up into the wing" },
+    { "item": "red gun-port patch", "tells": "fresh red patches doped over the gun ports: loaded, not yet fired today" },
+    { "item": "trolley accumulator", "tells": "the starter battery is already plugged in: the engine will start the moment the bell rings" },
+    { "item": "parachute pack", "tells": "the pilot's parachute waits on the wing root, straps open, for a fast scramble" },
+    { "item": "sandbag", "tells": "the aircraft sleeps in a blast pen: the airfields themselves were being bombed" },
+    { "item": "deckchair", "tells": "pilots waited at readiness outside the dispersal hut, beside the scramble bell" }
+  ],
+  "camera": {
+    "keys": [
+      [0.0, [-8.5, 5.6, 15.5], [-2.5, 1.1, -8], 46],
+      [3.0, [-7.2, 3.2, 10], [0, 1.3, -10], 44],
+      [4.4, [-5.6, 2.0, 5.8], [3, 1.3, -12], 42],
+      [6.0, [-1.5, 1.55, 0.5], [5, 1.3, -12], 41],
+      [7.5, [5.2, 1.6, -4.2], [2, 1.0, -11], 40],
+      [8.4, [7.2, 1.55, -9.6], [1, 0.9, -11.5], 40],
+      [9.2, [3.9, 1.45, -12.7], "hero", 40],
+      [10.0, "hero-end", "hero", 40]
+    ],
+    "end": { "dir": [0.89, 0.22, -0.40], "dist": 2.4 },
+    "phases": { "establish": [0, 3], "flight": [3, 7.5], "push": [7.5, 10] },
+    "dof": [7.6, 9.4],
+    "shadowClose": [8.0, 9.4],
+    "focusMax": 18
+  },
+  "practicals": [
+    { "name": "hooded work lamp at the pen mouth", "pos": [-3.2, 2.55, -2.6], "target": [-0.8, 0, -4.4], "color": "#ffbe6a", "intensity": 40, "angle": 0.95, "penumbra": 0.6, "fade": [5.5, 8.0] }
+  ],
+  "backdrop": { "hills": [[-80, -200, 90, 20], [30, -220, 110, 26], [120, -180, 70, 16], [-170, -120, 60, 14]] }
+}

@@ -1,0 +1,216 @@
+{
+ "_about": "The character gate's bar. Each rule carries a src (where the number was measured) and guards (the style parameter or file the bar protects). Style rules themselves live in style/*.json. Dutch = films/why-toon-test/char-ak (Kai 8.5/10), measured by node tools/lib/measure.mjs on its 300 frames at 30 fps.",
+ "contact": {
+  "maxGap": 0.01,
+  "src": "Dutch grip and guard gap 9e-16 m (the hand is placed on the socket by construction); 1 cm is the largest gap that still reads as holding at 480x854 (hand radius 3.1 cm). The past fault 'hand off the grip' was 5 cm",
+  "guards": "none: gate-only bar; the grip is placed on the socket by construction"
+ },
+ "reach": {
+  "maxArm": 1.02,
+  "maxLeg": 1.02,
+  "src": "limbs are rigid arcs of fixed length (rig.js arcCurve): a hand or foot farther than the limb is long stretches it. 2 % is invisible. Dutch measured arm 1.146 (left arm to the guard at f167), leg 1.029",
+  "guards": "style/body.json proportions.arm and legLengthFactor"
+ },
+ "footGround": {
+  "maxHeight": 0.01,
+  "src": "Dutch planted ankles stay at y = 0.000 m on every planted frame; 1 cm is under the boot sole (1.8 cm)",
+  "guards": "style/body.json proportions.hipHeight (planted ankles at y = 0)"
+ },
+ "footSkate": {
+  "maxDrift": 0.015,
+  "src": "Dutch planted-foot drift 0.0098 m (recoil jitter of the burst, rig.js stance follows root x,z) x 1.5. STYLE.md section 9: a body that slides while its feet stay planted",
+  "guards": "style/acting.json recoil.positionM (recoil jitter moves the root)"
+ },
+ "jointLimits": {
+  "tolerance": 0.5,
+  "src": "degrees of slack beyond the archetype's range; the ranges themselves moved to style/body.json limits (AAOS tables; Dutch maxima neck yaw 56, down 22.7, roll 8; spine forward 12.2, twist 17.2; elbow min interior 55; knee 131)",
+  "guards": "style/body.json limits (the tolerance only; the limits are resolved per archetype)"
+ },
+ "pops": {
+  "snapTail": 0.15,
+  "maxAngular": 380,
+  "maxElbowSwing": 2.2,
+  "src": "deg/s over every frame pair outside the windows of snap-eased keys (segment plus 0.15 s) and snapEvents (event +/- 0.15 s). Dutch max 302 deg/s (head, f65, an eio turn), elbow swing 1.72 arm lengths/s; bars are Dutch x 1.25 and x 1.28",
+  "guards": "style/acting.json recoil (snap windows)"
+ },
+ "volume": {
+  "maxDrift": 0.005,
+  "src": "sx*sy*sz of head, headShape and hips; Dutch drift 3.3e-16. 0.5 % is below the 2 % at which a squash reads as a size change (STYLE.md section 5: squash keeps volume)",
+  "guards": "style/acting.json recoil.squashFrac (squash keeps volume)"
+ },
+ "interpenetration": {
+  "maxDepth": 0.01,
+  "allowed": [
+   [
+    "upperArm_R",
+    "torso"
+   ],
+   [
+    "upperArm_L",
+    "torso"
+   ],
+   [
+    "thigh_R",
+    "torso"
+   ],
+   [
+    "thigh_L",
+    "torso"
+   ],
+   [
+    "foreArm_R",
+    "prop"
+   ],
+   [
+    "foreArm_L",
+    "prop"
+   ]
+  ],
+  "src": "capsule fit slop 1 cm. Allowed pairs are the joined parts (a limb root sits inside the torso) and the hands that hold the prop. Dutch deepest overlap 0.047 m (left forearm into the torso at f110, reaching the charging handle)",
+  "guards": "style/body.json proportions.bodyRadius, armRadius, legRadius"
+ },
+ "propGround": {
+  "maxDepth": 0.0,
+  "src": "a prop must not sink below the ground plane; Dutch 0 m (lowest point 0.43 m above ground)",
+  "guards": "none: gate-only bar"
+ },
+ "propScale": {
+  "tolerance": 0.02,
+  "src": "task brief: measured bounding size equals the declared real size within 2 %. AK-47 real length 0.877 m (props/ak.json); Dutch mesh measures 0.892 (1.7 %)",
+  "guards": "props/ak.json realSize"
+ },
+ "eventTiming": {
+  "maxFrames": 1,
+  "src": "ITU-R BT.1359: sound is detectable at 45 ms early / 125 ms late; 1 frame (33 ms) is stricter. Dutch burst lands on tch+0.17 exactly",
+  "guards": "none: gate-only bar (ITU-R BT.1359)"
+ },
+ "timeScale": {
+  "delta": 0.5,
+  "src": "any shift works: the voice marks move by 0.5 s and every tied event must move by the same 0.5 s (within 1e-9)",
+  "guards": "none: gate-only bar"
+ },
+ "camera": {
+  "minShare": 0.95,
+  "src": "STYLE.md section 4: subtitle top edge at 69 % of the frame height, faces out of the band 65-74 %; so the head centre stays above 65 %. Dutch 100 % of 300 frames inside; 95 % leaves 15 frames for a whip; propWholeMinShare: a hero prop (a shot whose camera frames the prop, or that declares propInFrame) is whole inside the 9:16 frame, all 8 corners of its rest bounding box projected inside, on at least 80 % of frames, so one close beat of up to 20 % of the shot (2 s of 10 s) may crop it; a shot overrides it with propInFrame.minShare (review of drive-drift, 2026-12-09: the car was cropped on about 80 % of frames)",
+  "guards": "style/camera.json safeFrame (this bar is the share of frames inside it)",
+  "propWholeMinShare": 0.8
+ },
+ "floatHealth": {
+  "maxAbs": 1000,
+  "src": "no NaN, no infinity, no value beyond 1000 (metres, radians, scale); the whole scene is under 20 m",
+  "guards": "none: gate-only bar"
+ },
+ "renderProbe": {
+  "minMeanLuma": 45,
+  "minLumaSpread": 33,
+  "minSubjectShare": 0.13,
+  "maskThreshold": 6,
+  "inkRatioMin": 1.5,
+  "src": "Dutch probe stills at 0.5 / 3.2 / 6.0 / 8.5 / 9.4 s, 480x854 (measured by tools/lib/probe.py, see GATE-PROOF.md): least mean luma 62 and luma spread 44, so bars 45 and 33 (x 0.75); subject share (pixels that change when the character is hidden, change > 6 levels) least 0.18, bar 0.13; ink ratio = mean outline thickness along the shadow-side silhouette / lit side, Dutch 1.95-2.77 (STYLE.md section 2: about 2:1), bar 1.5. The 4.6 s shout fills the frame and cuts the silhouette, so it is not a probe; probe parameters: pixels within 3 px of the frame border are ignored, the outline thickness search walks up to 14 px, a silhouette pixel counts as lit or shadow side when its normal is within 0.4 cosine of the key, the lit mean is floored at 0.25 px, and gradients under 1e-4 are skipped",
+  "minInkSamples": 40,
+  "edgeMarginPx": 3,
+  "searchPx": 14,
+  "litCosine": 0.4,
+  "minLitMeanPx": 0.25,
+  "minGradient": 0.0001,
+  "guards": "style/look.json ink (the probe measures the outline ratio)"
+ },
+ "audio": {
+  "lufsTolerance": 1.0,
+  "onsetFrames": 1,
+  "src": "STYLE.md section 7: master -14 LUFS, true peak at most -1.5 dBFS; tolerance 1 LU (EBU R128). A sound onset lands within 1 frame of its visual event (ITU-R BT.1359 limit is 45 ms early / 125 ms late); onsets found by a 3 ms / 30 ms high-passed energy ratio of 2 on out/mix.wav (detects raise +18 ms, rack, rackRelease, both clicks, all 22 rounds within 4 ms of the visual event; the 'pop' tick at gain 0.08 is below the mix noise floor and is not declared in intent.sounds)",
+  "onset": {
+   "fast": 0.003,
+   "slow": 0.03,
+   "ratio": 2,
+   "floor": 3e-05,
+   "refractory": 0.03,
+   "search": 0.15
+  },
+  "guards": "style/audio.json (this bar is the tolerance and onset detector)"
+ },
+ "regression": {
+  "maxMeanDiff": 0.36,
+  "maxBigPixels": 1,
+  "bigPixel": 24,
+  "src": "noise of rendering char-ak twice (golden/noise.json): worst mean pixel diff 0.350 over 14 stills, 0 pixels above 24 levels; a third render of the same code reached 0.352 (swap 1.5 s), so the bar is 0.36; at most 1 pixel above 24 levels",
+  "guards": "none: gate-only bar (render noise)"
+ },
+ "lint": {
+  "styleRuleKeys": [
+   "tolerance",
+   "maxGap",
+   "maxDepth",
+   "maxAngle",
+   "limit",
+   "bar",
+   "lufs",
+   "fps",
+   "safe",
+   "ratio",
+   "threshold",
+   "minShare"
+  ],
+  "src": "no numeric literal for a style rule in casts/, acting/ or props/ (they live in style/); no value of a cast or prop spec inside engine code; the literal lint over engine code reads tools/literal-rules.json. minSrcChars: a threshold src shorter than 20 characters cannot say where it was measured",
+  "minSrcChars": 20,
+  "guards": "none: gate-only bar"
+ },
+ "compare": {
+  "relativeSlack": 0.02,
+  "ratioSlack": 0.05,
+  "src": "tools/compare.mjs: a metric counts as worse than golden only beyond 2 % of its value (the render noise is 0.36 of 255 levels in regression) or 0.05 of a +/- target such as -14 LUFS",
+  "guards": "none: gate-only bar"
+ },
+ "mount": {
+  "maxGap": 0.01,
+  "src": "a mounted body (acting.mount) has its hip-joint midpoint pinned to the prop's mount socket by engine/player.js; 1 cm is the same bar as a hand on its grip (contact.maxGap). drive-drift measured 0 m by construction",
+  "guards": "engine/player.js mount pin (acting.mount)"
+ },
+ "solids": {
+  "maxDepth": 0.01,
+  "samples": 16,
+  "src": "capsule fit slop 1 cm, as interpenetration.maxDepth; each body capsule is sampled at 17 points against every rounded box in prop.solids (in the prop's body frame). Seeded fault: seat lowered 12 cm puts the thighs into the floor",
+  "guards": "props/<id>.json solids (the prop's collider)"
+ },
+ "vehicle": {
+  "tyreGap": 0.01,
+  "spinSlip": 0.01,
+  "minMoveM": 0.001,
+  "camNear": 0.05,
+  "camFar": 400,
+  "src": "tyre gap: the lowest vertex of each rendered tyre mesh (props/<id>.js, after the wheel's scene-graph transform) within 1 cm of the road y = 0, the boot-sole bar of footGround; spin: the wheel mesh's rotation about its axle (scene graph, hub to spin part) times the tyre's measured radius (largest vertex distance from the axle) against the chassis world displacement per frame, within 1 cm (at 20 m/s a frame is 0.67 m, so 1 cm is 1.5 %); slip from the chassis world forward vs its world velocity between frames, skipped while the car moves under 1 mm a frame; longitudinal g from the second difference of the chassis world position, divided by gravity 9.81 m/s2 (standard gravity); each vehicle row fails when it checked nothing on a shot whose prop declares vehicle; gate camera clip planes 0.05-400 m (the street is 255 m)",
+  "guards": "props/<id>.json vehicle (hubs, radii), shots/<id>.json propMotion.drift",
+  "gravity": 9.81
+ },
+ "fell": {
+  "gripMaxGap": 0.035,
+  "bladeNotchMax": 0.025,
+  "notchDrop": 0.001,
+  "notchStepM": 0.005,
+  "groundTouch": 0.03,
+  "groundTol": 0.02,
+  "tiltBack": 0.0005,
+  "awayMinCos": 0.7,
+  "treeBodyMax": 0.01,
+  "heightTol": 0.02,
+  "crownEvery": 7,
+  "hitEvent": "impact",
+  "landEvent": "land",
+  "src": "measured from meshes, not from the motion functions: hands from the wrist joint to the nearest vertex of the built axe handle mesh (props/felling-axe.js) in the axe's frame; the handle is 2.7-3.5 cm across and the hand radius is 3.1 cm, so a wrist on the handle is within 1.8 cm of a handle vertex and 3.5 cm still reads as holding at 480x854; blade from the centroid of the axe head mesh's edge vertices (top 4 mm on the edge side) to the notch apex vertex of the tree's band mesh (props/orange-tree.js), both in world space; 2.5 cm is a quarter of the 9.7 cm trunk radius, the solved poses land within 2-6 mm; notch depth from the band mesh's apex (its vertex farthest along the notch face at the cut height) against the uncut band; the cut mesh is cached in 5 mm steps (props/orange-tree.json chop.depthStepM), so a deepening is a rise of more than half a step and a drop above 1 mm is a real reversal; crown tilt is the angle at the hinge between the crown mesh's top vertex now and at rest, required to rise on every frame from the fall mark until the lowest crown or band vertex is within 3 cm of the ground (tiltBack 0.0005 rad: the fall starts at 0.06 rad/s, 0.002 rad a frame); the crown may not go more than 2 cm below y = 0 (the boot-sole bar of footGround is 1 cm, the crown is a leaf mass); away: the fall direction (hinge base to crown top at touch-down, horizontal) against the chopper's hips to the tree base, cos 0.7 = within 45 deg; tree vs character: body capsules (tools/lib/measure.mjs capsules) sampled at 5 points against the tree's signed distance fields (crown in its posed frame, stump), 1 cm like interpenetration.maxDepth; height: the built crown plus stump bounding box against realSize, 2 % like propScale; crownEvery: every 7th crown vertex is projected for the in-frame row (36k tris, about 2.6k points a frame); rest pose: on the last frame the long axis (the hinge to the crown mesh's top vertex as the upper part carries it: the crush and squash only press leaves onto the ground, they do not move the body) of a felled body lies within 20 deg of horizontal unless the shot declares worldProps[].fell.restPose with a reason (a felled tree lies; 20 deg is the trunk resting on its crown and butt, the 52 deg propped crown of the first cut failed the review), and it moves under 0.2 deg over the last 15 frames (0.5 s), so it is at rest; bounce: after the crown first touches the ground, a rise of the long-axis elevation over 0.004 rad (0.23 deg, the crown top lifts about 1.5 cm on the 3.8 m axis, under a pixel at 480x854 below that) counts as one bounce and the count must equal worldProps[].fell.bounces; the first rise must be 0.4-1.6 x the rise a rigid body gets from its restitution, (e x w)^2 / (2 g sin(restRad) / comM), with w the elevation speed of the mesh over the frame before the rest hit (frame sampling and the crush drag move it inside that band; zero rise fails)",
+  "guards": "shots/<id>.json worldProps[].fell and inFrame; props/orange-tree.json chop and fall; props/felling-axe.json sockets gripTrail, gripLead",
+  "restElevationMaxDeg": 20,
+  "restStillDeg": 0.2,
+  "restFrames": 15,
+  "bounceMinRad": 0.004,
+  "bounceHeightRange": [
+   0.4,
+   1.6
+  ]
+ },
+ "visibility": {
+  "frameStep": 5,
+  "minFacePx": 12,
+  "src": "sampling of the visibility rows (the bars are style rules, style/camera.json visibility): every 5th frame (6 a second, 63 frames of a 10.5 s shot) keeps the six render passes per frame near a minute per shot while a dip of a third of a second is still seen; a face decal under 12 drawn pixels at 480x854 (turned away, or too small) counts as not seen; masks are pixels that change by more than renderProbe.maskThreshold levels between two passes",
+  "guards": "style/camera.json visibility; shots/<id>.json visibility.exempt"
+ }
+}

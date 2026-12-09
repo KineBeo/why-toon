@@ -1,0 +1,242 @@
+{
+ "about": "Bars of the car rows (tools/lib/carcheck.mjs). Each bar is fixed by the P3 plan (scratchpad plan/index.html section 6, Kai 09/12); the plan ID is in src.",
+ "design": {
+  "value": "props/aventador.json",
+  "unit": "path",
+  "src": "the one design source of the car (P3)"
+ },
+ "module": {
+  "value": "props/aventador-blender.js",
+  "unit": "path",
+  "src": "Kai 09/12 'ok đấy đưa vào cảnh drive-drift': the car the rows build and measure is the Blender body (props/aventador-blender.js, its own json beside it holds the car's own bars); props/aventador.js builds the loft car"
+ },
+ "rig": {
+  "value": "props/aventador-blender-rig.json",
+  "unit": "path",
+  "src": "the rig spec the shots read, generated from the design by the module's rigSpecOf (carcheck.mjs --emit-rig); props/aventador-rig.json is the loft car's"
+ },
+ "variants": {
+  "value": [
+   "verde",
+   "arancio",
+   "nero",
+   "s090",
+   "s110",
+   "coupe"
+  ],
+  "unit": "file suffix",
+  "src": "P3 step 4: three paints and two sizes, each props/aventador-<suffix>.json; coupe: the roof on (the base is the Roadster, Kai 09/12)"
+ },
+ "paintVariants": {
+  "value": [
+   "verde",
+   "arancio",
+   "nero"
+  ],
+  "unit": "file suffix",
+  "src": "C3: the paints change paint.base only"
+ },
+ "sizeVariants": {
+  "value": {
+   "s090": 0.9,
+   "s110": 1.1
+  },
+  "unit": "ratio",
+  "src": "R4: scale 0.9 and 1.1"
+ },
+ "iouMin": {
+  "value": 0.95,
+  "unit": "ratio",
+  "src": "S1: silhouette IoU against the blueprint in side, top and front"
+ },
+ "dimTol": {
+  "value": 0.01,
+  "unit": "ratio",
+  "src": "S2: length, width, height, wheelbase within 1 % of the cited value"
+ },
+ "normalMaxDeg": {
+  "value": 2,
+  "unit": "deg",
+  "src": "S5: shading normals of two adjacent faces on a large panel differ by at most 2 deg"
+ },
+ "flatRadius": {
+  "value": 0.15,
+  "unit": "m",
+  "src": "S5: a flat area is one where every face within 15 cm (a hand's width of panel) turns less than flatDeg from the face"
+ },
+ "flatDeg": {
+  "value": 10,
+  "unit": "deg",
+  "src": "S5: a panel bending under 10 deg over 15 cm reads flat on screen (hood, roof, door skin); arches, creases and lips bend more"
+ },
+ "panelInset": {
+  "value": 0.05,
+  "unit": "m",
+  "src": "S5: faces within 5 cm of a panel gap, intake or region edge, or of the nose or tail end, are the panel's border, not its surface"
+ },
+ "scaleTol": {
+  "value": 0.005,
+  "unit": "ratio",
+  "src": "R4: every size scales by the factor within 0.5 %"
+ },
+ "groundTol": {
+  "value": 0.01,
+  "unit": "m",
+  "src": "R4: the tyres still touch the road within 1 cm (the footGround bar)"
+ },
+ "variantMaxLines": {
+  "value": 10,
+  "unit": "lines",
+  "src": "R3: a variant file is at most 10 lines"
+ },
+ "gapMinPx": {
+  "value": 2,
+  "unit": "px",
+  "src": "S6: door, hood and engine cover gaps at least 2 px wide in a 480p close-up"
+ },
+ "closeUp": {
+  "value": {
+   "widthPx": 480,
+   "fovDeg": 30,
+   "aspect": 0.5621,
+   "distM": 2.2
+  },
+  "unit": "px, deg, ratio, m",
+  "src": "S6: the close-up of the proof stills (harness dist 2.2 m, fov 30 deg, 480x854)"
+ },
+ "wide": {
+  "value": {
+   "pxPerM": 63
+  },
+  "unit": "px per m",
+  "src": "S7: widest drive-drift frame (t 0.5 s, the car's 4.78 m spans about 300 px of 480: films/why-toon-characters/P3/old/shot-0.5.jpg)"
+ },
+ "detailMinPx": {
+  "value": 3,
+  "unit": "px",
+  "src": "S7: a detail under 3 px at the wide shot is merged or held at 3 px"
+ },
+ "minStrips": {
+  "value": 2,
+  "unit": "count",
+  "src": "L1: the car's own studio env has at least 2 strip lights"
+ },
+ "wheelTol": {
+  "value": 0.002,
+  "unit": "m",
+  "src": "R5: rig hub radius, arch radius and tyre mesh radius agree within 2 mm after a change"
+ },
+ "wheelProbe": {
+  "value": {
+   "aspect": 0.4
+  },
+  "unit": "ratio",
+  "src": "R5: the front tyre sidewall changed from 35 % to 40 % for the single-source test"
+ },
+ "studio": {
+  "value": {
+   "dir": "tools/lib/carstudio",
+   "views": {
+    "side": {
+     "size": [
+      854,
+      480
+     ],
+     "q": "az=-90&el=4&dist=9&fov=30&tx=0&ty=0.55&tz=0"
+    },
+    "close": {
+     "size": [
+      480,
+      854
+     ],
+     "q": "az=-90&el=4&dist=2.2&fov=30&tx=0&ty=0.55&tz=-0.2"
+    },
+    "q": {
+     "size": [
+      854,
+      480
+     ],
+     "q": "az=35&el=14&dist=6&fov=30&tx=0&ty=0.55&tz=0"
+    }
+   }
+  },
+  "unit": "path, px, studio query (deg, m)",
+  "src": "pixel rows of the car alone: lit side (M1, M3), the 2.2 m close-up of S6 (closeUp below), and the 3/4 view of the P3 proof stills (C2, L4)"
+ },
+ "pix": {
+  "value": {
+   "keyG": 0.5,
+   "keyRatio": 1.6,
+   "erodePx": 2,
+   "diffThr": 0.06,
+   "seamPadPx": 1,
+   "streakLum": 0.08,
+   "bridgePx": 5,
+   "bandMinThickPx": 3,
+   "gapMinAreaPx": 12,
+   "gapMinLenPx": 20,
+   "paintSatMin": 0.2,
+   "paintHue": [
+    0,
+    70
+   ],
+   "valueQ": 0.3
+  },
+  "unit": "ratio of 255, px, deg",
+  "src": "measure settings of tools/lib/carpix.py: green key and 2 px erosion (P3 measure.py), a pass difference over 6 % is a change, a streak adds 0.08 linear luminance (P3 measure.py), seams are the pixels the gap strokes change, a band is at least 3 px thick (S7 detail size) and bridges 5 px (one held gap plus anti-aliasing), a gap is at least 12 px and 20 px long, paint is hue 0-70 deg at saturation >= 0.2, lit and shadow are the top and bottom 30 % of value"
+ },
+ "clearcoatMinShare": {
+  "value": 0.01,
+  "unit": "ratio of car pixels",
+  "src": "M1: the clearcoat strips light at least 1 % of the car pixels in the lit side view; with the clearcoat off they are gone (the difference is 0)"
+ },
+ "bandMinShare": {
+  "value": 0.4,
+  "unit": "ratio of car length",
+  "src": "M3: at least one highlight band at least 40 % of the car length in the side view"
+ },
+ "dutchShadowShift": {
+  "value": -2.3,
+  "unit": "deg of hue, shadow minus lit",
+  "src": "C2: Dutch red headband, die-bitch frame at 2 s (films/why-toon-characters/die-bitch.mp4), lit vs shadow 30 % of value: lit 8.1 deg, shadow 5.8 deg (films/why-toon-characters/P3-fix/tools/hue.py, P3-fix/c2)"
+ },
+ "shadowShiftTol": {
+  "value": 10,
+  "unit": "deg of hue",
+  "src": "C2: the car shadow hue shift has the same sign as Dutch's and lies within 10 deg of it"
+ },
+ "archTol": {
+  "value": 0.02,
+  "unit": "m",
+  "src": "R5: the arch opening in the skin mesh sits clearanceM above the built tyre within 2 cm (one mesh row of the arch at most)"
+ },
+ "officialStations": {
+  "value": {
+   "tyreFrontD": 0.6615,
+   "tyreRearD": 0.709,
+   "groundClearance": [
+    0.1,
+    0.121
+   ]
+  },
+  "unit": "m",
+  "src": "S2 extra stations, independent of the blueprint masks: tyre outer diameters from the official sizes 255/35 ZR19 (482.6 + 2 x 89.25 mm) and 335/30 ZR20 (508 + 2 x 100.5 mm), lambocars.com/aventador-lp700-4-2 (opened 2026-12-09); ground clearance 100 mm (carsguide.com.au, whichcar.com.au) to 121 mm unladen (carexpert.com.au), opened 2026-12-09"
+ },
+ "stationTol": {
+  "value": 0.01,
+  "unit": "ratio",
+  "src": "S2: within 1 % like the main sizes; the ground clearance must lie in the cited range"
+ },
+ "details": {
+  "value": [
+   "louvre",
+   "wing",
+   "wing post",
+   "mirror stalk",
+   "exhaust",
+   "spine"
+  ],
+  "unit": "mesh name",
+  "src": "S7: the small meshes of the car, measured on the built mesh (smallest box side, scaled to the wide shot); a mesh the design state leaves out (louvres on the Roadster, spine on the coupe) is not built and not counted"
+ }
+}

@@ -1,0 +1,7 @@
+Why Toon world (engine + places; the orchard is the v2 world film) — credits
+
+Props and sets: made in code with Kai's own craft kit (studio-reel dream-studio, styles/stick-man/kit/props/craft and engine/rng.js), copied into kit/ unchanged. Kai's own work.
+Rendering: three.js r170 (MIT), including MeshPhysicalMaterial transmission for the hero ice and ShaderPass for the atmosphere pass; Lemo-Opuscar core/three/post.js and core/render.
+Font: Baloo 2 (Google Fonts, SIL OFL 1.1; fonts/OFL.txt), on the field box stencil and the thermometer scale.
+Facts: places/orchard/REF.md lists its sources (UF/IFAS EDIS, Florida Statutes 601.86, UCANR). No images from the web were used.
+No image generator, no Blender.
