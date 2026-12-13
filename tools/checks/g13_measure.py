@@ -99,12 +99,16 @@ def corr(a, b): a = a - a.mean(); b = b - b.mean(); return float((a * b).sum() /
 
 pre = int(K['HIT_PRE_S'] * SR)
 MASK_DB = K['SPEC_FLOOR_DB'] / 2  # a class cell counts as sounding within half the spectrogram floor of the class's own peak
-# every class recipe draws random noise and phases: the reference is NDRAW draws, so a hit is judged on its class, not on one noise draw
+# every class recipe draws random noise and phases: the reference is NDRAW draws, so a hit is judged on its class, not on one noise draw.
+# The draws are seeded (core sfx's generator reset here), so a mutant that drew a class first does not change them. The class match (REFS)
+# and the onset search (EREF, RON) use these same NDRAW draws: the onset is matched on their mean envelope.
 NDRAW = 8
+S._rng = np.random.default_rng(7)
 def cut(y): return y[max(0, onset_i(y) - pre):]
 REFS = {k_: [cut(faded(f_())) for _ in range(NDRAW)] for k_, f_ in CLASSES.items()}
-REF = {k_: v_[0] for k_, v_ in REFS.items()}
-RON = {k_: min(pre, onset_i(faded(CLASSES[k_]()))) for k_ in CLASSES}  # onset index inside a cut reference
+def mean_env(rs): n = max(len(r_) for r_ in rs); return np.mean([np.pad(env(r_), (0, n - len(r_))) for r_ in rs], 0)
+EREF = {k_: mean_env(rs) for k_, rs in REFS.items()}
+RON = {k_: min(pre, int(np.argmax(e_ > .5 * e_.max()))) for k_, e_ in EREF.items()}  # onset index inside the cut references (mean envelope)
 x = stems['sfx']; E = env(x); res = []
 for i, h in enumerate(hits):
     t = h['t']; a0 = t - h['onset_offset_s']  # where the scripted hit starts
@@ -115,7 +119,7 @@ for i, h in enumerate(hits):
     pk = int(np.argmax(w)); thr = bg + .5 * (peak - bg)
     quiet = np.nonzero(w[:pk] <= bg * K['HIT_QUIET_RATIO'])[0]; q = quiet[-1] + 1 if len(quiet) else 0  # after the last quiet point: a decaying tail before it is not the onset
     # onset by the class's own envelope (matched filter): a laugh of four syllables starts at its first syllable, not at the loudest one
-    er = env(REF[h['class']])[:int(h['len_s'] * SR) + pre]; er = er - er.mean()
+    er = EREF[h['class']][:int(h['len_s'] * SR) + pre]; er = er - er.mean()
     ww = E[a:b + len(er)]; xc = np.correlate(ww - ww.mean(), er, mode='valid')[:b - a]
     on = (a + int(np.argmax(xc)) + RON[h['class']]) / SR if present else None
     L = min(max(h['len_s'], K['HIT_SPEC_MIN_S']), K['HIT_SPEC_S']) + K['HIT_PRE_S']  # the class's own length: a short tick is not judged on the room tone after it
