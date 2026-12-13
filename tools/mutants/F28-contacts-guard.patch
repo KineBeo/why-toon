@@ -1,0 +1,7 @@
+--- a/previs/v3/world-run/cast-contacts.mjs
++++ b/previs/v3/world-run/cast-contacts.mjs
+@@ -14,3 +14,3 @@
+     for (const f of fr) { const W = window.castProbe(f);
+-      for (const [id, w] of Object.entries(W)) { if (!w || !w.feetY) continue; /* background extras: checked by limb-check.mjs */ const mv = prev[id] && prev[id].f === f - 2 ? Math.hypot(w.root[0] - prev[id].r[0], w.root[1] - prev[id].r[1]) * 15 : 9; prev[id] = { f, r: w.root };
++      for (const [id, w] of Object.entries(W)) { if (!w) continue; const mv = prev[id] && prev[id].f === f - 2 ? Math.hypot(w.root[0] - prev[id].r[0], w.root[1] - prev[id].r[1]) * 15 : 9; prev[id] = { f, r: w.root };
+         const worst = Math.max(...w.reach, ...w.legReach); if (worst > 1.03) out.limb.push([f, id, w.reach, w.legReach]);

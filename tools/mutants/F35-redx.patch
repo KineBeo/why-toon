@@ -1,0 +1,12 @@
+--- a/previs/v3/world-run/scene.js
++++ b/previs/v3/world-run/scene.js
+@@ -172,3 +172,3 @@
+ // real cast (13/12): why-toon characters retargeted from the hidden block solver (cast.js); S9 is Braess on the engineer's S9 motion (Kai 13/12)
+-const CASTR = await makeCast(scene, ACT, await (await fetch('../acting/acting.json')).json(), new THREE.Vector3(-34, 44, 8), () => P, () => { const c = cars.find(x => x.taxi && x.g.visible); if (c) c.g.updateMatrixWorld(true); return c ? c.g : null; });
++const CASTR = await makeCast(scene, ACT, await (await fetch('../acting/acting.json')).json(), new THREE.Vector3(-34, 44, 8), () => P);
+ const NEX = await CASTR.extras(scene.children.slice(DR0, PREV_N_DRESS));
+@@ -301,4 +301,2 @@
+   const nProp = []; for (const [id, [js, json, off]] of Object.entries(PR)) { const g = await mk1(js, json, () => ({})), w = new THREE.Group(); g.position.set(...off); w.add(g); w.visible = false; scene.remove(P[id]); scene.add(w); P[id] = w; nProp.push(id); }
+-  { const w = P.map; w.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(w.children[0]), sz = bb.getSize(new THREE.Vector3()), lo = w.worldToLocal(bb.max.clone()); // the plan Kai saw in the previs: red X over the new road + BOOM, drawn on the real road-map sheet (lock 13/12: the audit swap had dropped it)
+-    const pl = new THREE.Mesh(new THREE.PlaneGeometry(sz.x * 0.97, sz.z * 0.97), new THREE.MeshBasicMaterial({ map: mapTex(), polygonOffset: true, polygonOffsetFactor: -2 })); pl.rotation.x = -Math.PI / 2; const c = w.worldToLocal(bb.getCenter(new THREE.Vector3())); pl.position.set(c.x, lo.y + 0.002, c.z); pl.name = 'prop-map-plan'; w.add(pl); }
+   for (let i = 1; i <= 5; i++) { scene.remove(P['tally' + i]); P['tally' + i] = new THREE.Group(); scene.add(P['tally' + i]); } // the tally marks are drawn on the clipboard-tally sheet

@@ -1,0 +1,9 @@
+--- a/tools/lock-make.mjs
++++ b/tools/lock-make.mjs
+@@ -7,5 +7,3 @@
+ const R = 'previs/v3/world-run/';
+-// every source and output of the runner folder is locked (13/12: a hand list missed taxi-shell.js and vehicle-check.mjs); frames/ and logs are rebuildable
+-const runAll = fs.readdirSync(path.join(F, R)).filter(n => /\.(js|mjs|html|json|sh|mp4)$/.test(n)).map(n => R + n);
+-const list = [...runAll, R + 'world.mp4', R + 'world-clean.mp4', 'previs/v3/locked-1212-t23/data.json', R + 'scene.js', R + 'cast.js', R + 'cast-map.json', R + 'render.mjs', R + 'asserts.js', R + 'full.sh', R + 'limb-check.mjs', R + 'cast-contacts.mjs',
++const list = [R + 'world.mp4', R + 'world-clean.mp4', 'previs/v3/locked-1212-t23/data.json', R + 'scene.js', R + 'cast.js', R + 'cast-map.json', R + 'render.mjs', R + 'asserts.js', R + 'full.sh', R + 'limb-check.mjs', R + 'cast-contacts.mjs',
+   'previs/v3/acting/acting.json', 'vo/takes/t23/vo/vo.wav', 'vo/takes/t23/vo/line-times.json', 'vo/takes/t23/vo/take.json', 'vo/takes/t23/vo/take.txt', 'previs/v3/A/shotlist.json',
