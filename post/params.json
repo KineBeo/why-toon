@@ -33,15 +33,19 @@
   "captions": {
     "max_cps": {"value": 20, "source": "AC-11 {CAPTION}: Netflix English Timed Text guide"},
     "max_line_chars": {"value": 42, "source": "AC-11 {CAPTION}: Netflix English Timed Text guide"},
-    "style_line_chars": {"value": 32, "source": "ước tính: shorter lines so the type is big enough at 480 px wide; still under max_line_chars"},
+    "style_line_chars": {"value": 16, "source": "golden: captions of 1 to 3 words on ONE line, longest measured 15 chars ('without a sound'); 16 chars at font_px fit the safe-zone width"},
     "max_lines": {"value": 2, "source": "AC-11 {CAPTION}: Netflix English Timed Text guide"},
     "min_s": {"value": 1.0, "source": "swarm1 brief: 1.0 s or more (stricter than Netflix 0.83 s)"},
     "max_s": {"value": 7.0, "source": "AC-11 {CAPTION}: Netflix English Timed Text guide"},
     "gap_fill_s": {"value": 0.5, "source": "ước tính: a gap shorter than this is closed so captions do not flicker"},
-    "safe_zone_pct": {"value": {"top": 12, "bottom": 22, "left": 12, "right": 12}, "source": "ước tính (AC-11 {WARN}: safe zone 12, 22, 12 %; no Shorts spec signed)"},
-    "font_px": {"value": 26, "source": "ước tính: largest size whose longest line fits the safe zone at 480 px"},
+    "safe_zone_pct": {"value": {"top": 15, "bottom": 35, "left": 11.1, "right": 27.8}, "source": "strictest of three cited 9:16 safe zones (1080x1920): TikTok In-Feed top 240 px = 12.5 %, bottom 660 px = 34.4 %, sides 120 px = 11.1 %, right 300 px = 27.8 % below y 840 (https://www.manypixels.co/blog/social-media-design/tiktok-ad-specs, relaying TikTok's safe-zone files); Meta Reels top 14 %, bottom 35 %, sides 6 % (https://blog.adnabu.com/meta-ads/meta-safe-zones/, relaying Meta's Ads Guide); YouTube Shorts vertical top 288 px = 15 %, bottom 672 px = 35 %, left 48 px, right 192 px = 17.8 % (https://www.socialync.io/tools/safe-zones/youtube-shorts). Official files (TikTok Business Help Center, Google https://services.google.com/fh/files/misc/universalsafezones-youtube.pdf) are images not read by B14."},
+    "font_px": {"value": 30, "source": "golden short https://www.youtube.com/shorts/7xS87iActkU (Kai 13/12), 22 frames at 1 per 3 s measured by B14 (e2e-out/b14/golden-captions.png, golden-measure.json): white glyph height of an ascender word ('finishes', 'railroad') = 2.89 % of height, width 27 px a char at 720 px, so the em is about 3.5 % of height = 30 px at 854"},
     "font_files": {"value": ["/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/System/Library/Fonts/Helvetica.ttc"], "source": "system fonts (no download)"},
-    "box_opacity": {"value": 0.72, "source": "ước tính: dark box so white text keeps contrast >= 4.5 on any frame"}
+    "style_max_lines": {"value": 1, "source": "golden short https://www.youtube.com/shorts/7xS87iActkU (Kai 13/12), 22 frames at 1 per 3 s measured by B14 (e2e-out/b14/golden-captions.png, golden-measure.json): every caption is one line"},
+    "band_pct": {"value": {"top": 58.6, "bottom": 65.0}, "source": "ONE fixed caption band, never mid-screen. Golden measured band 67.0-73.4 % of height (6.4 % tall, centre 70.4 %); its bottom edge is pulled up to the strictest safe-zone bottom (100 - 35 = 65 %), keeping the golden height: 65.0 - 6.4 = 58.6 %. Kai option B = the golden band as is (67.0-73.4 %), which sits inside the 35 % bottom ad zone."},
+    "text_style": {"value": "outline", "source": "golden short https://www.youtube.com/shorts/7xS87iActkU (Kai 13/12), 22 frames at 1 per 3 s measured by B14 (e2e-out/b14/golden-captions.png, golden-measure.json): white bold text, black outline, no box, case as spoken (lower case, punctuation kept)"},
+    "stroke_px": {"value": 3, "source": "ước tính from the golden frames: black outline about 4 px at 1280 px tall, 3 px at 854 so it reads at 480 px wide"},
+    "golden": {"value": {"band_top_pct": 67.0, "band_bottom_pct": 73.4, "centre_pct": 70.4, "glyph_height_pct": 2.89, "em_pct": 3.5, "lines": 1, "words": "1-3", "box": "none, black outline", "case": "as spoken"}, "source": "golden short https://www.youtube.com/shorts/7xS87iActkU (Kai 13/12), 22 frames at 1 per 3 s measured by B14 (e2e-out/b14/golden-captions.png, golden-measure.json)"}
   },
   "labels": {
     "_doc": "On-screen label detector (post/labels.py): white strokes next to a dark or saturated fill, as on the roof badges and clock tags.",
@@ -54,8 +58,7 @@
     "aspect_min": {"value": 0.2, "source": "ước tính: badge width / height at least this (badges measured about 1.9 wide to 1 tall)"},
     "aspect_max": {"value": 8, "source": "ước tính: badge width / height at most this (a one-line tag is at most about 6 to 1; a frame-wide band is wider)"},
     "margin_px": {"value": 6, "source": "ước tính: a caption box closer than this to a label counts as touching it"},
-    "sample_fps": {"value": 5, "source": "ước tính: 5 frames a second; the shortest cue (1.0 s) gets 5 looks"},
-    "slot_step_px": {"value": 8, "source": "ước tính: step between candidate caption heights when both safe-zone slots touch a label"}
+    "sample_fps": {"value": 5, "source": "ước tính: 5 frames a second; the shortest cue (1.0 s) gets 5 looks"}
   },
   "delivery": {
     "fps": {"value": 30, "source": "AC-11 {HYGIENE}: constant 30 fps"},

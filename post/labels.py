@@ -3,7 +3,7 @@
 python post/labels.py --video PICTURE.mp4 --params params.json --captions captions.json
 python post/labels.py --self-test --params params.json   (planted frames: full-frame bright region = no label, badge = one label)
 Prints JSON: per caption cue, the label boxes its box (grown by the margin) touches in the frames it is on screen.
-captions.py imports label_track() and touches() to place each cue where it touches no label.
+captions.py imports label_track() and touches() to report each cue that touches a label (the cue stays in its band).
 """
 import argparse, json, subprocess
 import numpy as np
