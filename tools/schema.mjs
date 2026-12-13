@@ -1,5 +1,6 @@
 // Minimal JSON Schema subset (type, enum, const, required, properties, additionalProperties,
-// items, minItems, minLength, pattern, if/then, allOf, anyOf). No dependencies, so the codebase-shape
+// items, minItems, minLength, pattern, if/then, allOf, anyOf, patternProperties, minProperties) plus one keyword of ours,
+// x-requiredPattern: the object must have at least one key matching this pattern. No dependencies, so the codebase-shape
 // layer of the pyramid runs before anything else is installed.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,8 +22,14 @@ export function validate(schema, data, at = '$', out = []) {
   }
   if (typeOf(data) === 'object') {
     for (const k of schema.required || []) if (!(k in data)) out.push(`${at}: missing ${k}`);
+    if (schema.minProperties && Object.keys(data).length < schema.minProperties) out.push(`${at}: fewer than ${schema.minProperties} keys`);
+    if (schema['x-requiredPattern'] && !Object.keys(data).some(k => new RegExp(schema['x-requiredPattern']).test(k))) out.push(`${at}: no key matching ${schema['x-requiredPattern']}`);
+    const pp = Object.entries(schema.patternProperties || {}).map(([p, s]) => [new RegExp(p), s]);
     for (const [k, v] of Object.entries(data)) {
+      const byPat = pp.filter(([re]) => re.test(k));
+      for (const [, s] of byPat) validate(s, v, `${at}.${k}`, out);
       if (schema.properties && schema.properties[k]) validate(schema.properties[k], v, `${at}.${k}`, out);
+      else if (byPat.length) continue;
       else if (schema.additionalProperties === false) out.push(`${at}: unknown key ${k}`);
       else if (typeof schema.additionalProperties === 'object') validate(schema.additionalProperties, v, `${at}.${k}`, out);
     }
@@ -33,11 +40,13 @@ export function validate(schema, data, at = '$', out = []) {
   return out;
 }
 
-// Schemas in <core>/schemas name the files they govern in "x-files" (paths relative to the film or core root).
+// Schemas in <core>/schemas name the files they govern in "x-files" (paths relative to the film or core root);
+// a "*" stands for one path segment, so a schema names a kind of file without naming one film's folder.
+const seg = p => new RegExp('^' + p.split('/').map(s => s === '*' ? '[^/]+' : s.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('/') + '$');
 export function schemasFor(coreDir, rel) {
   const dir = path.join(coreDir, 'schemas');
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir).filter(n => n.endsWith('.schema.json'))
     .map(n => ({ name: n, schema: JSON.parse(fs.readFileSync(path.join(dir, n), 'utf8')) }))
-    .filter(s => (s.schema['x-files'] || []).includes(rel));
+    .filter(s => (s.schema['x-files'] || []).some(p => seg(p).test(rel)));
 }

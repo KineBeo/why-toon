@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Post lane: sound table + room tone + temp music + mix + stems + captions (SRT and burned in) + mux.
-// node post/run-post.mjs --stage <proxy|final> --video <in.mp4> --film <FILM> --out <dir> [--params post/params.json]
+// node post/run-post.mjs --stage <proxy|final> --video <in.mp4> --film <FILM> --topic <topic.json> --out <dir> [--params post/params.json]
 // Writes <dir>/reel.mp4, mix.wav, captions.srt, stems/{voice,music,sfx}.wav, post-report.json.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -9,10 +9,10 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
-const stage = arg('stage'), video = arg('video') && resolve(arg('video')), film = arg('film') && resolve(arg('film')), out = arg('out') && resolve(arg('out'));
+const stage = arg('stage'), video = arg('video') && resolve(arg('video')), film = arg('film') && resolve(arg('film')), out = arg('out') && resolve(arg('out')), topic = arg('topic') && resolve(arg('topic'));
 const paramsPath = resolve(arg('params', join(HERE, 'params.json')));
-if (!['proxy', 'final'].includes(stage) || !video || !film || !out) {
-  console.error('usage: node post/run-post.mjs --stage <proxy|final> --video <in.mp4> --film <FILM> --out <dir> [--params file]'); process.exit(2);
+if (!['proxy', 'final'].includes(stage) || !video || !film || !out || !topic) {
+  console.error('usage: node post/run-post.mjs --stage <proxy|final> --video <in.mp4> --film <FILM> --topic <topic.json> --out <dir> [--params file]'); process.exit(2);
 }
 const P = JSON.parse(readFileSync(paramsPath, 'utf8'));
 const val = (sec, k) => P[sec][k].value;
@@ -49,9 +49,9 @@ report.input = { frames, seconds: +dur.toFixed(4), width: inV.width, height: inV
 if (inV.r_frame_rate !== `${FPS}/1`) console.warn(`[post] input rate ${inV.r_frame_rate}, output forced to ${FPS} CFR`);
 
 // 2+3. sound and captions (independent; run one after the other, each takes seconds)
-const sound = (ceiling) => JSON.parse(run(PY, [join(HERE, 'sound.py'), '--film', film, '--core', join(ROOT, 'core'), '--dur', String(dur), '--out', out, '--params', paramsPath, ...(ceiling != null ? ['--ceiling', String(ceiling)] : [])]).trim().split('\n').at(-1));
+const sound = (ceiling) => JSON.parse(run(PY, [join(HERE, 'sound.py'), '--film', film, '--topic', topic, '--core', join(ROOT, 'core'), '--dur', String(dur), '--out', out, '--params', paramsPath, ...(ceiling != null ? ['--ceiling', String(ceiling)] : [])]).trim().split('\n').at(-1));
 let mix = step('sound: table, room tone, music, mix, stems', () => sound());
-const caps = step('captions: cues, srt, png', () => JSON.parse(run(PY, [join(HERE, 'captions.py'), '--film', film, '--dur', String(dur), '--out', out, '--params', paramsPath]).trim().split('\n').at(-1)));
+const caps = step('captions: cues, srt, png', () => JSON.parse(run(PY, [join(HERE, 'captions.py'), '--film', film, '--topic', topic, '--video', video, '--dur', String(dur), '--out', out, '--params', paramsPath]).trim().split('\n').at(-1)));
 
 // 4. burn captions and mux; full-range BT.601 input becomes limited-range BT.709
 const reel = join(out, 'reel.mp4');
@@ -96,7 +96,7 @@ report.checks = {
   true_peak_ok: loud.true_peak_dbtp <= TP,
   voice_over_music_ok: mix.voice_over_music_db >= L.voice_over_music_db.value,
   stems_sum_ok: mix.stem_null_dbfs <= -60,
-  captions_ok: caps.over_cps === 0 && caps.under_min_s === 0 && caps.max_line_chars <= C.max_line_chars.value && caps.max_lines <= C.max_lines.value && caps.outside_safe_zone === 0 && caps.text_equal,
+  captions_ok: caps.over_cps === 0 && caps.under_min_s === 0 && caps.max_line_chars <= C.max_line_chars.value && caps.max_lines <= C.max_lines.value && caps.outside_safe_zone === 0 && caps.touching_labels === 0 && caps.text_equal,
   length_ok: Math.abs(+ov.nb_read_frames - frames) <= 1,
   format_ok: ov.codec_name === 'h264' && ov.pix_fmt === 'yuv420p' && ov.color_space === 'bt709' && ov.r_frame_rate === `${FPS}/1` && ov.width === W && ov.height === H && oa.length === 1 && oa[0].codec_name === 'aac' && +oa[0].sample_rate === val('delivery', 'audio_rate'),
 };

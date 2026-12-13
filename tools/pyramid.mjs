@@ -20,8 +20,9 @@ const ORDER = REG.layer_order.value, rank = l => ORDER.indexOf(l);
 const JUDGE = 'agent judgment';
 
 // ---------- ledger lint (static): schema, coverage, mutant files and sizes, residue ----------
+const DECISIONS = 'review/decisions.json';
 function sourceIds(oracle, filmDir) {
-  const dec = readJson(path.join(filmDir, 'review/decisions.json'));
+  const dec = readJson(path.join(filmDir, DECISIONS));
   const c = oracle.coverage;
   return [...new Set([...c.decisions, ...Object.keys(dec), ...c.ac_versions, ...c.previs_rounds])];
 }
@@ -31,6 +32,9 @@ function patchSize(text) { let minus = 0, plus = 0; for (const l of text.split('
 function lint(ledger, oracle, filmDir, coreDir) {
   const out = [];
   for (const s of schemasFor(coreDir, 'faults.json')) for (const e of validate(s.schema, ledger)) out.push({ tag: 'PYRAMID.A9-G25', kind: 'schema', at: e });
+  // every decision the coverage counts must carry the owner's words (quote, quotes or per-row G* keys)
+  const dec = readJson(path.join(filmDir, DECISIONS));
+  for (const s of schemasFor(coreDir, DECISIONS)) for (const e of validate(s.schema, dec)) out.push({ tag: 'PYRAMID.A10-G13', kind: 'decision-without-words', at: e });
   const ids = new Set(ledger.faults.map(f => f.id));
   for (const id of sourceIds(oracle, filmDir)) {
     const c = ledger.coverage[id];

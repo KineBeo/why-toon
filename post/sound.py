@@ -1,6 +1,6 @@
 """Sound for a reel: sound table, room tone, temp music, ducking, mix, stems.
 
-python post/sound.py --film FILM --core CORE --dur SECONDS --out DIR --params params.json
+python post/sound.py --film FILM --topic TOPIC.json --core CORE --dur SECONDS --out DIR --params params.json
 Writes DIR/mix.wav, DIR/stems/{voice,music,sfx}.wav (float32, mono, 48 kHz; the stems sum to the mix),
 DIR/sound-table.json, DIR/music-cues.json, and prints a JSON summary on stdout.
 Every film word comes from the film's data files; every level from params.json.
@@ -12,7 +12,7 @@ from scipy.signal import lfilter, resample_poly
 from scipy.ndimage import minimum_filter1d, uniform_filter1d
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--film', required=True); ap.add_argument('--core', required=True)
+ap.add_argument('--film', required=True); ap.add_argument('--core', required=True); ap.add_argument('--topic', required=True)
 ap.add_argument('--dur', type=float, required=True); ap.add_argument('--out', required=True)
 ap.add_argument('--params', required=True); ap.add_argument('--ceiling', type=float, help='override limiter ceiling dBTP')
 A = ap.parse_args()
@@ -24,7 +24,8 @@ v = lambda k: L[k]['value']
 SR = S.SR
 N = int(round(A.dur * SR))
 db = lambda x: 10 ** (x / 20)
-fp = lambda k: os.path.join(A.film, P['inputs'][k]['value'])
+T = json.load(open(A.topic))
+fp = lambda k: os.path.join(A.film, T[P['inputs'][k]['value']])  # film paths live in the topic file
 
 
 # ---------- measurement (ITU-R BS.1770-4, mono) ----------
@@ -78,9 +79,9 @@ voice = S.hp(voice, v('voice_hp_hz'))
 _pk = np.abs(voice).max()
 voice = S.compress(voice / _pk, thr=db(v('voice_comp_thr_db')), ratio=v('voice_comp_ratio')) * _pk  # tames transients before the shared limiter
 
-# voice activity: 10 ms RMS over -45 dBFS, held 150 ms
-fr = int(.01 * SR); rms = np.sqrt(uniform_filter1d(voice ** 2, fr))
-active = (uniform_filter1d((rms > db(-45)).astype(float), int(.15 * SR)) > 0).astype(float)
+# voice activity: RMS over vad_threshold_dbfs, held vad_hold_s (params.json)
+fr = int(v('vad_frame_s') * SR); rms = np.sqrt(uniform_filter1d(voice ** 2, fr))
+active = (uniform_filter1d((rms > db(v('vad_threshold_dbfs'))).astype(float), int(v('vad_hold_s') * SR)) > 0).astype(float)
 
 
 def pick(rules, text, key, default):

@@ -1,11 +1,12 @@
 {
   "_doc": "Post lane parameters. Every number has a source; 'ước tính' marks an estimate no published guide backs.",
   "inputs": {
-    "voice": {"value": "vo/takes/t23/vo/vo.wav", "source": "oracle.signed.json inputs (locked take t23)"},
-    "words": {"value": "vo/takes/t23/vo/line-times.json", "source": "oracle.signed.json inputs (locked take t23)"},
-    "beats": {"value": "previs/v3/beatsheet.json", "source": "AC-11 swarm1 brief; oracle STORY_BEATS"},
-    "music": {"value": "animatic/music.wav", "source": "swarm11 dry run step 5: temp track reused as is"},
-    "music_cues": {"value": "animatic/cues.json", "source": "animatic cue list; each cue keeps its line id and lands on that line's start in the locked take"}
+    "_doc": "Film files come from the topic file (topics/<topic>.json, passed as --topic): each value here is the topic key to read.",
+    "voice": {"value": "voice", "source": "topic key: the locked take's voice (oracle inputs)"},
+    "words": {"value": "words", "source": "topic key: the locked take's word times (oracle inputs)"},
+    "beats": {"value": "beatsheet", "source": "topic key; oracle STORY_BEATS"},
+    "music": {"value": "music", "source": "topic key: swarm11 dry run step 5, temp track reused as is"},
+    "music_cues": {"value": "music_cues", "source": "topic key: animatic cue list; each cue lands on its line's start in the locked take"}
   },
   "loudness": {
     "integrated_lufs": {"value": -14, "tol": 1, "source": "AC-11 {LOUD}: YouTube -14 LUFS (Wikipedia Audio normalization)"},
@@ -22,6 +23,9 @@
     "voice_comp_ratio": {"value": 3, "source": "ước tính"},
     "sfx_hit_under_voice_db": {"value": 14, "source": "ước tính: a hit peaks this far under the voice peak"},
     "room_tone_dbfs_rms": {"value": -48, "source": "ước tính: audible bed under voice, above dither"},
+    "vad_threshold_dbfs": {"value": -45, "source": "ước tính: 10 ms RMS of the voice over this counts as speech (room tone sits at -48)"},
+    "vad_hold_s": {"value": 0.15, "source": "ước tính: speech held this long so ducking does not pump between words"},
+    "vad_frame_s": {"value": 0.01, "source": "ước tính: RMS window of the voice activity detector"},
     "cut_crossfade_s": {"value": 0.03, "source": "ước tính: equal-power crossfade at every cut, no click"},
     "music_loop_crossfade_s": {"value": 0.25, "source": "ước tính"}
   },
@@ -37,6 +41,17 @@
     "font_px": {"value": 26, "source": "ước tính: largest size whose longest line fits the safe zone at 480 px"},
     "font_files": {"value": ["/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/System/Library/Fonts/Helvetica.ttc"], "source": "system fonts (no download)"},
     "box_opacity": {"value": 0.72, "source": "ước tính: dark box so white text keeps contrast >= 4.5 on any frame"}
+  },
+  "labels": {
+    "_doc": "On-screen label detector (post/labels.py): white strokes next to a dark or saturated fill, as on the roof badges and clock tags.",
+    "white_min": {"value": 225, "source": "ước tính: every RGB channel at or over this is label text white (badge text measured 240-255 in frames 30 s and 50 s of the locked reel)"},
+    "fill_lum_max": {"value": 100, "source": "ước tính: a badge fill has luma under this (black badge ~20, red #d8261c ~90)"},
+    "stroke_radius_px": {"value": 2, "source": "ước tính: white and fill pixels this close make a text stroke edge at 480 px"},
+    "grow_px": {"value": 4, "source": "ước tính: stroke edges this close join into one label box"},
+    "min_stroke_px": {"value": 60, "source": "ước tính: a label box needs this many stroke pixels (badges measured 3,000-4,200; lamp edges 65-115)"},
+    "margin_px": {"value": 6, "source": "ước tính: a caption box closer than this to a label counts as touching it"},
+    "sample_fps": {"value": 5, "source": "ước tính: 5 frames a second; the shortest cue (1.0 s) gets 5 looks"},
+    "slot_step_px": {"value": 8, "source": "ước tính: step between candidate caption heights when both safe-zone slots touch a label"}
   },
   "delivery": {
     "fps": {"value": 30, "source": "AC-11 {HYGIENE}: constant 30 fps"},
