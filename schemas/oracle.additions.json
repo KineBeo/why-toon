@@ -1,0 +1,3502 @@
+{
+ "version": 1,
+ "date": "2026-12-13",
+ "status": "chờ Kai ký (dừng 1)",
+ "extends": {
+  "path": "review/ac/oracle.signed.json",
+  "sha256": "b76308878e25a091932c6c5d4771121939debf209efbc9c48a77acb7c3882f8c"
+ },
+ "lock": {
+  "path": "previs/v3/LOCK-1312/lock.json",
+  "sha256": "7b2b5eb11f29f873d73fa78f93e50eb525fdf8a3fbe098f81ecb4bcc1d22b18c"
+ },
+ "swap": {
+  "how_measured": "e2e-out/b9/list-filler.mjs: runner headless 480x854, mỗi 15 khung, hộp mesh giao frustum camera (không tính che khuất, nên shots là cận trên)",
+  "counts": {
+   "filler_meshes_total": 185,
+   "visible_f0": 75,
+   "in_shot_camera": 94,
+   "appear_after_f0": 19,
+   "never_in_camera": 91,
+   "extras": 5
+  },
+  "source": {
+   "kind": "kai",
+   "key": "filler-extras-to-production",
+   "date": "2026-12-13",
+   "quote": "1. 75 khối xám để production 2. 5 người này cũng vậy"
+  },
+  "blocks": [
+   {
+    "id": "filler-000",
+    "mesh": "filler-block",
+    "mesh_index": 0,
+    "center_m": [
+     0,
+     -1.15,
+     -198
+    ],
+    "size_m": [
+     400,
+     2,
+     300
+    ],
+    "shots": [
+     "S1",
+     "S2",
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S9",
+     "S10"
+    ],
+    "frames_in_camera": 185,
+    "visible_f0": true,
+    "group": "ground",
+    "stands_for": "mặt đất nền (tấm 400 m)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-001",
+    "mesh": "filler-block",
+    "mesh_index": 1,
+    "center_m": [
+     0,
+     -1.15,
+     122
+    ],
+    "size_m": [
+     400,
+     2,
+     200
+    ],
+    "shots": [
+     "S1",
+     "S2",
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S9",
+     "S10"
+    ],
+    "frames_in_camera": 166,
+    "visible_f0": true,
+    "group": "ground",
+    "stands_for": "mặt đất nền (tấm 400 m)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-002",
+    "mesh": "filler-block",
+    "mesh_index": 2,
+    "center_m": [
+     -12.37,
+     9.7,
+     57.5
+    ],
+    "size_m": [
+     9.23,
+     19.41,
+     7
+    ],
+    "shots": [
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 7,
+    "visible_f0": true,
+    "group": "street-house",
+    "stands_for": "nhà phố 5-6 tầng nối tiếp north-street",
+    "target_asset": "world-pv/places/town-houses/ (dùng lại, kiểm cỡ)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-003",
+    "mesh": "filler-block",
+    "mesh_index": 3,
+    "center_m": [
+     -12.32,
+     8.88,
+     65.39
+    ],
+    "size_m": [
+     9.13,
+     17.76,
+     8.38
+    ],
+    "shots": [
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 7,
+    "visible_f0": true,
+    "group": "street-house",
+    "stands_for": "nhà phố 5-6 tầng nối tiếp north-street",
+    "target_asset": "world-pv/places/town-houses/ (dùng lại, kiểm cỡ)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-004",
+    "mesh": "filler-block",
+    "mesh_index": 4,
+    "center_m": [
+     -12.36,
+     10.23,
+     74.42
+    ],
+    "size_m": [
+     9.22,
+     20.46,
+     9.28
+    ],
+    "shots": [
+     "S4",
+     "S5",
+     "S10"
+    ],
+    "frames_in_camera": 11,
+    "visible_f0": true,
+    "group": "street-house",
+    "stands_for": "nhà phố 5-6 tầng nối tiếp north-street",
+    "target_asset": "world-pv/places/town-houses/ (dùng lại, kiểm cỡ)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-005",
+    "mesh": "filler-block",
+    "mesh_index": 5,
+    "center_m": [
+     -12.36,
+     10.87,
+     84.08
+    ],
+    "size_m": [
+     9.22,
+     21.74,
+     9.66
+    ],
+    "shots": [
+     "S4",
+     "S5",
+     "S10"
+    ],
+    "frames_in_camera": 11,
+    "visible_f0": true,
+    "group": "street-house",
+    "stands_for": "nhà phố 5-6 tầng nối tiếp north-street",
+    "target_asset": "world-pv/places/town-houses/ (dùng lại, kiểm cỡ)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-006",
+    "mesh": "filler-block",
+    "mesh_index": 6,
+    "center_m": [
+     -12.75,
+     10.66,
+     92.96
+    ],
+    "size_m": [
+     10,
+     21.33,
+     7.69
+    ],
+    "shots": [
+     "S4",
+     "S5",
+     "S10"
+    ],
+    "frames_in_camera": 11,
+    "visible_f0": true,
+    "group": "street-house",
+    "stands_for": "nhà phố 5-6 tầng nối tiếp north-street",
+    "target_asset": "world-pv/places/town-houses/ (dùng lại, kiểm cỡ)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-007",
+    "mesh": "filler-block",
+    "mesh_index": 7,
+    "center_m": [
+     -13.19,
+     9.06,
+     100.84
+    ],
+    "size_m": [
+     10.88,
+     18.11,
+     7.66
+    ],
+    "shots": [
+     "S4",
+     "S5",
+     "S10"
+    ],
+    "frames_in_camera": 10,
+    "visible_f0": true,
+    "group": "street-house",
+    "stands_for": "nhà phố 5-6 tầng nối tiếp north-street",
+    "target_asset": "world-pv/places/town-houses/ (dùng lại, kiểm cỡ)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-008",
+    "mesh": "filler-block",
+    "mesh_index": 8,
+    "center_m": [
+     -12.92,
+     10.37,
+     109.28
+    ],
+    "size_m": [
+     10.35,
+     20.75,
+     8.84
+    ],
+    "shots": [
+     "S4",
+     "S5",
+     "S10"
+    ],
+    "frames_in_camera": 10,
+    "visible_f0": true,
+    "group": "street-house",
+    "stands_for": "nhà phố 5-6 tầng nối tiếp north-street",
+    "target_asset": "world-pv/places/town-houses/ (dùng lại, kiểm cỡ)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-009",
+    "mesh": "filler-block",
+    "mesh_index": 9,
+    "center_m": [
+     -12.78,
+     9.19,
+     118.01
+    ],
+    "size_m": [
+     10.06,
+     18.39,
+     8.21
+    ],
+    "shots": [
+     "S4",
+     "S5",
+     "S10"
+    ],
+    "frames_in_camera": 10,
+    "visible_f0": true,
+    "group": "street-house",
+    "stands_for": "nhà phố 5-6 tầng nối tiếp north-street",
+    "target_asset": "world-pv/places/town-houses/ (dùng lại, kiểm cỡ)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-010",
+    "mesh": "filler-block",
+    "mesh_index": 10,
+    "center_m": [
+     -13.04,
+     10.46,
+     126.49
+    ],
+    "size_m": [
+     10.59,
+     20.93,
+     8.36
+    ],
+    "shots": [
+     "S4",
+     "S5",
+     "S10"
+    ],
+    "frames_in_camera": 10,
+    "visible_f0": true,
+    "group": "street-house",
+    "stands_for": "nhà phố 5-6 tầng nối tiếp north-street",
+    "target_asset": "world-pv/places/town-houses/ (dùng lại, kiểm cỡ)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-011",
+    "mesh": "filler-block",
+    "mesh_index": 11,
+    "center_m": [
+     -12.49,
+     8.93,
+     134.58
+    ],
+    "size_m": [
+     9.49,
+     17.87,
+     7.41
+    ],
+    "shots": [
+     "S4",
+     "S5",
+     "S10"
+    ],
+    "frames_in_camera": 10,
+    "visible_f0": true,
+    "group": "street-house",
+    "stands_for": "nhà phố 5-6 tầng nối tiếp north-street",
+    "target_asset": "world-pv/places/town-houses/ (dùng lại, kiểm cỡ)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-012",
+    "mesh": "filler-block",
+    "mesh_index": 12,
+    "center_m": [
+     9.71,
+     8.76,
+     57.57
+    ],
+    "size_m": [
+     10.92,
+     17.52,
+     7.13
+    ],
+    "shots": [
+     "S2",
+     "S4",
+     "S5",
+     "S10"
+    ],
+    "frames_in_camera": 14,
+    "visible_f0": true,
+    "group": "street-house",
+    "stands_for": "nhà phố 5-6 tầng nối tiếp north-street",
+    "target_asset": "world-pv/places/town-houses/ (dùng lại, kiểm cỡ)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-013",
+    "mesh": "filler-block",
+    "mesh_index": 13,
+    "center_m": [
+     9.24,
+     9.7,
+     73.67
+    ],
+    "size_m": [
+     9.99,
+     19.4,
+     8.77
+    ],
+    "shots": [
+     "S2",
+     "S4",
+     "S5",
+     "S10"
+    ],
+    "frames_in_camera": 12,
+    "visible_f0": true,
+    "group": "street-house",
+    "stands_for": "nhà phố 5-6 tầng nối tiếp north-street",
+    "target_asset": "world-pv/places/town-houses/ (dùng lại, kiểm cỡ)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-014",
+    "mesh": "filler-block",
+    "mesh_index": 14,
+    "center_m": [
+     10.06,
+     10.24,
+     82.66
+    ],
+    "size_m": [
+     11.63,
+     20.48,
+     8.82
+    ],
+    "shots": [
+     "S2",
+     "S4",
+     "S5",
+     "S10"
+    ],
+    "frames_in_camera": 12,
+    "visible_f0": true,
+    "group": "street-house",
+    "stands_for": "nhà phố 5-6 tầng nối tiếp north-street",
+    "target_asset": "world-pv/places/town-houses/ (dùng lại, kiểm cỡ)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-015",
+    "mesh": "filler-block",
+    "mesh_index": 15,
+    "center_m": [
+     9.52,
+     10.6,
+     92.15
+    ],
+    "size_m": [
+     10.55,
+     21.2,
+     9.75
+    ],
+    "shots": [
+     "S4",
+     "S5",
+     "S10"
+    ],
+    "frames_in_camera": 11,
+    "visible_f0": true,
+    "group": "street-house",
+    "stands_for": "nhà phố 5-6 tầng nối tiếp north-street",
+    "target_asset": "world-pv/places/town-houses/ (dùng lại, kiểm cỡ)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-016",
+    "mesh": "filler-block",
+    "mesh_index": 16,
+    "center_m": [
+     9.49,
+     10.73,
+     101.06
+    ],
+    "size_m": [
+     10.49,
+     21.47,
+     7.69
+    ],
+    "shots": [
+     "S4",
+     "S5",
+     "S10"
+    ],
+    "frames_in_camera": 10,
+    "visible_f0": true,
+    "group": "street-house",
+    "stands_for": "nhà phố 5-6 tầng nối tiếp north-street",
+    "target_asset": "world-pv/places/town-houses/ (dùng lại, kiểm cỡ)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-017",
+    "mesh": "filler-block",
+    "mesh_index": 17,
+    "center_m": [
+     8.88,
+     9.53,
+     109.77
+    ],
+    "size_m": [
+     9.26,
+     19.07,
+     9.32
+    ],
+    "shots": [
+     "S4",
+     "S5",
+     "S10"
+    ],
+    "frames_in_camera": 10,
+    "visible_f0": true,
+    "group": "street-house",
+    "stands_for": "nhà phố 5-6 tầng nối tiếp north-street",
+    "target_asset": "world-pv/places/town-houses/ (dùng lại, kiểm cỡ)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-018",
+    "mesh": "filler-block",
+    "mesh_index": 18,
+    "center_m": [
+     9.54,
+     10.47,
+     119.49
+    ],
+    "size_m": [
+     10.58,
+     20.94,
+     9.71
+    ],
+    "shots": [
+     "S4",
+     "S5",
+     "S10"
+    ],
+    "frames_in_camera": 10,
+    "visible_f0": true,
+    "group": "street-house",
+    "stands_for": "nhà phố 5-6 tầng nối tiếp north-street",
+    "target_asset": "world-pv/places/town-houses/ (dùng lại, kiểm cỡ)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-019",
+    "mesh": "filler-block",
+    "mesh_index": 19,
+    "center_m": [
+     9.43,
+     10.14,
+     128.89
+    ],
+    "size_m": [
+     10.36,
+     20.27,
+     8.7
+    ],
+    "shots": [
+     "S4",
+     "S5",
+     "S10"
+    ],
+    "frames_in_camera": 10,
+    "visible_f0": true,
+    "group": "street-house",
+    "stands_for": "nhà phố 5-6 tầng nối tiếp north-street",
+    "target_asset": "world-pv/places/town-houses/ (dùng lại, kiểm cỡ)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-065",
+    "mesh": "filler-block",
+    "mesh_index": 65,
+    "center_m": [
+     -72.65,
+     3.03,
+     82.28
+    ],
+    "size_m": [
+     15.96,
+     6.06,
+     10.33
+    ],
+    "shots": [
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 6,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-066",
+    "mesh": "filler-block",
+    "mesh_index": 66,
+    "center_m": [
+     71.32,
+     7.08,
+     91.12
+    ],
+    "size_m": [
+     8.11,
+     14.17,
+     6.53
+    ],
+    "shots": [
+     "S2",
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 11,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-067",
+    "mesh": "filler-block",
+    "mesh_index": 67,
+    "center_m": [
+     -77.89,
+     7.46,
+     116.8
+    ],
+    "size_m": [
+     14.9,
+     14.91,
+     11.35
+    ],
+    "shots": [
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 6,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-068",
+    "mesh": "filler-block",
+    "mesh_index": 68,
+    "center_m": [
+     -29.51,
+     3.96,
+     84.52
+    ],
+    "size_m": [
+     12.54,
+     7.93,
+     7.96
+    ],
+    "shots": [
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 7,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-069",
+    "mesh": "filler-block",
+    "mesh_index": 69,
+    "center_m": [
+     26.61,
+     6.74,
+     77
+    ],
+    "size_m": [
+     11.47,
+     13.47,
+     9.23
+    ],
+    "shots": [
+     "S2",
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 11,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-070",
+    "mesh": "filler-block",
+    "mesh_index": 70,
+    "center_m": [
+     42.56,
+     9.49,
+     84.26
+    ],
+    "size_m": [
+     15.73,
+     18.98,
+     11.92
+    ],
+    "shots": [
+     "S2",
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 11,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-071",
+    "mesh": "filler-block",
+    "mesh_index": 71,
+    "center_m": [
+     53.74,
+     5.85,
+     110.3
+    ],
+    "size_m": [
+     14.94,
+     11.7,
+     7.46
+    ],
+    "shots": [
+     "S2",
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 10,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-072",
+    "mesh": "filler-block",
+    "mesh_index": 72,
+    "center_m": [
+     56.83,
+     6.48,
+     52.52
+    ],
+    "size_m": [
+     8.97,
+     12.97,
+     12.08
+    ],
+    "shots": [
+     "S2",
+     "S3",
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 16,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-073",
+    "mesh": "filler-block",
+    "mesh_index": 73,
+    "center_m": [
+     -80.67,
+     9.32,
+     112.03
+    ],
+    "size_m": [
+     11.48,
+     18.65,
+     12.89
+    ],
+    "shots": [
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 5,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-074",
+    "mesh": "filler-block",
+    "mesh_index": 74,
+    "center_m": [
+     -62.93,
+     4.43,
+     60
+    ],
+    "size_m": [
+     10.12,
+     8.85,
+     6.64
+    ],
+    "shots": [
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 6,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-075",
+    "mesh": "filler-block",
+    "mesh_index": 75,
+    "center_m": [
+     -41.79,
+     2.42,
+     89.56
+    ],
+    "size_m": [
+     14.01,
+     4.84,
+     12.56
+    ],
+    "shots": [
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 7,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-076",
+    "mesh": "filler-block",
+    "mesh_index": 76,
+    "center_m": [
+     -22.19,
+     7.31,
+     88.37
+    ],
+    "size_m": [
+     6.45,
+     14.63,
+     8.21
+    ],
+    "shots": [
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 7,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-077",
+    "mesh": "filler-block",
+    "mesh_index": 77,
+    "center_m": [
+     25.08,
+     5.49,
+     89.89
+    ],
+    "size_m": [
+     13.01,
+     10.98,
+     8.27
+    ],
+    "shots": [
+     "S2",
+     "S4",
+     "S5",
+     "S10"
+    ],
+    "frames_in_camera": 15,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-078",
+    "mesh": "filler-block",
+    "mesh_index": 78,
+    "center_m": [
+     -29.39,
+     9.52,
+     108.06
+    ],
+    "size_m": [
+     12.56,
+     19.05,
+     6.25
+    ],
+    "shots": [
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 6,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-079",
+    "mesh": "filler-block",
+    "mesh_index": 79,
+    "center_m": [
+     61.58,
+     3.95,
+     104.12
+    ],
+    "size_m": [
+     15.4,
+     7.9,
+     6.47
+    ],
+    "shots": [
+     "S2",
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 10,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-080",
+    "mesh": "filler-block",
+    "mesh_index": 80,
+    "center_m": [
+     58.03,
+     7.78,
+     63.45
+    ],
+    "size_m": [
+     15.18,
+     15.57,
+     11.4
+    ],
+    "shots": [
+     "S2",
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 12,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-081",
+    "mesh": "filler-block",
+    "mesh_index": 81,
+    "center_m": [
+     -45.25,
+     8.33,
+     76.81
+    ],
+    "size_m": [
+     7.49,
+     16.66,
+     9.24
+    ],
+    "shots": [
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 7,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-082",
+    "mesh": "filler-block",
+    "mesh_index": 82,
+    "center_m": [
+     51.64,
+     7.33,
+     52.28
+    ],
+    "size_m": [
+     9.43,
+     14.66,
+     13.68
+    ],
+    "shots": [
+     "S2",
+     "S3",
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 17,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-083",
+    "mesh": "filler-block",
+    "mesh_index": 83,
+    "center_m": [
+     39.26,
+     2.02,
+     100.31
+    ],
+    "size_m": [
+     6.14,
+     4.03,
+     10.48
+    ],
+    "shots": [
+     "S2",
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 10,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-084",
+    "mesh": "filler-block",
+    "mesh_index": 84,
+    "center_m": [
+     -48.83,
+     2.19,
+     68.68
+    ],
+    "size_m": [
+     11.3,
+     4.37,
+     6.81
+    ],
+    "shots": [
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 7,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-085",
+    "mesh": "filler-block",
+    "mesh_index": 85,
+    "center_m": [
+     60.82,
+     9.25,
+     118.79
+    ],
+    "size_m": [
+     14.34,
+     18.5,
+     9.09
+    ],
+    "shots": [
+     "S2",
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 10,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-086",
+    "mesh": "filler-block",
+    "mesh_index": 86,
+    "center_m": [
+     -16.91,
+     8.55,
+     114.22
+    ],
+    "size_m": [
+     15.68,
+     17.11,
+     13.09
+    ],
+    "shots": [
+     "S4",
+     "S5",
+     "S10"
+    ],
+    "frames_in_camera": 10,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-087",
+    "mesh": "filler-block",
+    "mesh_index": 87,
+    "center_m": [
+     18.71,
+     6.11,
+     84.26
+    ],
+    "size_m": [
+     10.73,
+     12.23,
+     10.2
+    ],
+    "shots": [
+     "S2",
+     "S4",
+     "S5",
+     "S10"
+    ],
+    "frames_in_camera": 14,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-088",
+    "mesh": "filler-block",
+    "mesh_index": 88,
+    "center_m": [
+     37.81,
+     7.34,
+     128.96
+    ],
+    "size_m": [
+     6.14,
+     14.69,
+     6.33
+    ],
+    "shots": [
+     "S2",
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 8,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-089",
+    "mesh": "filler-block",
+    "mesh_index": 89,
+    "center_m": [
+     -16.74,
+     5.29,
+     92.12
+    ],
+    "size_m": [
+     12.74,
+     10.58,
+     10.93
+    ],
+    "shots": [
+     "S4",
+     "S5",
+     "S10"
+    ],
+    "frames_in_camera": 11,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-090",
+    "mesh": "filler-block",
+    "mesh_index": 90,
+    "center_m": [
+     44.96,
+     2.73,
+     82.68
+    ],
+    "size_m": [
+     8.06,
+     5.46,
+     11.1
+    ],
+    "shots": [
+     "S2",
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 11,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-091",
+    "mesh": "filler-block",
+    "mesh_index": 91,
+    "center_m": [
+     78.85,
+     6.82,
+     53.85
+    ],
+    "size_m": [
+     15.09,
+     13.63,
+     7.95
+    ],
+    "shots": [
+     "S2",
+     "S4"
+    ],
+    "frames_in_camera": 9,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-092",
+    "mesh": "filler-block",
+    "mesh_index": 92,
+    "center_m": [
+     -56.95,
+     9.71,
+     83.53
+    ],
+    "size_m": [
+     11.17,
+     19.41,
+     9.34
+    ],
+    "shots": [
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 7,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-093",
+    "mesh": "filler-block",
+    "mesh_index": 93,
+    "center_m": [
+     -32.79,
+     6.67,
+     97.24
+    ],
+    "size_m": [
+     11.39,
+     13.33,
+     7.01
+    ],
+    "shots": [
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 7,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-094",
+    "mesh": "filler-block",
+    "mesh_index": 94,
+    "center_m": [
+     38.74,
+     2.39,
+     62.26
+    ],
+    "size_m": [
+     7.71,
+     4.79,
+     7.91
+    ],
+    "shots": [
+     "S2",
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 11,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-095",
+    "mesh": "filler-block",
+    "mesh_index": 95,
+    "center_m": [
+     18.83,
+     5.6,
+     106.91
+    ],
+    "size_m": [
+     14.74,
+     11.2,
+     7.06
+    ],
+    "shots": [
+     "S2",
+     "S4",
+     "S5",
+     "S10"
+    ],
+    "frames_in_camera": 11,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-096",
+    "mesh": "filler-block",
+    "mesh_index": 96,
+    "center_m": [
+     -49.08,
+     4.11,
+     92.2
+    ],
+    "size_m": [
+     13.44,
+     8.22,
+     11.19
+    ],
+    "shots": [
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 7,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-097",
+    "mesh": "filler-block",
+    "mesh_index": 97,
+    "center_m": [
+     60.36,
+     7.9,
+     125.86
+    ],
+    "size_m": [
+     15.12,
+     15.8,
+     12.84
+    ],
+    "shots": [
+     "S2",
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 10,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-098",
+    "mesh": "filler-block",
+    "mesh_index": 98,
+    "center_m": [
+     49.65,
+     3.42,
+     109.62
+    ],
+    "size_m": [
+     13.03,
+     6.83,
+     10.72
+    ],
+    "shots": [
+     "S2",
+     "S4",
+     "S5"
+    ],
+    "frames_in_camera": 10,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-099",
+    "mesh": "filler-block",
+    "mesh_index": 99,
+    "center_m": [
+     -23.85,
+     8.97,
+     128.68
+    ],
+    "size_m": [
+     8.17,
+     17.93,
+     8.9
+    ],
+    "shots": [
+     "S4",
+     "S5",
+     "S10"
+    ],
+    "frames_in_camera": 10,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-100",
+    "mesh": "filler-block",
+    "mesh_index": 100,
+    "center_m": [
+     70.65,
+     3.45,
+     52.03
+    ],
+    "size_m": [
+     13.32,
+     6.91,
+     9.21
+    ],
+    "shots": [
+     "S2",
+     "S3",
+     "S4"
+    ],
+    "frames_in_camera": 12,
+    "visible_f0": true,
+    "group": "far-block-north",
+    "stands_for": "khối nhà xa phía bắc (bờ bên kia)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-147",
+    "mesh": "filler-block",
+    "mesh_index": 147,
+    "center_m": [
+     -1.75,
+     0.11,
+     -150
+    ],
+    "size_m": [
+     0.25,
+     0.02,
+     2.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "frames_in_camera": 75,
+    "visible_f0": false,
+    "group": "new-road-dash",
+    "stands_for": "vạch giữa đường mới (new-road)",
+    "target_asset": "world-pv/places/new-road/ (thêm vạch vào place, cần làm)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-148",
+    "mesh": "filler-block",
+    "mesh_index": 148,
+    "center_m": [
+     -1.75,
+     0.11,
+     -144
+    ],
+    "size_m": [
+     0.25,
+     0.02,
+     2.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "frames_in_camera": 76,
+    "visible_f0": false,
+    "group": "new-road-dash",
+    "stands_for": "vạch giữa đường mới (new-road)",
+    "target_asset": "world-pv/places/new-road/ (thêm vạch vào place, cần làm)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-149",
+    "mesh": "filler-block",
+    "mesh_index": 149,
+    "center_m": [
+     -1.75,
+     0.11,
+     -138
+    ],
+    "size_m": [
+     0.25,
+     0.02,
+     2.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "frames_in_camera": 77,
+    "visible_f0": false,
+    "group": "new-road-dash",
+    "stands_for": "vạch giữa đường mới (new-road)",
+    "target_asset": "world-pv/places/new-road/ (thêm vạch vào place, cần làm)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-150",
+    "mesh": "filler-block",
+    "mesh_index": 150,
+    "center_m": [
+     -1.75,
+     0.11,
+     -132
+    ],
+    "size_m": [
+     0.25,
+     0.02,
+     2.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "frames_in_camera": 80,
+    "visible_f0": false,
+    "group": "new-road-dash",
+    "stands_for": "vạch giữa đường mới (new-road)",
+    "target_asset": "world-pv/places/new-road/ (thêm vạch vào place, cần làm)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-151",
+    "mesh": "filler-block",
+    "mesh_index": 151,
+    "center_m": [
+     -1.75,
+     0.11,
+     -126
+    ],
+    "size_m": [
+     0.25,
+     0.02,
+     2.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "frames_in_camera": 79,
+    "visible_f0": false,
+    "group": "new-road-dash",
+    "stands_for": "vạch giữa đường mới (new-road)",
+    "target_asset": "world-pv/places/new-road/ (thêm vạch vào place, cần làm)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-152",
+    "mesh": "filler-block",
+    "mesh_index": 152,
+    "center_m": [
+     -1.75,
+     0.11,
+     -120
+    ],
+    "size_m": [
+     0.25,
+     0.02,
+     2.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "frames_in_camera": 78,
+    "visible_f0": false,
+    "group": "new-road-dash",
+    "stands_for": "vạch giữa đường mới (new-road)",
+    "target_asset": "world-pv/places/new-road/ (thêm vạch vào place, cần làm)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-153",
+    "mesh": "filler-block",
+    "mesh_index": 153,
+    "center_m": [
+     -1.75,
+     0.11,
+     -114
+    ],
+    "size_m": [
+     0.25,
+     0.02,
+     2.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "frames_in_camera": 77,
+    "visible_f0": false,
+    "group": "new-road-dash",
+    "stands_for": "vạch giữa đường mới (new-road)",
+    "target_asset": "world-pv/places/new-road/ (thêm vạch vào place, cần làm)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-154",
+    "mesh": "filler-block",
+    "mesh_index": 154,
+    "center_m": [
+     -1.75,
+     0.11,
+     -108
+    ],
+    "size_m": [
+     0.25,
+     0.02,
+     2.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "frames_in_camera": 77,
+    "visible_f0": false,
+    "group": "new-road-dash",
+    "stands_for": "vạch giữa đường mới (new-road)",
+    "target_asset": "world-pv/places/new-road/ (thêm vạch vào place, cần làm)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-155",
+    "mesh": "filler-block",
+    "mesh_index": 155,
+    "center_m": [
+     -1.75,
+     0.11,
+     -102
+    ],
+    "size_m": [
+     0.25,
+     0.02,
+     2.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "frames_in_camera": 78,
+    "visible_f0": false,
+    "group": "new-road-dash",
+    "stands_for": "vạch giữa đường mới (new-road)",
+    "target_asset": "world-pv/places/new-road/ (thêm vạch vào place, cần làm)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-156",
+    "mesh": "filler-block",
+    "mesh_index": 156,
+    "center_m": [
+     -1.75,
+     0.11,
+     -96
+    ],
+    "size_m": [
+     0.25,
+     0.02,
+     2.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "frames_in_camera": 76,
+    "visible_f0": false,
+    "group": "new-road-dash",
+    "stands_for": "vạch giữa đường mới (new-road)",
+    "target_asset": "world-pv/places/new-road/ (thêm vạch vào place, cần làm)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-157",
+    "mesh": "filler-block",
+    "mesh_index": 157,
+    "center_m": [
+     -1.75,
+     0.11,
+     -90
+    ],
+    "size_m": [
+     0.25,
+     0.02,
+     2.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "frames_in_camera": 77,
+    "visible_f0": false,
+    "group": "new-road-dash",
+    "stands_for": "vạch giữa đường mới (new-road)",
+    "target_asset": "world-pv/places/new-road/ (thêm vạch vào place, cần làm)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-158",
+    "mesh": "filler-block",
+    "mesh_index": 158,
+    "center_m": [
+     -1.75,
+     0.11,
+     -84
+    ],
+    "size_m": [
+     0.25,
+     0.02,
+     2.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "frames_in_camera": 75,
+    "visible_f0": false,
+    "group": "new-road-dash",
+    "stands_for": "vạch giữa đường mới (new-road)",
+    "target_asset": "world-pv/places/new-road/ (thêm vạch vào place, cần làm)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-159",
+    "mesh": "filler-block",
+    "mesh_index": 159,
+    "center_m": [
+     -1.75,
+     0.11,
+     -78
+    ],
+    "size_m": [
+     0.25,
+     0.02,
+     2.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "frames_in_camera": 76,
+    "visible_f0": false,
+    "group": "new-road-dash",
+    "stands_for": "vạch giữa đường mới (new-road)",
+    "target_asset": "world-pv/places/new-road/ (thêm vạch vào place, cần làm)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-160",
+    "mesh": "filler-block",
+    "mesh_index": 160,
+    "center_m": [
+     -1.75,
+     0.11,
+     -72
+    ],
+    "size_m": [
+     0.25,
+     0.02,
+     2.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "frames_in_camera": 75,
+    "visible_f0": false,
+    "group": "new-road-dash",
+    "stands_for": "vạch giữa đường mới (new-road)",
+    "target_asset": "world-pv/places/new-road/ (thêm vạch vào place, cần làm)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-161",
+    "mesh": "filler-block",
+    "mesh_index": 161,
+    "center_m": [
+     -1.75,
+     0.11,
+     -66
+    ],
+    "size_m": [
+     0.25,
+     0.02,
+     2.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "frames_in_camera": 76,
+    "visible_f0": false,
+    "group": "new-road-dash",
+    "stands_for": "vạch giữa đường mới (new-road)",
+    "target_asset": "world-pv/places/new-road/ (thêm vạch vào place, cần làm)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-162",
+    "mesh": "filler-block",
+    "mesh_index": 162,
+    "center_m": [
+     -1.75,
+     0.11,
+     -60
+    ],
+    "size_m": [
+     0.25,
+     0.02,
+     2.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "frames_in_camera": 75,
+    "visible_f0": false,
+    "group": "new-road-dash",
+    "stands_for": "vạch giữa đường mới (new-road)",
+    "target_asset": "world-pv/places/new-road/ (thêm vạch vào place, cần làm)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-163",
+    "mesh": "filler-block",
+    "mesh_index": 163,
+    "center_m": [
+     -1.75,
+     0.11,
+     -54
+    ],
+    "size_m": [
+     0.25,
+     0.02,
+     2.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "frames_in_camera": 62,
+    "visible_f0": false,
+    "group": "new-road-dash",
+    "stands_for": "vạch giữa đường mới (new-road)",
+    "target_asset": "world-pv/places/new-road/ (thêm vạch vào place, cần làm)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-164",
+    "mesh": "filler-block",
+    "mesh_index": 164,
+    "center_m": [
+     -4.85,
+     0.11,
+     -152
+    ],
+    "size_m": [
+     0.2,
+     0.02,
+     0.5
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "frames_in_camera": 91,
+    "visible_f0": false,
+    "group": "fork-stop-line",
+    "stands_for": "vạch dừng ở ngã rẽ z -152",
+    "target_asset": "world-pv/places/new-road/ (thêm vạch, cần làm)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-165",
+    "mesh": "filler-block",
+    "mesh_index": 165,
+    "center_m": [
+     1.35,
+     0.11,
+     -152
+    ],
+    "size_m": [
+     0.2,
+     0.02,
+     0.5
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "frames_in_camera": 92,
+    "visible_f0": false,
+    "group": "fork-stop-line",
+    "stands_for": "vạch dừng ở ngã rẽ z -152",
+    "target_asset": "world-pv/places/new-road/ (thêm vạch, cần làm)",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-166",
+    "mesh": "filler-block",
+    "mesh_index": 166,
+    "center_m": [
+     59.05,
+     8.91,
+     -148
+    ],
+    "size_m": [
+     9.59,
+     17.81,
+     9.6
+    ],
+    "shots": [
+     "S3",
+     "S5",
+     "S7",
+     "S8",
+     "S9"
+    ],
+    "frames_in_camera": 44,
+    "visible_f0": true,
+    "group": "far-block-south",
+    "stands_for": "dãy nhà xa hai bên công viên (x ±60)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-167",
+    "mesh": "filler-block",
+    "mesh_index": 167,
+    "center_m": [
+     -63.77,
+     10.41,
+     -138
+    ],
+    "size_m": [
+     12.04,
+     20.82,
+     9.6
+    ],
+    "shots": [
+     "S1",
+     "S2",
+     "S3",
+     "S5",
+     "S6",
+     "S7",
+     "S8"
+    ],
+    "frames_in_camera": 62,
+    "visible_f0": true,
+    "group": "far-block-south",
+    "stands_for": "dãy nhà xa hai bên công viên (x ±60)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-168",
+    "mesh": "filler-block",
+    "mesh_index": 168,
+    "center_m": [
+     59.59,
+     10.74,
+     -138
+    ],
+    "size_m": [
+     10.68,
+     21.48,
+     9.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S7",
+     "S8",
+     "S9"
+    ],
+    "frames_in_camera": 48,
+    "visible_f0": true,
+    "group": "far-block-south",
+    "stands_for": "dãy nhà xa hai bên công viên (x ±60)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-169",
+    "mesh": "filler-block",
+    "mesh_index": 169,
+    "center_m": [
+     -64.19,
+     8.88,
+     -128
+    ],
+    "size_m": [
+     12.88,
+     17.75,
+     9.6
+    ],
+    "shots": [
+     "S1",
+     "S2",
+     "S3",
+     "S5",
+     "S6",
+     "S7",
+     "S8"
+    ],
+    "frames_in_camera": 68,
+    "visible_f0": true,
+    "group": "far-block-south",
+    "stands_for": "dãy nhà xa hai bên công viên (x ±60)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-170",
+    "mesh": "filler-block",
+    "mesh_index": 170,
+    "center_m": [
+     58.95,
+     10.29,
+     -128
+    ],
+    "size_m": [
+     9.39,
+     20.57,
+     9.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S7",
+     "S8",
+     "S9"
+    ],
+    "frames_in_camera": 53,
+    "visible_f0": true,
+    "group": "far-block-south",
+    "stands_for": "dãy nhà xa hai bên công viên (x ±60)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-171",
+    "mesh": "filler-block",
+    "mesh_index": 171,
+    "center_m": [
+     -62.53,
+     10.52,
+     -118
+    ],
+    "size_m": [
+     9.57,
+     21.05,
+     9.6
+    ],
+    "shots": [
+     "S1",
+     "S2",
+     "S3",
+     "S5",
+     "S6",
+     "S7",
+     "S8"
+    ],
+    "frames_in_camera": 70,
+    "visible_f0": true,
+    "group": "far-block-south",
+    "stands_for": "dãy nhà xa hai bên công viên (x ±60)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-172",
+    "mesh": "filler-block",
+    "mesh_index": 172,
+    "center_m": [
+     59.77,
+     8.97,
+     -118
+    ],
+    "size_m": [
+     11.03,
+     17.94,
+     9.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S7",
+     "S8",
+     "S9"
+    ],
+    "frames_in_camera": 56,
+    "visible_f0": true,
+    "group": "far-block-south",
+    "stands_for": "dãy nhà xa hai bên công viên (x ±60)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-173",
+    "mesh": "filler-block",
+    "mesh_index": 173,
+    "center_m": [
+     -63.21,
+     10.47,
+     -108
+    ],
+    "size_m": [
+     10.92,
+     20.94,
+     9.6
+    ],
+    "shots": [
+     "S1",
+     "S2",
+     "S3",
+     "S5",
+     "S7",
+     "S8"
+    ],
+    "frames_in_camera": 73,
+    "visible_f0": true,
+    "group": "far-block-south",
+    "stands_for": "dãy nhà xa hai bên công viên (x ±60)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-174",
+    "mesh": "filler-block",
+    "mesh_index": 174,
+    "center_m": [
+     60.73,
+     9.05,
+     -108
+    ],
+    "size_m": [
+     12.96,
+     18.11,
+     9.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S7",
+     "S8",
+     "S9"
+    ],
+    "frames_in_camera": 58,
+    "visible_f0": true,
+    "group": "far-block-south",
+    "stands_for": "dãy nhà xa hai bên công viên (x ±60)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-175",
+    "mesh": "filler-block",
+    "mesh_index": 175,
+    "center_m": [
+     -63.88,
+     10.17,
+     -98
+    ],
+    "size_m": [
+     12.25,
+     20.34,
+     9.6
+    ],
+    "shots": [
+     "S1",
+     "S2",
+     "S3",
+     "S5",
+     "S7",
+     "S8"
+    ],
+    "frames_in_camera": 78,
+    "visible_f0": true,
+    "group": "far-block-south",
+    "stands_for": "dãy nhà xa hai bên công viên (x ±60)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-176",
+    "mesh": "filler-block",
+    "mesh_index": 176,
+    "center_m": [
+     59.78,
+     10.36,
+     -98
+    ],
+    "size_m": [
+     11.06,
+     20.72,
+     9.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S7",
+     "S8",
+     "S9"
+    ],
+    "frames_in_camera": 56,
+    "visible_f0": true,
+    "group": "far-block-south",
+    "stands_for": "dãy nhà xa hai bên công viên (x ±60)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-177",
+    "mesh": "filler-block",
+    "mesh_index": 177,
+    "center_m": [
+     -62.38,
+     10.51,
+     -88
+    ],
+    "size_m": [
+     9.27,
+     21.03,
+     9.6
+    ],
+    "shots": [
+     "S1",
+     "S2",
+     "S3",
+     "S5",
+     "S7",
+     "S8"
+    ],
+    "frames_in_camera": 78,
+    "visible_f0": true,
+    "group": "far-block-south",
+    "stands_for": "dãy nhà xa hai bên công viên (x ±60)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-178",
+    "mesh": "filler-block",
+    "mesh_index": 178,
+    "center_m": [
+     60.04,
+     10,
+     -88
+    ],
+    "size_m": [
+     11.57,
+     19.99,
+     9.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S7",
+     "S8",
+     "S9"
+    ],
+    "frames_in_camera": 57,
+    "visible_f0": true,
+    "group": "far-block-south",
+    "stands_for": "dãy nhà xa hai bên công viên (x ±60)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-179",
+    "mesh": "filler-block",
+    "mesh_index": 179,
+    "center_m": [
+     -62.84,
+     10.67,
+     -78
+    ],
+    "size_m": [
+     10.18,
+     21.33,
+     9.6
+    ],
+    "shots": [
+     "S1",
+     "S2",
+     "S3",
+     "S5",
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "frames_in_camera": 74,
+    "visible_f0": true,
+    "group": "far-block-south",
+    "stands_for": "dãy nhà xa hai bên công viên (x ±60)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-180",
+    "mesh": "filler-block",
+    "mesh_index": 180,
+    "center_m": [
+     60.63,
+     9.64,
+     -78
+    ],
+    "size_m": [
+     12.76,
+     19.28,
+     9.6
+    ],
+    "shots": [
+     "S3",
+     "S4",
+     "S5",
+     "S7",
+     "S8",
+     "S9",
+     "S10"
+    ],
+    "frames_in_camera": 58,
+    "visible_f0": true,
+    "group": "far-block-south",
+    "stands_for": "dãy nhà xa hai bên công viên (x ±60)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-181",
+    "mesh": "filler-block",
+    "mesh_index": 181,
+    "center_m": [
+     -62.97,
+     9.61,
+     -68
+    ],
+    "size_m": [
+     10.44,
+     19.22,
+     9.6
+    ],
+    "shots": [
+     "S1",
+     "S2",
+     "S3",
+     "S5",
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "frames_in_camera": 74,
+    "visible_f0": true,
+    "group": "far-block-south",
+    "stands_for": "dãy nhà xa hai bên công viên (x ±60)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-182",
+    "mesh": "filler-block",
+    "mesh_index": 182,
+    "center_m": [
+     60.2,
+     9.43,
+     -68
+    ],
+    "size_m": [
+     11.9,
+     18.87,
+     9.6
+    ],
+    "shots": [
+     "S3",
+     "S5",
+     "S7",
+     "S8",
+     "S9",
+     "S10"
+    ],
+    "frames_in_camera": 55,
+    "visible_f0": true,
+    "group": "far-block-south",
+    "stands_for": "dãy nhà xa hai bên công viên (x ±60)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-183",
+    "mesh": "filler-block",
+    "mesh_index": 183,
+    "center_m": [
+     -63.42,
+     9.44,
+     -58
+    ],
+    "size_m": [
+     11.34,
+     18.88,
+     9.6
+    ],
+    "shots": [
+     "S1",
+     "S2",
+     "S3",
+     "S5",
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "frames_in_camera": 79,
+    "visible_f0": true,
+    "group": "far-block-south",
+    "stands_for": "dãy nhà xa hai bên công viên (x ±60)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   },
+   {
+    "id": "filler-184",
+    "mesh": "filler-block",
+    "mesh_index": 184,
+    "center_m": [
+     60.25,
+     9.54,
+     -58
+    ],
+    "size_m": [
+     12.01,
+     19.08,
+     9.6
+    ],
+    "shots": [
+     "S3",
+     "S7",
+     "S8",
+     "S9",
+     "S10"
+    ],
+    "frames_in_camera": 43,
+    "visible_f0": true,
+    "group": "far-block-south",
+    "stands_for": "dãy nhà xa hai bên công viên (x ±60)",
+    "target_asset": "cần làm",
+    "owner": "props builder"
+   }
+  ],
+  "extras": [
+   {
+    "id": "extra-archetype-adult",
+    "mesh": "cast casts/archetype-adult.json",
+    "place": "người đi bộ nền và khách cafe (locked-1212-t23/dress.js, dress-peds.json)",
+    "stands_for": "người nền, đang mượn cast chung (ac7-done)",
+    "current_file": "why-toon/characters/casts/archetype-adult.json",
+    "target_asset": "cần làm",
+    "owner": "character-creator",
+    "source": {
+     "kind": "kai",
+     "key": "filler-extras-to-production",
+     "date": "2026-12-13",
+     "quote": "1. 75 khối xám để production 2. 5 người này cũng vậy"
+    }
+   },
+   {
+    "id": "extra-archetype-elder",
+    "mesh": "cast casts/archetype-elder.json",
+    "place": "người đi bộ nền và khách cafe (locked-1212-t23/dress.js, dress-peds.json)",
+    "stands_for": "người nền, đang mượn cast chung (ac7-done)",
+    "current_file": "why-toon/characters/casts/archetype-elder.json",
+    "target_asset": "cần làm",
+    "owner": "character-creator",
+    "source": {
+     "kind": "kai",
+     "key": "filler-extras-to-production",
+     "date": "2026-12-13",
+     "quote": "1. 75 khối xám để production 2. 5 người này cũng vậy"
+    }
+   },
+   {
+    "id": "extra-farmhand",
+    "mesh": "cast casts/farmhand.json",
+    "place": "người đi bộ nền và khách cafe (locked-1212-t23/dress.js, dress-peds.json)",
+    "stands_for": "người nền, đang mượn cast chung (ac7-done)",
+    "current_file": "why-toon/characters/casts/farmhand.json",
+    "target_asset": "cần làm",
+    "owner": "character-creator",
+    "source": {
+     "kind": "kai",
+     "key": "filler-extras-to-production",
+     "date": "2026-12-13",
+     "quote": "1. 75 khối xám để production 2. 5 người này cũng vậy"
+    }
+   },
+   {
+    "id": "extra-archetype-child",
+    "mesh": "cast casts/archetype-child.json",
+    "place": "người đi bộ nền và khách cafe (locked-1212-t23/dress.js, dress-peds.json)",
+    "stands_for": "người nền, đang mượn cast chung (ac7-done)",
+    "current_file": "why-toon/characters/casts/archetype-child.json",
+    "target_asset": "cần làm",
+    "owner": "character-creator",
+    "source": {
+     "kind": "kai",
+     "key": "filler-extras-to-production",
+     "date": "2026-12-13",
+     "quote": "1. 75 khối xám để production 2. 5 người này cũng vậy"
+    }
+   },
+   {
+    "id": "extra-dutch",
+    "mesh": "cast casts/dutch.json",
+    "place": "người đi bộ nền và khách cafe (locked-1212-t23/dress.js, dress-peds.json)",
+    "stands_for": "người nền, đang mượn cast chung (ac7-done)",
+    "current_file": "why-toon/characters/casts/dutch.json",
+    "target_asset": "cần làm",
+    "owner": "character-creator",
+    "source": {
+     "kind": "kai",
+     "key": "filler-extras-to-production",
+     "date": "2026-12-13",
+     "quote": "1. 75 khối xám để production 2. 5 người này cũng vậy"
+    }
+   }
+  ],
+  "stale_swap_json": [
+   {
+    "id": "worker-c",
+    "file": "previs/v3/swap.json",
+    "now": "todo",
+    "should_be": "why-toon/characters/casts/worker-c.json",
+    "why": "cast-map.json đã dùng cast duyệt (crew-workers-ok); swap.json chưa cập nhật",
+    "owner": "props builder (sửa dữ liệu)"
+   },
+   {
+    "id": "worker-d",
+    "file": "previs/v3/swap.json",
+    "now": "todo",
+    "should_be": "why-toon/characters/casts/worker-d.json",
+    "why": "cast-map.json đã dùng cast duyệt (crew-workers-ok); swap.json chưa cập nhật",
+    "owner": "props builder (sửa dữ liệu)"
+   },
+   {
+    "id": "worker-e",
+    "file": "previs/v3/swap.json",
+    "now": "todo",
+    "should_be": "why-toon/characters/casts/worker-e.json",
+    "why": "cast-map.json đã dùng cast duyệt (crew-workers-ok); swap.json chưa cập nhật",
+    "owner": "props builder (sửa dữ liệu)"
+   }
+  ]
+ },
+ "thresholds": [
+  {
+   "id": "POSE_HOLD",
+   "value": 1.5,
+   "unit": "s",
+   "row": "G8",
+   "why": "một nhân vật đứng im quá lâu trông như đơ",
+   "source": "ước tính",
+   "warn_only_until_signed": true,
+   "origin": "AC-11 {WARN}; 3-industry G6: \"1.5 s is a guess\""
+  },
+  {
+   "id": "CONTACT_GAP",
+   "value": 2,
+   "unit": "cm",
+   "row": "G10",
+   "why": "chân hoặc vật lơ lửng trên mặt đất",
+   "source": "ước tính",
+   "warn_only_until_signed": true,
+   "origin": "AC-11 {WARN}; 3-industry G4: \"2 cm and 10 % are invented\""
+  },
+  {
+   "id": "CONTACT_GAP_PX",
+   "value": 3,
+   "unit": "px ở camera của shot",
+   "row": "G10",
+   "why": "chỉ đo chỗ hở người xem thấy được",
+   "source": "ước tính",
+   "warn_only_until_signed": true,
+   "origin": "3-industry G4 đề xuất"
+  },
+  {
+   "id": "COLOUR_DIFF",
+   "value": 10,
+   "unit": "dE76 (màu trung bình shot so với ô màu beat)",
+   "row": "G12",
+   "why": "màu shot lệch khỏi kịch bản màu",
+   "source": "ước tính",
+   "warn_only_until_signed": true,
+   "origin": "AC-11 {WARN}; 3-industry G10 \"dE 2-3 = noticeable\""
+  },
+  {
+   "id": "FACE_ABOVE_RING",
+   "value": "mặt sáng hơn vòng quanh mặt",
+   "unit": "so sánh luma",
+   "row": "G12",
+   "why": "mặt nhân vật không chìm vào nền",
+   "source": "ước tính",
+   "warn_only_until_signed": true,
+   "origin": "AC-11 {WARN}"
+  },
+  {
+   "id": "CUT_LUMA_JUMP",
+   "value": 8,
+   "unit": "% luma trung bình qua mỗi cắt",
+   "row": "G12",
+   "why": "cắt cảnh không chớp sáng tối",
+   "source": "ước tính",
+   "warn_only_until_signed": true,
+   "origin": "AC-11 {WARN}; 3-industry G21"
+  },
+  {
+   "id": "LOOP_LUMA_JUMP",
+   "value": 8,
+   "unit": "% luma khung cuối so với khung đầu",
+   "row": "G14",
+   "why": "Shorts tự lặp, khung cuối sang khung đầu không giật",
+   "source": "ước tính",
+   "warn_only_until_signed": true,
+   "origin": "3-industry missing row 3"
+  },
+  {
+   "id": "SILENT_GAP",
+   "value": 0.5,
+   "unit": "s im lặng số",
+   "row": "G13",
+   "why": "không có khoảng câm lạ",
+   "source": "ước tính",
+   "warn_only_until_signed": true,
+   "origin": "AC-11 {WARN}; 3-industry missing row 4"
+  },
+  {
+   "id": "STEM_NULL",
+   "value": -60,
+   "unit": "dB phần dư khi cộng 3 stem trừ mix",
+   "row": "G15",
+   "why": "3 stem cộng lại đúng bằng bản mix",
+   "source": "ước tính",
+   "warn_only_until_signed": true,
+   "origin": "AC-11 {WARN}; 3-industry G19"
+  },
+  {
+   "id": "SHORT_TERM_MAX",
+   "value": -9,
+   "unit": "LUFS short-term lớn nhất",
+   "row": "G15",
+   "why": "một tiếng nổ không lén qua được mức trung bình",
+   "source": "ước tính",
+   "warn_only_until_signed": true,
+   "origin": "AC-11 {WARN}; 3-industry missing row 5"
+  },
+  {
+   "id": "SAFE_ZONE",
+   "value": [
+    12,
+    22,
+    12
+   ],
+   "unit": "% trên, dưới, hai bên",
+   "row": "G16",
+   "why": "chữ không bị nút của app che",
+   "source": "ước tính",
+   "warn_only_until_signed": true,
+   "origin": "AC-11 {WARN}; 3-industry G20: số chưa xác nhận, đo trên ảnh chụp điện thoại thật"
+  },
+  {
+   "id": "FLOW_FLOOR",
+   "value": null,
+   "unit": "năng lượng optical flow trong mask nhân vật, mỗi cửa sổ",
+   "row": "G8",
+   "why": "nhân vật thật động ít nhất bằng previs",
+   "source": {
+    "kind": "measured",
+    "file": "previs/v3/world-run/world-clean.mp4",
+    "what": "đo lần đầu: min theo nhân vật trên previs khoá"
+   },
+   "warn_only_until_signed": false,
+   "status": "đo lần đầu, rồi anh ký số"
+  },
+  {
+   "id": "FLOW_WINDOW",
+   "value": 1.5,
+   "unit": "s",
+   "row": "G8",
+   "why": "độ dài cửa sổ đo flow",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-11 G8"
+  },
+  {
+   "id": "FLOW_SPEED_R",
+   "value": 0.5,
+   "unit": "hệ số tương quan Pearson",
+   "row": "G8",
+   "why": "flow phải đi theo tốc độ thân, không phải rung giả",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-11 G8; swarm agent 1 item 3"
+  },
+  {
+   "id": "FLOW_EDGE_MARGIN",
+   "value": 10,
+   "unit": "% dưới sàn, một cửa sổ, khi nhân vật đang nghe",
+   "row": "G8",
+   "why": "biên cho người đang nghe (cần listen_ok có lời anh)",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-11 mục 4 G8"
+  },
+  {
+   "id": "OVERLAP_FRAMES",
+   "value": 0,
+   "unit": "khung",
+   "row": "G8",
+   "why": "không ai xuyên qua ai",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-9 G8"
+  },
+  {
+   "id": "NAN_COUNT",
+   "value": 0,
+   "unit": "giá trị",
+   "row": "G8",
+   "why": "mô phỏng không ra NaN",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-9 G9"
+  },
+  {
+   "id": "SWAP_COVER",
+   "value": 100,
+   "unit": "% mục trong swap",
+   "row": "G10",
+   "why": "mọi khối xám đã thay bằng asset thật",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-11 G10; AC-9 G3"
+  },
+  {
+   "id": "SWAP_PIXEL_FLOOR",
+   "value": null,
+   "unit": "khác biệt pixel trong hộp asset so với bản khối",
+   "row": "G10",
+   "why": "asset thật phải khác khối xám thấy được",
+   "source": {
+    "kind": "measured",
+    "file": "e2e-out/<lane>/swap-diff.json",
+    "what": "đo lần đầu trên bản render khối và bản thật"
+   },
+   "warn_only_until_signed": false,
+   "status": "đo lần đầu, rồi anh ký số"
+  },
+  {
+   "id": "FRAME0_LUMA",
+   "value": 5,
+   "unit": "% luma trung bình khung 0",
+   "row": "G11",
+   "why": "khung mở đầu không đen",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "3-industry G23"
+  },
+  {
+   "id": "BLIND_NO_PROP_MAX",
+   "value": 80,
+   "unit": "% đúng của bản đối chứng bỏ đạo cụ (phải dưới)",
+   "row": "G11",
+   "why": "chứng minh đạo cụ mới là thứ kể chuyện",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-11 G11; dùng lại BLIND, BLIND_CHOICES_MIN, BLIND_READER_SEEDS đã ký"
+  },
+  {
+   "id": "LIGHT_SIGNATURE_MATCH",
+   "value": 100,
+   "unit": "% shot khớp chữ ký preset",
+   "row": "G12",
+   "why": "mỗi shot đúng preset ánh sáng",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-11 G12"
+  },
+  {
+   "id": "FACE_SYNC",
+   "value": 2,
+   "unit": "khung",
+   "row": "G13",
+   "why": "miệng đổi đúng lúc chữ",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-9 G7; 3-industry G7 \"broadcast about +-1 frame\" (nhớ, chưa mở nguồn)"
+  },
+  {
+   "id": "AV_START_OFFSET",
+   "value": 1,
+   "unit": "khung (phải dưới)",
+   "row": "G13",
+   "why": "tiếng và hình bắt đầu cùng lúc",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "3-industry missing row 1"
+  },
+  {
+   "id": "SOUND_HIT",
+   "value": 0.1,
+   "unit": "s",
+   "row": "G13",
+   "why": "tiếng động rơi đúng beat",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-8 G13"
+  },
+  {
+   "id": "SOUND_CLASS_CORR",
+   "value": 0.6,
+   "unit": "tương quan phổ",
+   "row": "G13",
+   "why": "đúng loại tiếng",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-11 G13"
+  },
+  {
+   "id": "CUE_ACCENTS",
+   "value": 5,
+   "unit": "nhấn nhạc trong 0.1 s",
+   "row": "G13",
+   "why": "5 điểm nhấn nhạc khớp cue",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-11 G13"
+  },
+  {
+   "id": "BLACK_FREEZE_EVENTS",
+   "value": 0,
+   "unit": "sự kiện blackdetect/freezedetect ngoài chỗ giữ hình",
+   "row": "G14",
+   "why": "không khung đen, không đơ",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "3-industry G12 (QC, nhớ)"
+  },
+  {
+   "id": "CUT_TOL",
+   "value": 1,
+   "unit": "khung",
+   "row": "G14",
+   "why": "mỗi cắt đúng lock",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-9 G15"
+  },
+  {
+   "id": "LOCK_FRAMES",
+   "value": 3034,
+   "unit": "khung",
+   "row": "G14",
+   "why": "độ dài bằng lock",
+   "source": {
+    "kind": "measured",
+    "file": "previs/v3/world-run/world-clean.mp4",
+    "what": "ffprobe 13/12: 480x854, 30/1 fps, 3034 frames, 101.133 s"
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "LOCK_LENGTH",
+   "value": 101.133,
+   "unit": "s",
+   "row": "G14",
+   "why": "độ dài bằng lock",
+   "source": {
+    "kind": "measured",
+    "file": "previs/v3/world-run/world-clean.mp4",
+    "what": "ffprobe 13/12: 480x854, 30/1 fps, 3034 frames, 101.133 s"
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "AV_LENGTH_TOL",
+   "value": 1,
+   "unit": "khung",
+   "row": "G14",
+   "why": "tiếng dài bằng hình",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "3-industry G15"
+  },
+  {
+   "id": "MAX_LENGTH",
+   "value": 180,
+   "unit": "s (phải dưới)",
+   "row": "G14",
+   "why": "giới hạn Shorts",
+   "source": {
+    "kind": "industry",
+    "name": "YouTube Help 10059070 (Shorts tối đa 3 phút)",
+    "url": "https://support.google.com/youtube/answer/10059070",
+    "via": "swarm11/3-industry.md (đã mở)"
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "HYGIENE",
+   "value": "H.264, yuv420p, BT.709, 30 fps cố định, AAC 48 kHz, 1 luồng tiếng, faststart",
+   "unit": "định dạng",
+   "row": "G14",
+   "why": "phát mượt trên điện thoại",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "3-industry missing row 6 (chưa mở nguồn)"
+  },
+  {
+   "id": "LOUD_INTEGRATED",
+   "value": [
+    -15,
+    -13
+   ],
+   "unit": "LUFS (-14 ±1)",
+   "row": "G15",
+   "why": "to bằng các video khác trên YouTube",
+   "source": {
+    "kind": "industry",
+    "name": "Wikipedia Audio normalization (YouTube -14 LUFS)",
+    "url": "https://en.wikipedia.org/wiki/Audio_normalization",
+    "via": "swarm11/3-industry.md (đã mở)"
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "TRUE_PEAK",
+   "value": -1,
+   "unit": "dBTP (bằng hoặc thấp hơn)",
+   "row": "G15",
+   "why": "không vỡ tiếng",
+   "source": {
+    "kind": "industry",
+    "name": "Wikipedia EBU R128 (true peak -1 dBTP)",
+    "url": "https://en.wikipedia.org/wiki/EBU_R_128",
+    "via": "swarm11/3-industry.md (đã mở)"
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "LOUD_EDGE",
+   "value": [
+    -15.5,
+    -12.5
+   ],
+   "unit": "LUFS",
+   "row": "G15",
+   "why": "biên khi true peak và giọng vẫn đạt",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-8 G14 (AC-11 mục 4)"
+  },
+  {
+   "id": "MUSIC_UNDER_VOICE",
+   "value": 10,
+   "unit": "dB",
+   "row": "G15",
+   "why": "giọng luôn nổi trên nhạc",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-8 G5"
+  },
+  {
+   "id": "ASR_WORDS",
+   "value": 95,
+   "unit": "% từ nghe đúng bởi ASR khác",
+   "row": "G15",
+   "why": "nghe rõ lời",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-9 G18"
+  },
+  {
+   "id": "SAMPLE_JUMPS",
+   "value": 0,
+   "unit": "lần nhảy mẫu ở cắt",
+   "row": "G15",
+   "why": "không tiếng tách ở cắt",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "3-industry missing row 4"
+  },
+  {
+   "id": "STEMS",
+   "value": 3,
+   "unit": "stem (giọng, nhạc, hiệu ứng)",
+   "row": "G15",
+   "why": "đủ stem để sửa mix",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-9 G19"
+  },
+  {
+   "id": "CAPTION_CPS",
+   "value": 20,
+   "unit": "ký tự/giây (bằng hoặc dưới)",
+   "row": "G16",
+   "why": "kịp đọc",
+   "source": {
+    "kind": "industry",
+    "name": "Netflix English Timed Text Style Guide",
+    "url": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977",
+    "via": "swarm11/3-industry.md (đã mở)"
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "CAPTION_LINE",
+   "value": 42,
+   "unit": "ký tự/dòng",
+   "row": "G16",
+   "why": "vừa màn hình",
+   "source": {
+    "kind": "industry",
+    "name": "Netflix English Timed Text Style Guide",
+    "url": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977",
+    "via": "swarm11/3-industry.md (đã mở)"
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "CAPTION_LINES",
+   "value": 2,
+   "unit": "dòng",
+   "row": "G16",
+   "why": "không che hình",
+   "source": {
+    "kind": "industry",
+    "name": "Netflix English Timed Text Style Guide",
+    "url": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977",
+    "via": "swarm11/3-industry.md (đã mở)"
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "CAPTION_DURATION",
+   "value": [
+    0.83,
+    7
+   ],
+   "unit": "s trên màn hình",
+   "row": "G16",
+   "why": "không chớp quá nhanh, không treo quá lâu",
+   "source": {
+    "kind": "industry",
+    "name": "Netflix Timed Text General Requirements",
+    "url": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617",
+    "via": "swarm11/3-industry.md (đã mở)"
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "CAPTION_CONTRAST",
+   "value": 4.5,
+   "unit": "tỉ lệ tương phản",
+   "row": "G16",
+   "why": "chữ đọc được trên nền",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-11 G16 (mức WCAG AA, nguồn chưa mở trong swarm)"
+  },
+  {
+   "id": "OCR_FRAMES",
+   "value": 5,
+   "unit": "khung mẫu",
+   "row": "G16",
+   "why": "chữ cháy trên hình đúng chữ phụ đề",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-11 G16"
+  },
+  {
+   "id": "PHONE_WIDTH",
+   "value": 360,
+   "unit": "px",
+   "row": "G16",
+   "why": "kiểm ở cỡ điện thoại nhỏ",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "tools/phone-test.mjs; AC-3"
+  },
+  {
+   "id": "PROXY_LENGTH_TOL",
+   "value": 0.1,
+   "unit": "s",
+   "row": "G18",
+   "why": "reel thô dài bằng lock",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-11 G18"
+  },
+  {
+   "id": "PROXY_EDGE",
+   "value": 25,
+   "unit": "% quá PROXY_TIME, chỉ lần chạy đầu",
+   "row": "G18",
+   "why": "biên khi mọi hàng đã chạy",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-11 mục 4 G18"
+  },
+  {
+   "id": "RATCHET_DROP",
+   "value": 0,
+   "unit": "lượng biên được phép giảm ở hàng khác",
+   "row": "G19",
+   "why": "vòng sửa không làm hàng khác xấu đi",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-11 G19"
+  },
+  {
+   "id": "TOPIC_DRAW",
+   "value": "index = int(commit_sha[0:8], 16) % len(topic_pool)",
+   "unit": "công thức",
+   "row": "G20",
+   "why": "agent không tự chọn chủ đề dễ",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-11 G20"
+  },
+  {
+   "id": "EXT_RUNS",
+   "value": 2,
+   "unit": "lần chạy, mỗi lần 4/4 mục",
+   "row": "G21",
+   "why": "thêm mục mới đúng ngay lần đầu, hai lần",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-10 G15"
+  },
+  {
+   "id": "SESSION_SHINGLES",
+   "value": 0,
+   "unit": "shingle chung với phim này",
+   "row": "G22",
+   "why": "tiền kỳ phim 2 không chép phim 1",
+   "source": "ước tính",
+   "warn_only_until_signed": false,
+   "origin": "AC-11 G22"
+  }
+ ],
+ "params": [
+  {
+   "id": "PROXY_TIME",
+   "value": 2,
+   "unit": "h",
+   "row": "G18",
+   "why": "reel thô chạy hết mọi bước trong 2 giờ",
+   "source": {
+    "kind": "plan",
+    "date": "2026-12-13",
+    "quote": "plan direction 13/12: proxy reel 2 h or less (AC-11 {PROXY_TIME}); swarm agent 2: floor 70-80 min, realistic 100-130 min"
+   }
+  },
+  {
+   "id": "RES_FINAL",
+   "value": [
+    480,
+    854
+   ],
+   "unit": "px",
+   "row": "G14",
+   "why": "bản cuối giữ cỡ review",
+   "source": {
+    "kind": "kai",
+    "key": "res-final-480",
+    "date": "2026-12-13",
+    "quote": "Open 2 ... B nhé"
+   }
+  },
+  {
+   "id": "RES_REVIEW",
+   "value": [
+    480,
+    854,
+    30
+   ],
+   "unit": "px, fps",
+   "row": "G14",
+   "why": "mọi bản render review",
+   "source": {
+    "kind": "measured",
+    "file": "previs/v3/world-run/world-clean.mp4",
+    "what": "ffprobe 13/12: 480x854, 30/1 fps, 3034 frames, 101.133 s"
+   }
+  },
+  {
+   "id": "FILM2_TIME",
+   "value": "đo lần đầu",
+   "unit": "h",
+   "row": "G23",
+   "why": "đo phim 2 trước, anh đặt trần sau",
+   "source": {
+    "kind": "kai",
+    "key": "film2-measure-first",
+    "date": "2026-12-13",
+    "quote": "3. ok"
+   }
+  }
+ ],
+ "topic_pool": [
+  {
+   "id": "wildfire",
+   "title": "Why does putting out every forest fire make the fires bigger?",
+   "paradox": "Dập mọi đám cháy nhỏ thì cành khô dồn lại, rồi một đám cháy khổng lồ.",
+   "places_hint": [
+    "rừng thông",
+    "trạm kiểm lâm"
+   ],
+   "characters_hint": [
+    "kiểm lâm",
+    "nhà sinh thái",
+    "người dân làng rừng"
+   ]
+  },
+  {
+   "id": "antibiotics",
+   "title": "Why do more antibiotics breed stronger germs?",
+   "paradox": "Thuốc giết vi khuẩn yếu, chừa lại con khoẻ để sinh sôi.",
+   "places_hint": [
+    "phòng khám",
+    "phòng thí nghiệm"
+   ],
+   "characters_hint": [
+    "bác sĩ",
+    "bệnh nhân",
+    "nhà vi sinh"
+   ]
+  },
+  {
+   "id": "cobra-bounty",
+   "title": "Why did paying for dead cobras create more cobras?",
+   "paradox": "Treo thưởng diệt rắn, dân nuôi rắn để lấy thưởng.",
+   "places_hint": [
+    "chợ phố cổ",
+    "trại nuôi rắn"
+   ],
+   "characters_hint": [
+    "quan chức",
+    "người nuôi rắn",
+    "thợ săn rắn"
+   ]
+  },
+  {
+   "id": "choice-overload",
+   "title": "Why do more choices make shoppers buy less?",
+   "paradox": "Quầy 24 loại mứt thu hút người xem, quầy 6 loại bán được nhiều hơn.",
+   "places_hint": [
+    "siêu thị",
+    "quầy nếm thử"
+   ],
+   "characters_hint": [
+    "người bán",
+    "khách hàng",
+    "nhà tâm lý học"
+   ]
+  },
+  {
+   "id": "overfishing",
+   "title": "Why does a bigger fishing fleet catch fewer fish?",
+   "paradox": "Thêm thuyền mỗi năm, cá ít đi, mẻ lưới nhỏ lại.",
+   "places_hint": [
+    "cảng cá",
+    "ngoài khơi"
+   ],
+   "characters_hint": [
+    "ngư dân",
+    "chủ tàu",
+    "nhà sinh học biển"
+   ]
+  },
+  {
+   "id": "safer-helmets",
+   "title": "Why can safer helmets lead to more head injuries?",
+   "paradox": "Mũ chắc hơn, cầu thủ lao đầu mạnh hơn, chấn thương tăng.",
+   "places_hint": [
+    "sân bóng bầu dục",
+    "phòng y tế sân"
+   ],
+   "characters_hint": [
+    "cầu thủ",
+    "huấn luyện viên",
+    "bác sĩ đội"
+   ]
+  },
+  {
+   "id": "efficient-lamps",
+   "title": "Why do cheaper, efficient lights make us use more power?",
+   "paradox": "Đèn tốn ít điện hơn, người ta thắp sáng nhiều hơn, tổng điện tăng.",
+   "places_hint": [
+    "phố đêm",
+    "nhà máy điện"
+   ],
+   "characters_hint": [
+    "chủ cửa hàng",
+    "thợ điện",
+    "hộ gia đình"
+   ]
+  }
+ ],
+ "topic_floor": {
+  "shots_min": 8,
+  "characters_min": 3,
+  "new_places_min": 1,
+  "film1_terms": 0,
+  "new_prop_kinds_min": 1,
+  "shared_shingles_max": 4,
+  "banned_words": [
+   "road",
+   "traffic",
+   "highway",
+   "lane",
+   "congestion",
+   "commute",
+   "đường",
+   "giao thông",
+   "kẹt xe"
+  ],
+  "source": {
+   "shots_min..film1_terms": "brief swarm 1 B9 + AC-11 {TOPIC_FLOOR}",
+   "new_prop_kinds_min, shared_shingles_max": "ước tính (swarm agent 1, AC-11 {TOPIC_FLOOR})",
+   "banned_words": "ước tính"
+  }
+ }
+}
