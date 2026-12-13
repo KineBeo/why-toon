@@ -96,7 +96,12 @@ def corr(a, b): a = a - a.mean(); b = b - b.mean(); return float((a * b).sum() /
 
 
 pre = int(K['HIT_PRE_S'] * SR)
-REF = {k_: (lambda y: y[max(0, onset_i(y) - pre):])(faded(f_())) for k_, f_ in CLASSES.items()}
+# every class recipe draws random noise and phases: the reference is NDRAW draws, so a hit is judged on its class, not on one noise draw
+NDRAW = 8
+def cut(y): return y[max(0, onset_i(y) - pre):]
+REFS = {k_: [cut(faded(f_())) for _ in range(NDRAW)] for k_, f_ in CLASSES.items()}
+REF = {k_: v_[0] for k_, v_ in REFS.items()}
+RON = {k_: min(pre, onset_i(faded(CLASSES[k_]()))) for k_ in CLASSES}  # onset index inside a cut reference
 x = stems['sfx']; E = env(x); res = []
 for i, h in enumerate(hits):
     t = h['t']; a0 = t - h['onset_offset_s']  # where the scripted hit starts
@@ -106,14 +111,17 @@ for i, h in enumerate(hits):
     present = peak / bg >= K['HIT_PRESENT_RATIO']
     pk = int(np.argmax(w)); thr = bg + .5 * (peak - bg)
     quiet = np.nonzero(w[:pk] <= bg * K['HIT_QUIET_RATIO'])[0]; q = quiet[-1] + 1 if len(quiet) else 0  # after the last quiet point: a decaying tail before it is not the onset
-    on = (a + q + int(np.argmax(w[q:pk + 1] > thr))) / SR if present else None
+    # onset by the class's own envelope (matched filter): a laugh of four syllables starts at its first syllable, not at the loudest one
+    er = env(REF[h['class']])[:int(h['len_s'] * SR) + pre]; er = er - er.mean()
+    ww = E[a:b + len(er)]; xc = np.correlate(ww - ww.mean(), er, mode='valid')[:b - a]
+    on = (a + int(np.argmax(xc)) + RON[h['class']]) / SR if present else None
     L = min(max(h['len_s'], K['HIT_SPEC_MIN_S']), K['HIT_SPEC_S']) + K['HIT_PRE_S']  # the class's own length: a short tick is not judged on the room tone after it
     s0 = int(round(t * SR)) - pre; n_ = int(L * SR) + NFFT; seg = x[s0:s0 + n_]; sp = spec(seg, L)
     ia = int(a0 * SR); room = np.pad(x[max(0, ia - n_):ia], (0, max(0, n_ - ia)))  # the room tone just before the hit
     amp = np.abs(seg).max()
     def expect(r_):  # the class sample at the measured level, over this place's room tone
         r_ = np.pad(r_, (0, max(0, n_ - len(r_))))[:n_]; return r_ * amp / (np.abs(r_).max() + 1e-12) + room[:n_]
-    cs = {k_: corr(sp, spec(expect(r_), L)) for k_, r_ in REF.items()}; best = max(cs, key=cs.get)
+    cs = {k_: corr(sp, np.mean([spec(expect(r_), L) for r_ in rs], 0)) for k_, rs in REFS.items()}; best = max(cs, key=cs.get)
     res.append({'i': i, 't': t, 'class': h['class'], 'does': h.get('does', ''), 'present': bool(present), 'ratio': round(float(peak / bg), 1),
                 'onset': None if on is None else round(on, 4), 'offset_s': None if on is None else round(on - t, 4),
                 'corr': round(cs[h['class']], 3), 'best_class': best, 'best_corr': round(cs[best], 3)})
