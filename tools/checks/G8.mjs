@@ -1,7 +1,7 @@
 // G8 MOTION: % of pixels changed per second in the post reel, subtitle band masked (G8_MASK_Y0..Y1), per shot of the beat sheet.
 // A shot under G8_MOTION_MIN_PCT on average, or any stretch of G8_STILL_STRETCH_S s or more under it, fails.
 // (The rest of AC-11 G8, optical flow per character mask and NaN, is still not built: the row says so in its note.)
-// `--mutants` freezes 2 s of a passing shot in memory; the stretch assert must turn red.
+// `--mutants` freezes 2 s of a passing shot in memory, once on the second grid and once off it; the stretch assert must turn red for both.
 // CLI: node tools/checks/G8.mjs --run <dir with post/reel.mp4> [--film F] [--topic T] [--mutants]
 import path from 'node:path';
 import { readJSON, writeJSON, rowResult, evDir, A, param, python, sh, REPO, parseArgs, makeCtx, nonEmpty, lockReel } from '../lib/core.mjs';
@@ -18,17 +18,24 @@ export function measure(ctx, d) {
   return m;
 }
 
-// Per shot: mean, one number per whole second, and the stretches (runs of seconds under the minimum) of at least G8_STILL_STRETCH_S s.
+// Per shot: mean, one number per whole second (info), and the stretches of at least G8_STILL_STRETCH_S s under the minimum.
+// Stretches come from a 1 s window slid one frame at a time inside the shot (a shot under 1 s is one window of its own length):
+// a run of windows under the minimum, starting at frames p..q, is a stretch of (q + window - p) / fps s. One-frame steps catch a 2 s
+// freeze wherever it starts (a whole-second grid misses one at 0.5-2.5 s), and a shot's partial last second is covered by the
+// window that ends on the shot's last frame, counted at its real length, never as a whole second.
 export function shotTable(ctx, m) {
   const min = param(ctx, 'G8_MOTION_MIN_PCT'), need = param(ctx, 'G8_STILL_STRETCH_S'), fps = m.fps;
   return m.shots.map(s => {
-    const x = m.pct.slice(s.from, s.to), sec = [];
-    for (let i = 0; i < x.length; i += fps) { const w = x.slice(i, i + fps); sec.push(+(w.reduce((a, b) => a + b, 0) / w.length).toFixed(2)); }
-    const stretches = []; let st = null;
-    sec.forEach((v, i) => { if (v < min) { if (st === null) st = i; } else if (st !== null) { stretches.push([st, i]); st = null; } });
-    if (st !== null) stretches.push([st, sec.length]);
-    return { id: s.id, mean: +(x.reduce((a, b) => a + b, 0) / Math.max(1, x.length)).toFixed(2), seconds: sec,
-      stretches: stretches.filter(([a, b]) => b - a >= need).map(([a, b]) => ({ from_s: +(s.from / fps + a).toFixed(1), len_s: b - a })) };
+    const x = m.pct.slice(s.from, s.to), n = x.length, sec = [], cum = [0];
+    for (const v of x) cum.push(cum[cum.length - 1] + v);
+    for (let i = 0; i < n; i += fps) { const j = Math.min(n, i + fps); sec.push(+((cum[j] - cum[i]) / (j - i)).toFixed(2)); }
+    const W = Math.min(fps, n), low = [];
+    for (let p = 0; p + W <= n; p++) low.push((cum[p + W] - cum[p]) / W < min);
+    const runs = []; let st = null;
+    low.forEach((v, p) => { if (v) { if (st === null) st = p; } else if (st !== null) { runs.push([st, p - 1 + W]); st = null; } });
+    if (st !== null) runs.push([st, low.length - 1 + W]);
+    return { id: s.id, mean: +((cum[n] || 0) / Math.max(1, n)).toFixed(2), seconds: sec,
+      stretches: runs.filter(([a, b]) => (b - a) / fps >= need - 1e-9).map(([a, b]) => ({ from_s: +((s.from + a) / fps).toFixed(2), len_s: +((b - a) / fps).toFixed(2) })) };
   });
 }
 
@@ -42,15 +49,18 @@ export function asserts(ctx, m) {
   ];
 }
 
-// Freeze 2 s (G8_STILL_STRETCH_S) in the middle of the busiest shot: that shot must turn red on STILL-STRETCH.
+// Planted faults on the busiest passing shot, each G8_STILL_STRETCH_S s long (2 s): one frozen from a whole second of the shot, one
+// starting half a second off the grid (shot start + 0.5 s + 1 frame). Both must turn STILL-STRETCH red on that shot.
 export function runMutants(ctx, m) {
-  const need = param(ctx, 'G8_STILL_STRETCH_S'), t = shotTable(ctx, m), before = asserts(ctx, m).find(a => a.tag === 'MOTION.STILL-STRETCH');
-  const good = t.filter(s => !s.stretches.length && s.mean >= param(ctx, 'G8_MOTION_MIN_PCT')).sort((a, b) => b.mean - a.mean)[0];
-  if (!good) return [{ name: 'freeze-2s', caught: false, status: 'NOT_RUN', measured: 'no passing shot to plant on' }];
-  const sh0 = m.shots.find(s => s.id === good.id), a = Math.round((sh0.from + sh0.to) / 2 - need * m.fps), pct = m.pct.map((v, i) => (i >= a && i < a + 2 * need * m.fps ? 0 : v));
-  const after = asserts(ctx, { ...m, pct }).find(x => x.tag === 'MOTION.STILL-STRETCH');
-  return [{ name: 'freeze-2s', shot: good.id, frames: [a, a + 2 * need * m.fps], must: 'MOTION.STILL-STRETCH', before: before.status === 'FAIL' ? 'FAIL (already red on other shots)' : before.status, status: after.status, measured: after.measured,
-    caught: after.status === 'FAIL' && after.measured.includes(good.id) }];
+  const need = param(ctx, 'G8_STILL_STRETCH_S'), fps = m.fps, len = Math.round(need * fps), t = shotTable(ctx, m), before = asserts(ctx, m).find(a => a.tag === 'MOTION.STILL-STRETCH');
+  const good = t.filter(s => !s.stretches.length && s.mean >= param(ctx, 'G8_MOTION_MIN_PCT')).filter(s => { const q = m.shots.find(x => x.id === s.id); return q.to - q.from >= len + 2 * fps; }).sort((a, b) => b.mean - a.mean)[0];
+  if (!good) return [{ name: 'freeze-2s', caught: false, status: 'NOT_RUN', measured: 'no passing shot of 4 s or more to plant on' }];
+  const sh0 = m.shots.find(s => s.id === good.id);
+  return [['freeze-2s-aligned', sh0.from + fps], ['freeze-2s-misaligned', sh0.from + Math.round(fps / 2) + 1]].map(([name, a]) => {
+    const pct = m.pct.map((v, i) => (i >= a && i < a + len ? 0 : v)), after = asserts(ctx, { ...m, pct }).find(x => x.tag === 'MOTION.STILL-STRETCH');
+    return { name, shot: good.id, frames: [a, a + len], seconds: [+(a / fps).toFixed(2), +((a + len) / fps).toFixed(2)], must: 'MOTION.STILL-STRETCH', before: before.status === 'FAIL' ? 'FAIL (already red on other shots)' : before.status, status: after.status, measured: after.measured,
+      caught: after.status === 'FAIL' && after.measured.includes(good.id) };
+  });
 }
 
 export async function run(ctx) {
