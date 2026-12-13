@@ -23,6 +23,8 @@ ap.add_argument('--params', required=True); ap.add_argument('--ceiling', type=fl
 A = ap.parse_args()
 sys.path.insert(0, os.path.join(A.core, 'audio'))
 import sfx as S  # core/audio/sfx.py
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sound_plan as SP  # post/sound_plan.py
 
 P = json.load(open(A.params)); L = P['loudness']
 v = lambda k: L[k]['value']
@@ -32,6 +34,7 @@ db = lambda x: 10 ** (x / 20)
 T = json.load(open(A.topic))
 ADD = os.path.join(os.path.dirname(A.topic), T['topic'], 'oracle.additions.json')
 fp = lambda k: os.path.join(A.film, T[P['inputs'][k]['value']])  # film paths live in the topic file
+PLAN = json.load(open(os.path.join(A.film, T['sound_plan']))) if T.get('sound_plan') else {}  # optional timed sound plan (post/sound_plan.py)
 
 
 # ---------- measurement: one definition with the gate (post/measure.py, ITU-R BS.1770-4, mono) ----------
@@ -107,7 +110,7 @@ CLASSES = {
     'tick': lambda: S.norm(S.step() + .6 * S.click(1.2)[:len(S.step())]),
     'paper': lambda: S.norm(S.hp(S.whoosh(.22), 1500)),
     'jam': lambda: S.norm(np.pad(horn(), (0, int(.8 * SR))) + .5 * fit(S.rumble(1.25), int(1.25 * SR))),
-    'whoosh': lambda: S.whoosh(.35), 'ding': lambda: S.ding(), 'pop': lambda: S.pop(),
+    'whoosh': lambda: S.whoosh(.24), 'ding': lambda: S.ding(), 'pop': lambda: S.pop(),  # whoosh 0.24 s: onset within 80 ms of the beat (factor F4 SFX gate)
 }
 
 
@@ -147,14 +150,23 @@ for i, s in enumerate(beats):
     room[a0:b1] += x
     s['_tone'] = kind
     if i: cuts.append(s['t0'])
+for bd in PLAN.get('beds', []):
+    a, b = int(round(bd['t0'] * SR)), min(N, int(round(bd['t1'] * SR)))
+    x = SP.bed(bd['kind'], (b - a) / SR, zlib.crc32(f"{bd['kind']}{bd['t0']}".encode())) * db(v('room_tone_dbfs_rms') + bd.get('gain_db', 0))
+    fd = int(bd.get('fade', v('cut_crossfade_s')) * SR)
+    if a > 0: x[:fd] *= np.sin(np.linspace(0, np.pi / 2, fd))[:len(x[:fd])]
+    if b < N: x[-fd:] *= np.cos(np.linspace(0, np.pi / 2, fd))
+    room[a:b] += x
 
 # ---------- hits, one per action beat ----------
 SC = P['sound_classes']
-hits_buf = np.zeros(N); table = []
+hits_buf = np.zeros(N); table = []; hit_list = []
 for s in beats:
     for sb in s.get('subBeats', []):
         if not sb.get('main', True): continue
         cls = pick(SC['rules'], sb['does'], 'class', SC['default'])
+        ov = next((o for o in PLAN.get('hit_overrides', []) if abs(o['t'] - sb['t']) < .01), None)
+        if ov: hit_list.append({**ov, 'shot': s['id'], 'does': sb['does'], 'beat_t': sb['t']}); continue
         x = faded(CLASSES[cls]())
         env = uniform_filter1d(np.abs(x), int(.005 * SR)); pk = int(np.argmax(env > .5 * env.max()))  # onset lands on the beat
         x = x / (np.abs(x).max() + 1e-12)  # every hit at one peak; the stem gain below sets the level
@@ -162,13 +174,26 @@ for s in beats:
         if st < 0: x = x[-st:]; st = 0
         e = min(N, st + len(x)); hits_buf[st:e] += x[:e - st]
         table.append({'shot': s['id'], 't': sb['t'], 'does': sb['does'], 'class': cls, 'onset_offset_s': round(pk / SR, 4), 'len_s': round(len(x) / SR, 3)})
+shot_at = lambda t: next((s['id'] for s in beats[::-1] if t >= s['t0']), beats[0]['id'])
+for h in hit_list + [{**h, 'shot': shot_at(h['t']), 'does': h.get('does', 'plan: ' + h['class'])} for h in PLAN.get('hits', [])]:
+    at = h.get('at', h['t'])
+    x = faded(SP.hit(h['class'], h.get('seed', int(at * 1000)), h.get('len')))
+    env = uniform_filter1d(np.abs(x), int(.005 * SR)); pk = int(np.argmax(env > .5 * env.max()))
+    x = x / (np.abs(x).max() + 1e-12) * db(h.get('gain_db', 0))
+    st = int(round(at * SR)) - pk
+    if st < 0: x = x[-st:]; st = 0
+    e = min(N, st + len(x)); hits_buf[st:e] += x[:e - st]
+    table.append({'shot': h['shot'], 't': round(at, 3), 'beat_t': h.get('beat_t'), 'does': h['does'], 'class': h['class'], 'onset_offset_s': round(pk / SR, 4), 'len_s': round(len(x) / SR, 3), 'gain_db': h.get('gain_db', 0)})
+table.sort(key=lambda r: r['t'])
 hits_buf *= db(AIM['sfx']) / (peak_os(room + hits_buf).max() + 1e-12)  # stem gain: room tone stays at its own level
 sfx_stem = room + hits_buf
+if PLAN.get('loop_seam_s'):  # the reel loops: the bed fades out on the last frame and in on the first, no step at the seam
+    k = int(PLAN['loop_seam_s'] * SR); sfx_stem[:k] *= np.sin(np.linspace(0, np.pi / 2, k)); sfx_stem[-k:] *= np.cos(np.linspace(0, np.pi / 2, k))
 
 # ---------- temp music conformed to the cues ----------
-mus = load_mono(fp('music')); cues = json.load(open(fp('music_cues')))
+mus = load_mono(fp('music')); cues = [] if PLAN.get('score') else json.load(open(fp('music_cues')))
 old = [c['t'] for c in cues]; new = [line_t0.get(c['line'], c['t']) for c in cues]
-if old[0] > 0: old = [0.0] + old; new = [0.0] + new
+if old and old[0] > 0: old = [0.0] + old; new = [0.0] + new
 mx = int(v('music_loop_crossfade_s') * SR)
 lin = np.linspace(0, np.pi / 2, mx); lin_in, lin_out = np.sin(lin), np.cos(lin)
 
@@ -181,7 +206,7 @@ def loop_fill(src, n):
 
 
 music = np.zeros(N + mx)
-for i in range(len(old)):
+for i in range(len(old) if not PLAN.get('score') else 0):
     oa = int(old[i] * SR); ob = int(old[i + 1] * SR) if i + 1 < len(old) else len(mus)
     na = int(new[i] * SR); nb = int(new[i + 1] * SR) if i + 1 < len(new) else N
     src = mus[oa:ob]
@@ -192,7 +217,10 @@ for i in range(len(old)):
     seg[-mx:] *= lin_out
     a = max(0, na - mx // 2); music[a:a + len(seg)] += seg[:len(music) - a]
 music = music[:N]
-music[-int(.5 * SR):] *= np.linspace(1, 0, int(.5 * SR))  # tail fade on the reel's last frame
+if PLAN.get('score'):  # generated score; with loop the tail folds onto the head (end flows into start)
+    music = SP.score(PLAN['score'], N, PLAN['score'].get('loop', False))
+else:
+    music[-int(.5 * SR):] *= np.linspace(1, 0, int(.5 * SR))  # tail fade on the reel's last frame
 for t in new[len(new) - len(cues):]:  # accent on each cue
     acc = faded(S.norm(S.thump(1, 55) + .3 * fit(S.ding(), len(S.thump(1, 55))))) * db(-v('music_accent_under_peak_db')) * np.abs(music).max()
     st = int(t * SR); e = min(N, st + len(acc)); music[st:e] += acc[:e - st]
