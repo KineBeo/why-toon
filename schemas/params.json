@@ -63,7 +63,18 @@
       "source": "AC-11 v2 {RES_FINAL} = 480 x 854, Kai 13/12 'B nhé'"
     },
     "RENDER_QUALITY": {
-      "value": { "ladder": { "render_args": [], "crf": 23 }, "final": { "render_args": ["--mb=1"], "crf": 18 } },
+      "value": {
+        "ladder": {
+          "render_args": [],
+          "crf": 23
+        },
+        "final": {
+          "render_args": [
+            "--mb=1"
+          ],
+          "crf": 18
+        }
+      },
       "unit": "runner render.mjs flags and libx264 CRF per production stage",
       "source": "runner render.mjs: --mb=1 = the previs shutter (5-22 sub-frames of motion blur per frame, scene.js line 16), default one sample; ladder matches the locked reel (full.sh renders without --mb). CRF 23 = libx264 default, 18 = visually lossless (ffmpeg H.264 encoding guide). Size stays RES_FINAL 480x854 (render.mjs opens the page at 480x854). ước tính, Kai to sign"
     },
@@ -172,6 +183,91 @@
       "value": 10,
       "unit": "scene score at the lock cut (±tol) over the median of its 1 s window",
       "source": "ước tính; measured on the locked reel 13/12: smallest true lock cut ratio 30 (S7), so 10 leaves a 3x margin"
+    },
+    "G13_VOICE_LAG_MAX_S": {
+      "value": 0.5,
+      "unit": "s",
+      "source": "ước tính (B19 13/12, G13 measure): lag search window for the voice stem against the locked take"
+    },
+    "G13_VOICE_XCORR_MIN": {
+      "value": 0.5,
+      "unit": "normalised xcorr",
+      "source": "ước tính (B19 13/12, G13 measure): below this the voice stem is not the locked take (silence or other audio)"
+    },
+    "G13_HIT_SEARCH_S": {
+      "value": 0.25,
+      "unit": "s each side of the beat",
+      "source": "ước tính (B19 13/12, G13 measure): onset search window, wider than SOUND_HIT 0.1 s so a late hit is measured, not lost"
+    },
+    "G13_HIT_PRESENT_RATIO": {
+      "value": 2,
+      "unit": "peak / level just before",
+      "source": "ước tính (B19 13/12, G13 measure): a hit is present when its envelope peak is 2x the level just before it starts"
+    },
+    "G13_BANDS": {
+      "value": 24,
+      "unit": "log bands",
+      "source": "ước tính (B19 13/12, G13 measure): spectrogram bands for SOUND_CLASS_CORR; 24 bands x 10 ms keep every wrong class under 0.6 except paper vs whoosh (one family)"
+    },
+    "G13_BAND_HI_HZ": {
+      "value": 16000,
+      "unit": "Hz",
+      "source": "ước tính (B19 13/12, G13 measure): highest band edge"
+    },
+    "G13_ACCENT_LP_HZ": {
+      "value": 120,
+      "unit": "Hz",
+      "source": "ước tính (B19 13/12, G13 measure): music accents are low thumps; onsets measured under 120 Hz"
+    },
+    "G13_CUE_SEARCH_S": {
+      "value": 0.5,
+      "unit": "s each side of the cue",
+      "source": "ước tính (B19 13/12, G13 measure): accent search window, wider than the 0.3 s planted shift"
+    },
+    "G13_SILENT_DBFS": {
+      "value": -90,
+      "unit": "dBFS RMS over 10 ms",
+      "source": "ước tính (B19 13/12, G13 measure): digital silence (SILENT_GAP unit: s im lặng số), near the 16-bit floor"
+    },
+    "G13_GAP_MIN_REPORT_S": {
+      "value": 0.1,
+      "unit": "s",
+      "source": "ước tính (B19 13/12, G13 measure): gaps listed in the evidence from this length; SILENT_GAP judges them"
+    },
+    "G13_BAND_LO_HZ": {
+      "value": 40,
+      "unit": "Hz",
+      "source": "ước tính (B19 13/12, G13 measure): lowest band edge of the class spectrogram"
+    },
+    "G13_HIT_SPEC_S": {
+      "value": 0.6,
+      "unit": "s",
+      "source": "ước tính (B19 13/12, G13 measure): longest spectrogram span per hit (the class length, capped)"
+    },
+    "G13_HIT_PRE_S": {
+      "value": 0.05,
+      "unit": "s",
+      "source": "ước tính (B19 13/12, G13 measure): spectrogram starts this long before the onset"
+    },
+    "G13_SPEC_FLOOR_DB": {
+      "value": 40,
+      "unit": "dB under peak",
+      "source": "ước tính (B19 13/12, G13 measure): spectrogram floor; room tone under a hit sits below it"
+    },
+    "G13_HIT_BG_S": {
+      "value": 0.12,
+      "unit": "s",
+      "source": "ước tính (B19 13/12, G13 measure): room-tone level measured over this span just before the scripted hit starts"
+    },
+    "G13_HIT_SPEC_MIN_S": {
+      "value": 0.1,
+      "unit": "s",
+      "source": "ước tính (B19 13/12, G13 measure): shortest spectrogram span (a 50 ms tick still gets 10 frames)"
+    },
+    "G13_HIT_QUIET_RATIO": {
+      "value": 1.5,
+      "unit": "x level before the hit",
+      "source": "ước tính (B19 13/12, G13 measure): onset is searched after the last point this quiet, so a previous hit tail is not taken as the onset"
     }
   }
 }
