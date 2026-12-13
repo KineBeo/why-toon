@@ -13,7 +13,7 @@
     "true_peak_dbtp": {"value": -1, "source": "AC-11 {LOUD}: EBU R128 true peak"},
     "limiter_ceiling_dbtp": {"value": -1.6, "source": "ước tính: 0.6 dB headroom for AAC encode overshoot"},
     "voice_over_music_db": {"value": 10, "source": "AC-11 G15: music 10 dB or more under the voice"},
-    "music_between_lines_max_db": {"value": -3, "source": "ước tính, Kai to sign: the loudest 3 s of music between spoken lines (EBU Tech 3341 short-term, no gate) stays 3 LU or more under the voice integrated level. Design level there is music_target_under_voice_db - duck_db = 8 LU under; 5 LU allowed for a musical swell; louder and the next line sounds quiet (definition: post/measure.py)"},
+    "music_between_lines_max_db": {"value": -3, "source": "ước tính, Kai to sign: the loudest 400 ms of music between spoken lines (EBU Tech 3341 momentary, no gate) stays 3 LU or more under the voice integrated level. Design level there is music_target_under_voice_db - duck_db = 8 LU under; 5 LU allowed for a musical swell; louder and the next line sounds quiet (definition: post/measure.py)"},
     "music_target_under_voice_db": {"value": 16, "source": "ước tính: 6 dB margin over the G15 floor"},
     "music_accent_under_peak_db": {"value": 8, "source": "ước tính: accent hit on each music cue, under the music peak"},
     "duck_db": {"value": 8, "source": "ước tính: music dips this much while the voice speaks"},
