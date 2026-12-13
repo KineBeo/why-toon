@@ -1,13 +1,15 @@
-# Bổ sung oracle cho AC-11 (sản xuất và hậu kỳ), chờ anh ký
+# Bảng đáp án AC-11, bản 2: chờ anh xem rồi ký
+
+Bản 2 (13/12) đổi 5 chỗ theo lời anh: chủ đề 2, phụ đề, âm thanh, chuyển động, model. Bản 1 nằm trong git.
 
 File dữ liệu: `topics/<film>/oracle.additions.json` (dữ liệu của phim, không phải core). Không sửa `oracle.signed.json` (bản anh đã ký 13/12); file này chỉ thêm vào.
 "Oracle" = file số liệu chuẩn mà mọi cổng (check tự động chặn render) đọc. "WARN" = chỉ in cảnh báo lên trang, không đánh trượt, cho đến khi anh ký số.
 
-## 1. Danh sách chỉ cảnh báo (WARN) cho đến khi anh ký: 11 số, chưa có nguồn nào đỡ
+## 1. Danh sách chỉ cảnh báo (WARN) cho đến khi anh ký: 10 số, chưa có nguồn nào đỡ
 
 | Mã | Số | Hàng | Đo cái gì |
 |---|---|---|---|
-| POSE_HOLD | 1.5 s | G8 | nhân vật đứng im quá lâu |
+| POSE_HOLD | 1.5 s | G8 | đứng im như tượng quá lâu; giữ dáng mà vẫn nhúc nhích nhẹ thì không tính |
 | CONTACT_GAP | 2 cm | G10 | chân hoặc vật lơ lửng |
 | CONTACT_GAP_PX | 3 px ở camera shot | G10 | chỉ chỗ hở người xem thấy |
 | COLOUR_DIFF | dE 10 | G12 | màu shot lệch kịch bản màu |
@@ -17,7 +19,6 @@ File dữ liệu: `topics/<film>/oracle.additions.json` (dữ liệu của phim,
 | SILENT_GAP | 0.5 s | G13 | khoảng câm lạ |
 | STEM_NULL | -60 dB | G15 | 3 stem (giọng, nhạc, hiệu ứng) cộng lại khác bản mix |
 | SHORT_TERM_MAX | -9 LUFS | G15 | một tiếng nổ quá to |
-| SAFE_ZONE | 12, 22, 12 % | G16 | chữ bị nút app che |
 
 ## 2. Khối xám phải thay: 94 khối trong camera và 5 người nền
 
@@ -31,17 +32,22 @@ File dữ liệu: `topics/<film>/oracle.additions.json` (dữ liệu của phim,
 | far-block-south | 19 | dãy nhà xa hai bên công viên | S1 đến S10 | cần làm | props builder |
 | new-road-dash | 17 | vạch giữa đường mới | S3 đến S8, S10 | thêm vạch vào `world-pv/places/new-road/` | props builder |
 | fork-stop-line | 2 | vạch dừng ở ngã rẽ | S3 đến S8, S10 | thêm vạch vào `world-pv/places/new-road/` | props builder |
-| người nền | 5 | người đi bộ và khách cafe, đang mượn cast chung (archetype-adult, archetype-elder, farmhand, archetype-child, dutch) | nền | cần làm | character-creator |
+| người nền | 5 | người đi bộ và khách cafe | nền | đã làm bản 2 (passer-1..5), chờ soát lại và anh duyệt | character-creator |
 
 Thêm: `swap.json` vẫn ghi worker-c, d, e là "todo" dù cast-map đã dùng cast anh duyệt. Chỉ cần sửa dữ liệu.
 
 ## 3. Ngưỡng mới cho G8, G10 đến G16, G18 đến G23: 54 số
 
-Nguồn: 9 số có nguồn thật (file đo, Netflix, YouTube, EBU R128); 43 số "ước tính", gồm 11 số WARN ở mục 1 (gốc ghi trong JSON); 2 số đo lần đầu rồi anh ký. Các số đã ký (BLIND 80 %, 6 lựa chọn, 3 seed, SESSION, APPROVALS, EXT_FILES, EXT_TIME) dùng lại, không chép.
+Bản 2 thêm 16 số có lời anh, bỏ 5 số cũ (4 số Netflix, vùng an toàn 12/22/12 %) và công thức rút chủ đề. Nguồn bản 1: 9 số có nguồn thật (file đo, Netflix, YouTube, EBU R128); 43 số "ước tính", gồm 11 số WARN ở mục 1 (gốc ghi trong JSON); 2 số đo lần đầu rồi anh ký. Các số đã ký (BLIND 80 %, 6 lựa chọn, 3 seed, SESSION, APPROVALS, EXT_FILES, EXT_TIME) dùng lại, không chép.
 
 | Hàng | Số chính | Nguồn |
 |---|---|---|
 | G8 chuyển động | flow ≥ sàn đo trên previs khoá, cửa sổ 1.5 s, r ≥ 0.5, 0 chồng hình, 0 NaN | sàn: đo lần đầu; còn lại ước tính |
+| G8 chuyển động | **7 luật**: chậm đầu chậm cuối; lệch nhịp 2-4 khung; giữ dáng rồi chuyển nhanh; thân cong C/S; co giãn giữ thể tích; lấy đà, bật, vượt rồi dừng; quỹ đạo cong | anh 13/12 "follow theo các law này nhé" |
+| G8 chuyển động | **cấm**: giống người thật quá, tay mềm như bún, đứng im như tượng, kiểu 12 hình/giây | anh 13/12; "Spider-Verse, anh nghĩ là không nhé" |
+| G8 chuyển động | 70 % hoạt hình, 30 % vật lý; nhìn bóng đen vẫn đọc ra dáng | anh 13/12, bảng luật |
+| G9 model | vật mới: MacBook Air 13 inch xanh; xe chuẩn: bản hết xoáy | anh 13/12 "Macbook air M5 ... Cho phép hết", "ok cho pass đi" |
+| G9 model | thành công = vật mới làm nhanh hơn Aventador, cùng ngưỡng chất lượng | anh 13/12 |
 | G10 thay khối | 100 % khối, khác pixel ≥ sàn | sàn: đo lần đầu; 100 % ước tính |
 | G11 đọc mù | khung 0 sáng > 5 %, bản bỏ đạo cụ < 80 % | ước tính |
 | G12 ánh sáng | 100 % shot khớp preset | ước tính |
@@ -51,29 +57,24 @@ Nguồn: 9 số có nguồn thật (file đo, Netflix, YouTube, EBU R128); 43 s�
 | G14 render | 0 khung đen hoặc đơ, cắt ±1 khung, định dạng H.264 yuv420p | ước tính |
 | G15 mix | -14 ±1 LUFS | YouTube (Wikipedia Audio normalization) |
 | G15 mix | true peak ≤ -1 dBTP | EBU R128 |
+| G15 mix | **đỉnh từng tiếng**: giọng −6 đến −3 dB; hiệu ứng −12 đến −6 dB; nhạc −24 đến −18 dB | anh 13/12 "âm thanh follow theo cái này" |
 | G15 mix | nhạc dưới giọng 10 dB, ASR 95 %, 3 stem | ước tính |
-| G16 điện thoại | ≤ 20 ký tự/giây, ≤ 42 ký tự/dòng, ≤ 2 dòng | Netflix English Timed Text |
-| G16 điện thoại | 0.83 đến 7 s mỗi phụ đề | Netflix Timed Text General |
+| G16 phụ đề | **theo video mẫu**: nằm ở 67-73 % chiều cao, không bao giờ giữa màn hình; 1 dòng, 1-3 từ, tối đa 15 ký tự; chữ cao 3,5 %; trắng đậm viền đen, không hộp | đo 18 khung video mẫu; anh 13/12 "theo hẳn video mẫu" |
 | G16 điện thoại | tương phản 4.5, 360 px, OCR 5 khung | ước tính |
 | G18 reel thô | dài bằng lock ±0.1 s, biên 25 % lần đầu | ước tính |
 | G19 bậc chất lượng | hàng khác không giảm biên | ước tính |
-| G20 chủ đề 2 | rút bằng `int(commit_sha[0:8], 16) % 7` | ước tính |
+| G20 chủ đề 2 | anh chọn, không rút ngẫu nhiên | anh 13/12 |
 | G21 mở rộng | 2 lần chạy, mỗi lần 4/4 | ước tính |
 | G22 phiên | 0 shingle chung với phim này | ước tính |
 
-## 4. Bể chủ đề thứ 2: 7 chủ đề "Why ...", không về đường hay giao thông
+## 4. Chủ đề 2: chỉ 1 chủ đề
 
 | Mã | Chủ đề | Nghịch lý |
 |---|---|---|
-| wildfire | Why does putting out every forest fire make the fires bigger? | Dập mọi đám cháy nhỏ thì cành khô dồn lại, rồi cháy khổng lồ. |
-| antibiotics | Why do more antibiotics breed stronger germs? | Thuốc giết vi khuẩn yếu, chừa con khoẻ sinh sôi. |
-| cobra-bounty | Why did paying for dead cobras create more cobras? | Treo thưởng diệt rắn, dân nuôi rắn lấy thưởng. |
-| choice-overload | Why do more choices make shoppers buy less? | Quầy 24 loại mứt hút người xem, quầy 6 loại bán nhiều hơn. |
-| overfishing | Why does a bigger fishing fleet catch fewer fish? | Thêm thuyền mỗi năm, cá ít đi. |
-| safer-helmets | Why can safer helmets lead to more head injuries? | Mũ chắc hơn, cầu thủ lao đầu mạnh hơn. |
-| efficient-lamps | Why do cheaper, efficient lights make us use more power? | Đèn tốn ít điện, người ta thắp nhiều hơn, tổng điện tăng. |
+| being-poor | Why Being Poor Is So Expensive | Ít tiền thì phải mua lẻ, vay nóng, trả phí, nên cuối cùng trả nhiều hơn người giàu. |
 
-Sàn chủ đề: ≥ 8 shot, ≥ 3 nhân vật, ≥ 1 nơi mới, 0 từ của phim 1, ≥ 1 loại đạo cụ mới, ≤ 4 shingle chung (2 số cuối ước tính), cấm các từ road, traffic, đường, giao thông.
+Lý do: cùng mạch nội dung với phim 1 để đăng có chiến lược (anh 13/12 "liên quan đến cả cái content strategy"). Bỏ 7 chủ đề cũ ("làm nhiều thì có làm đâu").
+Sàn chủ đề giữ nguyên: ≥ 8 shot, ≥ 3 nhân vật, ≥ 1 nơi mới, ≥ 1 loại đạo cụ mới, 0 từ của phim 1 (road, traffic, đường, giao thông, kẹt xe).
 
 ## 5. Tham số sản xuất và hậu kỳ
 

@@ -1,7 +1,7 @@
 {
- "version": 1,
+ "version": 2,
  "date": "2026-12-13",
- "status": "chờ Kai ký (dừng 1)",
+ "status": "chờ Kai xem bản 2 rồi ký",
  "extends": {
   "path": "review/ac/oracle.signed.json",
   "sha256": "b76308878e25a091932c6c5d4771121939debf209efbc9c48a77acb7c3882f8c"
@@ -2725,7 +2725,7 @@
    "value": 1.5,
    "unit": "s",
    "row": "G8",
-   "why": "một nhân vật đứng im quá lâu trông như đơ",
+   "why": "đứng im như tượng quá lâu (dead pause). Giữ dáng có chủ ý mà vẫn nhúc nhích nhẹ (moving hold) thì không tính",
    "source": "ước tính",
    "warn_only_until_signed": true,
    "origin": "AC-11 {WARN}; 3-industry G6: \"1.5 s is a guess\""
@@ -2819,20 +2819,6 @@
    "source": "ước tính",
    "warn_only_until_signed": true,
    "origin": "AC-11 {WARN}; 3-industry missing row 5"
-  },
-  {
-   "id": "SAFE_ZONE",
-   "value": [
-    12,
-    22,
-    12
-   ],
-   "unit": "% trên, dưới, hai bên",
-   "row": "G16",
-   "why": "chữ không bị nút của app che",
-   "source": "ước tính",
-   "warn_only_until_signed": true,
-   "origin": "AC-11 {WARN}; 3-industry G20: số chưa xác nhận, đo trên ảnh chụp điện thoại thật"
   },
   {
    "id": "FLOW_FLOOR",
@@ -3167,65 +3153,6 @@
    "origin": "AC-9 G19"
   },
   {
-   "id": "CAPTION_CPS",
-   "value": 20,
-   "unit": "ký tự/giây (bằng hoặc dưới)",
-   "row": "G16",
-   "why": "kịp đọc",
-   "source": {
-    "kind": "industry",
-    "name": "Netflix English Timed Text Style Guide",
-    "url": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977",
-    "via": "swarm11/3-industry.md (đã mở)"
-   },
-   "warn_only_until_signed": false
-  },
-  {
-   "id": "CAPTION_LINE",
-   "value": 42,
-   "unit": "ký tự/dòng",
-   "row": "G16",
-   "why": "vừa màn hình",
-   "source": {
-    "kind": "industry",
-    "name": "Netflix English Timed Text Style Guide",
-    "url": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977",
-    "via": "swarm11/3-industry.md (đã mở)"
-   },
-   "warn_only_until_signed": false
-  },
-  {
-   "id": "CAPTION_LINES",
-   "value": 2,
-   "unit": "dòng",
-   "row": "G16",
-   "why": "không che hình",
-   "source": {
-    "kind": "industry",
-    "name": "Netflix English Timed Text Style Guide",
-    "url": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977",
-    "via": "swarm11/3-industry.md (đã mở)"
-   },
-   "warn_only_until_signed": false
-  },
-  {
-   "id": "CAPTION_DURATION",
-   "value": [
-    0.83,
-    7
-   ],
-   "unit": "s trên màn hình",
-   "row": "G16",
-   "why": "không chớp quá nhanh, không treo quá lâu",
-   "source": {
-    "kind": "industry",
-    "name": "Netflix Timed Text General Requirements",
-    "url": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617",
-    "via": "swarm11/3-industry.md (đã mở)"
-   },
-   "warn_only_until_signed": false
-  },
-  {
    "id": "CAPTION_CONTRAST",
    "value": 4.5,
    "unit": "tỉ lệ tương phản",
@@ -3286,16 +3213,6 @@
    "origin": "AC-11 G19"
   },
   {
-   "id": "TOPIC_DRAW",
-   "value": "index = int(commit_sha[0:8], 16) % len(topic_pool)",
-   "unit": "công thức",
-   "row": "G20",
-   "why": "agent không tự chọn chủ đề dễ",
-   "source": "ước tính",
-   "warn_only_until_signed": false,
-   "origin": "AC-11 G20"
-  },
-  {
    "id": "EXT_RUNS",
    "value": 2,
    "unit": "lần chạy, mỗi lần 4/4 mục",
@@ -3314,6 +3231,296 @@
    "source": "ước tính",
    "warn_only_until_signed": false,
    "origin": "AC-11 G22"
+  },
+  {
+   "id": "MOTION_LAWS",
+   "value": [
+    "slow-in slow-out",
+    "không đối xứng, lệch 2-4 khung",
+    "giữ dáng rồi chuyển nhanh, giữ dáng vẫn nhúc nhích",
+    "line of action cong C/S",
+    "squash & stretch giữ thể tích",
+    "anticipation, snap, overshoot & settle",
+    "quỹ đạo cong"
+   ],
+   "unit": "7 luật",
+   "row": "G8",
+   "why": "chuyển động kiểu cartoon, không đơ, không giống người thật quá",
+   "source": {
+    "kind": "kai",
+    "key": "motion-7-laws",
+    "date": "2026-12-13",
+    "quote": "chuyển động nhân vật -> follow theo các law này nhé"
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "MOTION_BANNED",
+   "value": [
+    "mocap realism",
+    "noodle arms",
+    "dead pause",
+    "12 hình/giây kiểu Spider-Verse"
+   ],
+   "unit": "lỗi cấm",
+   "row": "G8",
+   "why": "3 lỗi cấm trong bảng luật, và không làm 12 hình/giây",
+   "source": [
+    {
+     "kind": "kai",
+     "key": "motion-7-laws",
+     "date": "2026-12-13",
+     "quote": "chuyển động nhân vật -> follow theo các law này nhé"
+    },
+    {
+     "kind": "kai",
+     "key": "no-stepped-12fps",
+     "date": "2026-12-13",
+     "quote": "Spider-Verse, anh nghĩ là không nhé"
+    }
+   ],
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "MOTION_STYLE",
+   "value": "70 % cartoon, 30 % vật lý; silhouette đọc rõ",
+   "unit": "tỉ lệ",
+   "row": "G8",
+   "why": "trọng lượng thật nhưng phóng đại",
+   "source": {
+    "kind": "kai",
+    "key": "motion-7-laws",
+    "date": "2026-12-13",
+    "quote": "chuyển động nhân vật -> follow theo các law này nhé"
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "VO_PEAK",
+   "value": [
+    -6,
+    -3
+   ],
+   "unit": "dB đỉnh, stem giọng",
+   "row": "G15",
+   "why": "giọng là nhân vật chính, rõ và gần",
+   "source": {
+    "kind": "kai",
+    "key": "mix-track-levels",
+    "date": "2026-12-13",
+    "quote": "âm thanh follow theo cái này"
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "SFX_PEAK",
+   "value": [
+    -12,
+    -6
+   ],
+   "unit": "dB đỉnh, stem hiệu ứng",
+   "row": "G15",
+   "why": "có lực ở chỗ chuyển cảnh mà không làm giật mình",
+   "source": {
+    "kind": "kai",
+    "key": "mix-track-levels",
+    "date": "2026-12-13",
+    "quote": "âm thanh follow theo cái này"
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "MUSIC_PEAK",
+   "value": [
+    -24,
+    -18
+   ],
+   "unit": "dB đỉnh, stem nhạc",
+   "row": "G15",
+   "why": "nhạc nằm dưới, không tranh với lời",
+   "source": {
+    "kind": "kai",
+    "key": "mix-track-levels",
+    "date": "2026-12-13",
+    "quote": "âm thanh follow theo cái này"
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "CAPTION_BAND",
+   "value": [
+    67.0,
+    73.4
+   ],
+   "unit": "% chiều cao, mép trên và mép dưới hộp chữ",
+   "row": "G16",
+   "why": "đúng chỗ video mẫu đặt phụ đề; không bao giờ giữa màn hình",
+   "source": {
+    "kind": "measured",
+    "file": "e2e-out/b14/golden-measure.json",
+    "what": "18 khung sạch của video mẫu https://www.youtube.com/shorts/7xS87iActkU",
+    "kai": {
+     "kind": "kai",
+     "key": "captions-follow-golden",
+     "date": "2026-12-13",
+     "quote": "Phụ đề theo hẳn video mẫu"
+    }
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "CAPTION_WORDS",
+   "value": [
+    1,
+    3
+   ],
+   "unit": "từ mỗi lần hiện",
+   "row": "G16",
+   "why": "hiện theo từng cụm 1-3 từ như video mẫu",
+   "source": {
+    "kind": "measured",
+    "file": "e2e-out/b14/golden-measure.json",
+    "what": "18 khung sạch của video mẫu https://www.youtube.com/shorts/7xS87iActkU",
+    "kai": {
+     "kind": "kai",
+     "key": "captions-follow-golden",
+     "date": "2026-12-13",
+     "quote": "Phụ đề theo hẳn video mẫu"
+    }
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "CAPTION_LINES",
+   "value": 1,
+   "unit": "dòng",
+   "row": "G16",
+   "why": "một dòng như video mẫu",
+   "source": {
+    "kind": "measured",
+    "file": "e2e-out/b14/golden-measure.json",
+    "what": "18 khung sạch của video mẫu https://www.youtube.com/shorts/7xS87iActkU",
+    "kai": {
+     "kind": "kai",
+     "key": "captions-follow-golden",
+     "date": "2026-12-13",
+     "quote": "Phụ đề theo hẳn video mẫu"
+    }
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "CAPTION_CHARS_MAX",
+   "value": 15,
+   "unit": "ký tự",
+   "row": "G16",
+   "why": "cụm dài nhất đo được trong video mẫu",
+   "source": {
+    "kind": "measured",
+    "file": "e2e-out/b14/golden-measure.json",
+    "what": "18 khung sạch của video mẫu https://www.youtube.com/shorts/7xS87iActkU",
+    "kai": {
+     "kind": "kai",
+     "key": "captions-follow-golden",
+     "date": "2026-12-13",
+     "quote": "Phụ đề theo hẳn video mẫu"
+    }
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "CAPTION_FONT",
+   "value": 3.5,
+   "unit": "% chiều cao (chữ hoa cao 2,89 %)",
+   "row": "G16",
+   "why": "cỡ chữ như video mẫu",
+   "source": {
+    "kind": "measured",
+    "file": "e2e-out/b14/golden-measure.json",
+    "what": "18 khung sạch của video mẫu https://www.youtube.com/shorts/7xS87iActkU",
+    "kai": {
+     "kind": "kai",
+     "key": "captions-follow-golden",
+     "date": "2026-12-13",
+     "quote": "Phụ đề theo hẳn video mẫu"
+    }
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "CAPTION_STYLE",
+   "value": "chữ trắng đậm, viền đen, không hộp, chữ hoa thường theo lời",
+   "unit": "kiểu",
+   "row": "G16",
+   "why": "kiểu chữ như video mẫu",
+   "source": {
+    "kind": "measured",
+    "file": "e2e-out/b14/golden-measure.json",
+    "what": "18 khung sạch của video mẫu https://www.youtube.com/shorts/7xS87iActkU",
+    "kai": {
+     "kind": "kai",
+     "key": "captions-follow-golden",
+     "date": "2026-12-13",
+     "quote": "Phụ đề theo hẳn video mẫu"
+    }
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "HELDOUT_OBJECT",
+   "value": "MacBook Air M5 13 inch, xanh (ảnh M4 cùng vỏ)",
+   "unit": "vật",
+   "row": "G9",
+   "why": "vật máy chưa thấy để thử cách dựng model từ ảnh",
+   "source": {
+    "kind": "kai",
+    "key": "g9-heldout-macbook",
+    "date": "2026-12-13",
+    "quote": "Vật mới cho G9 là Macbook air M5 bản 13 inch màu xanh nước biển nhé. Cho phép hết"
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "GOLDEN_MODEL",
+   "value": "aventador-zfix (glb 2b2785f9…)",
+   "unit": "model",
+   "row": "G9",
+   "why": "xe chuẩn là bản hết xoáy",
+   "source": {
+    "kind": "kai",
+    "key": "g9-golden-zfix-ok",
+    "date": "2026-12-13",
+    "quote": "ok cho pass đi"
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "MODEL_SUCCESS",
+   "value": "vật mới làm nhanh hơn Aventador, cùng ngưỡng chất lượng",
+   "unit": "luật",
+   "row": "G9",
+   "why": "thành công của cách dựng model",
+   "source": {
+    "kind": "kai",
+    "key": "g9-golden-zfix-ok",
+    "date": "2026-12-13",
+    "quote": "Nếu làm vật mới là cái macbook nó nhanh hơn, chất lượng tương đương làm aventador -> là thành công"
+   },
+   "warn_only_until_signed": false
+  },
+  {
+   "id": "TOPIC_PICK",
+   "value": "Kai chọn: Why Being Poor Is So Expensive",
+   "unit": "luật",
+   "row": "G20",
+   "why": "chủ đề 2 cùng mạch nội dung với phim 1 để đăng có chiến lược",
+   "source": {
+    "kind": "kai",
+    "key": "topic2-being-poor",
+    "date": "2026-12-13",
+    "quote": "WHY BEING POOR IS SO EXPENSIVE nhé Bởi vì cái này nó liên quan đến cả cái content strategy nhé"
+   },
+   "warn_only_until_signed": false
   }
  ],
  "params": [
@@ -3377,102 +3584,25 @@
  ],
  "topic_pool": [
   {
-   "id": "wildfire",
-   "title": "Why does putting out every forest fire make the fires bigger?",
-   "paradox": "Dập mọi đám cháy nhỏ thì cành khô dồn lại, rồi một đám cháy khổng lồ.",
+   "id": "being-poor",
+   "title": "Why Being Poor Is So Expensive",
+   "paradox": "Ít tiền thì phải mua lẻ, vay nóng, trả phí, nên cuối cùng trả nhiều tiền hơn người giàu.",
    "places_hint": [
-    "rừng thông",
-    "trạm kiểm lâm"
+    "quầy ngân hàng",
+    "cửa hàng tiện lợi",
+    "căn hộ thuê"
    ],
    "characters_hint": [
-    "kiểm lâm",
-    "nhà sinh thái",
-    "người dân làng rừng"
-   ]
-  },
-  {
-   "id": "antibiotics",
-   "title": "Why do more antibiotics breed stronger germs?",
-   "paradox": "Thuốc giết vi khuẩn yếu, chừa lại con khoẻ để sinh sôi.",
-   "places_hint": [
-    "phòng khám",
-    "phòng thí nghiệm"
+    "người làm công",
+    "nhân viên ngân hàng",
+    "hàng xóm khá giả"
    ],
-   "characters_hint": [
-    "bác sĩ",
-    "bệnh nhân",
-    "nhà vi sinh"
-   ]
-  },
-  {
-   "id": "cobra-bounty",
-   "title": "Why did paying for dead cobras create more cobras?",
-   "paradox": "Treo thưởng diệt rắn, dân nuôi rắn để lấy thưởng.",
-   "places_hint": [
-    "chợ phố cổ",
-    "trại nuôi rắn"
-   ],
-   "characters_hint": [
-    "quan chức",
-    "người nuôi rắn",
-    "thợ săn rắn"
-   ]
-  },
-  {
-   "id": "choice-overload",
-   "title": "Why do more choices make shoppers buy less?",
-   "paradox": "Quầy 24 loại mứt thu hút người xem, quầy 6 loại bán được nhiều hơn.",
-   "places_hint": [
-    "siêu thị",
-    "quầy nếm thử"
-   ],
-   "characters_hint": [
-    "người bán",
-    "khách hàng",
-    "nhà tâm lý học"
-   ]
-  },
-  {
-   "id": "overfishing",
-   "title": "Why does a bigger fishing fleet catch fewer fish?",
-   "paradox": "Thêm thuyền mỗi năm, cá ít đi, mẻ lưới nhỏ lại.",
-   "places_hint": [
-    "cảng cá",
-    "ngoài khơi"
-   ],
-   "characters_hint": [
-    "ngư dân",
-    "chủ tàu",
-    "nhà sinh học biển"
-   ]
-  },
-  {
-   "id": "safer-helmets",
-   "title": "Why can safer helmets lead to more head injuries?",
-   "paradox": "Mũ chắc hơn, cầu thủ lao đầu mạnh hơn, chấn thương tăng.",
-   "places_hint": [
-    "sân bóng bầu dục",
-    "phòng y tế sân"
-   ],
-   "characters_hint": [
-    "cầu thủ",
-    "huấn luyện viên",
-    "bác sĩ đội"
-   ]
-  },
-  {
-   "id": "efficient-lamps",
-   "title": "Why do cheaper, efficient lights make us use more power?",
-   "paradox": "Đèn tốn ít điện hơn, người ta thắp sáng nhiều hơn, tổng điện tăng.",
-   "places_hint": [
-    "phố đêm",
-    "nhà máy điện"
-   ],
-   "characters_hint": [
-    "chủ cửa hàng",
-    "thợ điện",
-    "hộ gia đình"
-   ]
+   "source": {
+    "kind": "kai",
+    "key": "topic2-being-poor",
+    "date": "2026-12-13",
+    "quote": "chỉ có why being [poor] is so expensive ... làm nhiều thì có làm đâu"
+   }
   }
  ],
  "topic_floor": {
