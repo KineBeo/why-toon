@@ -2,6 +2,24 @@
   "version": 1,
   "why": "Thresholds the signed oracle does not carry yet. Every value names its source; a check never types a number. Move each into the oracle when Kai signs it.",
   "params": {
+    "G8_MOTION_MIN_PCT": {
+      "value": 8,
+      "unit": "% pixels changed per frame, mean over a shot (and over each second of a stretch)",
+      "source": "Kai 13/12 Màn 2 factor work: e2e-out/factors-m2/arena/c1/ours_by_shot.json, \"≥ 8 % per shot\" (motion_pct per shot)"
+    },
+    "G8_STILL_STRETCH_S": {
+      "value": 2,
+      "unit": "s",
+      "source": "Kai 13/12 Màn 2 factor work (brief to builder m2tools): a stretch of 2 s or more under G8_MOTION_MIN_PCT is a dead stretch"
+    },
+    "G8_PIXEL_DELTA": {
+      "value": 5,
+      "unit": "grey levels (0-255) between two frames that count a pixel as changed",
+      "source": "ước tính (m2tools 14/12): 5 reproduces ours_by_shot.json motion_pct within 1 point on S1-S10 of g18/run2 (S3 3.1 vs 2.72)"
+    },
+    "G8_MASK_Y0": { "value": 570, "unit": "px at 480x854", "source": "Kai 13/12 Màn 2 (brief to builder m2tools): subtitle band y 570-625 is masked" },
+    "G8_MASK_Y1": { "value": 625, "unit": "px at 480x854", "source": "Kai 13/12 Màn 2 (brief to builder m2tools): subtitle band y 570-625 is masked" },
+    "G8_MASK_REF_H": { "value": 854, "unit": "px: the frame height G8_MASK_Y0/Y1 are given at", "source": "the unit of G8_MASK_Y0/Y1 (px at 480x854); g8_measure.py scales the band by RES_FINAL_H / G8_MASK_REF_H" },
     "LIGHT_SIG_DE": { "value": 5, "unit": "dE76 between a shot's preset signature and its reference", "source": "ước tính (B18): under COLOUR_DIFF 10; a wrong preset moves the key region by 15+ dE on the keyframes" },
     "LOUD_I": {
       "value": -14,
