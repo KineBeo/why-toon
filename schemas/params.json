@@ -2,6 +2,7 @@
   "version": 1,
   "why": "Thresholds the signed oracle does not carry yet. Every value names its source; a check never types a number. Move each into the oracle when Kai signs it.",
   "params": {
+    "LIGHT_SIG_DE": { "value": 5, "unit": "dE76 between a shot's preset signature and its reference", "source": "ước tính (B18): under COLOUR_DIFF 10; a wrong preset moves the key region by 15+ dE on the keyframes" },
     "LOUD_I": {
       "value": -14,
       "unit": "LUFS integrated",
