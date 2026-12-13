@@ -10,6 +10,15 @@ Definitions (ITU-R BS.1770-4 K-weighting, 400 ms blocks, 100 ms hop, absolute ga
   (the locked line times when given: before the first line, between lines, after the last; else where the voice
   activity is off), no gate, relative to the voice integrated loudness (a swell
   between lines is not averaged away by quiet music elsewhere).
+- stem peak (Kai's per-track bands VO_PEAK, SFX_PEAK, MUSIC_PEAK in the topic's oracle.additions.json): the 4x oversampled
+  peak, dBFS, of a stem at final level, i.e. the stem as written to stems/<name>.wav (stem gain, then the master gain and
+  limiter curve the mix gets), so the three stems sum to the delivered mix;
+- cut jump: at each cut (a shot start in the beat sheet) the largest sample-to-sample step of the mix within
+  cut_click_window_s; a jump when it is over cut_click_ratio times the largest step in the cut_click_context_s around it
+  (the window itself left out).
+
+python post/measure.py --levels --voice V.wav --music M.wav --sfx S.wav --mix MIX.wav --beats beatsheet.json --additions oracle.additions.json --params post/params.json
+                                                                                          prints stem peaks, bands, cut jumps
 """
 import json, sys
 import numpy as np
@@ -53,6 +62,34 @@ def momentary_max(x, quiet):
     keep = np.array([quiet[s:s + b].min() > .5 for s in st], dtype=bool)
     if not keep.any(): return None
     return float(-.691 + 10 * np.log10(p[keep].max() + 1e-20))
+
+
+def peak_db(x):
+    """4x oversampled (true) peak in dBFS."""
+    from scipy.signal import resample_poly
+    return float(20 * np.log10(np.abs(resample_poly(x, 4, 1)).max() + 1e-12))
+
+
+def stem_bands(additions, P):
+    """{stem: [lo, hi]} from the oracle additions ids that params.json loudness.stem_peak_ids names."""
+    th = {t['id']: t for t in additions['thresholds']} if isinstance(additions, dict) and 'thresholds' in additions else {t['id']: t for t in additions}
+    return {k: list(th[i]['value']) for k, i in P['loudness']['stem_peak_ids']['value'].items()}
+
+
+def load_additions(path):
+    d = json.load(open(path))
+    return d if isinstance(d, list) else d.get('thresholds', d)
+
+
+def cut_jumps(mix, cuts_s, L):
+    w = int(L['cut_click_window_s']['value'] * SR); c_ = int(L['cut_click_context_s']['value'] * SR); r = L['cut_click_ratio']['value']
+    d1 = np.abs(np.diff(mix)); out = []
+    for t in cuts_s:
+        c = int(round(t * SR)); a, b = max(0, c - w), min(len(d1), c + w)
+        loc = float(d1[a:b].max()); ctx = np.concatenate([d1[max(0, c - c_):a], d1[b:c + c_]])
+        ref = float(ctx.max()) if len(ctx) else 0.0
+        out.append({'t': round(t, 3), 'step': round(loc, 5), 'context_max': round(ref, 5), 'ratio': round(loc / (ref + 1e-9), 2), 'jump': loc > r * ref and loc > 1e-4})
+    return out
 
 
 def between_lines(lines, n):
@@ -117,6 +154,14 @@ if __name__ == '__main__':
     a = sys.argv; arg = lambda k: a[a.index(k) + 1]
     L = json.load(open(arg('--params')))['loudness']
     if '--self-test' in a: sys.exit(0 if self_test(L) else 1)
+    if '--levels' in a:
+        P = json.load(open(arg('--params'))); bands = stem_bands(load_additions(arg('--additions')), P)
+        peaks = {k: round(peak_db(load(arg('--' + k))), 2) for k in bands}
+        mix = load(arg('--mix')); beats = json.load(open(arg('--beats')))
+        jumps = cut_jumps(mix, [b['t0'] for b in beats[1:]], L)
+        print(json.dumps({'peaks_dbfs': peaks, 'bands_db': bands, 'in_band': {k: bands[k][0] <= peaks[k] <= bands[k][1] for k in bands},
+                          'cut_jumps': jumps, 'cut_jump_count': sum(j['jump'] for j in jumps)}))
+        sys.exit(0)
     v, m = load(arg('--voice')), load(arg('--music')); k = min(len(v), len(m))
     lines = json.load(open(arg('--lines')))['lines'] if '--lines' in a else None
     r = measure(v[:k], m[:k], L, quiet=None if lines is None else between_lines(lines, k)); r['pass'] = verdict(r, L)

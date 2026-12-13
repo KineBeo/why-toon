@@ -3,7 +3,12 @@
 python post/sound.py --film FILM --topic TOPIC.json --core CORE --dur SECONDS --out DIR --params params.json
 Writes DIR/mix.wav, DIR/stems/{voice,music,sfx}.wav (float32, mono, 48 kHz; the stems sum to the mix),
 DIR/sound-table.json, DIR/music-cues.json, and prints a JSON summary on stdout.
-Every film word comes from the film's data files; every level from params.json.
+Every film word comes from the film's data files; every level from params.json, the per-stem peak bands from the
+topic's oracle.additions.json (Kai 13/12 mix-track-levels: VO_PEAK, SFX_PEAK, MUSIC_PEAK).
+Level order: (1) stem gains: music and sfx hits scaled so each stem peaks at its aim inside its band; the voice is
+peak-limited at its aim and its gain searched so the sum lands on the loudness target; (2) master: one gain curve
+(make-up to the target, then a true-peak limiter at the ceiling) on every stem alike. The stems are written after (2), so
+their peaks are measured at final level (definition: post/measure.py).
 """
 import argparse, json, os, sys, zlib
 import numpy as np
@@ -25,13 +30,16 @@ SR = S.SR
 N = int(round(A.dur * SR))
 db = lambda x: 10 ** (x / 20)
 T = json.load(open(A.topic))
+ADD = os.path.join(os.path.dirname(A.topic), T['topic'], 'oracle.additions.json')
 fp = lambda k: os.path.join(A.film, T[P['inputs'][k]['value']])  # film paths live in the topic file
 
 
 # ---------- measurement: one definition with the gate (post/measure.py, ITU-R BS.1770-4, mono) ----------
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import measure as MS  # post/measure.py
-from measure import lufs
+from measure import lufs, peak_db
+BANDS = MS.stem_bands(MS.load_additions(ADD), P)
+AIM = {k: hi - v('stem_peak_under_top_db')[k] for k, (lo, hi) in BANDS.items()}
 assert MS.SR == SR, f'measure.py K-weighting is for {MS.SR} Hz, sfx runs at {SR} Hz'
 
 
@@ -142,7 +150,6 @@ for i, s in enumerate(beats):
 
 # ---------- hits, one per action beat ----------
 SC = P['sound_classes']
-vpk = np.abs(voice).max()
 hits_buf = np.zeros(N); table = []
 for s in beats:
     for sb in s.get('subBeats', []):
@@ -150,11 +157,12 @@ for s in beats:
         cls = pick(SC['rules'], sb['does'], 'class', SC['default'])
         x = faded(CLASSES[cls]())
         env = uniform_filter1d(np.abs(x), int(.005 * SR)); pk = int(np.argmax(env > .5 * env.max()))  # onset lands on the beat
-        x = x * (vpk * db(-v('sfx_hit_under_voice_db')) / (np.abs(x).max() + 1e-12))
+        x = x / (np.abs(x).max() + 1e-12)  # every hit at one peak; the stem gain below sets the level
         st = int(round(sb['t'] * SR)) - pk
         if st < 0: x = x[-st:]; st = 0
         e = min(N, st + len(x)); hits_buf[st:e] += x[:e - st]
         table.append({'shot': s['id'], 't': sb['t'], 'does': sb['does'], 'class': cls, 'onset_offset_s': round(pk / SR, 4), 'len_s': round(len(x) / SR, 3)})
+hits_buf *= db(AIM['sfx']) / (peak_os(room + hits_buf).max() + 1e-12)  # stem gain: room tone stays at its own level
 sfx_stem = room + hits_buf
 
 # ---------- temp music conformed to the cues ----------
@@ -198,8 +206,22 @@ for i in range(0, N, 48):  # 1 ms control rate
     a = target[i]; k = ka if a > e else kr; e = k * e + (1 - k) * a; g[i:i + 48] = e
 duck = db(-v('duck_db') * g)
 music = music * duck
-vI = lufs(voice); mI = lufs(music, active)
-music *= db((vI - v('music_target_under_voice_db')) - mI)
+music *= db(AIM['music'] - peak_db(music))  # stem gain: music peak at its aim
+
+
+# voice: peak-limited at its aim, gain searched so the stem sum lands on the loudness target
+def limit(x, ceil_db):
+    w = int(.005 * SR); req = np.minimum(1, db(ceil_db) / np.maximum(peak_os(x), 1e-12))
+    return x * uniform_filter1d(minimum_filter1d(req, 2 * w + 1), w)
+
+
+v0 = voice; gv = v('integrated_lufs') - lufs(v0)
+for it in range(10):
+    voice = limit(v0 * db(gv), AIM['voice'])
+    err = v('integrated_lufs') - lufs(voice + music + sfx_stem)
+    if abs(err) < .03: break
+    gv += err
+voice_gr_db = float(gv - (peak_db(voice) - peak_db(v0)))  # how far the voice limiter pulled the loudest voice peak down
 
 # ---------- mix, loudness, limiter (one gain curve on every stem) ----------
 stems = {'voice': voice, 'music': music, 'sfx': sfx_stem}
@@ -236,6 +258,8 @@ summary = {
     'stem_null_dbfs': round(float(20 * np.log10(np.abs(resid).max() + 1e-20)), 1),
     'limiter_max_gr_db': round(float(-20 * np.log10(lim.min())), 2), 'limiter_max_gr_t': round(float(np.argmin(lim) / SR), 3),
     'limiter_gr_over_3db_pct': round(float((lim < db(-3)).mean() * 100), 3),
+    'voice_limiter_max_gr_db': round(voice_gr_db, 2),
+    'stem_peaks_dbfs': {k: round(peak_db(x * gain), 2) for k, x in stems.items()}, 'stem_bands_db': BANDS, 'stem_aims_db': AIM,
     'hits': len(table), 'beats': len(beats), 'room_tones': [{'shot': s['id'], 'place': s['place'], 'tone': s['_tone']} for s in beats],
     'music_cues': cue_out, 'cut_clicks': cut_clicks, 'samples': N,
 }
