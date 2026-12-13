@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": "2.1",
  "date": "2026-12-13",
  "status": "Kai đã ký bản 2",
  "extends": {
@@ -2821,48 +2821,67 @@
    "origin": "AC-11 {WARN}; 3-industry missing row 5"
   },
   {
-   "id": "FLOW_FLOOR",
-   "value": null,
-   "unit": "năng lượng optical flow trong mask nhân vật, mỗi cửa sổ",
+   "id": "FOOT_SLIDE",
+   "value": 2,
+   "unit": "cm/khung",
    "row": "G8",
-   "why": "nhân vật thật động ít nhất bằng previs",
+   "why": "chân chạm đất không trượt",
    "source": {
-    "kind": "measured",
-    "file": "previs/v3/world-run/world-clean.mp4",
-    "what": "đo lần đầu: min theo nhân vật trên previs khoá"
+    "kind": "kai",
+    "key": "g8-new-measure-ok",
+    "date": "2026-12-13",
+    "quote": "phần có 8 đã duyệt rồi này, duyệt cái đồ mới luôn nhá"
    },
    "warn_only_until_signed": false,
-   "status": "đo lần đầu, rồi anh ký số"
+   "origin": "đề xuất của character-creator 13/12"
   },
   {
-   "id": "FLOW_WINDOW",
-   "value": 1.5,
-   "unit": "s",
+   "id": "FOOT_SKATE",
+   "value": 0.02,
+   "unit": "tỉ lệ khung chân trượt",
    "row": "G8",
-   "why": "độ dài cửa sổ đo flow",
-   "source": "ước tính",
+   "why": "chân không lướt như trượt băng",
+   "source": {
+    "kind": "kai",
+    "key": "g8-new-measure-ok",
+    "date": "2026-12-13",
+    "quote": "phần có 8 đã duyệt rồi này, duyệt cái đồ mới luôn nhá"
+   },
    "warn_only_until_signed": false,
-   "origin": "AC-11 G8"
+   "origin": "đề xuất của character-creator 13/12"
   },
   {
-   "id": "FLOW_SPEED_R",
-   "value": 0.5,
-   "unit": "hệ số tương quan Pearson",
+   "id": "FREEZE",
+   "value": {
+    "frames": 15,
+    "joint_speed_cm_s": 5
+   },
+   "unit": "≥ 15 khung mà mọi khớp < 5 cm/s là đứng đơ",
    "row": "G8",
-   "why": "flow phải đi theo tốc độ thân, không phải rung giả",
-   "source": "ước tính",
+   "why": "không đứng im như tượng",
+   "source": {
+    "kind": "kai",
+    "key": "g8-new-measure-ok",
+    "date": "2026-12-13",
+    "quote": "phần có 8 đã duyệt rồi này, duyệt cái đồ mới luôn nhá"
+   },
    "warn_only_until_signed": false,
-   "origin": "AC-11 G8; swarm agent 1 item 3"
+   "origin": "đề xuất của character-creator 13/12"
   },
   {
-   "id": "FLOW_EDGE_MARGIN",
-   "value": 10,
-   "unit": "% dưới sàn, một cửa sổ, khi nhân vật đang nghe",
+   "id": "JERK",
+   "value": 6,
+   "unit": "m/s đổi tốc trong 1 khung",
    "row": "G8",
-   "why": "biên cho người đang nghe (cần listen_ok có lời anh)",
-   "source": "ước tính",
+   "why": "không giật",
+   "source": {
+    "kind": "kai",
+    "key": "g8-new-measure-ok",
+    "date": "2026-12-13",
+    "quote": "phần có 8 đã duyệt rồi này, duyệt cái đồ mới luôn nhá"
+   },
    "warn_only_until_signed": false,
-   "origin": "AC-11 mục 4 G8"
+   "origin": "đề xuất của character-creator 13/12"
   },
   {
    "id": "OVERLAP_FRAMES",
@@ -3633,5 +3652,42 @@
   "date": "2026-12-13",
   "quote": "1. ký bảng đáp án bản 2",
   "key": "oracle-additions-v2-signed"
- }
+ },
+ "amendments": [
+  {
+   "what": "G8: bỏ FLOW_FLOOR, FLOW_WINDOW, FLOW_SPEED_R, FLOW_EDGE_MARGIN; thêm FOOT_SLIDE, FOOT_SKATE, FREEZE, JERK (cách đo mới)",
+   "key": "g8-new-measure-ok",
+   "quote": "phần có 8 đã duyệt rồi này, duyệt cái đồ mới luôn nhá"
+  },
+  {
+   "what": "G11: qua theo lời anh, không cần đối chứng giấu đạo cụ",
+   "key": "g11-pass",
+   "quote": "G11 anh thấy không cần đâu, cho pass on G11 đi"
+  },
+  {
+   "what": "G15: anh nghe giọng, chấp nhận",
+   "key": "g15-voice-ok",
+   "quote": "G15 anh thấy ok, nghe được, đấy, chấp nhận được"
+  },
+  {
+   "what": "G16: duyệt; nhãn lướt sau phụ đề là bình thường",
+   "key": "g16-ok",
+   "quote": "G16 không có vấn đề gì nhá"
+  },
+  {
+   "what": "G12: tạm duyệt, làm đẹp ở Màn 2",
+   "key": "g12-provisional-ok",
+   "quote": "ánh sáng thì anh tạm duyệt bởi vì chúng ta có màn 2"
+  },
+  {
+   "what": "G17: bỏ khỏi Màn 1, xem lại sau",
+   "key": "g17-dropped",
+   "quote": "bỏ còn 17 nhá, không có ý nghĩa đối với anh lắm"
+  },
+  {
+   "what": "G3 sang Màn 4, G14 sang Màn 3",
+   "key": "g3-g14-deferred",
+   "quote": "cho cái 3 với cả 14 nó lùi về đi"
+  }
+ ]
 }

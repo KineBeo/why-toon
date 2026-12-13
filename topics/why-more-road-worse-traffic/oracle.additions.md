@@ -42,7 +42,7 @@ Bản 2 thêm 16 số có lời anh, bỏ 5 số cũ (4 số Netflix, vùng an t
 
 | Hàng | Số chính | Nguồn |
 |---|---|---|
-| G8 chuyển động | flow ≥ sàn đo trên previs khoá, cửa sổ 1.5 s, r ≥ 0.5, 0 chồng hình, 0 NaN | sàn: đo lần đầu; còn lại ước tính |
+| G8 chuyển động | 0 chồng hình, 0 NaN; chân trượt ≤ 2 cm/khung, khung trượt ≤ 2 %; đứng đơ = ≥ 15 khung mọi khớp < 5 cm/s; giật ≤ 6 m/s trong 1 khung | anh 13/12 "duyệt cái đồ mới luôn nhá" |
 | G8 chuyển động | **7 luật**: chậm đầu chậm cuối; lệch nhịp 2-4 khung; giữ dáng rồi chuyển nhanh; thân cong C/S; co giãn giữ thể tích; lấy đà, bật, vượt rồi dừng; quỹ đạo cong | anh 13/12 "follow theo các law này nhé" |
 | G8 chuyển động | **cấm**: giống người thật quá, tay mềm như bún, đứng im như tượng, kiểu 12 hình/giây | anh 13/12; "Spider-Verse, anh nghĩ là không nhé" |
 | G8 chuyển động | 70 % hoạt hình, 30 % vật lý; nhìn bóng đen vẫn đọc ra dáng | anh 13/12, bảng luật |
@@ -86,3 +86,17 @@ Sàn chủ đề giữ nguyên: ≥ 8 shot, ≥ 3 nhân vật, ≥ 1 nơi mới,
 | FILM2_TIME | đo lần đầu | anh 13/12 "3. ok" |
 
 Anh ký: trả lời 'ký bổ sung oracle' hoặc 'sửa <mục>'
+
+## Sửa sau khi ký (bản 2.1, 13/12)
+
+Mỗi dòng có lời anh và khoá trong sổ quyết định (review/decisions.json).
+
+| Sửa | Lời anh | Khoá |
+|---|---|---|
+| G8: bỏ 4 số đo flow cũ; thêm chân trượt, khung trượt, đứng đơ, giật | "duyệt cái đồ mới luôn nhá" | g8-new-measure-ok |
+| G11: qua, không cần đối chứng giấu đạo cụ | "cho pass on G11 đi" | g11-pass |
+| G15: giọng nghe được | "ok, nghe được, đấy, chấp nhận được" | g15-voice-ok |
+| G16: duyệt; nhãn lướt sau phụ đề là bình thường | "G16 không có vấn đề gì nhá" | g16-ok |
+| G12: tạm duyệt, làm đẹp ở Màn 2 | "anh tạm duyệt bởi vì chúng ta có màn 2" | g12-provisional-ok |
+| G17: bỏ khỏi Màn 1, xem lại sau | "bỏ còn 17 nhá" | g17-dropped |
+| G3 sang Màn 4; G14 sang Màn 3 | "cho cái 3 với cả 14 nó lùi về đi" | g3-g14-deferred |
