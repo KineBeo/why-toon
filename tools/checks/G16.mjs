@@ -1,5 +1,5 @@
 // G16 PHONE: SRT rules ({CAPTION}: chars per second, chars per line, lines, time on screen; each fails on fewer cues than
-// spoken lines), caption words equal to the locked take's words, and no burned caption box touching an on-screen label
+// spoken lines; no cue spans two spoken lines, so cues ≥ spoken lines holds by construction), caption words equal to the locked take's words, and no burned caption box touching an on-screen label
 // (post/labels.py measures labels on the picture, independent of where post placed the captions). OCR of burned captions, contrast and the 360 px phone reader are not built (the film's phone test
 // calls a model reader, not a headless check).
 import fs from 'node:fs';
@@ -27,7 +27,11 @@ export async function run(ctx) {
     dur: bad('dur', r => r.dur < p('CAPTION_MIN_S') || r.dur > p('CAPTION_MAX_S')) };
   const want = words(lt.lines.flatMap(l => l.words.map(w => w.w)).join(' ')), got = words(cues.map(c => c.lines.join(' ')).join(' '));
   let firstDiff = -1; for (let i = 0; i < Math.max(want.length, got.length); i++) if (want[i] !== got[i]) { firstDiff = i; break; }
-  writeJSON(path.join(d, 'captions.json'), { rows, over, words: { want: want.length, got: got.length, firstDiff, near: firstDiff < 0 ? null : { want: want.slice(firstDiff, firstDiff + 6), got: got.slice(firstDiff, firstDiff + 6) } } });
+  // each cue holds words of one spoken line: cue words, in order, against the locked words tagged with their line
+  const lineOf = lt.lines.flatMap((l, k) => words(l.words.map(w => w.w).join(' ')).map(() => k)); let at = 0;
+  const spans = cues.map((c, i) => { const n = words(c.lines.join(' ')).length, ls = new Set(lineOf.slice(at, at + n)); at += n; return { i: i + 1, lines: [...ls].map(k => lt.lines[k].id || k) }; }).filter(c => c.lines.length > 1);
+  const selfTest = sh(python(ctx.film), [path.join(REPO, 'post/captions.py'), '--self-test', '--params', path.join(REPO, 'post/params.json')]);
+  writeJSON(path.join(d, 'captions.json'), { rows, over, spans, selfTest: selfTest.stdout.trim(), words: { want: want.length, got: got.length, firstDiff, near: firstDiff < 0 ? null : { want: want.slice(firstDiff, firstDiff + 6), got: got.slice(firstDiff, firstDiff + 6) } } });
   // a rule holds only when every expected cue was measured: zero cues prove nothing
   const A1 = (tag, list, lim) => A(tag, list.length === 0 && rows.length >= expected,
     rows.length < expected ? `${rows.length} cues measured, ${expected} expected` : list.length ? `${list.length} over: ${list.slice(0, 5).join(', ')}` : `0 over in ${rows.length} cues`, lim);
@@ -46,6 +50,8 @@ export async function run(ctx) {
     A1('PHONE.LINE', over.line, `≤ ${p('CAPTION_LINE_MAX')} chars/line`),
     A1('PHONE.LINES', over.lines, `≤ ${p('CAPTION_LINES_MAX')} lines`),
     A1('PHONE.DURATION', over.dur, `${p('CAPTION_MIN_S')} to ${p('CAPTION_MAX_S')} s`),
+    A('PHONE.LINE-BREAK', firstDiff < 0 && spans.length === 0 && rows.length >= expected, firstDiff >= 0 ? 'words differ, cannot map cues to lines' : spans.length ? `${spans.length} cues span two spoken lines: ${spans.slice(0, 3).map(c => `#${c.i} ${c.lines.join('+')}`).join(', ')}` : `0 of ${rows.length} cues span two spoken lines`, 'every cue inside one spoken line (so cues ≥ spoken lines)'),
+    A('PHONE.CAPTIONS-SELFTEST', selfTest.code === 0, selfTest.stdout.trim().split('\n').at(-1) || selfTest.stderr.slice(-200), 'post/captions.py --self-test: a planted pair of short lines is never one cue'),
     A('PHONE.A9-G20-WORDS', firstDiff < 0, firstDiff < 0 ? `${got.length} words equal` : `first difference at word ${firstDiff}`, 'caption words = the locked take words'),
     A('PHONE.LABELS', labOk, lab ? `${lab.touching.length} of ${lab.cues} caption boxes touch a label (${lab.frames_with_labels} of ${lab.frames_sampled} frames have labels)${lab.touching.length ? ': ' + lab.touching.slice(0, 3).map(t => `#${t.i} at ${t.hits[0].slice(0, 1)} s box ${t.box} label ${t.hits[0].slice(1)}`).join(', ') : ''}` : `not measured: ${labErr}`, `0 caption boxes within ${lab ? lab.margin_px : '?'} px of an on-screen label`),
     A('PHONE.OCR', null, 'OCR of 5 burned frames not built', 'OCR = caption words'),

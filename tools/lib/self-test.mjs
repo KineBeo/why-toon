@@ -2,7 +2,7 @@
 // each must be refused. A clean control must pass. steps.json must put the freeze step before any render.
 import fs from 'node:fs';
 import path from 'node:path';
-import { runChain } from './chain.mjs';
+import { runChain, verdict } from './chain.mjs';
 import { STEPS, ROWS } from './core.mjs';
 
 async function toy(dir, plant) {
@@ -29,6 +29,14 @@ export async function selfTest(dir) {
   await st('planted-empty', 'empty', { a: 'DONE', b: 'REFUSED' });
   await st('planted-hash', 'hash', { a: 'DONE', b: 'REFUSED' });
   await st('planted-old', 'old', { a: 'FAIL', b: 'REFUSED' });
+  // Exit code: a run with a step not DONE or a row with no result file (NOT_RUN) must exit 1; a clean run exits 0.
+  const ok3 = { steps: { a: { status: 'DONE' }, b: { status: 'DONE' } } }, pass = () => ({ status: 'PASS' });
+  for (const [name, state, res, expect] of [
+    ['exit-control', ok3, pass, 0],
+    ['exit-step-failed', { steps: { a: { status: 'DONE' }, b: { status: 'FAIL' } } }, pass, 1],
+    ['exit-step-refused', { steps: { a: { status: 'REFUSED' }, b: { status: 'REFUSED' } } }, pass, 1],
+    ['exit-row-not-run', ok3, id => (id === 'R2' ? null : { status: 'PASS' }), 1],
+  ]) { const v = verdict(state, ['R1', 'R2'], res); cases.push({ name, plant: name, expect: { code: expect }, got: v, ok: v.code === expect }); }
   // Order: a freeze step exists and comes before the first render; every static row that needs no reel runs in it.
   const steps = STEPS(), fi = steps.findIndex(s => s.freeze), ri = steps.findIndex(s => s.renders);
   const freezeId = steps[fi]?.id, misplaced = ROWS().filter(r => r.layer === 'static' && !r.reel && r.step !== freezeId).map(r => r.id);

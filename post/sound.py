@@ -8,7 +8,7 @@ Every film word comes from the film's data files; every level from params.json.
 import argparse, json, os, sys, zlib
 import numpy as np
 import soundfile as sf
-from scipy.signal import lfilter, resample_poly
+from scipy.signal import resample_poly
 from scipy.ndimage import minimum_filter1d, uniform_filter1d
 
 ap = argparse.ArgumentParser()
@@ -28,27 +28,11 @@ T = json.load(open(A.topic))
 fp = lambda k: os.path.join(A.film, T[P['inputs'][k]['value']])  # film paths live in the topic file
 
 
-# ---------- measurement (ITU-R BS.1770-4, mono) ----------
-def kweight(x):
-    x = lfilter([1.53512485958697, -2.69169618940638, 1.19839281085285], [1, -1.69065929318241, 0.73248077421585], x)
-    return lfilter([1, -2, 1], [1, -1.99004745483398, 0.99007225036621], x)
-
-
-def block_power(x, mask=None):
-    z = kweight(x) ** 2; b, h = int(.4 * SR), int(.1 * SR)
-    c = np.concatenate([[0], np.cumsum(z)]); st = np.arange(0, len(x) - b + 1, h)
-    p = (c[st + b] - c[st]) / b
-    return p, st, b
-
-
-def lufs(x, active=None):
-    p, st, b = block_power(x)
-    if active is not None:
-        keep = np.array([active[s:s + b].mean() > .5 for s in st]); p = p[keep]
-    p = p[p > 10 ** ((-70 + .691) / 10)]
-    if not len(p): return -70.0
-    p = p[p > p.mean() * 10 ** (-1)]
-    return float(-.691 + 10 * np.log10(p.mean()))
+# ---------- measurement: one definition with the gate (post/measure.py, ITU-R BS.1770-4, mono) ----------
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import measure as MS  # post/measure.py
+from measure import lufs
+assert MS.SR == SR, f'measure.py K-weighting is for {MS.SR} Hz, sfx runs at {SR} Hz'
 
 
 def peak_os(x):  # 4x oversampled peak per input sample
@@ -80,8 +64,7 @@ _pk = np.abs(voice).max()
 voice = S.compress(voice / _pk, thr=db(v('voice_comp_thr_db')), ratio=v('voice_comp_ratio')) * _pk  # tames transients before the shared limiter
 
 # voice activity: RMS over vad_threshold_dbfs, held vad_hold_s (params.json)
-fr = int(v('vad_frame_s') * SR); rms = np.sqrt(uniform_filter1d(voice ** 2, fr))
-active = (uniform_filter1d((rms > db(v('vad_threshold_dbfs'))).astype(float), int(v('vad_hold_s') * SR)) > 0).astype(float)
+active = MS.vad(voice, L)
 
 
 def pick(rules, text, key, default):
@@ -240,6 +223,7 @@ sf.write(os.path.join(A.out, 'mix.wav'), mix.astype(np.float32), SR, subtype='FL
 
 # ---------- self-measures ----------
 vs, ms = stems['voice'] * gain, stems['music'] * gain
+vm = MS.measure(vs, ms, L, quiet=MS.between_lines(words['lines'], N))  # the same numbers G15 measures on the written stems
 resid = mix.astype(np.float32) - sum((x * gain).astype(np.float32) for x in stems.values())
 d1 = np.abs(np.diff(mix))
 cut_clicks = []
@@ -248,8 +232,7 @@ for t in cuts:
     cut_clicks.append({'t': t, 'max_step': float(loc), 'step_over_median': float(loc / ref)})
 summary = {
     'integrated_lufs': round(lufs(mix), 2), 'true_peak_dbtp': round(true_peak_db(mix), 2),
-    'voice_lufs': round(lufs(vs), 2), 'music_lufs_under_voice': round(lufs(ms, active), 2),
-    'voice_over_music_db': round(lufs(vs) - lufs(ms, active), 2),
+    **{k: vm[k] for k in ('voice_lufs', 'music_lufs_under_voice', 'voice_over_music_db', 'music_between_lines_max_lufs', 'music_between_lines_max_db')},
     'stem_null_dbfs': round(float(20 * np.log10(np.abs(resid).max() + 1e-20)), 1),
     'limiter_max_gr_db': round(float(-20 * np.log10(lim.min())), 2), 'limiter_max_gr_t': round(float(np.argmin(lim) / SR), 3),
     'limiter_gr_over_3db_pct': round(float((lim < db(-3)).mean() * 100), 3),

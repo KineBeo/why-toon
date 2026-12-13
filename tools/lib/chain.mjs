@@ -46,4 +46,14 @@ export async function runChain({ steps, out, exec, hooks = {}, state }) {
   return state;
 }
 
+// The run's exit code: 0 only when every step is DONE and every row has a result file that is PASS or WARN.
+// A step that failed or was refused, or a row that never ran (NOT_RUN, no result file), makes it 1.
+export function verdict(state, rowIds, resultOf) {
+  const steps = Object.entries(state.steps).filter(([, s]) => s.status !== 'DONE').map(([id, s]) => `${id} ${s.status}`);
+  const rows = rowIds.map(id => [id, resultOf(id)]), notRun = rows.filter(([, r]) => !r).map(([id]) => `${id} NOT_RUN`);
+  const red = rows.filter(([, r]) => r && r.status !== 'PASS' && r.status !== 'WARN').map(([id, r]) => `${id} ${r.status}`);
+  const why = [...steps, ...notRun, ...red];
+  return { code: why.length ? 1 : 0, why };
+}
+
 export const readTimeline = out => { const f = path.join(out, 'timeline.json'); return fs.existsSync(f) ? readJSON(f) : null; };

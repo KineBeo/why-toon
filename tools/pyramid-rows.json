@@ -148,10 +148,13 @@
    "id": "G9",
    "row": "G9",
    "layer": "testing",
-   "entry": "models/repro.sh",
+   "entry": "models/g9.sh",
    "cmd": [
     "sh",
-    "{CORE}/models/repro.sh"
+    "{CORE}/models/g9.sh",
+    "{FILM}",
+    "{ORACLE}",
+    "{OUT}/g9"
    ]
   },
   {

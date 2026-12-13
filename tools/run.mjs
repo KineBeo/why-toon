@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { REPO, parseArgs, makeCtx, findRow, ROWS, readJSON, writeJSON, nowISO, sha256, sh, filmDir } from './lib/core.mjs';
-import { runChain } from './lib/chain.mjs';
+import { runChain, verdict } from './lib/chain.mjs';
 import { writeAndon } from './lib/andon.mjs';
 import { checkInputs } from './lib/inputs.mjs';
 
@@ -75,12 +75,13 @@ async function chain(topic) {
     }
     return { ok: false, note: `unknown run kind ${run.kind}` };
   };
-  await runChain({ steps, out, exec });
+  const state = await runChain({ steps, out, exec });
   const run = readJSON(path.join(out, 'run.json')); run.ended = nowISO(); writeJSON(path.join(out, 'run.json'), run);
   const andon = args.report ? writeAndon(ctx) : null;
   if (andon) console.log(`ANDON ${andon.ranLine}: ${andon.counts}\n  ${path.join(out, 'andon.md')}`);
-  const rows = ROWS().map(r => path.join(out, 'checks', r.id + '.json')).filter(f => fs.existsSync(f)).map(readJSON);
-  return rows.every(r => r.status === 'PASS' || r.status === 'WARN') ? 0 : 1;
+  const v = verdict(state, ROWS().map(r => r.id), id => { const f = path.join(out, 'checks', id + '.json'); return fs.existsSync(f) ? readJSON(f) : null; });
+  console.log(`EXIT ${v.code}${v.why.length ? ': ' + v.why.join(', ') : ''}`);
+  return v.code;
 }
 
 async function main() {

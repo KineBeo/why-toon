@@ -62,6 +62,11 @@
       "unit": "px",
       "source": "AC-11 v2 {RES_FINAL} = 480 x 854, Kai 13/12 'B nhé'"
     },
+    "RENDER_QUALITY": {
+      "value": { "ladder": { "render_args": [], "crf": 23 }, "final": { "render_args": ["--mb=1"], "crf": 18 } },
+      "unit": "runner render.mjs flags and libx264 CRF per production stage",
+      "source": "runner render.mjs: --mb=1 = the previs shutter (5-22 sub-frames of motion blur per frame, scene.js line 16), default one sample; ladder matches the locked reel (full.sh renders without --mb). CRF 23 = libx264 default, 18 = visually lossless (ffmpeg H.264 encoding guide). Size stays RES_FINAL 480x854 (render.mjs opens the page at 480x854). ước tính, Kai to sign"
+    },
     "FPS": {
       "value": "30/1",
       "unit": "frames per second, constant",
@@ -149,9 +154,9 @@
       "source": "AC-11 v2 Edge-case G18 (ước tính)"
     },
     "SELF_TEST_CASES": {
-      "value": 5,
+      "value": 10,
       "unit": "planted cases",
-      "source": "AC-11 v2 G2: planted skip, empty artifact, wrong input hash, plus clean control and order (static before render)"
+      "source": "AC-11 v2 G2: planted skip, empty artifact, wrong input hash, old artifact, plus clean control and order (static before render); code-review 13/12: exit code control, step failed, step refused, row not run"
     },
     "LUMA_JUMP_WARN": {
       "value": 8,

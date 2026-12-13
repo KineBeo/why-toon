@@ -87,7 +87,7 @@ report.output = {
   reel, frames: +ov.nb_read_frames, frame_diff: +ov.nb_read_frames - frames, video: ov, audio: oa,
   audio_minus_video_s: +((+oa[0].duration) - (+ov.duration)).toFixed(4), format_seconds: +o.format.duration,
 };
-report.loudness = { delivered: loud, mix_wav: { integrated_lufs: mix.integrated_lufs, true_peak_dbtp: mix.true_peak_dbtp }, voice_over_music_db: mix.voice_over_music_db, stem_null_dbfs: mix.stem_null_dbfs, limiter_max_gr_db: mix.limiter_max_gr_db, limiter_ceiling_dbtp: ceiling, cut_clicks: mix.cut_clicks };
+report.loudness = { delivered: loud, mix_wav: { integrated_lufs: mix.integrated_lufs, true_peak_dbtp: mix.true_peak_dbtp }, voice_over_music_db: mix.voice_over_music_db, music_between_lines_max_db: mix.music_between_lines_max_db, stem_null_dbfs: mix.stem_null_dbfs, limiter_max_gr_db: mix.limiter_max_gr_db, limiter_ceiling_dbtp: ceiling, cut_clicks: mix.cut_clicks };
 report.sound = { hits: mix.hits, beats: mix.beats, room_tones: mix.room_tones, music_cues: mix.music_cues, table: join(out, 'sound-table.json') };
 report.captions = { ...caps, srt: join(out, 'captions.srt') };
 const L = P.loudness, C = P.captions;
@@ -95,6 +95,7 @@ report.checks = {
   loudness_ok: Math.abs(loud.integrated_lufs - L.integrated_lufs.value) <= L.integrated_lufs.tol,
   true_peak_ok: loud.true_peak_dbtp <= TP,
   voice_over_music_ok: mix.voice_over_music_db >= L.voice_over_music_db.value,
+  music_between_lines_ok: mix.music_between_lines_max_db !== null && mix.music_between_lines_max_db <= L.music_between_lines_max_db.value,
   stems_sum_ok: mix.stem_null_dbfs <= -60,
   captions_ok: caps.over_cps === 0 && caps.under_min_s === 0 && caps.max_line_chars <= C.max_line_chars.value && caps.max_lines <= C.max_lines.value && caps.outside_safe_zone === 0 && caps.touching_labels === 0 && caps.text_equal,
   length_ok: Math.abs(+ov.nb_read_frames - frames) <= 1,

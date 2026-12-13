@@ -2,6 +2,7 @@
 # AC-11 G9 MODEL: sh models/repro.sh <golden object.json> <heldout: pool id or photo folder> [golden photo folder]
 # env: LIB = library root (golden.glb paths are relative to it), ORACLE = signed oracle json, OUT = output dir,
 #      PY = python with numpy/scipy/PIL (default python3), HELDOUT_PHOTOS = folder holding <pool id>/ photo folders.
+#      REPRO_BL = Blender command (default models/build/blender.sh), REPRO_STOP_AFTER_REPLAY=1 = stop after step 1 (models/repro-selftest.sh).
 # 1 replay: the golden data built twice by the pinned Blender with the golden glb unreadable; both sha256 must equal the golden.
 # 2 checks on the golden: zebra, silhouette (IoU + crease, every view), budget (triangles + size).
 # 3 mutants from object.checks.mutants: each must turn its check red.
@@ -11,25 +12,31 @@ set -u
 M=$(cd "$(dirname "$0")" && pwd)
 G=$(cd "$(dirname "$1")" && pwd)/$(basename "$1"); HO=$2; GP=${3:-${GOLDEN_PHOTOS:-$(dirname "$G")/photos}}
 : "${LIB:?set LIB}"; : "${ORACLE:?set ORACLE}"; OUT=${OUT:-$PWD/models-out}; PY=${PY:-python3}
-BL="sh $M/build/blender.sh"; mkdir -p "$OUT"; FAIL=0
+BL=${REPRO_BL:-"sh $M/build/blender.sh"}; mkdir -p "$OUT"; FAIL=0
 j() { python3 -c "import json,sys;d=json.load(open(sys.argv[1]));print(eval(sys.argv[2]))" "$@"; }
 T0=$(date +%s)
 
-# 1 replay
+# 1 replay: the REAL golden glb (the path build.py could read under $LIB) is chmod 000 while both builds run, and its
+# mode is restored by a trap on any exit; the probe reads that same path. A copy is kept for the hash compare.
 SB=$OUT/sandbox; rm -rf "$SB"; mkdir -p "$SB"
 GLB=$LIB/$(j "$G" "d['golden']['glb']"); WANT=$(j "$G" "d['golden']['glbSha256']")
-cp "$GLB" "$SB/golden.glb"; chmod 000 "$SB/golden.glb"
+cp "$GLB" "$SB/golden.glb"
+MODE=$(python3 -c "import os,sys;print(oct(os.stat(sys.argv[1]).st_mode & 0o7777)[2:])" "$GLB")
+trap 'chmod "$MODE" "$GLB"' EXIT; trap 'chmod "$MODE" "$GLB"; exit 130' INT TERM HUP
+chmod 000 "$GLB"
 for i in 1 2; do
   $BL "$M/build/build.py" - -- --object "$G" --glb "$SB/run$i.glb" > "$SB/run$i.log" 2>&1 || echo "MODEL.replay.run$i build error (see $SB/run$i.log)"
 done
-cat "$SB/golden.glb" >/dev/null 2>&1 && { echo "MODEL.replay golden glb was readable during the build FAIL"; FAIL=1; }
-chmod 400 "$SB/golden.glb"
+if cat "$GLB" >/dev/null 2>&1; then echo "MODEL.replay golden glb $GLB was readable during the build FAIL"; FAIL=1
+else echo "MODEL.replay golden glb $GLB unreadable during both builds PASS"; fi
+chmod "$MODE" "$GLB"; trap - EXIT INT TERM HUP
 H1=$(shasum -a 256 "$SB/run1.glb" | cut -c1-64); H2=$(shasum -a 256 "$SB/run2.glb" | cut -c1-64); HG=$(shasum -a 256 "$SB/golden.glb" | cut -c1-64)
 for k in run1:$H1 run2:$H2 golden-file:$HG; do
   n=${k%%:*}; h=${k#*:}; [ "$h" = "$WANT" ] && r=PASS || { r=FAIL; FAIL=1; }
   echo "MODEL.replay.$n sha256=$h want=$WANT $r"
 done
 printf '{"run1":"%s","run2":"%s","goldenFile":"%s","recorded":"%s"}\n' "$H1" "$H2" "$HG" "$WANT" > "$OUT/replay.json"
+[ -n "${REPRO_STOP_AFTER_REPLAY:-}" ] && { [ $FAIL -eq 0 ] && echo "MODEL.replay-only PASS" || echo "MODEL.replay-only FAIL"; exit $FAIL; }
 
 # 2 checks on the golden
 R=$OUT/golden; mkdir -p "$R"

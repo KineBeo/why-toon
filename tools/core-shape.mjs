@@ -129,7 +129,7 @@ function analyse(root, oracle, filmDir, budget = {}) {
   }
   // film walk: shingles and the measured size base
   const film = filmDir ? walk(filmDir, P.film_exclude_dirs).filter(f => !isMedia(f)) : [];
-  const filmSet = new Map(), filmAt = new Map(); let baseBytes = 0, baseLines = 0;
+  const filmSet = new Map(), filmAt = new Map(); let baseBytes = budget.base?.bytes ?? 0, baseLines = budget.base?.lines ?? 0;
   for (const f of film) {
     const st = fs.statSync(path.join(filmDir, f)); baseBytes += st.size;
     if (st.size > P.film_text_max_bytes) continue;
@@ -142,8 +142,9 @@ function analyse(root, oracle, filmDir, budget = {}) {
   const pct = budget.pct ?? thr('SIZE'), baseFiles = budget.baseFiles ?? thr('SIZE_BASE_FILES');
   const size = { files: text.length, bytes: text.reduce((a, f) => a + Buffer.byteLength(src[f]), 0), lines: text.reduce((a, f) => a + src[f].split('\n').length, 0) };
   const cap = { files: Math.floor(baseFiles * pct / 100), bytes: Math.floor(baseBytes * pct / 100), lines: Math.floor(baseLines * pct / 100),
-    source: `oracle SIZE ${pct} % of SIZE_BASE_FILES ${baseFiles}; bytes and lines: ${pct} % of the film's non-media text measured now (${film.length} files)` };
-  for (const k of ['files', 'bytes', 'lines']) if (filmDir && size[k] > cap[k]) findings.push({ tag: 'SHAPE.size', kind: 'over-budget', file: k, value: size[k], cap: cap[k] });
+    source: budget.base ? `self-test stub base ${JSON.stringify(budget.base)} at ${pct} %` : `oracle SIZE ${pct} % of SIZE_BASE_FILES ${baseFiles}; bytes and lines: ${pct} % of the film's non-media text measured now (${film.length} files)` };
+  // the budget is measured against a base: the film walked now, or the self-test's stub base
+  for (const k of ['files', 'bytes', 'lines']) if ((filmDir || budget.base) && size[k] > cap[k]) findings.push({ tag: 'SHAPE.size', kind: 'over-budget', file: k, value: size[k], cap: cap[k] });
   return { root, files: all.length, reached: reached.size, film_files: film.length, size, cap, findings };
 }
 
@@ -169,17 +170,23 @@ function selfTest(root, oracle) { // plant one fault per assert in a temp copy; 
   const entryDir = path.dirname(P.entry), codeDir = path.dirname(files.find(f => f.includes('/') && path.dirname(f) !== entryDir && /\.m?js$/.test(f)) || P.entry);
   const plants = [ // [tag, what, plant, expect]: expect 'caught' = a new finding of tag; 'clean' = no new finding at all
     ['ANY', 'no-op control: byte-identical rewrite of ' + first, () => fs.writeFileSync(path.join(tmp, first), fs.readFileSync(path.join(tmp, first))), 'clean'],
+    // size (before the plants that add files):  a stub base the tree fits under (control) and one it just overruns; the oracle's own SIZE percent applies
+    ['SHAPE.size', 'stub base the tree fits (control)', { stub: 'fits' }, 'clean'],
+    ['SHAPE.size', 'over budget against a stub base', { stub: 'over' }, 'caught'],
     ['SHAPE.A10-G3', 'confusable rename of a film term', () => fs.writeFileSync(path.join(tmp, entryDir, `x-${conf}.json`), '{}\n'), 'caught'],
     ['SHAPE.A10-G2', 'backup copy', () => fs.writeFileSync(path.join(tmp, entryDir, 'core-shape.pre-x.mjs'), '//\n'), 'caught'],
     ['SHAPE.A10-G2', 'unreachable file beside reached code', () => fs.writeFileSync(path.join(tmp, codeDir, 'orphan-x.mjs'), 'export const x = 1;\n'), 'caught'],
-    ['SHAPE.size', 'over budget', null, 'caught'],
   ];
   let caught = 0;
+  const pct = (oracle.thresholds.find(t => t.id === 'SIZE') || {}).value, now = analyse(tmp, oracle, null).size;
+  const stubBase = k => ({ fits: Object.fromEntries(Object.entries(now).map(([n, v]) => [n, Math.ceil(v * 100 / pct) + 1])),
+    over: Object.fromEntries(Object.entries(now).map(([n, v]) => [n, Math.floor((v - 1) * 100 / pct)])) })[k];
   for (const [tag, what, plant, expect] of plants) {
-    if (plant) plant();
-    const r = analyse(tmp, oracle, null, plant ? {} : { pct: 0, baseFiles: 0 });
+    const stub = plant && plant.stub, budget = stub ? (() => { const b = stubBase(stub); return { pct, baseFiles: b.files, base: b }; })() : {};
+    if (typeof plant === 'function') plant();
+    const r = analyse(tmp, oracle, null, budget);
     const fresh = r.findings.filter(f => !base.includes(JSON.stringify(f)));
-    const ok = expect === 'clean' ? fresh.length === 0 : plant ? fresh.some(f => f.tag === tag) : r.size.files > 0;
+    const ok = expect === 'clean' ? fresh.length === 0 : fresh.some(f => f.tag === tag);
     console.log(`SELFTEST ${tag} ${what}: ${expect === 'clean' ? (ok ? 'CLEAN' : 'FALSE FINDING ' + JSON.stringify(fresh[0])) : ok ? 'CAUGHT' : 'MISSED'}`); if (ok) caught++;
   }
   fs.rmSync(tmp, { recursive: true, force: true });
