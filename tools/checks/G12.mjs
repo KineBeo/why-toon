@@ -7,14 +7,16 @@
 //   node tools/checks/G12.mjs --mutants [--film F] [--topic T] [--out DIR]   control + 3 planted faults (wrong preset, face in shadow, luma jump), proof picture
 import fs from 'node:fs';
 import path from 'node:path';
-import { readJSON, writeJSON, rowResult, evDir, A, param, sh, python, sha256, REPO, parseArgs, makeCtx, nonEmpty } from '../lib/core.mjs';
+import { readJSON, writeJSON, rowResult, evDir, A, sh, python, sha256, REPO, parseArgs, makeCtx, nonEmpty } from '../lib/core.mjs';
 
 const PY = path.join(REPO, 'tools/checks/g12_light.py');
 // thresholds: the signed oracle, then the topic's signed oracle additions, then schemas/params.json; each must carry a source
 function lim(ctx, id) {
-  try { return param(ctx, id); } catch (e) {
-    const f = path.join(REPO, 'topics', ctx.topic.topic, 'oracle.additions.json'), t = fs.existsSync(f) && (readJSON(f).thresholds || []).find(x => x.id === id);
-    if (!t) throw e; if (!t.source) throw new Error(`threshold ${id} has no source`); return t; }
+  const f = path.join(REPO, 'topics', ctx.topic.topic, 'oracle.additions.json');
+  const t = (ctx.oracle.thresholds || []).find(x => x.id === id) || (fs.existsSync(f) && (readJSON(f).thresholds || []).find(x => x.id === id)) || ctx.params[id];
+  if (!t) throw new Error(`threshold ${id} is in neither the signed oracle, ${f}, nor schemas/params.json`);
+  if (!t.source) throw new Error(`threshold ${id} has no source`);
+  return t;
 }
 const val = v => (v && typeof v === 'object' && 'value' in v ? v.value : v);
 const warnOnly = v => !!(v && typeof v === 'object' && v.warn_only_until_signed);
@@ -40,8 +42,8 @@ export function judge(ctx, m) {
   const asserts = [
     A('LIGHT.A9-G10-SIGNATURE', matchPct >= L.LIGHT_SIGNATURE_MATCH, `${matchPct.toFixed(0)} % shots (worst dE ${Math.max(...shots.map(s => s.sig_dE)).toFixed(1)} ${shots.reduce((a, b) => (b.sig_dE > a.sig_dE ? b : a)).shot})`, `${L.LIGHT_SIGNATURE_MATCH} % with dE ≤ ${L.LIGHT_SIG_DE}`),
     A('LIGHT.COLOUR', soft('COLOUR_DIFF', shots.every(s => s.colour_ok)), `${shots.filter(s => s.colour_ok).length}/${shots.length} shots (worst dE ${Math.max(...shots.map(s => s.colour_dE)).toFixed(1)})`, `dE ≤ ${L.COLOUR_DIFF} vs beat swatch`),
-    A('LIGHT.A9-G11-FACE', soft('FACE_ABOVE_RING', faces.every(s => s.face_ok)), `${faces.filter(s => s.face_ok).length}/${faces.length} faces brighter than their ring`, 'face > ring'),
-    A('LIGHT.A9-G21-CUT', cuts.every(c => c.ok) ? true : 'WARN', `${cuts.filter(c => !c.ok).length}/${cuts.length} cuts over (max ${Math.max(...cuts.map(c => c.pct)).toFixed(1)} %)`, `≤ ${L.CUT_LUMA_JUMP} % (WARN)`),
+    A('LIGHT.A9-G11-FACE', faces.length ? soft('FACE_ABOVE_RING', faces.every(s => s.face_ok)) : false, faces.length ? `${faces.filter(s => s.face_ok).length}/${faces.length} faces brighter than their ring` : 'not measured: 0 readable faces', 'face > ring'),
+    A('LIGHT.A9-G21-CUT', !cuts.length ? false : cuts.every(c => c.ok) ? true : 'WARN', cuts.length ? `${cuts.filter(c => !c.ok).length}/${cuts.length} cuts over (max ${Math.max(...cuts.map(c => c.pct)).toFixed(1)} %)` : 'not measured: 0 cuts', `≤ ${L.CUT_LUMA_JUMP} % (WARN)`),
   ];
   return { shots, cuts, limits: L, asserts, matchPct };
 }

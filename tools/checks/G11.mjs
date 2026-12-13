@@ -118,9 +118,11 @@ const score = (job, rep) => job.qs.map(q => ({ key: q.key, img: path.join(job.di
 async function readAll(cfg, S, its, framesOf, dir, log) {
   const jobs = Array.from({ length: S.seeds }, (_, s) => ask(cfg, S.beats, its, framesOf, s + 1, S.choices, path.join(dir, `seed${s + 1}`), log));
   const reps = await Promise.all(jobs.map(j => call(cfg, j)));
-  const per = jobs.map((j, k) => ({ seed: j.seed, ok: reps[k].code === 0 || reps[k].cached, rows: score(j, reps[k]) }));
+  // a run counts as answered only when it exited cleanly AND gave at least one parsable pick
+  const per = jobs.map((j, k) => ({ seed: j.seed, ok: (reps[k].code === 0 || reps[k].cached) && Object.keys(reps[k].picks || {}).length > 0, rows: score(j, reps[k]) }));
   const all = per.flatMap(p => p.rows), pct = all.length ? 100 * all.filter(r => r.ok).length / all.length : 0;
-  return { per, pct: +pct.toFixed(1), n: all.length, calls: reps.filter(r => !r.cached).length, failed: per.filter(p => !p.ok).length };
+  const opts = Math.min(...jobs.flatMap(j => j.qs.map(q => q.opts.length)));
+  return { per, pct: +pct.toFixed(1), n: all.length, picked: all.filter(r => r.pick !== null).length, opts, calls: reps.filter(r => !r.cached).length, failed: per.filter(p => !p.ok).length };
 }
 
 export async function measure(ctx, reel, dir, { frame0Black = false, shuffleFrames = false, controlIsReel = false } = {}) {
@@ -146,12 +148,12 @@ export async function measure(ctx, reel, dir, { frame0Black = false, shuffleFram
 }
 
 export function judge(rowId, m, evidence) {
-  const { S } = m;
+  const { S } = m, want = m.its.length * S.seeds, ctlMeasured = m.control.failed === 0 && m.control.picked === want;
   const asserts = [
     A('BLIND.READER', m.main.failed === 0 && m.control.failed === 0, `${m.main.failed + m.control.failed} of ${2 * S.seeds} reader runs failed`, 'every reader run answers'),
-    A('BLIND.CHOICES', S.choices >= 6 && S.beats.length >= S.choices, `${S.choices} options per item from ${S.beats.length} beats`, `≥ ${S.choices} shuffled options`),
+    A('BLIND.CHOICES', m.main.opts >= S.choices && m.control.opts >= S.choices && S.beats.length >= S.choices, `${Math.min(m.main.opts, m.control.opts)} options per item from ${S.beats.length} beats`, `≥ ${S.choices} shuffled options (BLIND_CHOICES_MIN)`),
     A('BLIND.SCORE', m.main.pct >= S.pass, `${m.main.pct} % right (${m.main.n} picks, ${S.seeds} seeds)`, `≥ ${S.pass} %`),
-    A('BLIND.CONTROL-NO-PROP', m.control.pct < S.noPropMax, `${m.control.pct} % right with hero props hidden`, `< ${S.noPropMax} %`),
+    A('BLIND.CONTROL-NO-PROP', ctlMeasured && m.control.pct < S.noPropMax, ctlMeasured ? `${m.control.pct} % right with hero props hidden` : `not measured: ${m.control.picked} of ${want} control picks, ${m.control.failed} reader runs failed`, `< ${S.noPropMax} % on ${want} picks (items × seeds)`),
     A('BLIND.FRAME0-LUMA', m.luma0 > S.luma0, `${m.luma0} % mean luma`, `> ${S.luma0} %`),
   ];
   return rowResult(rowId, { asserts, samples: { n: m.main.n, expected: m.its.length * S.seeds, what: 'blind picks (items × seeds)' }, evidence });
@@ -180,5 +182,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
     }
   }
   writeJSON(path.join(out, 'blind.json'), { reel, at: new Date().toISOString(), ...res });
-  process.exit(0);
+  const missed = Object.entries(res).filter(([, r]) => r.expect && !r.caught).map(([t]) => t);
+  if (missed.length) console.log('MISSED planted faults:', missed.join(', '));
+  process.exit(missed.length ? 1 : 0);
 }

@@ -44,7 +44,8 @@ $BL "$M/build/build.py" - -- --object "$G" --blend "$R/model.blend" --cams "$GP/
 $BL "$M/checks/zebra.py" "$R/model.blend" -- --object "$G" --oracle "$ORACLE" --out "$R/zebra.json" 2>/dev/null | grep '^MODEL' || true
 $PY "$M/checks/silhouette.py" --renders "$R" --photos "$GP" --oracle "$ORACLE" --out "$R/silhouette.json" --views all --gate heldout
 $PY "$M/checks/budget.py" --glb "$SB/run1.glb" --object "$G" --oracle "$ORACLE" --out "$R/budget.json"
-$PY "$M/checks/detail.py" --renders "$R" --photos "$GP" --params "$M/checks/detail.params.json" --out "$R/detail.json" --views all --gate heldout
+rm -f "$R/detail.json"
+$PY "$M/checks/detail.py" --renders "$R" --photos "$GP" --params "$M/checks/detail.params.json" --out "$R/detail.json" --views all --gate heldout || FAIL=1
 for c in zebra silhouette budget detail; do [ "$(j "$R/$c.json" "d['pass']")" = True ] || FAIL=1; done
 
 # 3 mutants: each must turn its check red

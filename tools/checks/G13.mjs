@@ -72,10 +72,13 @@ export async function runMutants(ctx, base) {
   // plant on a hit that passes both hit asserts, so the red comes from the fault
   const good = base.hits.findIndex(h => h.present && Math.abs(h.offset_s) <= addParam(ctx, 'SOUND_HIT') && h.corr >= addParam(ctx, 'SOUND_CLASS_CORR') && h.class !== 'laugh');
   return MUTANTS.map(mu => {
+    const b = before[mu.must];
+    // no sound hit passes before the fault: a hit mutant has nothing clean to plant on, so it is not runnable (never caught)
+    if (mu.hit === 'first' && good < 0) return { ...mu, hit: null, status: 'NOT_RUN', measured: 'not runnable: no sound hit passes before the fault', before: b.measured, beforeStatus: b.status, caught: false };
     const mm = { ...mu, hit: mu.hit === 'first' ? good : mu.hit };
     const m = measure(ctx, d, `mutant-${mu.name}`, mm), a = asserts(ctx, m, av).find(x => x.tag === mu.must);
-    // caught = the assert is red AND its reading moved from the unplanted run (a row already red elsewhere does not count)
-    return { ...mm, status: a.status, measured: a.measured, before: before[mu.must].measured, caught: a.status === 'FAIL' && a.measured !== before[mu.must].measured };
+    // caught = the assert was PASS on the unplanted run and is FAIL with the fault (a row already red does not count)
+    return { ...mm, status: a.status, measured: a.measured, before: b.measured, beforeStatus: b.status, caught: b.status === 'PASS' && a.status === 'FAIL' };
   });
 }
 
@@ -107,4 +110,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (r.code) throw new Error('picture: ' + r.stderr.slice(-600));
   }
   console.log(JSON.stringify({ status: row.status, measured: row.measured, mutants: res.mutantsCaught }, null, 1));
+  process.exit(res.mutants && res.mutants.some(x => !x.caught) ? 1 : 0);
 }

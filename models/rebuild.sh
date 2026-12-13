@@ -48,7 +48,8 @@ python3 -c "import json,sys;c=json.load(open(sys.argv[1]));v=json.load(open(sys.
 sh "$M/build/blender.sh" "$M/build/build.py" - -- --object "$PH/object.json" --glb "$OUT/$ID.glb" --blend "$OUT/model.blend" --cams "$OUT/cams-heldout.json" --outdir "$OUT" --modes mask,normal > "$OUT/build.log" 2>&1
 $PY "$M/checks/silhouette.py" --renders "$OUT" --photos "$PH" --oracle "$ORACLE" --out "$OUT/silhouette.json" --views heldout --expect "$NH" || true
 [ "$(python3 -c "import json;print(json.load(open('$OUT/silhouette.json'))['pass'])")" = True ] || FAIL=1
-$PY "$M/checks/detail.py" --renders "$OUT" --photos "$PH" --params "$M/checks/detail.params.json" --out "$OUT/detail.json" --views heldout --expect "$NH" || true
+rm -f "$OUT/detail.json"
+$PY "$M/checks/detail.py" --renders "$OUT" --photos "$PH" --params "$M/checks/detail.params.json" --out "$OUT/detail.json" --views heldout --expect "$NH" || FAIL=1
 [ "$(python3 -c "import json;print(json.load(open('$OUT/detail.json'))['pass'])")" = True ] || FAIL=1
 python3 -c "import json;o=json.load(open('$PH/object.json'));exit(0 if 'zebra' in o.get('checks',{}) else 1)" && {
   sh "$M/build/blender.sh" "$M/checks/zebra.py" "$OUT/model.blend" -- --object "$PH/object.json" --oracle "$ORACLE" --out "$OUT/zebra.json" 2>/dev/null | grep '^MODEL'
