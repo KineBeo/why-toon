@@ -1,0 +1,13 @@
+{
+ "$id": "decisions.schema.json",
+ "title": "Owner decisions: every entry carries the owner's own words",
+ "x-files": ["review/decisions.json"],
+ "type": "object",
+ "additionalProperties": {
+  "type": "object",
+  "anyOf": [
+   { "required": ["quote"], "properties": { "quote": { "type": "string", "minLength": 1 } } },
+   { "required": ["quotes"], "properties": { "quotes": { "type": "object" } } }
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+--- a/why-toon/characters/parts/headwear/mechanic-cap.json
++++ b/why-toon/characters/parts/headwear/mechanic-cap.json
+@@ -110,3 +110,3 @@
+   "peakZ": {
+-   "value": 0.25,
++   "value": 0.75,
+    "unit": "head radii; the head is the unit, so it scales with headSize and height, pivot of the peak forward of the head centre",
+@@ -115,4 +115,3 @@
+     1.5
+-   ],
+-   "src": "Kai 12/12 \"phần này fix đơn giản với mechanic-cap.json ... khả năng nó liên quan tọa z\": 0.75 put the peak edge 1.8 head radii forward, past the crown (1.12); 0.25 puts it at 1.3, just past the crown front, so it meets the crown in every view (0.45 still left a 4 px sliver at walk 1.8)"
++   ]
+   },

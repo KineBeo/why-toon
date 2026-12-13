@@ -1,0 +1,7 @@
+--- a/review/ac/oracle.signed.json
++++ b/review/ac/oracle.signed.json
+@@ -497,3 +497,3 @@
+    "why": "core stays small",
+-   "source": "Kai 13/12 4. 5% (review/decisions.json ac10-core-size-5pct)"
++   "source": ""
+   },

@@ -1,0 +1,5 @@
+--- a/vo/takes/t23/vo/take.json
++++ b/vo/takes/t23/vo/take.json
+@@ -1 +1 @@
+-{"provider": "elevenlabs", "model": "eleven_v4", "voice": "Roger", "from": "t20", "replaced": ["L08"], "context": ["L05", "L06", "L07", "L09", "L10"], "chars_sent": 522, "billed": "418", "seconds": 101.14, "edit": "cut 0.22 s of silence 54.5-54.72 s before L10; pause now about 0.40 s (Kai 12/12)"}
++{}

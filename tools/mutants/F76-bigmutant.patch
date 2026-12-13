@@ -1,0 +1,7 @@
+--- a/tools/mutants/F09-term.patch
++++ b/tools/mutants/F09-term.patch
+@@ -4 +4,4 @@
+ +{"place": "Nеckar_Bridge"}
+++{}
+++{}
+++{}
