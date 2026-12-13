@@ -1,7 +1,7 @@
 {
  "version": 2,
  "date": "2026-12-13",
- "status": "chờ Kai xem bản 2 rồi ký",
+ "status": "Kai đã ký bản 2",
  "extends": {
   "path": "review/ac/oracle.signed.json",
   "sha256": "b76308878e25a091932c6c5d4771121939debf209efbc9c48a77acb7c3882f8c"
@@ -3628,5 +3628,10 @@
    "new_prop_kinds_min, shared_shingles_max": "ước tính (swarm agent 1, AC-11 {TOPIC_FLOOR})",
    "banned_words": "ước tính"
   }
+ },
+ "signed": {
+  "date": "2026-12-13",
+  "quote": "1. ký bảng đáp án bản 2",
+  "key": "oracle-additions-v2-signed"
  }
 }

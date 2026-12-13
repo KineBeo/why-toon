@@ -1,4 +1,4 @@
-# Bảng đáp án AC-11, bản 2: chờ anh xem rồi ký
+# Bảng đáp án AC-11, bản 2: anh đã ký (13/12, "1. ký bảng đáp án bản 2")
 
 Bản 2 (13/12) đổi 5 chỗ theo lời anh: chủ đề 2, phụ đề, âm thanh, chuyển động, model. Bản 1 nằm trong git.
 
