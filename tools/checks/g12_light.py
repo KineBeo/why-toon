@@ -33,7 +33,7 @@ luma = lambda im: im[..., 0] * 0.2126 + im[..., 1] * 0.7152 + im[..., 2] * 0.072
 def load(d, f): return np.asarray(Image.open(os.path.join(d, 'clean', '%04d.jpg' % f)).convert('RGB'), float)
 
 def face_of(info, P):
-    fs = [x for x in info.get('faces', []) if x['r'] >= P['face_rig']['min_radius_px'] and 0 <= x['x'] < 480 and 0 <= x['y'] < 854]
+    fs = [x for x in info.get('faces', []) if not x.get('occluded') and x['r'] >= P['face_rig']['min_radius_px'] and 0 <= x['x'] < 480 and 0 <= x['y'] < 854]
     return fs[0] if fs else None
 
 def masks(h, w, face):
@@ -51,10 +51,10 @@ def measure(fdir, P, plant=None):
     for s in P['shots']:
         f = round(s['key_t'] * fps); im = load(fdir, f); info = fr[f]; face = face_of(info, P)
         if plant and plant[0] == 'face' and plant[1] == s['shot'] and face:
-            k, _ = masks(*im.shape[:2], face); im[k] *= 0.45
+            k, rg = masks(*im.shape[:2], face); Y0 = luma(im); im[k] *= 0.6 * Y0[rg].mean() / max(1.0, Y0[k].mean())   # planted shadow: the face drops to 0.6 x its ring
         key, ring = masks(*im.shape[:2], face); Y = luma(im)
         sig = srgb2lab(im[key].mean(0)); mean = srgb2lab(im.reshape(-1, 3).mean(0))
-        shots.append({'shot': s['shot'], 'frame': f, 'preset': info['preset'], 'face': face, 'key_region': 'face' if face else 'centre box',
+        shots.append({'shot': s['shot'], 'frame': f, 'preset': info['preset'], 'face': face, 'occluded': [x for x in info.get('faces', []) if x.get('occluded') and x['r'] >= P['face_rig']['min_radius_px']], 'key_region': 'face' if face else 'centre box',
                       'signature_lab': sig, 'mean_lab': mean, 'mean_hex': hexof(lab2srgb(mean)), 'face_luma': float(Y[key].mean()) if face else None,
                       'ring_luma': float(Y[ring].mean()) if face else None})
     cuts = []
@@ -92,10 +92,10 @@ def font(n):
 
 def cmd_proof(a):
     R = json.load(open(a.res)); S = json.load(open(a.script)); P = json.load(open(a.presets))
-    shots = R['shots']; tw, th = 160, 285; n = len(shots); W = n * tw + 20; H = 90 + 2 * th + 40 + 70 + 150 + 70
+    shots = R['shots']; tw, th = 216, 384; n = len(shots); W = n * tw + 20; H = 90 + 2 * th + 40 + 70 + 150 + 70
     img = Image.new('RGB', (W, H), (250, 248, 244)); d = ImageDraw.Draw(img); F, Fs, Fb = font(15), font(12), font(26)
     fails = [s for s in shots if s['status'] != 'PASS']; stamp = R['status']
-    d.text((12, 10), 'G12 ÁNH SÁNG: mỗi shot trước (trên) | sau (dưới), dải kịch bản màu bên dưới', fill=(20, 20, 20), font=Fb)
+    d.text((12, 10), 'G12 ÁNH SÁNG: hàng trên = trước, hàng dưới = sau, dải kịch bản màu bên dưới', fill=(20, 20, 20), font=Fb)
     d.text((12, 48), R['summary'], fill=(60, 60, 60), font=F)
     col = {'PASS': (20, 140, 60), 'WARN': (200, 130, 0), 'FAIL': (200, 30, 30)}[stamp]
     d.rectangle([W - 150, 8, W - 12, 44], outline=col, width=4); d.text((W - 136, 12), stamp, fill=col, font=Fb)
@@ -103,6 +103,10 @@ def cmd_proof(a):
         x = 10 + i * tw
         for row, dd in enumerate([a.before, a.after]):
             im = Image.open(os.path.join(dd, 'clean', '%04d.jpg' % s['frame'])).convert('RGB').resize((tw - 6, th - 6)); img.paste(im, (x, 90 + row * th))
+            if row == 1:
+                k = (tw - 6) / 480
+                for o in s.get('occluded', []):
+                    ox, oy, orr = o['x'] * k + x, o['y'] * k + 90 + th, o['r'] * k; d.ellipse([ox - orr, oy - orr, ox + orr, oy + orr], outline=(150, 150, 150), width=1); d.line([ox - orr, oy - orr, ox + orr, oy + orr], fill=(150, 150, 150))
             if row == 1 and s['face']:
                 k = (tw - 6) / 480; fx, fy, fr_ = s['face']['x'] * k + x, s['face']['y'] * k + 90 + th, s['face']['r'] * k
                 d.ellipse([fx - fr_, fy - fr_, fx + fr_, fy + fr_], outline=(255, 255, 255), width=1)
@@ -111,7 +115,7 @@ def cmd_proof(a):
         y = 90 + 2 * th + 4
         d.text((x, y), f"{s['shot']} {s['preset']}", fill=(20, 20, 20), font=Fs)
         d.text((x, y + 14), f"dE màu {s['colour_dE']:.1f} ≤ {R['limits']['COLOUR_DIFF']}", fill=(20, 20, 20) if s['colour_ok'] else (200, 30, 30), font=Fs)
-        fl = 'không có mặt' if s['face_luma'] is None else f"mặt {s['face_luma']:.0f} {'>' if s['face_ok'] else '<'} vòng {s['ring_luma']:.0f}"
+        fl = ('mặt bị che, không tính' if s.get('occluded') else 'không có mặt') if s['face_luma'] is None else f"mặt {s['face_luma']:.0f} {'>' if s['face_ok'] else '<'} vòng {s['ring_luma']:.0f}"
         d.text((x, y + 28), fl, fill=(20, 20, 20) if s['face_ok'] in (True, None) else (200, 30, 30), font=Fs)
         d.text((x, y + 42), f"chữ ký dE {s['sig_dE']:.1f} ≤ {R['limits']['LIGHT_SIG_DE']}", fill=(20, 20, 20) if s['sig_ok'] else (200, 30, 30), font=Fs)
     y0 = 90 + 2 * th + 70

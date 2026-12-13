@@ -8,12 +8,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { parseArgs, readJSON, sha256, sh, writeJSON, lockReel, makeCtx, param } from '../tools/lib/core.mjs';
+import { parseArgs, readJSON, sha256, sh, writeJSON, lockReel, makeCtx, param, REPO } from '../tools/lib/core.mjs';
 
 const a = parseArgs(process.argv.slice(2));
 const ctx = makeCtx({ film: a.film, topic: a.topic, stage: a.quality, out: a.out || '.' });
 const t = ctx.topic, L = lockReel(ctx), beats = readJSON(ctx.P(t.beatsheet)), runner = ctx.P(t.runner_dir);
-const base = sha256(ctx.P(t.lock)) + sha256(path.join(runner, 'render.mjs')), QUALITY = param(ctx, 'RENDER_QUALITY');
+// light: with the topic's light_presets the shots render through production/light-render.mjs (the e2e light layer), and the presets and layer join the cache key
+const LIGHT = t.light_presets ? [path.join(REPO, t.light_presets), path.join(REPO, 'production/light-layer.js'), path.join(REPO, 'production/light-render.mjs')] : [];
+const base = sha256(ctx.P(t.lock)) + sha256(path.join(runner, 'render.mjs')) + LIGHT.map(sha256).join(''), QUALITY = param(ctx, 'RENDER_QUALITY');
 const cache = path.resolve(a.cache || path.join(ctx.out, 'cache'));
 
 // The plan of one quality: every shot with its cache key and the exact render.mjs argv; the key covers the settings, not the name.
@@ -24,7 +26,7 @@ function plan(quality) {
     .filter(s => !a.only || s.id === a.only)
     .map(s => {
       const key = crypto.createHash('sha256').update(`${base}|${s.id}|${s.from}|${s.to}|${JSON.stringify(q)}`).digest('hex').slice(0, 20), dir = path.join(cache, key);
-      return { ...s, key, dir, argv: ['render.mjs', `--from=${s.from}`, `--to=${s.to}`, `--out=${dir}`, ...q.render_args] };
+      return { ...s, key, dir, argv: [LIGHT.length ? path.join(REPO, 'production/light-render.mjs') : 'render.mjs', `--from=${s.from}`, `--to=${s.to}`, `--out=${dir}`, ...q.render_args, ...(LIGHT.length ? [`--film=${ctx.film}`, `--topic=${ctx.topicFile}`] : [])] };
     });
 }
 

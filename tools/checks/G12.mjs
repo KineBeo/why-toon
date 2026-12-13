@@ -77,7 +77,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
     if (fs.existsSync(path.join(wrong, 'light.json'))) { const j = judge(ctx, measure(ctx, wrong)); cases.push(['wrong-preset (every shot rendered with ' + readJSON(path.join(wrong, 'light.json')).force + ')', j.shots.filter(s => !s.sig_ok && P.shots.find(p => p.shot === s.shot).preset !== readJSON(path.join(wrong, 'light.json')).force).length > 0 && status(j) === 'FAIL', `${j.shots.filter(s => !s.sig_ok).length} shots off signature, row ${status(j)}`]); }
     else cases.push(['wrong-preset', false, `no render at ${wrong}: node production/light-render.mjs --keyframes --force <preset> --out ${wrong}`]);
     const jf = judge(ctx, measure(ctx, after, 'face:' + faceShot)), sf = jf.shots.find(s => s.shot === faceShot);
-    cases.push([`face-in-shadow (${faceShot} face x0.45)`, sf.face_ok === false && sf.status !== 'PASS', `face ${sf.face_luma.toFixed(0)} vs ring ${sf.ring_luma.toFixed(0)}, shot ${sf.status}`]);
+    cases.push([`face-in-shadow (${faceShot} face to 0.6 x ring)`, sf.face_ok === false && sf.status !== 'PASS', `face ${sf.face_luma.toFixed(0)} vs ring ${sf.ring_luma.toFixed(0)}, shot ${sf.status}`]);
     const jj = judge(ctx, measure(ctx, after, 'jump:' + cutShot)), cj = jj.cuts.find(c => c.to === cutShot);
     cases.push([`luma-jump (cut into ${cutShot} +30 %)`, cj && !cj.ok, cj ? `${cj.pct.toFixed(1)} % vs control ${ctl.cuts.find(c => c.to === cutShot).pct.toFixed(1)} %` : 'cut not found']);
     for (const [n, ok, msg] of cases) console.log(`MUTANT ${n}: ${ok ? 'CAUGHT' : 'MISSED'} (${msg})`);

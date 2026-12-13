@@ -11,9 +11,12 @@ window.E2E_LIGHT_INSTALL = (P, beats) => {
   const grp = new THREE.Group(); grp.name = 'e2e-light';
   const mk = () => { const l = new THREE.DirectionalLight(0xffffff, 0); l.castShadow = false; grp.add(l, l.target); return l; };
   const L = { key: mk(), fill: mk(), rim: mk() }; scene.add(grp);
+  // face lights: a short-range key and rim spot per near face, so the character is lit and the background is not (the fall-off does the separation)
+  const NF = P.face_light.max_faces, mks = () => { const l = new THREE.SpotLight(0xffffff, 0, P.face_light.range_m, Math.PI / 5, 0.6, 2); l.castShadow = false; grp.add(l, l.target); return l; };
+  const FL = Array.from({ length: NF }, () => ({ key: mks(), rim: mks() }));
   const shotAt = t => { let s = null; for (const b of beats) if (t >= b.t0) s = b.id; return P.shots.find(x => x.shot === s) || P.shots[0]; };
   const fogU = {}, st0 = { enabled: true, force: null, pending: null, last: null };
-  const mine = new Set(Object.values(L));
+  const mine = new Set([...Object.values(L), ...FL.flatMap(f => [f.key, f.rim])]);
   const shown = o => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };
   // a value the engine did not reset since our last write keeps its base; one it reset becomes the new base
   const scaleNum = (o, k, s) => { const u = o.userData; if (u.e2eSet === undefined || o[k] !== u.e2eSet) u.e2eBase = o[k]; o[k] = u.e2eBase * s; u.e2eSet = o[k]; };
@@ -25,7 +28,15 @@ window.E2E_LIGHT_INSTALL = (P, beats) => {
       l.position.copy(T).addScaledVector(h, Math.cos(el) * dist).add(V(0, Math.sin(el) * dist, 0)); l.target.position.copy(T);
       l.color.copy(kelvin(d.kelvin)); l.intensity = d.i * pr.exposure; };
     place(L.key, pr.key, false); place(L.fill, pr.fill, false); place(L.rim, pr.rim, true);
+    const near = heads.filter(h => shown(h.o)).map(h => ({ h, c: h.o.getWorldPosition(V()) })).map(x => ({ ...x, d: x.c.distanceTo(camera.position) }))
+      .filter(x => x.d < P.face_light.max_dist_m).sort((a, b) => a.d - b.d);
+    FL.forEach((f, i) => { const x = near[i]; f.key.intensity = f.rim.intensity = 0; if (!x || !pr.face) return;
+      const bk = camera.position.clone().sub(x.c); bk.y = 0; bk.normalize(); const r = P.face_light.offset_m;
+      const put = (l, d, behind, I) => { const h = bk.clone().multiplyScalar(behind ? -1 : 1).applyAxisAngle(V(0, 1, 0), THREE.MathUtils.degToRad(d.az) * (behind ? 1 : -1)), el = THREE.MathUtils.degToRad(d.el);
+        l.position.copy(x.c).addScaledVector(h, Math.cos(el) * r).add(V(0, Math.sin(el) * r, 0)); l.target.position.copy(x.c); l.color.copy(kelvin(d.kelvin)); l.intensity = I * r * r * pr.exposure; };
+      put(f.key, pr.key, false, pr.face.key); put(f.rim, pr.rim, true, pr.face.rim); });
     scene.traverse(o => { if (!o.isLight || mine.has(o) || !shown(o)) return;
+      if (o.isHemisphereLight && pr.tint) { const u = o.userData; if (!u.e2eTc || !o.color.equals(u.e2eTc)) u.e2eTb = o.color.clone(); o.color.copy(u.e2eTb).lerp(new THREE.Color(pr.tint.hex), pr.tint.amt); u.e2eTc = o.color.clone(); }
       scaleNum(o, 'intensity', pr.exposure * (o.isHemisphereLight ? pr.ambient : o.isDirectionalLight ? pr.sun : 1)); });
     if (scene.fog && pr.fog) { const u = fogU; if (!u.e2eSet || !scene.fog.color.equals(u.e2eSet)) u.e2eBase = scene.fog.color.clone();
       scene.fog.color.copy(u.e2eBase).lerp(new THREE.Color(pr.fog.hex), pr.fog.amt); u.e2eSet = scene.fog.color.clone(); }
@@ -39,12 +50,19 @@ window.E2E_LIGHT_INSTALL = (P, beats) => {
   const heads = []; scene.traverse(o => { if (o.type !== 'Object3D') return;
     const c = o.children.find(k => k.type === 'Object3D' && !k.children.length && k.position.y > 0 && !k.position.x && !k.position.z); if (!c) return;
     let q = o, n = 0; while (n < P.face_rig.parents && q.parent && q.parent.type === 'Object3D') { q = q.parent; n++; } if (n >= P.face_rig.parents) heads.push({ o, top: c }); });
+  const ray = new THREE.Raycaster(); let OCC = null;
+  const occ = () => OCC || (OCC = (() => { const a = []; scene.traverse(o => { if (o.isMesh && !o.userData.ink && !o.material?.userData?.ink && !(o.geometry?.boundingSphere?.radius > 150)) a.push(o); }); return a; })());
   const faces = (W, H) => { camera.updateMatrixWorld(); const out = [];
     for (const { o, top } of heads) { if (!shown(o)) continue; const c = o.getWorldPosition(V()), tp = top.getWorldPosition(V()), R = c.distanceTo(tp);
       const cv = c.clone().applyMatrix4(camera.matrixWorldInverse); if (cv.z > -camera.near) continue;
       const p = c.clone().project(camera), right = V(1, 0, 0).applyQuaternion(camera.quaternion), e = c.clone().addScaledVector(right, R).project(camera);
       const x = (p.x + 1) / 2 * W, y = (1 - p.y) / 2 * H, r = Math.hypot((e.x - p.x) / 2 * W, (e.y - p.y) / 2 * H);
-      if (x < -r || y < -r || x > W + r || y > H + r) continue; out.push({ x: +x.toFixed(1), y: +y.toFixed(1), r: +r.toFixed(1), d: +(-cv.z).toFixed(2) }); }
+      if (x < -r || y < -r || x > W + r || y > H + r) continue;
+      const up = V(0, 1, 0).applyQuaternion(camera.quaternion), dist = camera.position.distanceTo(c); let blocked = 0;
+      for (const [u, v] of [[0, 0], [.6, 0], [-.6, 0], [0, .6], [0, -.6]]) { const q = c.clone().addScaledVector(right, u * R).addScaledVector(up, v * R), dir = q.clone().sub(camera.position), L0 = dir.length();
+        ray.set(camera.position, dir.normalize()); ray.far = L0 - 1.3 * R; ray.near = camera.near;
+        if (ray.intersectObjects(occ(), false).some(hh => shown(hh.object))) blocked++; }
+      out.push({ occluded: blocked >= 3, x: +x.toFixed(1), y: +y.toFixed(1), r: +r.toFixed(1), d: +(-cv.z).toFixed(2) }); }
     return out.sort((a, b) => b.r - a.r); };
   window.E2E_LIGHT = st0; st0.faces = faces; st0.heads = heads.length;
   return { heads: heads.length, shots: P.shots.length };

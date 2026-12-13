@@ -1,6 +1,6 @@
 {
  "why": "Colour script per story beat (beats = the locked beat sheet). Swatch = the mean frame colour the beat should have: the runner's own light (before) shifted by the beat's grade in Lab. G12 COLOUR_DIFF measures the after-render mean against it.",
- "grade_src": "ước tính (B18): dL brightness, da green-red, db blue-yellow; warm = +db, cool = -db; the mood per beat follows the story beat (setup warm, jam hot and hazy, relief cool, end golden)",
+ "grade_src": "ước tính (B18): dL brightness, da green-red, db blue-yellow; warm = +db, cool = -db; the mood per beat follows the story beat (setup warm, jam hot and hazy, relief cool, end golden); round 2 (coordinator: make all out): grades pushed to the strong warm/cool arc set before measuring",
  "beats": [
   {
    "beat": "Mở: ý tưởng, sáng ấm",
@@ -8,9 +8,9 @@
     "S1"
    ],
    "grade": {
-    "dL": 3,
-    "da": 1,
-    "db": 6
+    "dL": -6,
+    "da": 6,
+    "db": 18
    },
    "before_lab": [
     48.06,
@@ -18,11 +18,11 @@
     27.08
    ],
    "swatch_lab": [
-    51.06,
-    10.05,
-    33.08
+    42.06,
+    15.05,
+    45.08
    ],
-   "swatch": "#9a7241"
+   "swatch": "#8a5813"
   },
   {
    "beat": "Mở: taxi chế giễu, sáng trong",
@@ -30,9 +30,9 @@
     "S2"
    ],
    "grade": {
-    "dL": 3,
-    "da": 0,
-    "db": 3
+    "dL": -4,
+    "da": 3,
+    "db": 12
    },
    "before_lab": [
     57.41,
@@ -40,11 +40,11 @@
     -0.01
    ],
    "swatch_lab": [
-    60.41,
-    0.09,
-    2.99
+    53.41,
+    3.09,
+    11.99
    ],
-   "swatch": "#94918c"
+   "swatch": "#8d7d6b"
   },
   {
    "beat": "Hứa hẹn: bản đồ trưa",
@@ -52,9 +52,9 @@
     "S3"
    ],
    "grade": {
-    "dL": 2,
+    "dL": 0,
     "da": -1,
-    "db": 1
+    "db": 0
    },
    "before_lab": [
     71.91,
@@ -62,11 +62,11 @@
     0.56
    ],
    "swatch_lab": [
-    73.91,
+    71.91,
     -7.7,
-    1.56
+    0.56
    ],
-   "swatch": "#a8bab3"
+   "swatch": "#a1b4af"
   },
   {
    "beat": "Hứa hẹn: đường tắt chạy, sáng nhất",
@@ -74,9 +74,9 @@
     "S4"
    ],
    "grade": {
-    "dL": 4,
-    "da": 0,
-    "db": 3
+    "dL": 0,
+    "da": 1,
+    "db": 5
    },
    "before_lab": [
     66.37,
@@ -84,11 +84,11 @@
     -4.82
    ],
    "swatch_lab": [
-    70.37,
-    -24.45,
-    -1.82
+    66.37,
+    -23.45,
+    0.18
    ],
-   "swatch": "#73b9af"
+   "swatch": "#6dada0"
   },
   {
    "beat": "Kẹt: chiều oi khói",
@@ -96,9 +96,9 @@
     "S5"
    ],
    "grade": {
-    "dL": -2,
-    "da": 3,
-    "db": 10
+    "dL": -10,
+    "da": 8,
+    "db": 25
    },
    "before_lab": [
     60.36,
@@ -106,11 +106,11 @@
     0.34
    ],
    "swatch_lab": [
-    58.36,
-    3.26,
-    10.34
+    50.36,
+    8.26,
+    25.34
    ],
-   "swatch": "#998a7a"
+   "swatch": "#93724d"
   },
   {
    "beat": "Đóng đường: cuối ngày vàng",
@@ -118,8 +118,8 @@
     "S6"
    ],
    "grade": {
-    "dL": -1,
-    "da": 4,
+    "dL": -8,
+    "da": 5,
     "db": 10
    },
    "before_lab": [
@@ -128,11 +128,11 @@
     -0.79
    ],
    "swatch_lab": [
-    62.39,
-    -21.32,
+    55.39,
+    -20.32,
     9.21
    ],
-   "swatch": "#73a186"
+   "swatch": "#648e74"
   },
   {
    "beat": "Nhẹ nhõm: sáng hôm sau mát",
@@ -140,9 +140,9 @@
     "S7"
    ],
    "grade": {
-    "dL": 4,
-    "da": -1,
-    "db": -1
+    "dL": -4,
+    "da": -3,
+    "db": -15
    },
    "before_lab": [
     53.04,
@@ -150,11 +150,11 @@
     -4.59
    ],
    "swatch_lab": [
-    57.04,
-    -1.38,
-    -5.59
+    49.04,
+    -3.38,
+    -19.59
    ],
-   "swatch": "#818a92"
+   "swatch": "#587895"
   },
   {
    "beat": "Giải thích: phát lại trưa",
@@ -162,9 +162,9 @@
     "S8"
    ],
    "grade": {
-    "dL": 2,
+    "dL": 0,
     "da": -1,
-    "db": 1
+    "db": 0
    },
    "before_lab": [
     72.82,
@@ -172,11 +172,11 @@
     1.52
    ],
    "swatch_lab": [
-    74.82,
+    72.82,
     -8.84,
-    2.52
+    1.52
    ],
-   "swatch": "#a9bdb3"
+   "swatch": "#a2b7b0"
   },
   {
    "beat": "Giải thích: đèn bàn ấm",
@@ -184,9 +184,9 @@
     "S9"
    ],
    "grade": {
-    "dL": 1,
-    "da": 3,
-    "db": 8
+    "dL": -10,
+    "da": 8,
+    "db": 20
    },
    "before_lab": [
     46.21,
@@ -194,11 +194,11 @@
     22.11
    ],
    "swatch_lab": [
-    47.21,
-    8.6,
-    30.11
+    36.21,
+    13.6,
+    42.11
    ],
-   "swatch": "#8d693d"
+   "swatch": "#784c0a"
   },
   {
    "beat": "Kết: hoàng hôn",
@@ -206,9 +206,9 @@
     "S10"
    ],
    "grade": {
-    "dL": 0,
-    "da": 4,
-    "db": 10
+    "dL": -10,
+    "da": 10,
+    "db": 25
    },
    "before_lab": [
     29.27,
@@ -216,11 +216,11 @@
     12.24
    ],
    "swatch_lab": [
-    29.27,
-    10.27,
-    22.24
+    19.27,
+    16.27,
+    37.24
    ],
-   "swatch": "#5d3e23"
+   "swatch": "#4e2400"
   }
  ]
 }
