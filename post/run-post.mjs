@@ -87,7 +87,7 @@ report.output = {
   reel, frames: +ov.nb_read_frames, frame_diff: +ov.nb_read_frames - frames, video: ov, audio: oa,
   audio_minus_video_s: +((+oa[0].duration) - (+ov.duration)).toFixed(4), format_seconds: +o.format.duration,
 };
-report.loudness = { delivered: loud, mix_wav: { integrated_lufs: mix.integrated_lufs, true_peak_dbtp: mix.true_peak_dbtp }, voice_over_music_db: mix.voice_over_music_db, music_between_lines_max_db: mix.music_between_lines_max_db, stem_null_dbfs: mix.stem_null_dbfs, limiter_max_gr_db: mix.limiter_max_gr_db, limiter_ceiling_dbtp: ceiling, cut_clicks: mix.cut_clicks };
+report.loudness = { delivered: loud, mix_wav: { integrated_lufs: mix.integrated_lufs, true_peak_dbtp: mix.true_peak_dbtp }, voice_over_music_db: mix.voice_over_music_db, music_between_lines_max_db: mix.music_between_lines_max_db, stem_null_dbfs: mix.stem_null_dbfs, limiter_max_gr_db: mix.limiter_max_gr_db, stem_peaks_dbfs: mix.stem_peaks_dbfs, stem_bands_db: mix.stem_bands_db, stem_aims_db: mix.stem_aims_db, voice_limiter_max_gr_db: mix.voice_limiter_max_gr_db, limiter_ceiling_dbtp: ceiling, cut_clicks: mix.cut_clicks };
 report.sound = { hits: mix.hits, beats: mix.beats, room_tones: mix.room_tones, music_cues: mix.music_cues, table: join(out, 'sound-table.json') };
 report.captions = { ...caps, srt: join(out, 'captions.srt') };
 const L = P.loudness, C = P.captions;
