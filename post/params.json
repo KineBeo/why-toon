@@ -50,6 +50,9 @@
     "stroke_radius_px": {"value": 2, "source": "ước tính: white and fill pixels this close make a text stroke edge at 480 px"},
     "grow_px": {"value": 4, "source": "ước tính: stroke edges this close join into one label box"},
     "min_stroke_px": {"value": 60, "source": "ước tính: a label box needs this many stroke pixels (badges measured 3,000-4,200; lamp edges 65-115)"},
+    "max_box_frac": {"value": 0.08, "source": "ước tính: a badge box covers at most this share of the frame (roof badge measured 132x71 px = 2.3 % at 68.2 s); a hard cut from a black frame lit a 480x746 px region = 87 % at 68.0 s (B12 run, cue #25), a frame edge, not a badge"},
+    "aspect_min": {"value": 0.2, "source": "ước tính: badge width / height at least this (badges measured about 1.9 wide to 1 tall)"},
+    "aspect_max": {"value": 8, "source": "ước tính: badge width / height at most this (a one-line tag is at most about 6 to 1; a frame-wide band is wider)"},
     "margin_px": {"value": 6, "source": "ước tính: a caption box closer than this to a label counts as touching it"},
     "sample_fps": {"value": 5, "source": "ước tính: 5 frames a second; the shortest cue (1.0 s) gets 5 looks"},
     "slot_step_px": {"value": 8, "source": "ước tính: step between candidate caption heights when both safe-zone slots touch a label"}

@@ -2,7 +2,7 @@
  "about": "Candidate golden: the round-3 Aventador cage with the zebra fault fixed by moving 41 knots of the side and tail patches by <= 2 cm (models/fit/zebra_fit.py, log inside cage.json zebraFit). Not the golden until Kai approves its glb hash.",
  "name": "aventador",
  "cage": "cage.json",
- "cageSrc": "models/fit/zebra_fit.py on models/objects/aventador/cage.json, 5 rounds, step 5 mm, max move 2 cm",
+ "cageSrc": "models/fit/zebra_fit.py (commit 880d42e; removed from core 13/12 as an authoring tool the chain does not run) on ../aventador/cage.json, 5 rounds, step 5 mm, max move 2 cm",
  "core": {
   "lo": [
    0,

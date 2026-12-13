@@ -75,7 +75,10 @@ const shingles = text => {
 function resolveRefs(root, rel, text, all) {
   const refs = new Set(), dir = path.posix.dirname(rel), set = new Set(all);
   const cands = s => [path.posix.normalize(path.posix.join(dir, s)), path.posix.normalize(s.replace(/^\/+/, ''))];
-  for (const m of text.matchAll(/[A-Za-z0-9_.\-\/]*[A-Za-z0-9_\-]\.[A-Za-z0-9]+/g)) for (const c of cands(m[0])) if (set.has(c)) refs.add(c);
+  // a python file's "import m" / "from m import" names the sibling m.py
+  if (rel.endsWith('.py')) for (const m of text.matchAll(/^\s*(?:from\s+([A-Za-z_][A-Za-z0-9_]*)\s+import|import\s+([A-Za-z_][A-Za-z0-9_]*))/gm)) { const c = path.posix.join(dir, (m[1] || m[2]) + '.py'); if (set.has(c)) refs.add(c); }
+  // a shell path "$M/build/x.py" or "${M}/x.py" names x relative to a folder variable: the variable is dropped, not read as a folder "M"
+  for (const m of text.matchAll(/(\$\{?[A-Za-z_][A-Za-z0-9_]*\}?)?([A-Za-z0-9_.\-\/]*[A-Za-z0-9_\-]\.[A-Za-z0-9]+)/g)) for (const c of cands(m[2])) if (set.has(c)) refs.add(c);
   const dirs = [...text.matchAll(/(["'`])((?:\.{0,2}\/)?[A-Za-z0-9_.\-\/]+)\1/g)].map(m => m[2]).filter(s => s.includes('/'));
   for (const m of text.matchAll(/path(?:\.posix)?\.(?:join|resolve)\(([^)]*)\)/g)) for (const q of m[1].matchAll(/(["'`])([A-Za-z0-9_.\-\/]+)\1/g)) dirs.push(q[2]);
   // a folder must be named, not reached by dots alone ('..' from tools/lib is tools/, which would reach every tool)
@@ -173,6 +176,8 @@ function selfTest(root, oracle) { // plant one fault per assert in a temp copy; 
     // size (before the plants that add files):  a stub base the tree fits under (control) and one it just overruns; the oracle's own SIZE percent applies
     ['SHAPE.size', 'stub base the tree fits (control)', { stub: 'fits' }, 'clean'],
     ['SHAPE.size', 'over budget against a stub base', { stub: 'over' }, 'caught'],
+    ['SHAPE.A10-G2', 'script reached as "$DIR/x.sh" from the entry, its "$DIR/x.py" and the sibling python module it imports (control)', () => {
+      fs.appendFileSync(path.join(tmp, P.entry), '\n// sh "$D/x-run.sh"\n'); fs.writeFileSync(path.join(tmp, entryDir, 'x-run.sh'), 'python3 "$H/x-sub.py"\n'); fs.writeFileSync(path.join(tmp, entryDir, 'x-sub.py'), 'from x_mod import *\n'); fs.writeFileSync(path.join(tmp, entryDir, 'x_mod.py'), 'y = 2\n'); }, 'clean'],
     ['SHAPE.A10-G3', 'confusable rename of a film term', () => fs.writeFileSync(path.join(tmp, entryDir, `x-${conf}.json`), '{}\n'), 'caught'],
     ['SHAPE.A10-G2', 'backup copy', () => fs.writeFileSync(path.join(tmp, entryDir, 'core-shape.pre-x.mjs'), '//\n'), 'caught'],
     ['SHAPE.A10-G2', 'unreachable file beside reached code', () => fs.writeFileSync(path.join(tmp, codeDir, 'orphan-x.mjs'), 'export const x = 1;\n'), 'caught'],

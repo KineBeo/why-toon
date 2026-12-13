@@ -595,14 +595,22 @@
     "note": "Kai: \"ít nhất phải 80% cái taxi\""
    },
    "caught_then": "agent judgment",
-   "declared": "static",
+   "declared": "testing",
    "check": {
     "row": "G9",
     "tag": "MODEL.detail-ratio"
    },
    "mutant": {
-    "kind": "pending",
-    "plan": "triangle ratio check belongs to the model row; vehicles are locked assets"
+    "kind": "self-test",
+    "cmd": [
+     "sh",
+     "{CORE}/models/g9.sh",
+     "{FILM}",
+     "{ORACLE}",
+     "-",
+     "--mutants"
+    ],
+    "source": "planted model faults in the golden object data (models/checks/mutate.py: no-wheel-arch, faceted, over-budget, stretched = a too-simple or wrong vehicle); each must turn its G9 check red on a golden that passes that check. Declared testing: the catch is a planted-fault run of the G9 checks (was static, B13 13/12)"
    },
    "sources": [
     "taxi-r5-look",

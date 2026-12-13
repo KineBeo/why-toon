@@ -20,7 +20,9 @@
   "decisions": "review/decisions.json",
   "music": "animatic/music.wav",
   "music_cues": "animatic/cues.json",
-  "model_golden_core": "models/objects/aventador/object.json",
+  "model_golden_core": "topics/why-more-road-worse-traffic/objects/aventador/object.json",
   "model_lib": "../..",
-  "model_heldout": "draw"
+  "model_heldout": "draw",
+  "model_golden_photos": "e2e-out/b10/photos/aventador",
+  "model_golden_photos_src": "golden photo folder (relative to the film): 7 photos from films/why-toon-characters P3-blender round 3 (AV-entador*.jpg from P3-model/ref, front-*.png from P3-blender/ref-kai), masks and ignore masks from P3-blender/round2/work, cams.json from P3-blender/round3/fit/cams-final.json, views.json from round3/fit/views-all.json; assembled by builder B10 13/12"
 }
