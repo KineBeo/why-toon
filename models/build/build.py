@@ -167,7 +167,7 @@ def outward(patch, G, core):
     dv = G[min(nv // 2 + 1, nv)][nu // 2] - G[max(nv // 2 - 1, 0)][nu // 2]
     n = du.cross(dv)
     f = patch.get('facing')
-    want = {'up': Vector((0, 1, 0)), 'down': Vector((0, -1, 0)), 'in': -(c - core(c)), 'out': c - core(c)}[f or 'out']
+    want = Vector(f) if isinstance(f, list) else {'up': Vector((0, 1, 0)), 'down': Vector((0, -1, 0)), 'in': -(c - core(c)), 'out': c - core(c)}[f or 'out']
     return n.dot(want) >= 0
 
 

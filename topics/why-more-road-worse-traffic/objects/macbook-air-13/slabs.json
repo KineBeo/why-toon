@@ -1,0 +1,33 @@
+{
+ "id": "macbook-air-13-slabs",
+ "about": "MacBook Air 13-inch (M5; photos are the same-chassis M4 13-inch, sky blue), lid open at 90 degrees as in the photos. Object frame: +x the machine's left seen from the user, y up, +z towards the user, origin on the desk under the middle of the base. Half model (x >= 0), mirrored at x = 0. Two rounded slabs (base, lid) and four feet.",
+ "frame": {"value": {"x": "left", "y": "up", "z": "towards the user"}, "unit": "axes", "src": "same axes as the other objects of models/build"},
+ "levels": {"value": ["primary", "secondary", "tertiary"], "unit": "order", "src": "brief B4 level order"},
+ "params": {
+  "subsurf": {"value": 2, "unit": "levels", "src": "corner arcs of 8 knots (11.25 deg each) need 2 levels for a dihedral under the 4 deg ZEBRA limit"},
+  "solidify": {"value": 0.0, "unit": "m", "measured": false, "src": "unused: every slab is a closed shell"},
+  "gap": {"value": 0.0, "unit": "m", "measured": false, "src": "unused"},
+  "bevel": {"value": {"width": 0.0004, "segments": 1, "angleDeg": 35}, "unit": "m, count, deg", "measured": false, "src": "softens the sharp plate edges so light catches them; 0.4 mm keeps every size within 0.1 %"},
+  "mirrorMergeM": {"value": 0.0001, "unit": "m", "measured": false, "src": "weld distance on the centre line"},
+  "weldM": {"value": 0.0001, "unit": "m", "measured": false, "src": "weld distance between patch sides"},
+  "sharpFromCrease": {"value": 0.9, "unit": "crease", "measured": false, "src": "a fully creased plate edge splits the shading normals"},
+  "sharedSideIters": {"value": 200, "unit": "passes", "measured": false, "src": "same as the other cages"}
+ },
+ "parts": {
+  "base": {"level": "primary", "solidify": false, "src": "the bottom case with keyboard deck"},
+  "lid": {"level": "primary", "solidify": false, "src": "the display lid, open at 90 degrees (photo g3: the lid edge is vertical, columns 956-970 on every row)"},
+  "feet": {"level": "secondary", "solidify": false, "src": "four rubber feet"}
+ },
+ "slabs": [
+  {"name": "base", "part": "base", "centre": [0, 0, 0], "U": [1, 0, 0], "V": [0, 0, 1], "W": [0, 1, 0],
+   "a": 0.15205, "b": 0.1075, "w": [0.0012, 0.00865], "r": 0.010, "arcSegs": 8, "n": [10, 14, 3],
+   "src": "width 30.41 cm and depth 21.5 cm from Apple tech specs (sources.json); base thickness 7.45 mm = 1.13 cm spec height x 29/(29+15) px (photo g3: base 29 px, lid 15 px at 38.4 px/cm); feet 1.2 mm (g3: 5 px); corner radius 1.0 cm (photo g6 top corner profile, 45.9 px/cm)"},
+  {"name": "lid", "part": "lid", "centre": [0, 0.111225, 0], "U": [1, 0, 0], "V": [0, 1, 0], "W": [0, 0, 1],
+   "a": 0.15205, "b": 0.102575, "w": [-0.1075, -0.10365], "r": 0.010, "arcSegs": 8, "n": [10, 14, 3],
+   "src": "same width as the base; height 20.515 cm (photo g3: rows 338-1128 = 790 px at 38.42 px/cm = 20.56 cm, minus the 0.4 mm bevel); thickness 3.85 mm = 1.13 cm - base; back face flush with the base back (g3)"}
+ ],
+ "prims": [
+  {"name": "foot front", "type": "box", "part": "feet", "at": [0.1271, 0.0006, 0.0833], "half": [0.0093, 0.0006, 0.0091], "src": "photo g5: feet at x 11.78-13.64 cm from the centre (48.27 px/cm); photo g3: z 7.42-9.24 cm from the middle, 1.2 mm tall"},
+  {"name": "foot back", "type": "box", "part": "feet", "at": [0.1271, 0.0006, -0.0786], "half": [0.0093, 0.0006, 0.0091], "src": "photo g3: z -6.95 to -8.77 cm"}
+ ]
+}

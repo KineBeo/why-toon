@@ -1,0 +1,1040 @@
+{
+ "id": "macbook-air-13-slabs",
+ "about": "written by models/fit/slab.py from slabs.json; do not edit by hand",
+ "frame": {
+  "value": {
+   "x": "left",
+   "y": "up",
+   "z": "towards the user"
+  },
+  "unit": "axes",
+  "src": "same axes as the other objects of models/build"
+ },
+ "levels": {
+  "value": [
+   "primary",
+   "secondary",
+   "tertiary"
+  ],
+  "unit": "order",
+  "src": "brief B4 level order"
+ },
+ "params": {
+  "subsurf": {
+   "value": 2,
+   "unit": "levels",
+   "src": "corner arcs of 8 knots (11.25 deg each) need 2 levels for a dihedral under the 4 deg ZEBRA limit"
+  },
+  "solidify": {
+   "value": 0.0,
+   "unit": "m",
+   "measured": false,
+   "src": "unused: every slab is a closed shell"
+  },
+  "gap": {
+   "value": 0.0,
+   "unit": "m",
+   "measured": false,
+   "src": "unused"
+  },
+  "bevel": {
+   "value": {
+    "width": 0.0004,
+    "segments": 1,
+    "angleDeg": 35
+   },
+   "unit": "m, count, deg",
+   "measured": false,
+   "src": "softens the sharp plate edges so light catches them; 0.4 mm keeps every size within 0.1 %"
+  },
+  "mirrorMergeM": {
+   "value": 0.0001,
+   "unit": "m",
+   "measured": false,
+   "src": "weld distance on the centre line"
+  },
+  "weldM": {
+   "value": 0.0001,
+   "unit": "m",
+   "measured": false,
+   "src": "weld distance between patch sides"
+  },
+  "sharpFromCrease": {
+   "value": 0.9,
+   "unit": "crease",
+   "measured": false,
+   "src": "a fully creased plate edge splits the shading normals"
+  },
+  "sharedSideIters": {
+   "value": 200,
+   "unit": "passes",
+   "measured": false,
+   "src": "same as the other cages"
+  }
+ },
+ "points": {
+  "base": {
+   "unit": "m",
+   "src": "width 30.41 cm and depth 21.5 cm from Apple tech specs (sources.json); base thickness 7.45 mm = 1.13 cm spec height x 29/(29+15) px (photo g3: base 29 px, lid 15 px at 38.4 px/cm); feet 1.2 mm (g3: 5 px); corner radius 1.0 cm (photo g6 top corner profile, 45.9 px/cm)",
+   "value": {
+    "base.t.F0": [
+     0.0,
+     0.00865,
+     0.1075
+    ],
+    "base.t.Fs": [
+     0.14205,
+     0.00865,
+     0.1075
+    ],
+    "base.t.fa1": [
+     0.144001,
+     0.00865,
+     0.107308
+    ],
+    "base.t.fa2": [
+     0.145877,
+     0.00865,
+     0.106739
+    ],
+    "base.t.fa3": [
+     0.147606,
+     0.00865,
+     0.105815
+    ],
+    "base.t.fa4": [
+     0.149121,
+     0.00865,
+     0.104571
+    ],
+    "base.t.fa5": [
+     0.150365,
+     0.00865,
+     0.103056
+    ],
+    "base.t.fa6": [
+     0.151289,
+     0.00865,
+     0.101327
+    ],
+    "base.t.fa7": [
+     0.151858,
+     0.00865,
+     0.099451
+    ],
+    "base.t.Q1": [
+     0.15205,
+     0.00865,
+     0.0975
+    ],
+    "base.t.Q2": [
+     0.15205,
+     0.00865,
+     -0.0975
+    ],
+    "base.t.ra1": [
+     0.151858,
+     0.00865,
+     -0.099451
+    ],
+    "base.t.ra2": [
+     0.151289,
+     0.00865,
+     -0.101327
+    ],
+    "base.t.ra3": [
+     0.150365,
+     0.00865,
+     -0.103056
+    ],
+    "base.t.ra4": [
+     0.149121,
+     0.00865,
+     -0.104571
+    ],
+    "base.t.ra5": [
+     0.147606,
+     0.00865,
+     -0.105815
+    ],
+    "base.t.ra6": [
+     0.145877,
+     0.00865,
+     -0.106739
+    ],
+    "base.t.ra7": [
+     0.144001,
+     0.00865,
+     -0.107308
+    ],
+    "base.t.Rs": [
+     0.14205,
+     0.00865,
+     -0.1075
+    ],
+    "base.t.R0": [
+     0.0,
+     0.00865,
+     -0.1075
+    ],
+    "base.b.F0": [
+     0.0,
+     0.0012,
+     0.1075
+    ],
+    "base.b.Fs": [
+     0.14205,
+     0.0012,
+     0.1075
+    ],
+    "base.b.fa1": [
+     0.144001,
+     0.0012,
+     0.107308
+    ],
+    "base.b.fa2": [
+     0.145877,
+     0.0012,
+     0.106739
+    ],
+    "base.b.fa3": [
+     0.147606,
+     0.0012,
+     0.105815
+    ],
+    "base.b.fa4": [
+     0.149121,
+     0.0012,
+     0.104571
+    ],
+    "base.b.fa5": [
+     0.150365,
+     0.0012,
+     0.103056
+    ],
+    "base.b.fa6": [
+     0.151289,
+     0.0012,
+     0.101327
+    ],
+    "base.b.fa7": [
+     0.151858,
+     0.0012,
+     0.099451
+    ],
+    "base.b.Q1": [
+     0.15205,
+     0.0012,
+     0.0975
+    ],
+    "base.b.Q2": [
+     0.15205,
+     0.0012,
+     -0.0975
+    ],
+    "base.b.ra1": [
+     0.151858,
+     0.0012,
+     -0.099451
+    ],
+    "base.b.ra2": [
+     0.151289,
+     0.0012,
+     -0.101327
+    ],
+    "base.b.ra3": [
+     0.150365,
+     0.0012,
+     -0.103056
+    ],
+    "base.b.ra4": [
+     0.149121,
+     0.0012,
+     -0.104571
+    ],
+    "base.b.ra5": [
+     0.147606,
+     0.0012,
+     -0.105815
+    ],
+    "base.b.ra6": [
+     0.145877,
+     0.0012,
+     -0.106739
+    ],
+    "base.b.ra7": [
+     0.144001,
+     0.0012,
+     -0.107308
+    ],
+    "base.b.Rs": [
+     0.14205,
+     0.0012,
+     -0.1075
+    ],
+    "base.b.R0": [
+     0.0,
+     0.0012,
+     -0.1075
+    ]
+   }
+  },
+  "lid": {
+   "unit": "m",
+   "src": "same width as the base; height 20.515 cm (photo g3: rows 338-1128 = 790 px at 38.42 px/cm = 20.56 cm, minus the 0.4 mm bevel); thickness 3.85 mm = 1.13 cm - base; back face flush with the base back (g3)",
+   "value": {
+    "lid.t.F0": [
+     0.0,
+     0.2138,
+     -0.10365
+    ],
+    "lid.t.Fs": [
+     0.14205,
+     0.2138,
+     -0.10365
+    ],
+    "lid.t.fa1": [
+     0.144001,
+     0.213608,
+     -0.10365
+    ],
+    "lid.t.fa2": [
+     0.145877,
+     0.213039,
+     -0.10365
+    ],
+    "lid.t.fa3": [
+     0.147606,
+     0.212115,
+     -0.10365
+    ],
+    "lid.t.fa4": [
+     0.149121,
+     0.210871,
+     -0.10365
+    ],
+    "lid.t.fa5": [
+     0.150365,
+     0.209356,
+     -0.10365
+    ],
+    "lid.t.fa6": [
+     0.151289,
+     0.207627,
+     -0.10365
+    ],
+    "lid.t.fa7": [
+     0.151858,
+     0.205751,
+     -0.10365
+    ],
+    "lid.t.Q1": [
+     0.15205,
+     0.2038,
+     -0.10365
+    ],
+    "lid.t.Q2": [
+     0.15205,
+     0.01865,
+     -0.10365
+    ],
+    "lid.t.ra1": [
+     0.151858,
+     0.016699,
+     -0.10365
+    ],
+    "lid.t.ra2": [
+     0.151289,
+     0.014823,
+     -0.10365
+    ],
+    "lid.t.ra3": [
+     0.150365,
+     0.013094,
+     -0.10365
+    ],
+    "lid.t.ra4": [
+     0.149121,
+     0.011579,
+     -0.10365
+    ],
+    "lid.t.ra5": [
+     0.147606,
+     0.010335,
+     -0.10365
+    ],
+    "lid.t.ra6": [
+     0.145877,
+     0.009411,
+     -0.10365
+    ],
+    "lid.t.ra7": [
+     0.144001,
+     0.008842,
+     -0.10365
+    ],
+    "lid.t.Rs": [
+     0.14205,
+     0.00865,
+     -0.10365
+    ],
+    "lid.t.R0": [
+     0.0,
+     0.00865,
+     -0.10365
+    ],
+    "lid.b.F0": [
+     0.0,
+     0.2138,
+     -0.1075
+    ],
+    "lid.b.Fs": [
+     0.14205,
+     0.2138,
+     -0.1075
+    ],
+    "lid.b.fa1": [
+     0.144001,
+     0.213608,
+     -0.1075
+    ],
+    "lid.b.fa2": [
+     0.145877,
+     0.213039,
+     -0.1075
+    ],
+    "lid.b.fa3": [
+     0.147606,
+     0.212115,
+     -0.1075
+    ],
+    "lid.b.fa4": [
+     0.149121,
+     0.210871,
+     -0.1075
+    ],
+    "lid.b.fa5": [
+     0.150365,
+     0.209356,
+     -0.1075
+    ],
+    "lid.b.fa6": [
+     0.151289,
+     0.207627,
+     -0.1075
+    ],
+    "lid.b.fa7": [
+     0.151858,
+     0.205751,
+     -0.1075
+    ],
+    "lid.b.Q1": [
+     0.15205,
+     0.2038,
+     -0.1075
+    ],
+    "lid.b.Q2": [
+     0.15205,
+     0.01865,
+     -0.1075
+    ],
+    "lid.b.ra1": [
+     0.151858,
+     0.016699,
+     -0.1075
+    ],
+    "lid.b.ra2": [
+     0.151289,
+     0.014823,
+     -0.1075
+    ],
+    "lid.b.ra3": [
+     0.150365,
+     0.013094,
+     -0.1075
+    ],
+    "lid.b.ra4": [
+     0.149121,
+     0.011579,
+     -0.1075
+    ],
+    "lid.b.ra5": [
+     0.147606,
+     0.010335,
+     -0.1075
+    ],
+    "lid.b.ra6": [
+     0.145877,
+     0.009411,
+     -0.1075
+    ],
+    "lid.b.ra7": [
+     0.144001,
+     0.008842,
+     -0.1075
+    ],
+    "lid.b.Rs": [
+     0.14205,
+     0.00865,
+     -0.1075
+    ],
+    "lid.b.R0": [
+     0.0,
+     0.00865,
+     -0.1075
+    ]
+   }
+  }
+ },
+ "parts": {
+  "base": {
+   "level": "primary",
+   "solidify": false,
+   "src": "the bottom case with keyboard deck"
+  },
+  "lid": {
+   "level": "primary",
+   "solidify": false,
+   "src": "the display lid, open at 90 degrees (photo g3: the lid edge is vertical, columns 956-970 on every row)"
+  },
+  "feet": {
+   "level": "secondary",
+   "solidify": false,
+   "src": "four rubber feet"
+  }
+ },
+ "patches": [
+  {
+   "name": "base top",
+   "part": "base",
+   "n": [
+    18,
+    14
+   ],
+   "facing": [
+    0,
+    1,
+    0
+   ],
+   "sides": [
+    [
+     "base.t.F0",
+     "base.t.Fs",
+     "base.t.fa1",
+     "base.t.fa2",
+     "base.t.fa3",
+     "base.t.fa4",
+     "base.t.fa5",
+     "base.t.fa6",
+     "base.t.fa7",
+     "base.t.Q1"
+    ],
+    [
+     "base.t.Q1",
+     "base.t.Q2"
+    ],
+    [
+     "base.t.Q2",
+     "base.t.ra1",
+     "base.t.ra2",
+     "base.t.ra3",
+     "base.t.ra4",
+     "base.t.ra5",
+     "base.t.ra6",
+     "base.t.ra7",
+     "base.t.Rs",
+     "base.t.R0"
+    ],
+    [
+     "base.t.R0",
+     "base.t.F0"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "base bottom",
+   "part": "base",
+   "n": [
+    18,
+    14
+   ],
+   "facing": [
+    0,
+    -1,
+    0
+   ],
+   "sides": [
+    [
+     "base.b.F0",
+     "base.b.Fs",
+     "base.b.fa1",
+     "base.b.fa2",
+     "base.b.fa3",
+     "base.b.fa4",
+     "base.b.fa5",
+     "base.b.fa6",
+     "base.b.fa7",
+     "base.b.Q1"
+    ],
+    [
+     "base.b.Q1",
+     "base.b.Q2"
+    ],
+    [
+     "base.b.Q2",
+     "base.b.ra1",
+     "base.b.ra2",
+     "base.b.ra3",
+     "base.b.ra4",
+     "base.b.ra5",
+     "base.b.ra6",
+     "base.b.ra7",
+     "base.b.Rs",
+     "base.b.R0"
+    ],
+    [
+     "base.b.R0",
+     "base.b.F0"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "base wall front",
+   "part": "base",
+   "n": [
+    18,
+    3
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "sides": [
+    [
+     "base.t.F0",
+     "base.t.Fs",
+     "base.t.fa1",
+     "base.t.fa2",
+     "base.t.fa3",
+     "base.t.fa4",
+     "base.t.fa5",
+     "base.t.fa6",
+     "base.t.fa7",
+     "base.t.Q1"
+    ],
+    [
+     "base.t.Q1",
+     "base.b.Q1"
+    ],
+    [
+     "base.b.Q1",
+     "base.b.fa7",
+     "base.b.fa6",
+     "base.b.fa5",
+     "base.b.fa4",
+     "base.b.fa3",
+     "base.b.fa2",
+     "base.b.fa1",
+     "base.b.Fs",
+     "base.b.F0"
+    ],
+    [
+     "base.b.F0",
+     "base.t.F0"
+    ]
+   ],
+   "crease": [
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "base wall side",
+   "part": "base",
+   "n": [
+    14,
+    3
+   ],
+   "facing": [
+    1,
+    0,
+    0
+   ],
+   "sides": [
+    [
+     "base.t.Q1",
+     "base.t.Q2"
+    ],
+    [
+     "base.t.Q2",
+     "base.b.Q2"
+    ],
+    [
+     "base.b.Q2",
+     "base.b.Q1"
+    ],
+    [
+     "base.b.Q1",
+     "base.t.Q1"
+    ]
+   ],
+   "crease": [
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "base wall back",
+   "part": "base",
+   "n": [
+    18,
+    3
+   ],
+   "facing": [
+    0,
+    0,
+    -1
+   ],
+   "sides": [
+    [
+     "base.t.Q2",
+     "base.t.ra1",
+     "base.t.ra2",
+     "base.t.ra3",
+     "base.t.ra4",
+     "base.t.ra5",
+     "base.t.ra6",
+     "base.t.ra7",
+     "base.t.Rs",
+     "base.t.R0"
+    ],
+    [
+     "base.t.R0",
+     "base.b.R0"
+    ],
+    [
+     "base.b.R0",
+     "base.b.Rs",
+     "base.b.ra7",
+     "base.b.ra6",
+     "base.b.ra5",
+     "base.b.ra4",
+     "base.b.ra3",
+     "base.b.ra2",
+     "base.b.ra1",
+     "base.b.Q2"
+    ],
+    [
+     "base.b.Q2",
+     "base.t.Q2"
+    ]
+   ],
+   "crease": [
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "lid top",
+   "part": "lid",
+   "n": [
+    18,
+    14
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "sides": [
+    [
+     "lid.t.F0",
+     "lid.t.Fs",
+     "lid.t.fa1",
+     "lid.t.fa2",
+     "lid.t.fa3",
+     "lid.t.fa4",
+     "lid.t.fa5",
+     "lid.t.fa6",
+     "lid.t.fa7",
+     "lid.t.Q1"
+    ],
+    [
+     "lid.t.Q1",
+     "lid.t.Q2"
+    ],
+    [
+     "lid.t.Q2",
+     "lid.t.ra1",
+     "lid.t.ra2",
+     "lid.t.ra3",
+     "lid.t.ra4",
+     "lid.t.ra5",
+     "lid.t.ra6",
+     "lid.t.ra7",
+     "lid.t.Rs",
+     "lid.t.R0"
+    ],
+    [
+     "lid.t.R0",
+     "lid.t.F0"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "lid bottom",
+   "part": "lid",
+   "n": [
+    18,
+    14
+   ],
+   "facing": [
+    0,
+    0,
+    -1
+   ],
+   "sides": [
+    [
+     "lid.b.F0",
+     "lid.b.Fs",
+     "lid.b.fa1",
+     "lid.b.fa2",
+     "lid.b.fa3",
+     "lid.b.fa4",
+     "lid.b.fa5",
+     "lid.b.fa6",
+     "lid.b.fa7",
+     "lid.b.Q1"
+    ],
+    [
+     "lid.b.Q1",
+     "lid.b.Q2"
+    ],
+    [
+     "lid.b.Q2",
+     "lid.b.ra1",
+     "lid.b.ra2",
+     "lid.b.ra3",
+     "lid.b.ra4",
+     "lid.b.ra5",
+     "lid.b.ra6",
+     "lid.b.ra7",
+     "lid.b.Rs",
+     "lid.b.R0"
+    ],
+    [
+     "lid.b.R0",
+     "lid.b.F0"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "lid wall front",
+   "part": "lid",
+   "n": [
+    18,
+    3
+   ],
+   "facing": [
+    0,
+    1,
+    0
+   ],
+   "sides": [
+    [
+     "lid.t.F0",
+     "lid.t.Fs",
+     "lid.t.fa1",
+     "lid.t.fa2",
+     "lid.t.fa3",
+     "lid.t.fa4",
+     "lid.t.fa5",
+     "lid.t.fa6",
+     "lid.t.fa7",
+     "lid.t.Q1"
+    ],
+    [
+     "lid.t.Q1",
+     "lid.b.Q1"
+    ],
+    [
+     "lid.b.Q1",
+     "lid.b.fa7",
+     "lid.b.fa6",
+     "lid.b.fa5",
+     "lid.b.fa4",
+     "lid.b.fa3",
+     "lid.b.fa2",
+     "lid.b.fa1",
+     "lid.b.Fs",
+     "lid.b.F0"
+    ],
+    [
+     "lid.b.F0",
+     "lid.t.F0"
+    ]
+   ],
+   "crease": [
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "lid wall side",
+   "part": "lid",
+   "n": [
+    14,
+    3
+   ],
+   "facing": [
+    1,
+    0,
+    0
+   ],
+   "sides": [
+    [
+     "lid.t.Q1",
+     "lid.t.Q2"
+    ],
+    [
+     "lid.t.Q2",
+     "lid.b.Q2"
+    ],
+    [
+     "lid.b.Q2",
+     "lid.b.Q1"
+    ],
+    [
+     "lid.b.Q1",
+     "lid.t.Q1"
+    ]
+   ],
+   "crease": [
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "lid wall back",
+   "part": "lid",
+   "n": [
+    18,
+    3
+   ],
+   "facing": [
+    0,
+    -1,
+    0
+   ],
+   "sides": [
+    [
+     "lid.t.Q2",
+     "lid.t.ra1",
+     "lid.t.ra2",
+     "lid.t.ra3",
+     "lid.t.ra4",
+     "lid.t.ra5",
+     "lid.t.ra6",
+     "lid.t.ra7",
+     "lid.t.Rs",
+     "lid.t.R0"
+    ],
+    [
+     "lid.t.R0",
+     "lid.b.R0"
+    ],
+    [
+     "lid.b.R0",
+     "lid.b.Rs",
+     "lid.b.ra7",
+     "lid.b.ra6",
+     "lid.b.ra5",
+     "lid.b.ra4",
+     "lid.b.ra3",
+     "lid.b.ra2",
+     "lid.b.ra1",
+     "lid.b.Q2"
+    ],
+    [
+     "lid.b.Q2",
+     "lid.t.Q2"
+    ]
+   ],
+   "crease": [
+    1,
+    0,
+    1,
+    0
+   ]
+  }
+ ],
+ "prims": [
+  {
+   "name": "foot front",
+   "type": "box",
+   "part": "feet",
+   "at": [
+    0.1271,
+    0.0006,
+    0.0833
+   ],
+   "half": [
+    0.0093,
+    0.0006,
+    0.0091
+   ],
+   "src": "photo g5: feet at x 11.78-13.64 cm from the centre (48.27 px/cm); photo g3: z 7.42-9.24 cm from the middle, 1.2 mm tall"
+  },
+  {
+   "name": "foot back",
+   "type": "box",
+   "part": "feet",
+   "at": [
+    0.1271,
+    0.0006,
+    -0.0786
+   ],
+   "half": [
+    0.0093,
+    0.0006,
+    0.0091
+   ],
+   "src": "photo g3: z -6.95 to -8.77 cm"
+  }
+ ]
+}
