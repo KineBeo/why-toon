@@ -30,7 +30,7 @@ function plan(quality, frames = a.frames) {
   }
   const q = QUALITY[quality];
   if (!q) throw new Error(`--quality ${quality}: not in RENDER_QUALITY (${Object.keys(QUALITY).join(', ')})`);
-  return beats.map((b, i) => ({ id: b.id, from: Math.round(b.t0 * L.fps), to: i + 1 < beats.length ? Math.round(beats[i + 1].t0 * L.fps) : L.frames }))
+  const out = beats.map((b, i) => ({ id: b.id, from: Math.round(b.t0 * L.fps), to: i + 1 < beats.length ? Math.round(beats[i + 1].t0 * L.fps) : L.frames }))
     .filter(s => !a.only || s.id === a.only)
     .map(s => ({ ...s, from: Math.max(s.from, r0), to: Math.min(s.to, r1) }))
     .filter(s => s.from < s.to)
@@ -38,6 +38,9 @@ function plan(quality, frames = a.frames) {
       const key = crypto.createHash('sha256').update(`${base}|${s.id}|${s.from}|${s.to}|${JSON.stringify(q)}`).digest('hex').slice(0, 20), dir = path.join(cache, key);
       return { ...s, key, dir, argv: [LIGHT.length ? path.join(REPO, 'production/light-render.mjs') : 'render.mjs', `--from=${s.from}`, `--to=${s.to}`, `--out=${dir}`, ...q.render_args, ...(LIGHT.length ? [`--film=${ctx.film}`, `--topic=${ctx.topicFile}`] : [])] };
     });
+  // a range that touches no frame of the film (or of the --only shot) renders nothing: refused, never a silent exit 0
+  if (frames && !out.length) throw new Error(`--frames ${frames}: no frame of ${a.only ? `shot ${a.only}` : 'the film'} in that range (film frames 0-${L.frames - 1})`);
+  return out;
 }
 
 // One shot: the cache folder exists before render.mjs runs, so a failed render keeps its log.
@@ -64,12 +67,15 @@ if (a['self-test']) {
   cases.push(['frames-range-key-differs', !part || part.key !== full.find(f => f.id === part.id).key, `900-950 -> ${part ? part.id + ' key ' + part.key : 'none'} vs full key`]);
   let bad = false; try { plan('ladder', '9-3'); } catch { bad = true; }
   cases.push(['frames-range-bad-refused', bad, '9-3 refused']);
+  let past = ''; try { plan('ladder', `${L.frames}-${L.frames + 50}`); } catch (e) { past = e.message; }
+  cases.push(['frames-beyond-end-refused', /no frame/.test(past), `${L.frames}-${L.frames + 50} -> ${past || 'accepted'}`]);
   for (const [n, ok, m] of cases) console.log(`SELFTEST ${n}: ${ok ? 'CAUGHT' : 'MISSED'} (${m})`);
   const caught = cases.filter(c => c[1]).length; console.log(`SELFTEST caught ${caught} of ${cases.length}`);
   process.exit(caught === cases.length ? 0 : 1);
 }
 
-const shots = plan(a.quality), done = s => path.join(s.dir, 'done.json');
+let shots; try { shots = plan(a.quality); } catch (e) { console.error(e.message); process.exit(2); }
+const done = s => path.join(s.dir, 'done.json');
 for (const s of shots) console.log(`${s.id} frames ${s.from}-${s.to - 1} key ${s.key} ${fs.existsSync(done(s)) ? 'CACHED' : 'to render'}  $ node ${s.argv.join(' ')}`);
 if (a.plan) process.exit(0);
 
