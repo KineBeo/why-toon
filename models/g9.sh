@@ -16,7 +16,10 @@ echo "MODEL.input golden=$G lib=$LIB heldout=$HO photos=$GP oracle=$ORACLE"
 mkdir -p "$OUT"
 # python with numpy/scipy/PIL: $PY, else the nearest .venv above the film (as tools/lib/core.mjs python()), else python3
 if [ -z "${PY:-}" ]; then d=$FILM; PY=python3; while [ "$d" != / ]; do [ -x "$d/.venv/bin/python" ] && { PY=$d/.venv/bin/python; break; }; d=$(dirname "$d"); done; fi
-sh "$M/repro-selftest.sh" "$OUT/repro-selftest" || exit 1
+# --mutants: the glb-lock self-test still gates the run, but its own "caught k of n" line goes to a file, so the one count
+# on stdout is the object mutants' (the pyramid reads the first "caught k of n")
+if [ "$MODE" = --mutants ]; then sh "$M/repro-selftest.sh" "$OUT/repro-selftest" > "$OUT/repro-selftest.txt" 2>&1 || { echo "MODEL.selftest FAIL (see $OUT/repro-selftest.txt)"; exit 1; }
+else sh "$M/repro-selftest.sh" "$OUT/repro-selftest" || exit 1; fi
 if [ "$MODE" = --mutants ]; then
   LIB=$LIB ORACLE=$ORACLE OUT=$OUT PY=$PY sh "$M/repro.sh" "$G" "$HO" "$GP" > "$OUT/repro.txt" 2>&1
   grep '^MODEL.mutant' "$OUT/repro.txt"; n=$(grep -c '^MODEL.mutant' "$OUT/repro.txt"); k=$(grep -c '^MODEL.mutant.* killed PASS$' "$OUT/repro.txt")
