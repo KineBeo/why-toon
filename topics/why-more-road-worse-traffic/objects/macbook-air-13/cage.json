@@ -2083,14 +2083,14 @@
    "at": [
     0,
     0.11225,
-    -0.10355
+    -0.10365
    ],
    "half": [
     0.146,
     0.09055,
-    0.00025
+    5e-05
    ],
-   "src": "photo front-open: display glass 0.6 cm in from the lid sides, top bezel 0.6 cm, chin 1.3 cm; the notch row (0.5 cm) is the two strips below"
+   "src": "photo front-open: display glass 0.6 cm in from the lid sides, top bezel 0.6 cm, chin 1.3 cm; the notch row (0.5 cm) is the two strips below; glass 0.05 mm proud of the lid face so the side outline keeps the lid thickness"
   },
   {
    "name": "display notch side",
@@ -2099,12 +2099,12 @@
    "at": [
     0.081,
     0.2053,
-    -0.10355
+    -0.10365
    ],
    "half": [
     0.065,
     0.0025,
-    0.00025
+    5e-05
    ],
    "src": "camera notch 3.2 cm wide, 0.5 cm tall (photo front-open); the glass runs on either side of it"
   },

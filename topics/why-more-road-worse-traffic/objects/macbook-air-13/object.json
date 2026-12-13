@@ -19,7 +19,7 @@
  },
  "golden": {
   "glb": "films/why-more-road-worse-traffic/e2e-out/b15/macbook2/macbook-air-13.glb",
-  "glbSha256": "90f53ccb42602dcf508d8ce521d35c39605a71e036840ca590ce2cc575f5d04c",
+  "glbSha256": "b08014a561ebf414654692b7fe2d060bf66b3f081e2f5ab289a3af6a11ac5cd3",
   "level": "tertiary",
   "src": "rebuilt with real detail by B15b 13/12 from this object data with the pinned Blender (models/build/blender.json); the first plain-slab glb (sha 8774a39f) is kept in e2e-out/b15/macbook"
  },
