@@ -73,9 +73,16 @@ export function param(ctx, id) {
   return p.value;
 }
 
-export function sh(cmd, args, { cwd, timeout = 600000, input } = {}) {
+// The library's python (core/ tools need numpy, scipy, PIL): $LEMO_PY, else .venv/bin/python above the film, else python3.
+export function python(film) {
+  if (process.env.LEMO_PY) return process.env.LEMO_PY;
+  for (let d = film; d !== path.dirname(d); d = path.dirname(d)) { const p = path.join(d, '.venv', 'bin', 'python'); if (fs.existsSync(p)) return p; }
+  return 'python3';
+}
+
+export function sh(cmd, args, { cwd, timeout = 600000, input, env } = {}) {
   const t0 = Date.now();
-  const r = spawnSync(cmd, args, { cwd, timeout, input, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+  const r = spawnSync(cmd, args, { cwd, timeout, input, env, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
   return { code: r.status ?? (r.error ? 127 : 1), stdout: r.stdout || '', stderr: r.stderr || (r.error ? String(r.error) : ''), ms: Date.now() - t0 };
 }
 

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { sha256, writeJSON, readJSON, nowISO } from './core.mjs';
 
 // Why a required artifact cannot be used, or null when it can.
-export function refusal(reqId, state, file) {
+function refusal(reqId, state, file) {
   const st = state.steps[reqId];
   if (!st || st.status !== 'DONE') return `${reqId}: step not done (${st ? st.status : 'skipped'})`;
   if (!fs.existsSync(file)) return `${reqId}: artifact missing ${file}`;

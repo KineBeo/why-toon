@@ -4,18 +4,20 @@
 //   node tools/run.mjs check <row> --stage <proxy|ladder|final> [--topic T] [--film DIR] [--out RUN_DIR]   run one row (G1..G26 or its key)
 //   node tools/run.mjs --self-test [--out DIR]          G2: planted skip, empty artifact, wrong input hash, old artifact, order
 //   node tools/run.mjs report <RUN_DIR> [--topic T]     rewrite andon.json and andon.md from a finished run
-// Default film: --film, else $FILM, else the folder above this repo. Default out: <film>/e2e-out/<stage>-<time>.
+// Default film: --film, else $FILM, else the folder above this repo. Default out: <film>/e2e-out/<stage>-<time>. More: README.md.
+// Row tools the checks call: tools/core-shape.mjs (G4), tools/pyramid.mjs on faults.json (G24), post/labels.py (G16).
 import fs from 'node:fs';
 import path from 'node:path';
 import { REPO, parseArgs, makeCtx, findRow, ROWS, readJSON, writeJSON, nowISO, sha256, sh, filmDir } from './lib/core.mjs';
 import { runChain } from './lib/chain.mjs';
 import { writeAndon } from './lib/andon.mjs';
+import { checkInputs } from './lib/inputs.mjs';
 
 const args = parseArgs(process.argv.slice(2));
 const stamp = () => new Date().toISOString().replace(/[-:]/g, '').replace(/\..*/, '').replace('T', '-');
 const stageOf = a => (a.final ? 'final' : a.ladder ? 'ladder' : a.proxy ? 'proxy' : a.stage || 'proxy');
 
-export async function runRow(ctx, id) {
+async function runRow(ctx, id) {
   const row = findRow(id), t0 = nowISO();
   let r;
   try { r = await (await import(path.join(REPO, 'tools/checks', row.id + '.mjs'))).run(ctx); }
@@ -45,14 +47,18 @@ async function chain(topic) {
     if (run.kind === 'rows') {
       const res = []; for (const id of rowsOf(step.id)) res.push(await runRow(ctx, id));
       writeJSON(step.artifact, { step: step.id, rows: res.map(r => ({ row: r.row, status: r.status, ran: r.ran })) });
+      const bad = step.freeze ? checkInputs(ctx).filter(i => !i.ok) : [];
+      if (bad.length) return { ok: false, note: `refused: ${bad.length} oracle input(s) bad: ${bad.map(i => `${i.path} (${i.bad.join('; ')})`).join(', ').slice(0, 400)}` };
       return { ok: true, note: res.map(r => `${r.row} ${r.status}`).join(', ') };
     }
     if (run.kind === 'copy-locked') {
       const rel = ctx.topic[run.from.replace(/^topic\./, '')], src = ctx.P(rel);
+      const locked = (readJSON(ctx.P(ctx.topic.lock)).files || {})[rel];
+      if (!locked) return { ok: false, note: `refused: ${rel} has no entry in the lock ${ctx.topic.lock}` };
       fs.copyFileSync(src, step.artifact);
-      const locked = readJSON(ctx.P(ctx.topic.lock)).files[rel], got = sha256(step.artifact);
-      if (locked && locked !== got) return { ok: false, note: `copied picture sha256 ${got.slice(0, 12)} differs from the lock ${locked.slice(0, 12)}` };
-      return { ok: true, note: `locked picture ${rel}${locked ? ' (sha256 equals the lock)' : ''}` };
+      const got = sha256(step.artifact);
+      if (locked !== got) { fs.rmSync(step.artifact, { force: true }); return { ok: false, note: `refused: copied picture sha256 ${got.slice(0, 12)} differs from the lock ${locked.slice(0, 12)}` }; }
+      return { ok: true, note: `locked picture ${rel} (sha256 equals the lock)` };
     }
     if (run.kind === 'cmd') {
       const m = { REPO, FILM: film, TOPIC_FILE: ctx.topicFile, STEP_DIR: step.stepDir, CACHE: path.join(path.dirname(out), 'cache'), POST_STAGE: (step.stage_map || {})[stage] || stage };
@@ -79,7 +85,7 @@ async function chain(topic) {
 
 async function main() {
   const [cmd, a1] = args._;
-  if (args.help || (!cmd && !args['self-test'])) { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 7).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); return 2; }
+  if (args.help || (!cmd && !args['self-test'])) { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 8).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); return 2; }
   if (args['self-test']) {
     const film = filmDir(args.film), out = path.resolve(args.out || path.join(film, 'e2e-out', `self-test-${stamp()}`));
     const r = await runRow(makeCtx({ film, topic: args.topic, stage: 'proxy', out }), 'G2');

@@ -1,19 +1,25 @@
 """Captions from the locked word times: cues, SRT, one PNG per cue and an ffmpeg concat list for the burn-in.
 
-python post/captions.py --film FILM --dur SECONDS --out DIR --params params.json
+python post/captions.py --film FILM --topic TOPIC.json --video PICTURE.mp4 --dur SECONDS --out DIR --params params.json
 Writes DIR/captions.srt, DIR/captions.json, DIR/cap/*.png, DIR/cap/list.txt; prints stats JSON.
+Each cue sits in the lowest slot of the safe zone where its box touches no on-screen label (labels.py); else the top slot,
+else the nearest free height in between.
 """
-import argparse, json, os
+import argparse, json, math, os, sys
 from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from labels import label_track, touches, params as label_params
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--film', required=True); ap.add_argument('--dur', type=float, required=True)
+ap.add_argument('--film', required=True); ap.add_argument('--topic', required=True); ap.add_argument('--video', required=True)
+ap.add_argument('--dur', type=float, required=True)
 ap.add_argument('--out', required=True); ap.add_argument('--params', required=True)
 A = ap.parse_args()
 P = json.load(open(A.params)); C = {k: (x['value'] if isinstance(x, dict) and 'value' in x else x) for k, x in P['captions'].items()}
 D = {k: x['value'] for k, x in P['delivery'].items() if isinstance(x, dict) and 'value' in x}
 FPS, W, H = D['fps'], D['width'], D['height']
-words = [w for l in json.load(open(os.path.join(A.film, P['inputs']['words']['value'])))['lines'] for w in l['words']]
+T = json.load(open(A.topic))
+words = [w for l in json.load(open(os.path.join(A.film, T['words'])))['lines'] for w in l['words']]
 LINE = min(C['style_line_chars'], C['max_line_chars'])
 
 
@@ -85,11 +91,19 @@ font = ImageFont.truetype(font_path, size)
 os.makedirs(os.path.join(A.out, 'cap'), exist_ok=True)
 blank = os.path.join(A.out, 'cap', 'blank.png'); Image.new('RGBA', (W, H), (0, 0, 0, 0)).save(blank)
 boxes = []
+LP = label_params(P); track = label_track(A.video, W, H, LP); top = H * sz['top'] / 100
 for k, c in enumerate(out):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     lh = int(size * 1.25); pad = 10; tw = max(font.getlength(l) for l in c['lines'])
     bw, bh = tw + 2 * pad, lh * len(c['lines']) + 2 * pad - (lh - size)
-    x0 = (W - bw) / 2; y0 = bottom - bh
+    x0 = (W - bw) / 2
+    low, high = math.floor(bottom - bh), math.ceil(top)  # whole pixels inside the safe zone
+    slots = [low, high] + sorted((y for y in range(int(high), int(low), LP['slot_step_px'])), key=lambda y: low - y)
+    hit = lambda y: touches([round(x0), round(y), round(x0 + bw), round(y + bh)], c['t0'], c['t1'], track, LP['margin_px'])
+    y0 = next((y for y in slots if not hit(y)), None)
+    c['slot'] = 'low' if y0 == low else 'top' if y0 == high else 'none free' if y0 is None else 'between'
+    if y0 is None: y0 = min(slots, key=lambda y: len(hit(y)))
+    c['label_hits'] = hit(y0)
     d.rounded_rectangle([x0, y0, x0 + bw, y0 + bh], 8, fill=(0, 0, 0, int(255 * C['box_opacity'])))
     for j, l in enumerate(c['lines']):
         d.text(((W - font.getlength(l)) / 2, y0 + pad + j * lh), l, font=font, fill=(255, 255, 255, 255))
@@ -120,6 +134,8 @@ stats = {
     'text_equal': ' '.join(c['text'] for c in out) == ' '.join(w['w'] for w in words),
     'outside_safe_zone': sum(b[0] < zone['left'] or b[2] > zone['right'] or b[1] < zone['top'] or b[3] > zone['bottom'] for b in boxes),
     'safe_zone_px': {k: round(v_) for k, v_ in zone.items()},
+    'slots': {k: sum(c['slot'] == k for c in out) for k in ('low', 'top', 'between', 'none free')},
+    'touching_labels': sum(bool(c['label_hits']) for c in out), 'label_frames_sampled': len(track),
 }
-json.dump([{k: c[k] for k in ('t0', 't1', 'text', 'lines', 'box')} for c in out], open(os.path.join(A.out, 'captions.json'), 'w'), indent=1)
+json.dump([{k: c[k] for k in ('t0', 't1', 'text', 'lines', 'box', 'slot', 'label_hits')} for c in out], open(os.path.join(A.out, 'captions.json'), 'w'), indent=1)
 print(json.dumps(stats))

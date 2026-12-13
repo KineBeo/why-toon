@@ -1,13 +1,14 @@
 {
  "$id": "decisions.schema.json",
- "title": "Owner decisions: every entry carries the owner's own words",
+ "title": "Owner decisions: every entry carries the owner's own words, in quote, in quotes, or under per-row keys (G4, G10: the owner's words about that row)",
  "x-files": ["review/decisions.json"],
  "type": "object",
  "additionalProperties": {
   "type": "object",
   "anyOf": [
    { "required": ["quote"], "properties": { "quote": { "type": "string", "minLength": 1 } } },
-   { "required": ["quotes"], "properties": { "quotes": { "type": "object" } } }
+   { "required": ["quotes"], "properties": { "quotes": { "type": "object", "minProperties": 1, "additionalProperties": { "type": "string", "minLength": 1 } } } },
+   { "x-requiredPattern": "^G[0-9]+$", "patternProperties": { "^G[0-9]+$": { "type": "string", "minLength": 1 } } }
   ]
  }
 }

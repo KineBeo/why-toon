@@ -36,7 +36,7 @@
       "rows": [],
       "stage_map": { "proxy": "proxy", "ladder": "final", "final": "final" },
       "run": { "kind": "cmd", "needs_file": "{REPO}/post/run-post.mjs",
-        "cmd": ["node", "{REPO}/post/run-post.mjs", "--stage", "{POST_STAGE}", "--video", "{ART:production}", "--film", "{FILM}", "--out", "{STEP_DIR}"] }
+        "cmd": ["node", "{REPO}/post/run-post.mjs", "--stage", "{POST_STAGE}", "--video", "{ART:production}", "--film", "{FILM}", "--topic", "{TOPIC_FILE}", "--out", "{STEP_DIR}"] }
     },
     {
       "id": "qc", "owner": "tester", "freeze": false, "renders": false,

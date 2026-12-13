@@ -1,16 +1,116 @@
 {
  "note": "Parameters of tools/core-shape.mjs (AC-11 G4 CORE-SHAPE). Budget numbers come from the oracle (SIZE, SIZE_BASE_FILES); everything here is a definition, each with its source.",
- "entry": { "value": "tools/run.mjs", "source": "AC-11 G4: core holds only what {RUN} reaches" },
- "skip_dirs": { "value": [".git", "node_modules"], "source": "not part of the committed tree" },
- "media_ext": { "value": ["mp4", "mov", "webm", "wav", "mp3", "m4a", "aac", "flac", "ogg", "png", "jpg", "jpeg", "gif", "webp", "exr", "hdr", "glb", "gltf", "fbx", "obj", "blend", "blend1", "tgz", "zip", "gz", "pdf", "ttf", "otf", "woff", "woff2", "bin", "npy"], "source": "swarm agent 2 count of 4,579 non-media film files (2-speed.md); media = picture, sound, model, archive, font" },
- "film_exclude_dirs": { "value": ["why-toon", "why-toon-base", "e2e", "e2e-out", "node_modules", ".git"], "source": "swarm agent 2 counted FILM excluding the why-toon copies (2-speed.md line 53); e2e and e2e-out are this chain's own folders" },
- "term_fuzzy_min_len": { "value": 5, "source": "builder default, ước tính: a term shorter than 5 letters at edit distance 1 matches ordinary words, so short terms match exactly; Kai to sign" },
- "shingle_lines": { "value": 3, "source": "AC-11 G4: 0 shared 3-line shingles" },
- "shingle_min_chars": { "value": 40, "source": "builder default, ước tính: 3 lines shorter than 40 characters in all are boilerplate (closing braces), not copied text" },
- "shingle_max_film_files": { "value": 2, "source": "builder default, ước tính: a 3-line window found in 3 or more film files is boilerplate syntax (JSON schema keys), not text copied from one film file" },
- "film_text_max_bytes": { "value": 1000000, "source": "builder default, ước tính: film text files over 1 MB are generated data (cars.json 6 MB), not code to copy" },
+ "entry": {
+  "value": "tools/run.mjs",
+  "source": "AC-11 G4: core holds only what {RUN} reaches"
+ },
+ "skip_dirs": {
+  "value": [
+   ".git",
+   "node_modules",
+   ".gitignore",
+   "__pycache__"
+  ],
+  "source": "not part of the shipped tree: git's own folder and ignore list, installed packages, python's byte-code cache"
+ },
+ "media_ext": {
+  "value": [
+   "mp4",
+   "mov",
+   "webm",
+   "wav",
+   "mp3",
+   "m4a",
+   "aac",
+   "flac",
+   "ogg",
+   "png",
+   "jpg",
+   "jpeg",
+   "gif",
+   "webp",
+   "exr",
+   "hdr",
+   "glb",
+   "gltf",
+   "fbx",
+   "obj",
+   "blend",
+   "blend1",
+   "tgz",
+   "zip",
+   "gz",
+   "pdf",
+   "ttf",
+   "otf",
+   "woff",
+   "woff2",
+   "bin",
+   "npy"
+  ],
+  "source": "swarm agent 2 count of 4,579 non-media film files (2-speed.md); media = picture, sound, model, archive, font"
+ },
+ "film_exclude_dirs": {
+  "value": [
+   "why-toon",
+   "why-toon-base",
+   "e2e",
+   "e2e-out",
+   "node_modules",
+   ".git"
+  ],
+  "source": "swarm agent 2 counted FILM excluding the why-toon copies (2-speed.md line 53); e2e and e2e-out are this chain's own folders"
+ },
+ "term_fuzzy_min_len": {
+  "value": 5,
+  "source": "builder default, ước tính: a term shorter than 5 letters at edit distance 1 matches ordinary words, so short terms match exactly; Kai to sign"
+ },
+ "shingle_lines": {
+  "value": 3,
+  "source": "AC-11 G4: 0 shared 3-line shingles"
+ },
+ "shingle_min_chars": {
+  "value": 40,
+  "source": "builder default, ước tính: 3 lines shorter than 40 characters in all are boilerplate (closing braces), not copied text"
+ },
+ "shingle_max_film_files": {
+  "value": 2,
+  "source": "builder default, ước tính: a 3-line window found in 3 or more film files is boilerplate syntax (JSON schema keys), not text copied from one film file"
+ },
+ "film_text_max_bytes": {
+  "value": 1000000,
+  "source": "builder default, ước tính: film text files over 1 MB are generated data (cars.json 6 MB), not code to copy"
+ },
  "exempt_terms": {
-  "value": ["faults.json", "tools/mutants/"],
-  "source": "builder default, open item for Kai: the fault ledger quotes this film's evidence (files, dates, Kai's words) and the mutants are inverse patches of this film's fixes; at harvest they move to examples/<film>/ and this list becomes examples/ only"
+  "value": [
+   "faults.json",
+   "tools/mutants/",
+   "topics/"
+  ],
+  "source": "open item for Kai (needs his signed exemption): faults.json quotes this film's evidence and tools/mutants/ are inverse patches of this film's fixes (both move to examples/<film>/ at harvest); topics/ is the film data the code reads (brief B11 item 4: film values live in topics/<film>.json) and stays with the film at harvest"
+ },
+ "shingle_ignore_line": {
+  "value": "^import [^;]* from ['\"]node:[a-z_/]+['\"];?$",
+  "source": "builder default, ước tính: an import of a Node built-in is the opening every script shares, not text copied from a film file"
+ },
+ "code_ext": {
+  "value": [
+   "mjs",
+   "js",
+   "cjs",
+   "py",
+   "sh"
+  ],
+  "source": "AC-11 G4: files the runner executes (node, python called by node, shell)"
+ },
+ "ref_keys": {
+  "value": [
+   "cmd",
+   "entry",
+   "patch",
+   "needs_file",
+   "run"
+  ],
+  "source": "keys of schemas/steps.json, tools/pyramid-rows.json, faults.json and core-shape.params.json whose strings name a file that is run or read"
  }
 }

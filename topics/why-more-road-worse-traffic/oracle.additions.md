@@ -1,6 +1,6 @@
 # Bổ sung oracle cho AC-11 (sản xuất và hậu kỳ), chờ anh ký
 
-File dữ liệu: `schemas/oracle.additions.json`. Không sửa `oracle.signed.json` (bản anh đã ký 13/12); file này chỉ thêm vào.
+File dữ liệu: `topics/<film>/oracle.additions.json` (dữ liệu của phim, không phải core). Không sửa `oracle.signed.json` (bản anh đã ký 13/12); file này chỉ thêm vào.
 "Oracle" = file số liệu chuẩn mà mọi cổng (check tự động chặn render) đọc. "WARN" = chỉ in cảnh báo lên trang, không đánh trượt, cho đến khi anh ký số.
 
 ## 1. Danh sách chỉ cảnh báo (WARN) cho đến khi anh ký: 11 số, chưa có nguồn nào đỡ
