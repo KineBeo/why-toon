@@ -16,12 +16,24 @@ function addParam(ctx, id) {
 
 const ROOT_OF = film => { for (let d = film; d !== path.dirname(d); d = path.dirname(d)) if (fs.existsSync(path.join(d, 'core', 'audio', 'sfx.py'))) return d; throw new Error('no core/audio above ' + film); };
 
+// The face frames the render really uses: read (only read) from the world's own cast.js, not from the hand-written face-track.json.
+// face-track.json still names which word each face change must land on; its frame is replaced by the render's.
+function renderFaces(ctx, ft) {
+  const cast = path.join(ctx.film, 'previs', 'v3', 'world-prod', 'cast.js'), src = fs.readFileSync(cast, 'utf8');
+  return ft.events.map(e => {
+    const name = (src.match(new RegExp(`(\\w+)\\s*=\\s*'${e.face}'`)) || [])[1];
+    const m = name && src.match(new RegExp(`f >= (\\d+) && f < (\\d+) && ${name}\\b`));
+    if (!m) throw new Error(`face ${e.face} (${e.figure}): no render schedule for it in ${cast}`);
+    return { ...e, frame_on: Number(m[1]), frame_off: Number(m[2]), frame_hand: e.frame_on, src: `${cast}: f >= ${m[1]} && f < ${m[2]} && ${name} ('${e.face}')` };
+  });
+}
+
 function spec(ctx, mutant = null) {
   const post = path.dirname(ctx.art.reel), k = {};
   for (const [id, p] of Object.entries(ctx.params)) if (id.startsWith('G13_')) { if (!p.source) throw new Error(`${id} has no source`); k[id.slice(4)] = p.value; }
   const faceFile = path.join(REPO, 'topics', ctx.topic.topic, 'face-track.json'), ft = readJSON(faceFile);
   return { stems: ctx.art.stems, mix: ctx.art.mix, voice_ref: ctx.P(ctx.topic.voice), words: ctx.P(ctx.topic.words),
-    hits: readJSON(path.join(post, 'sound-table.json')).hits, cues: readJSON(path.join(post, 'music-cues.json')), faces: ft.events, fps: ft.fps,
+    hits: readJSON(path.join(post, 'sound-table.json')).hits, cues: readJSON(path.join(post, 'music-cues.json')), faces: renderFaces(ctx, ft), fps: ft.fps,
     sound_py: path.join(REPO, 'post/sound.py'), core_audio: path.join(ROOT_OF(ctx.film), 'core', 'audio'), k, mutant, faceFile };
 }
 

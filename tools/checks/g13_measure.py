@@ -96,6 +96,7 @@ def corr(a, b): a = a - a.mean(); b = b - b.mean(); return float((a * b).sum() /
 
 
 pre = int(K['HIT_PRE_S'] * SR)
+MASK_DB = K['SPEC_FLOOR_DB'] / 2  # a class cell counts as sounding within half the spectrogram floor of the class's own peak
 # every class recipe draws random noise and phases: the reference is NDRAW draws, so a hit is judged on its class, not on one noise draw
 NDRAW = 8
 def cut(y): return y[max(0, onset_i(y) - pre):]
@@ -121,7 +122,12 @@ for i, h in enumerate(hits):
     amp = np.abs(seg).max()
     def expect(r_):  # the class sample at the measured level, over this place's room tone
         r_ = np.pad(r_, (0, max(0, n_ - len(r_))))[:n_]; return r_ * amp / (np.abs(r_).max() + 1e-12) + room[:n_]
-    cs = {k_: corr(sp, np.mean([spec(expect(r_), L) for r_ in rs], 0)) for k_, rs in REFS.items()}; best = max(cs, key=cs.get)
+    # judged only on the time slices where the class sample itself has sound: a 50 ms tick in a 0.1 s window is not judged on room tone
+    def masked(k_, rs):
+        pure = np.mean([spec(np.pad(r_, (0, max(0, n_ - len(r_))))[:n_], L) for r_ in rs], 0).reshape(-1, int(K['BANDS']))
+        m_ = np.repeat((pure.max(1) > pure.max() - MASK_DB)[:, None], pure.shape[1], 1).ravel()  # the time slices where the class sounds, all bands
+        return corr(sp[m_], np.mean([spec(expect(r_), L) for r_ in rs], 0)[m_])
+    cs = {k_: masked(k_, rs) for k_, rs in REFS.items()}; best = max(cs, key=cs.get)
     res.append({'i': i, 't': t, 'class': h['class'], 'does': h.get('does', ''), 'present': bool(present), 'ratio': round(float(peak / bg), 1),
                 'onset': None if on is None else round(on, 4), 'offset_s': None if on is None else round(on - t, 4),
                 'corr': round(cs[h['class']], 3), 'best_class': best, 'best_corr': round(cs[best], 3)})
