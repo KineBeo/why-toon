@@ -97,7 +97,7 @@ report.checks = {
   voice_over_music_ok: mix.voice_over_music_db >= L.voice_over_music_db.value,
   music_between_lines_ok: mix.music_between_lines_max_db !== null && mix.music_between_lines_max_db <= L.music_between_lines_max_db.value,
   stems_sum_ok: mix.stem_null_dbfs <= -60,
-  captions_ok: caps.over_cps === 0 && caps.under_min_s === 0 && caps.max_line_chars <= C.max_line_chars.value && caps.max_lines <= C.max_lines.value && caps.outside_safe_zone === 0 && caps.touching_labels === 0 && caps.text_equal,
+  captions_ok: caps.over_cps === 0 && caps.under_min_s === 0 && caps.max_line_chars <= C.max_line_chars.value && caps.max_lines <= C.max_lines.value && caps.outside_safe_zone === 0 && caps.outside_band === 0 && caps.text_equal,
   length_ok: Math.abs(+ov.nb_read_frames - frames) <= 1,
   format_ok: ov.codec_name === 'h264' && ov.pix_fmt === 'yuv420p' && ov.color_space === 'bt709' && ov.r_frame_rate === `${FPS}/1` && ov.width === W && ov.height === H && oa.length === 1 && oa[0].codec_name === 'aac' && +oa[0].sample_rate === val('delivery', 'audio_rate'),
 };

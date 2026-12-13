@@ -1,5 +1,5 @@
 // G16 PHONE: SRT rules ({CAPTION}: chars per second, chars per line, lines, time on screen; each fails on fewer cues than
-// spoken lines; no cue spans two spoken lines, so cues ≥ spoken lines holds by construction), caption words equal to the locked take's words, and no burned caption box touching an on-screen label
+// spoken lines; no cue spans two spoken lines, so cues ≥ spoken lines holds by construction), caption words equal to the locked take's words, every caption box inside the one caption band (post/params.json captions.band_pct: golden short + cited safe zone, never mid-screen; PHONE.CAPTION-BAND), and no burned caption box touching an on-screen label
 // (post/labels.py measures labels on the picture, independent of where post placed the captions). OCR of burned captions, contrast and the 360 px phone reader are not built (the film's phone test
 // calls a model reader, not a headless check).
 import fs from 'node:fs';
@@ -43,6 +43,12 @@ export async function run(ctx) {
     if (r.code) labErr = r.stderr.slice(-300); else lab = JSON.parse(r.stdout.trim().split('\n').at(-1));
   }
   if (lab) writeJSON(path.join(d, 'labels.json'), lab);
+  // caption band: every box of post/captions.json inside captions.band_pct of post/params.json (whole pixels, as post rounds them)
+  const PP = readJSON(path.join(REPO, 'post/params.json')), bp = PP.captions.band_pct, Hpx = PP.delivery.height.value;
+  const band = bp && bp.source ? [Math.ceil(Hpx * bp.value.top / 100), Math.floor(Hpx * bp.value.bottom / 100)] : null;
+  const capBoxes = nonEmpty(capJson) ? readJSON(capJson).map((c, i) => ({ i: i + 1, box: c.box })) : [];
+  const outBand = band ? capBoxes.filter(c => !c.box || c.box[1] < band[0] || c.box[3] > band[1]) : capBoxes;
+  writeJSON(path.join(d, 'band.json'), { band_px: band, band_pct: bp, boxes: capBoxes.length, outside: outBand });
   const labOk = !!lab && lab.cues >= expected && lab.frames_sampled > 0 && lab.touching.length === 0;
   const asserts = [
     A('PHONE.A9-G20-SRT', true, `${cues.length} cues`, 'SRT sidecar present'),
@@ -51,12 +57,15 @@ export async function run(ctx) {
     A1('PHONE.LINES', over.lines, `≤ ${p('CAPTION_LINES_MAX')} lines`),
     A1('PHONE.DURATION', over.dur, `${p('CAPTION_MIN_S')} to ${p('CAPTION_MAX_S')} s`),
     A('PHONE.LINE-BREAK', firstDiff < 0 && spans.length === 0 && rows.length >= expected, firstDiff >= 0 ? 'words differ, cannot map cues to lines' : spans.length ? `${spans.length} cues span two spoken lines: ${spans.slice(0, 3).map(c => `#${c.i} ${c.lines.join('+')}`).join(', ')}` : `0 of ${rows.length} cues span two spoken lines`, 'every cue inside one spoken line (so cues ≥ spoken lines)'),
-    A('PHONE.CAPTIONS-SELFTEST', selfTest.code === 0, selfTest.stdout.trim().split('\n').at(-1) || selfTest.stderr.slice(-200), 'post/captions.py --self-test: a planted pair of short lines is never one cue'),
+    A('PHONE.CAPTIONS-SELFTEST', selfTest.code === 0, selfTest.stdout.trim().split('\n').at(-1) || selfTest.stderr.slice(-200), 'post/captions.py --self-test: a planted pair of short lines is never one cue; a planted mid-screen caption is outside the band'),
     A('PHONE.A9-G20-WORDS', firstDiff < 0, firstDiff < 0 ? `${got.length} words equal` : `first difference at word ${firstDiff}`, 'caption words = the locked take words'),
+    A('PHONE.CAPTION-BAND', !!band && capBoxes.length >= expected && outBand.length === 0,
+      !band ? 'captions.band_pct missing or unsourced' : capBoxes.length < expected ? `${capBoxes.length} caption boxes, ${expected} expected` : `${outBand.length} of ${capBoxes.length} caption boxes outside y ${band[0]}-${band[1]} px${outBand.length ? ': ' + outBand.slice(0, 3).map(c => `#${c.i} ${c.box}`).join(', ') : ''}`,
+      `0 caption boxes outside the band (${bp ? bp.value.top + '-' + bp.value.bottom : '?'} % of height); planted mid-screen caption FAILs in post/captions.py --self-test`),
     A('PHONE.LABELS', labOk, lab ? `${lab.touching.length} of ${lab.cues} caption boxes touch a label (${lab.frames_with_labels} of ${lab.frames_sampled} frames have labels)${lab.touching.length ? ': ' + lab.touching.slice(0, 3).map(t => `#${t.i} at ${t.hits[0].slice(0, 1)} s box ${t.box} label ${t.hits[0].slice(1)}`).join(', ') : ''}` : `not measured: ${labErr}`, `0 caption boxes within ${lab ? lab.margin_px : '?'} px of an on-screen label`),
     A('PHONE.OCR', null, 'OCR of 5 burned frames not built', 'OCR = caption words'),
     A('PHONE.CONTRAST', null, 'not built', '≥ 4.5'),
     A('PHONE.A9-G24', null, 'phone reader at 360 px is a model run, not headless', '0 red cards at 360 px'),
   ];
-  return rowResult('G16', { asserts, samples: { n: cues.length, expected, what: 'captions (one or more per spoken line)' }, evidence: [path.join(d, 'captions.json'), ctx.art.captions, ...(lab ? [path.join(d, 'labels.json')] : [])] });
+  return rowResult('G16', { asserts, samples: { n: cues.length, expected, what: 'captions (one or more per spoken line)' }, evidence: [path.join(d, 'captions.json'), path.join(d, 'band.json'), ctx.art.captions, ...(lab ? [path.join(d, 'labels.json')] : [])] });
 }

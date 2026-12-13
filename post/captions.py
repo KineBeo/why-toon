@@ -2,8 +2,9 @@
 
 python post/captions.py --film FILM --topic TOPIC.json --video PICTURE.mp4 --dur SECONDS --out DIR --params params.json
 Writes DIR/captions.srt, DIR/captions.json, DIR/cap/*.png, DIR/cap/list.txt; prints stats JSON.
-Each cue sits in the lowest slot of the safe zone where its box touches no on-screen label (labels.py); else the top slot,
-else the nearest free height in between.
+Every cue sits in ONE fixed caption band (params captions.band_pct: the golden short's band, kept inside the strictest cited
+9:16 safe zone), never mid-screen. A cue whose box touches an on-screen label (labels.py) stays in the band and the touch is
+reported (captions.json label_hits, G16 PHONE.LABELS); the caption never moves out of the band to dodge a label.
 """
 import argparse, json, math, os, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -15,6 +16,7 @@ def wrap(ws, C):
     line = min(C['style_line_chars'], C['max_line_chars'])
     t = ' '.join(ws)
     if len(t) <= line: return [t]
+    if min(C['max_lines'], C.get('style_max_lines', C['max_lines'])) < 2: return None
     best = None
     for k in range(1, len(ws)):
         a, b = ' '.join(ws[:k]), ' '.join(ws[k:])
@@ -55,6 +57,16 @@ def chunk(words, C, dur):
     return cues[::-1]
 
 
+def band_px(C, H):
+    """The caption band [top, bottom] in px: whole pixels inside captions.band_pct."""
+    b = C['band_pct']; return math.ceil(H * b['top'] / 100), math.floor(H * b['bottom'] / 100)
+
+
+def outside_band(box, band):
+    """True when a caption box [x0, y0, x1, y1] leaves the band (top, bottom) in px."""
+    return box[1] < band[0] or box[3] > band[1]
+
+
 def words_of(lines):
     return [dict(w, line=k) for k, l in enumerate(lines) for w in l['words']]
 
@@ -67,7 +79,11 @@ if '--self-test' in sys.argv:  # planted: two short spoken lines close together;
     cues = chunk(words_of(lines), C, 2.5)
     span = [[w['w'] for w in c] for c in cues if len({w['line'] for w in c}) > 1]
     print(f"SELFTEST cue-spans-two-lines: {'MISSED ' + str(span) if span else 'CAUGHT'} ({len(cues)} cues for {len(lines)} lines)")
-    print(f"SELFTEST caught {0 if span else 1} of 1"); sys.exit(1 if span else 0)
+    H = P['delivery']['height']['value']; band = band_px(C, H)  # planted: a caption forced mid-screen must be outside the band
+    mid = [100, H // 2 - 20, 380, H // 2 + 20]; ok_band = outside_band(mid, band) and not outside_band([100, band[0], 380, band[1]], band)
+    print(f"SELFTEST caption-mid-screen: {'CAUGHT' if ok_band else 'MISSED'} (box y {mid[1]}-{mid[3]} vs band {band[0]}-{band[1]} px)")
+    caught = (0 if span else 1) + ok_band
+    print(f"SELFTEST caught {caught} of 2"); sys.exit(0 if caught == 2 else 1)
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--film', required=True); ap.add_argument('--topic', required=True); ap.add_argument('--video', required=True)
@@ -98,34 +114,31 @@ def ts(s):
 srt = '\n'.join(f"{k + 1}\n{ts(c['t0'])} --> {ts(c['t1'])}\n" + '\n'.join(c['lines']) + '\n' for k, c in enumerate(out))
 open(os.path.join(A.out, 'captions.srt'), 'w', encoding='utf-8').write(srt)
 
-# ---------- PNGs inside the safe zone ----------
+# ---------- PNGs in the one caption band ----------
 font_path = next(f for f in C['font_files'] if os.path.exists(f))
-sz = C['safe_zone_pct']; L, R = W * sz['left'] / 100, W * (1 - sz['right'] / 100); bottom = H * (1 - sz['bottom'] / 100)
+sz = C['safe_zone_pct']; L, R = W * sz['left'] / 100, W * (1 - sz['right'] / 100)
+band = band_px(C, H); stroke = C['stroke_px']
 size = C['font_px']
 widest = lambda f: max(f.getlength(l) for c in out for l in c['lines'])
-while widest(ImageFont.truetype(font_path, size)) + 20 > R - L and size > 10: size -= 1
+while widest(ImageFont.truetype(font_path, size)) + 2 * stroke > R - L and size > 10: size -= 1
 font = ImageFont.truetype(font_path, size)
 os.makedirs(os.path.join(A.out, 'cap'), exist_ok=True)
 blank = os.path.join(A.out, 'cap', 'blank.png'); Image.new('RGBA', (W, H), (0, 0, 0, 0)).save(blank)
 boxes = []
-LP = label_params(P); track = label_track(A.video, W, H, LP); top = H * sz['top'] / 100
+LP = label_params(P); track = label_track(A.video, W, H, LP)
+asc, desc = font.getmetrics(); lh = asc + desc
 for k, c in enumerate(out):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    lh = int(size * 1.25); pad = 10; tw = max(font.getlength(l) for l in c['lines'])
-    bw, bh = tw + 2 * pad, lh * len(c['lines']) + 2 * pad - (lh - size)
-    x0 = (W - bw) / 2
-    low, high = math.floor(bottom - bh), math.ceil(top)  # whole pixels inside the safe zone
-    slots = [low, high] + sorted((y for y in range(int(high), int(low), LP['slot_step_px'])), key=lambda y: low - y)
-    hit = lambda y: touches([round(x0), round(y), round(x0 + bw), round(y + bh)], c['t0'], c['t1'], track, LP['margin_px'])
-    y0 = next((y for y in slots if not hit(y)), None)
-    c['slot'] = 'low' if y0 == low else 'top' if y0 == high else 'none free' if y0 is None else 'between'
-    if y0 is None: y0 = min(slots, key=lambda y: len(hit(y)))
-    c['label_hits'] = hit(y0)
-    d.rounded_rectangle([x0, y0, x0 + bw, y0 + bh], 8, fill=(0, 0, 0, int(255 * C['box_opacity'])))
+    tw = max(font.getlength(l) for l in c['lines'])
+    bw, bh = tw + 2 * stroke, lh * len(c['lines']) + 2 * stroke
+    x0 = (L + R - bw) / 2  # centred in the safe zone's width
+    y0 = band[1] - bh  # bottom-anchored in the band: every cue's last line sits on the same baseline
+    c['box'] = [math.floor(x0), math.floor(y0), math.ceil(x0 + bw), math.ceil(y0 + bh)]
+    c['label_hits'] = touches(c['box'], c['t0'], c['t1'], track, LP['margin_px'])  # reported, never dodged
     for j, l in enumerate(c['lines']):
-        d.text(((W - font.getlength(l)) / 2, y0 + pad + j * lh), l, font=font, fill=(255, 255, 255, 255))
+        d.text((x0 + stroke + (tw - font.getlength(l)) / 2, y0 + stroke + j * lh), l, font=font, fill=(255, 255, 255, 255),
+               stroke_width=stroke, stroke_fill=(0, 0, 0, 255))
     c['png'] = os.path.join(A.out, 'cap', f'c{k:03d}.png'); im.save(c['png'])
-    c['box'] = [round(x0), round(y0), round(x0 + bw), round(y0 + bh)]
     boxes.append(c['box'])
 
 # concat list: blank in the gaps, each entry a whole number of frames
@@ -138,7 +151,7 @@ with open(os.path.join(A.out, 'cap', 'list.txt'), 'w') as f:
     for p, d_ in ent: f.write(f"file '{p}'\nduration {d_:.6f}\n")
     f.write(f"file '{ent[-1][0]}'\n")
 
-zone = {'left': L, 'right': R, 'top': H * sz['top'] / 100, 'bottom': bottom}
+zone = {'left': L, 'right': R, 'top': H * sz['top'] / 100, 'bottom': H * (1 - sz['bottom'] / 100)}
 stats = {
     'count': len(out), 'font_px': size, 'font': os.path.basename(font_path),
     'max_cps': round(max(len(c['text']) / (c['t1'] - c['t0']) for c in out), 2),
@@ -151,8 +164,9 @@ stats = {
     'text_equal': ' '.join(c['text'] for c in out) == ' '.join(w['w'] for w in words),
     'outside_safe_zone': sum(b[0] < zone['left'] or b[2] > zone['right'] or b[1] < zone['top'] or b[3] > zone['bottom'] for b in boxes),
     'safe_zone_px': {k: round(v_) for k, v_ in zone.items()},
-    'slots': {k: sum(c['slot'] == k for c in out) for k in ('low', 'top', 'between', 'none free')},
+    'outside_band': sum(outside_band(b, band) for b in boxes), 'band_px': list(band),
+    'box_y_px': [min(b[1] for b in boxes), max(b[3] for b in boxes)],
     'touching_labels': sum(bool(c['label_hits']) for c in out), 'label_frames_sampled': len(track),
 }
-json.dump([{k: c[k] for k in ('t0', 't1', 'text', 'lines', 'box', 'slot', 'label_hits')} for c in out], open(os.path.join(A.out, 'captions.json'), 'w'), indent=1)
+json.dump([{k: c[k] for k in ('t0', 't1', 'text', 'lines', 'box', 'label_hits')} for c in out], open(os.path.join(A.out, 'captions.json'), 'w'), indent=1)
 print(json.dumps(stats))
