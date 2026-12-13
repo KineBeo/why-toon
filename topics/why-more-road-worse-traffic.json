@@ -1,0 +1,18 @@
+{
+  "why": "Film-side data for one topic: every path is relative to the film folder. At harvest this file stays with the film; core code reads it and names nothing.",
+  "topic": "why-more-road-worse-traffic",
+  "oracle": "review/ac/oracle.signed.json",
+  "lock": "previs/v3/LOCK-1312/lock.json",
+  "lock_dir": "previs/v3/LOCK-1312",
+  "lock_dir_files": ["lock.json", "LOCK.md"],
+  "lock_tool": "tools/lock-check.mjs",
+  "camera_data": "previs/v3/locked-1212-t23/data.json",
+  "locked_reel": "previs/v3/world-run/world-clean.mp4",
+  "runner_dir": "previs/v3/world-run",
+  "beatsheet": "previs/v3/beatsheet.json",
+  "words": "vo/takes/t23/vo/line-times.json",
+  "voice": "vo/takes/t23/vo/vo.wav",
+  "review_page": "review/index.html",
+  "review_lint": "tools/review-lint.mjs",
+  "decisions": "review/decisions.json"
+}

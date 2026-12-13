@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "why": "Thresholds the signed oracle does not carry yet. Every value names its source; a check never types a number. Move each into the oracle when Kai signs it.",
+  "params": {
+    "LOUD_I": {
+      "value": -14,
+      "unit": "LUFS integrated",
+      "source": "AC-11 v2 {LOUD}: YouTube -14 LUFS (Wikipedia Audio normalization)"
+    },
+    "LOUD_I_TOL": {
+      "value": 1,
+      "unit": "LU",
+      "source": "AC-11 v2 {LOUD} ±1; Edge-case G15 -15.5 to -12.5 is margin, not used here"
+    },
+    "LOUD_TP_MAX": {
+      "value": -1,
+      "unit": "dBTP",
+      "source": "AC-11 v2 {LOUD}: EBU R128 true peak -1 dBTP or lower"
+    },
+    "VOICE_OVER_MUSIC_DB": {
+      "value": 10,
+      "unit": "LU voice minus music",
+      "source": "AC-11 v2 G15 'music 10 dB or more under the voice'"
+    },
+    "STEM_NULL_WARN_DB": {
+      "value": -60,
+      "unit": "dB residue of stems sum minus mix",
+      "source": "AC-11 v2 {WARN} 'stem null -60 dB' (warning only, never fails)"
+    },
+    "CAPTION_CPS_MAX": {
+      "value": 20,
+      "unit": "characters per second",
+      "source": "AC-11 v2 {CAPTION}: Netflix Timed Text guides"
+    },
+    "CAPTION_LINE_MAX": {
+      "value": 42,
+      "unit": "characters per line",
+      "source": "AC-11 v2 {CAPTION}: Netflix Timed Text guides"
+    },
+    "CAPTION_LINES_MAX": {
+      "value": 2,
+      "unit": "lines per caption",
+      "source": "AC-11 v2 {CAPTION}: Netflix Timed Text guides"
+    },
+    "CAPTION_MIN_S": {
+      "value": 0.83,
+      "unit": "s on screen",
+      "source": "AC-11 v2 {CAPTION} 0.83 s (Netflix 20 frames); the swarm brief said 1.0 s, the signed AC wins"
+    },
+    "CAPTION_MAX_S": {
+      "value": 7,
+      "unit": "s on screen",
+      "source": "AC-11 v2 {CAPTION}: Netflix Timed Text guides"
+    },
+    "RES_FINAL_W": {
+      "value": 480,
+      "unit": "px",
+      "source": "AC-11 v2 {RES_FINAL} = 480 x 854, Kai 13/12 'B nhé'"
+    },
+    "RES_FINAL_H": {
+      "value": 854,
+      "unit": "px",
+      "source": "AC-11 v2 {RES_FINAL} = 480 x 854, Kai 13/12 'B nhé'"
+    },
+    "FPS": {
+      "value": "30/1",
+      "unit": "frames per second, constant",
+      "source": "AC-11 v2 {RES_REVIEW} and {HYGIENE} constant 30 fps"
+    },
+    "VCODEC": {
+      "value": "h264",
+      "unit": "codec",
+      "source": "AC-11 v2 {HYGIENE}: YouTube Help 10059070"
+    },
+    "PIX_FMT": {
+      "value": "yuv420p",
+      "unit": "pixel format",
+      "source": "AC-11 v2 {HYGIENE}"
+    },
+    "COLOR_TAG": {
+      "value": "bt709",
+      "unit": "colour primaries, transfer, matrix",
+      "source": "AC-11 v2 {HYGIENE} BT.709 tags"
+    },
+    "ACODEC": {
+      "value": "aac",
+      "unit": "codec",
+      "source": "AC-11 v2 {HYGIENE}"
+    },
+    "AUDIO_RATE": {
+      "value": 48000,
+      "unit": "Hz",
+      "source": "AC-11 v2 {HYGIENE} AAC 48 kHz"
+    },
+    "AUDIO_STREAMS": {
+      "value": 1,
+      "unit": "streams",
+      "source": "AC-11 v2 {HYGIENE} one audio stream"
+    },
+    "MAX_LEN_S": {
+      "value": 180,
+      "unit": "s",
+      "source": "AC-11 v2 {HYGIENE} under 180 s (YouTube Shorts)"
+    },
+    "LEN_TOL_FRAMES": {
+      "value": 1,
+      "unit": "frames",
+      "source": "AC-11 v2 G14 'length equals {LOCK} within 1 frame', cuts within 1 frame"
+    },
+    "PROXY_LEN_TOL_S": {
+      "value": 0.1,
+      "unit": "s",
+      "source": "AC-11 v2 G18 'length equals {LOCK} ±0.1 s'"
+    },
+    "BLACK_PIX_TH": {
+      "value": 0.1,
+      "unit": "ffmpeg blackdetect pix_th",
+      "source": "ffmpeg blackdetect default"
+    },
+    "BLACK_MIN_S": {
+      "value": 0.033,
+      "unit": "s (one frame at 30 fps)",
+      "source": "AC-11 v2 G14 '0 black frames' = one frame is an event"
+    },
+    "FREEZE_NOISE": {
+      "value": 0.001,
+      "unit": "ffmpeg freezedetect n (-60 dB)",
+      "source": "ffmpeg freezedetect default"
+    },
+    "FREEZE_MIN_S": {
+      "value": 2,
+      "unit": "s",
+      "source": "ffmpeg freezedetect default d=2; planned holds list not in the oracle yet"
+    },
+    "SCENE_CUT": {
+      "value": 0.3,
+      "unit": "ffmpeg scene score",
+      "source": "ffmpeg select scene doc example 0.3; ước tính",
+      "why": "extra scene changes above this score are listed, never failed"
+    },
+    "PROXY_TIME_MIN": {
+      "value": 120,
+      "unit": "minutes",
+      "source": "AC-11 v2 {PROXY_TIME} = 2 h, plan direction 13/12"
+    },
+    "PROXY_TIME_MARGIN": {
+      "value": 25,
+      "unit": "% over PROXY_TIME on the first proxy only",
+      "source": "AC-11 v2 Edge-case G18 (ước tính)"
+    },
+    "SELF_TEST_CASES": {
+      "value": 5,
+      "unit": "planted cases",
+      "source": "AC-11 v2 G2: planted skip, empty artifact, wrong input hash, plus clean control and order (static before render)"
+    },
+    "LUMA_JUMP_WARN": {
+      "value": 8,
+      "unit": "% luma jump, last frame to first frame",
+      "source": "AC-11 v2 {WARN} 'cut luminance jump 8 %' (warning only, never fails)"
+    },
+    "CAPTIONS_MIN": {
+      "value": "lines of the words file",
+      "unit": "captions",
+      "source": "AC-11 v2 {N}: per row the sample count it expects; one caption or more per spoken line"
+    },
+    "CUT_PEAK_RATIO": {
+      "value": 10,
+      "unit": "scene score at the lock cut (±tol) over the median of its 1 s window",
+      "source": "ước tính; measured on the locked reel 13/12: smallest true lock cut ratio 30 (S7), so 10 leaves a 3x margin"
+    }
+  }
+}

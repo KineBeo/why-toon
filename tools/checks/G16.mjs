@@ -1,0 +1,43 @@
+// G16 PHONE: SRT rules ({CAPTION}: chars per second, chars per line, lines, time on screen) and caption words equal to the
+// locked take's words. OCR of burned captions, contrast and the 360 px phone reader are not built (the film's phone test
+// calls a model reader, not a headless check).
+import fs from 'node:fs';
+import path from 'node:path';
+import { readJSON, writeJSON, rowResult, evDir, A, param, nonEmpty } from '../lib/core.mjs';
+
+const ts = s => { const m = /(\d+):(\d+):(\d+)[,.](\d+)/.exec(s); return m ? +m[1] * 3600 + +m[2] * 60 + +m[3] + +m[4] / 1000 : NaN; };
+export function parseSrt(text) {
+  return text.replace(/\r/g, '').split(/\n\s*\n/).map(b => b.trim()).filter(Boolean).map(b => {
+    const l = b.split('\n'), i = l.findIndex(x => x.includes('-->')); if (i < 0) return null;
+    const [a, z] = l[i].split('-->'); const lines = l.slice(i + 1).map(x => x.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+    return { t0: ts(a), t1: ts(z), lines };
+  }).filter(Boolean);
+}
+const words = s => s.toLowerCase().replace(/[^\p{L}\p{N}' ]+/gu, ' ').split(/\s+/).filter(Boolean);
+
+export async function run(ctx) {
+  const d = evDir(ctx, 'G16'), lt = readJSON(ctx.P(ctx.topic.words)), expected = lt.lines.length;
+  if (!nonEmpty(ctx.art.captions)) return rowResult('G16', { asserts: [A('PHONE.A9-G20-SRT', false, 'post/captions.srt missing', 'SRT sidecar present')], samples: { n: 0, expected, what: 'captions' }, note: 'no captions: post step did not produce post/captions.srt' });
+  const cues = parseSrt(fs.readFileSync(ctx.art.captions, 'utf8')), p = k => param(ctx, k);
+  const rows = cues.map((c, i) => { const dur = c.t1 - c.t0, chars = c.lines.join(' ').length;
+    return { i: i + 1, t0: c.t0, t1: c.t1, dur: +dur.toFixed(3), cps: +(chars / Math.max(dur, 1e-3)).toFixed(1), maxLine: Math.max(0, ...c.lines.map(x => x.length)), lines: c.lines.length, text: c.lines.join(' / ') }; });
+  const bad = (k, f) => rows.filter(f).map(r => `#${r.i} ${r[k]}`);
+  const over = { cps: bad('cps', r => r.cps > p('CAPTION_CPS_MAX')), line: bad('maxLine', r => r.maxLine > p('CAPTION_LINE_MAX')), lines: bad('lines', r => r.lines > p('CAPTION_LINES_MAX')),
+    dur: bad('dur', r => r.dur < p('CAPTION_MIN_S') || r.dur > p('CAPTION_MAX_S')) };
+  const want = words(lt.lines.flatMap(l => l.words.map(w => w.w)).join(' ')), got = words(cues.map(c => c.lines.join(' ')).join(' '));
+  let firstDiff = -1; for (let i = 0; i < Math.max(want.length, got.length); i++) if (want[i] !== got[i]) { firstDiff = i; break; }
+  writeJSON(path.join(d, 'captions.json'), { rows, over, words: { want: want.length, got: got.length, firstDiff, near: firstDiff < 0 ? null : { want: want.slice(firstDiff, firstDiff + 6), got: got.slice(firstDiff, firstDiff + 6) } } });
+  const A1 = (tag, list, lim) => A(tag, list.length === 0, list.length ? `${list.length} over: ${list.slice(0, 5).join(', ')}` : '0 over', lim);
+  const asserts = [
+    A('PHONE.A9-G20-SRT', true, `${cues.length} cues`, 'SRT sidecar present'),
+    A1('PHONE.CPS', over.cps, `≤ ${p('CAPTION_CPS_MAX')} chars/s`),
+    A1('PHONE.LINE', over.line, `≤ ${p('CAPTION_LINE_MAX')} chars/line`),
+    A1('PHONE.LINES', over.lines, `≤ ${p('CAPTION_LINES_MAX')} lines`),
+    A1('PHONE.DURATION', over.dur, `${p('CAPTION_MIN_S')} to ${p('CAPTION_MAX_S')} s`),
+    A('PHONE.A9-G20-WORDS', firstDiff < 0, firstDiff < 0 ? `${got.length} words equal` : `first difference at word ${firstDiff}`, 'caption words = the locked take words'),
+    A('PHONE.OCR', null, 'OCR of 5 burned frames not built', 'OCR = caption words'),
+    A('PHONE.CONTRAST', null, 'not built', '≥ 4.5'),
+    A('PHONE.A9-G24', null, 'phone reader at 360 px is a model run, not headless', '0 red cards at 360 px'),
+  ];
+  return rowResult('G16', { asserts, samples: { n: cues.length, expected, what: 'captions (one or more per spoken line)' }, evidence: [path.join(d, 'captions.json'), ctx.art.captions] });
+}
