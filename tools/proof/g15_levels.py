@@ -13,7 +13,7 @@ ap.add_argument('--footer', required=True); ap.add_argument('--out', required=Tr
 A = ap.parse_args()
 FN = '/System/Library/Fonts/Supplemental/Arial.ttf'; FB = '/System/Library/Fonts/Supplemental/Arial Bold.ttf'
 f = lambda n, b=False: ImageFont.truetype(FB if b else FN, n)
-W, H = 1500, 980
+W, H = 1500, 1010
 im = Image.new('RGB', (W, H), 'white'); d = ImageDraw.Draw(im)
 d.text((30, 20), 'G15 Âm thanh: mức đỉnh từng track theo dải Kai chọn (13/12) + độ to cả bài', font=f(30, True), fill='black')
 d.text((30, 60), 'Mỗi cột là một track. Vùng xanh = dải Kai cho phép. Vạch đen = đỉnh đo được (dBFS, ở mức cuối cùng). Vòng đỏ = lệch dải.', font=f(18), fill='#333')
@@ -41,7 +41,7 @@ def panel(x0, levels, report, label):
         d.text((cx - 50, y1 + 60), f'dải {lo:g}..{hi:g}', font=f(18), fill='#2e8b3d')
         if not ok: d.ellipse([cx - 70, yy(pc) - 30, cx + 70, yy(pc) + 30], outline='red', width=5)
     # loudness gauge
-    gy = 820; ga, gb = -20.0, -8.0; gx = lambda v: x0 + 40 + (v - ga) / (gb - ga) * 560
+    gy = 845; ga, gb = -20.0, -8.0; gx = lambda v: x0 + 40 + (v - ga) / (gb - ga) * 560
     lo, hi = A.lufs_band
     d.text((x0, gy - 40), 'Độ to cả bài (LUFS)', font=f(18, True), fill='black')
     d.rectangle([gx(ga), gy, gx(gb), gy + 26], fill='#eee', outline='#999'); d.rectangle([gx(lo), gy, gx(hi), gy + 26], fill='#bfe8c4', outline='#2e8b3d')
@@ -54,5 +54,5 @@ def panel(x0, levels, report, label):
 
 
 panel(30, *A.before); d.line([(745, 100), (745, 900)], fill='#ccc', width=2); panel(780, *A.after)
-d.text((30, 935), A.footer, font=f(14), fill='#444')
+for i, ln in enumerate(A.footer.split(' | ')): d.text((30, 925 + i * 18), ln, font=f(14), fill='#444')
 im.save(A.out); print(A.out)
