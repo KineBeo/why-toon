@@ -35,7 +35,7 @@ printf '{"run1":"%s","run2":"%s","goldenFile":"%s","recorded":"%s"}\n' "$H1" "$H
 R=$OUT/golden; mkdir -p "$R"
 $BL "$M/build/build.py" - -- --object "$G" --blend "$R/model.blend" --cams "$GP/cams.json" --outdir "$R" --modes mask,normal > "$R/build.log" 2>&1
 $BL "$M/checks/zebra.py" "$R/model.blend" -- --object "$G" --oracle "$ORACLE" --out "$R/zebra.json" 2>/dev/null | grep '^MODEL' || true
-$PY "$M/checks/silhouette.py" --renders "$R" --photos "$GP" --oracle "$ORACLE" --out "$R/silhouette.json" --views all
+$PY "$M/checks/silhouette.py" --renders "$R" --photos "$GP" --oracle "$ORACLE" --out "$R/silhouette.json" --views all --gate heldout
 $PY "$M/checks/budget.py" --glb "$SB/run1.glb" --object "$G" --oracle "$ORACLE" --out "$R/budget.json"
 for c in zebra silhouette budget; do [ "$(j "$R/$c.json" "d['pass']")" = True ] || FAIL=1; done
 
@@ -53,8 +53,19 @@ for id in $(j "$G" "' '.join(m['id'] for m in d['checks']['mutants'])"); do
            $PY "$M/checks/budget.py" --glb "$MD/m.glb" --object "$MD/object.json" --oracle "$ORACLE" --out "$MD/check.json" > /dev/null ;;
   esac
   P=$(j "$MD/check.json" "d['pass']" 2>/dev/null || echo missing)
-  [ "$P" = False ] && r="killed PASS" || { r="survived FAIL"; FAIL=1; }
-  echo "MODEL.mutant.$id check=$K $(j "$MD/check.json" "{k:v for k,v in d.items() if k in ('regions','views','dims','tris')}" 2>/dev/null | cut -c1-240) $r"
+  BASE=$(python3 -c "
+import json,sys
+d=json.load(open(sys.argv[1]))
+print(all(v['pass'] for v in d['views'].values() if v.get('heldout')) if 'views' in d else d['pass'])" "$R/$K.json")
+  if [ "$BASE" != True ]; then r="not-meaningful FAIL (the unmutated golden already fails $K)"; FAIL=1
+  elif [ "$P" = False ]; then r="killed PASS"; else r="survived FAIL"; FAIL=1; fi
+  S=$(python3 -c "
+import json,sys
+d=json.load(open(sys.argv[1]))
+if 'regions' in d: print(' '.join(f\"{k}={v['p95Deg']}\" for k,v in d['regions'].items()))
+elif 'views' in d: print(' '.join(f\"{k}:iou={v.get('iou')},crease={v.get('edgeWorstPx')}\" for k,v in d['views'].items()))
+else: print('tris=%s' % d['tris'], ' '.join(f\"{k}={v['errPct']}%\" for k,v in d['dims'].items()))" "$MD/check.json" 2>/dev/null)
+  echo "MODEL.mutant.$id check=$K $S $r"
 done
 echo "MODEL.golden wall=$(( $(date +%s) - T0 ))s"
 

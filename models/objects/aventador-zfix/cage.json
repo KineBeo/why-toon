@@ -1,0 +1,4255 @@
+{
+ "id": "aventador-blend",
+ "about": "Cage of the Aventador LP700-4 Roadster body for tools/blender/build_aventador.py. Patch modelling: every patch is a closed loop of 4 sides, each side a list of named points; sides shared inside one part use the same point list and count, so they weld. Car frame: +x the car's left, y up, +z forward, origin on the road at the middle of the wheelbase. Half car (x >= 0), mirrored at x = 0. Creases per side (0..1) feed the Subdivision Surface modifier; free edges are creased so panels keep their outline.",
+ "frame": {
+  "value": {
+   "x": "car left",
+   "y": "up",
+   "z": "forward"
+  },
+  "unit": "axes",
+  "src": "props/aventador.json about"
+ },
+ "levels": {
+  "value": [
+   "primary",
+   "secondary",
+   "tertiary"
+  ],
+  "unit": "order",
+  "src": "brief B4: primary forms, then secondary, then tertiary; each part and patch names its level"
+ },
+ "params": {
+  "subsurf": {
+   "value": 2,
+   "unit": "levels",
+   "src": "B6 budget: cage x 16 quads per level-2 face stays under 400k triangles"
+  },
+  "solidify": {
+   "value": 0.012,
+   "unit": "m",
+   "measured": false,
+   "src": "panel thickness; makes every panel a closed shell (B5 0 non-manifold edges)"
+  },
+  "gap": {
+   "value": 0.004,
+   "unit": "m",
+   "measured": false,
+   "src": "half panel gap: each panel's free outline is pulled in by this along the surface"
+  },
+  "bevel": {
+   "value": {
+    "width": 0.004,
+    "segments": 2,
+    "angleDeg": 35
+   },
+   "unit": "m, count, deg",
+   "measured": false,
+   "src": "softens the facet edges after subdivision so the toon light reads them as highlights, limit by angle"
+  },
+  "mirrorMergeM": {
+   "value": 0.0005,
+   "unit": "m",
+   "measured": false,
+   "src": "weld distance on the centre line"
+  },
+  "weldM": {
+   "value": 0.0005,
+   "unit": "m",
+   "measured": false,
+   "src": "weld distance between patch sides of one part"
+  },
+  "sharpFromCrease": {
+   "value": 0.9,
+   "unit": "crease",
+   "measured": false,
+   "src": "an edge creased at least this much also splits the shading normals, so a facet edge reads as a hard line in the toon light"
+  },
+  "sharedSideIters": {
+   "value": 200,
+   "unit": "passes",
+   "measured": false,
+   "src": "B5: every patch side shared by two patches gets the same point count per knot segment (build_aventador.py shared_counts); passes allowed for the opposite-side sums to settle"
+  }
+ },
+ "points": {
+  "front": {
+   "unit": "m",
+   "src": "bundle adjustment of 13 landmarks on front-straight.png and front-34-low.png plus the front wheel hub (P3-blender/fit/landmarks-ba2.json, fit/ba.py, rms 2.2 px), scale and origin pinned by the wheel hub (dims, tyres), the blade tip on the blueprint bottom line 0.13 m, the blade outer corner at 0.91 m half width (front-straight.png ratio to the 1.015 m half width) and the badge 4 cm behind the blueprint front point z 2.49; bonV moved onto the traced bonnet V line (fit/onl.py)",
+   "value": {
+    "bonC": [
+     0.0,
+     0.581,
+     2.356
+    ],
+    "bonK": [
+     0.091,
+     0.561,
+     2.367
+    ],
+    "bonV": [
+     0.417,
+     0.584,
+     2.255
+    ],
+    "intUI": [
+     0.419,
+     0.405,
+     2.432
+    ],
+    "intUO": [
+     0.77,
+     0.429,
+     2.197
+    ],
+    "bladeI": [
+     0.358,
+     0.283,
+     2.373
+    ],
+    "bladeT": [
+     0.464,
+     0.13,
+     2.449
+    ],
+    "bladeBO": [
+     0.773,
+     0.131,
+     2.243
+    ],
+    "bladeO": [
+     0.907,
+     0.241,
+     2.088
+    ]
+   }
+  },
+  "nose": {
+   "unit": "m",
+   "src": "front-straight.png centre column (nose lower crease 445 px, grille slot 480-505 px, splitter lip 564 px) on the blueprint front point z 2.49; splitC triangulated (fit/tri-obs.json); the slot corners sit on the blade inner arm",
+   "value": {
+    "noseLowC": [
+     0,
+     0.41,
+     2.49
+    ],
+    "grilleTC": [
+     0,
+     0.31,
+     2.49
+    ],
+    "grilleBC": [
+     0,
+     0.22,
+     2.485
+    ],
+    "grilleBO": [
+     0.41,
+     0.21,
+     2.41
+    ],
+    "splitC": [
+     0.0,
+     0.121,
+     2.487
+    ],
+    "splitO": [
+     0.43,
+     0.115,
+     2.42
+    ],
+    "splitBC": [
+     0,
+     0.11,
+     2.15
+    ],
+    "splitBO": [
+     0.62,
+     0.11,
+     2.15
+    ]
+   }
+  },
+  "cowl": {
+   "unit": "m",
+   "src": "cowlS triangulated from all three photos (fit/tri-obs.json, residual <= 10 px); the cowl centre and the V end on the blueprint side profile (sideTop 0.87 m at z 1.3) and front-straight.png (bonnet V edge ends at 688 px = 0.30 m half width); cowlM (round 2): mid knot of the glass base so the windscreen base can curve",
+   "value": {
+    "cowlC": [
+     0,
+     0.885,
+     1.31
+    ],
+    "cowlV": [
+     0.3,
+     0.81,
+     1.31
+    ],
+    "cowlS": [
+     0.82,
+     0.86,
+     1.326
+    ],
+    "cowlM": [
+     0.6,
+     0.865,
+     1.31
+    ]
+   }
+  },
+  "fender": {
+   "unit": "m",
+   "src": "fender crest from the lamp rear tip to the A-pillar base; side half width from the blueprint plan (profiles.planHalfWidth 0.97-1.0 m at z 1.4-1.8); arch round the front wheel (centre z 1.35, y 0.33, tyre radius 0.33 + 0.045 clearance, props/aventador.json arches) drawn as the Aventador's angular arch",
+   "value": {
+    "fenT2": [
+     0.97,
+     0.76,
+     1.58
+    ],
+    "fenT3": [
+     0.93,
+     0.84,
+     1.33
+    ],
+    "A0": [
+     0.95,
+     0.14,
+     1.8
+    ],
+    "A1": [
+     0.985,
+     0.42,
+     1.77
+    ],
+    "A2": [
+     1.0,
+     0.66,
+     1.6
+    ],
+    "A3": [
+     1.0,
+     0.73,
+     1.32
+    ],
+    "A4": [
+     0.995,
+     0.67,
+     1.06
+    ],
+    "A5": [
+     0.985,
+     0.42,
+     0.95
+    ],
+    "A6": [
+     0.99,
+     0.14,
+     0.93
+    ]
+   }
+  },
+  "side": {
+   "unit": "m",
+   "src": "door and side intake corners read on the high side photo D (AV-entador04, work/g04e.png, g04f.png) and placed with round2/fit/ray.py on_plane at x from the top photo T (door top x 0.86 -> 0.78, side 0.92-0.98); sill crease on the arch edge A5-A6; rear arch R0-R6 kept from round 1 (props/aventador.json arches)",
+   "value": {
+    "belt1": [
+     0.9,
+     0.835,
+     0.9
+    ],
+    "beltM": [
+     0.865,
+     0.925,
+     0.14
+    ],
+    "dRT": [
+     0.795,
+     0.96,
+     -0.365
+    ],
+    "dRB": [
+     0.96,
+     0.81,
+     -0.43
+    ],
+    "sF": [
+     0.981,
+     0.3,
+     0.941
+    ],
+    "sR": [
+     0.94,
+     0.37,
+     -0.41
+    ],
+    "sR2": [
+     0.965,
+     0.32,
+     -0.865
+    ],
+    "iTF": [
+     0.9349999999999999,
+     0.785,
+     -0.575
+    ],
+    "iTR": [
+     0.96,
+     0.73,
+     -0.835
+    ],
+    "iBR": [
+     0.9349999999999999,
+     0.385,
+     -0.55
+    ],
+    "iBF": [
+     0.925,
+     0.575,
+     -0.525
+    ],
+    "R6": [
+     0.975,
+     0.14,
+     -0.9
+    ],
+    "R5": [
+     1.0,
+     0.455,
+     -0.91
+    ],
+    "R4": [
+     0.99,
+     0.745,
+     -1.0750000000000002
+    ],
+    "R3": [
+     0.98,
+     0.79,
+     -1.35
+    ],
+    "R2": [
+     0.965,
+     0.74,
+     -1.635
+    ],
+    "R1": [
+     0.945,
+     0.47000000000000003,
+     -1.8
+    ],
+    "R0": [
+     0.93,
+     0.18,
+     -1.8399999999999996
+    ]
+   }
+  },
+  "marks": {
+   "unit": "m",
+   "src": "landmarks used only to place the photo cameras (no mesh): same bundle adjustment as the front group",
+   "value": {
+    "badge": [
+     0.0,
+     0.512,
+     2.452
+    ]
+   }
+  },
+  "intake": {
+   "unit": "m",
+   "src": "triangulated from front-straight.png (both sides) and front-34-low.png with the fitted cameras (P3-blender/fit/tri-obs.json, fit/tri.py, residuals <= 7 px but intBR 10 px)",
+   "value": {
+    "intIL": [
+     0.41,
+     0.315,
+     2.324
+    ],
+    "intBL": [
+     0.502,
+     0.199,
+     2.324
+    ],
+    "intBR": [
+     0.8,
+     0.181,
+     2.136
+    ]
+   }
+  },
+  "bonnet": {
+   "unit": "m",
+   "src": "middle row of the bonnet: centre just below the blueprint side line (sideTop 0.742 m at z 1.77 is the fender crest); the V edge sits 6.5 cm lower so the centre facet falls 10 deg to it and the outer facet climbs 14 deg to the shut line (front-straight.png: the dark band of the outer facet starts at the V edge); shut line point halfway lampTI-cowlS",
+   "value": {
+    "midC": [
+     0.0,
+     0.755,
+     1.8
+    ],
+    "vMid": [
+     0.358,
+     0.675,
+     1.78
+    ],
+    "shutM": [
+     0.735,
+     0.757,
+     1.7
+    ]
+   }
+  },
+  "lamp": {
+   "unit": "m",
+   "src": "headlight pocket corners triangulated from the traced outline in front-straight.png (both lamps), front-34-low.png and front-34-high.png with the fitted cameras (P3-blender/fit/tri-obs2.json, residuals <= 7 px); lampI2, lampTO2 = the two small chamfers of the outline, from the front view with a depth prior",
+   "value": {
+    "lampIn": [
+     0.57,
+     0.592,
+     2.191
+    ],
+    "lampI2": [
+     0.58,
+     0.643,
+     2.172
+    ],
+    "lampTI": [
+     0.632,
+     0.644,
+     2.044
+    ],
+    "lampTO": [
+     0.854,
+     0.714,
+     1.837
+    ],
+    "lampTO2": [
+     0.857,
+     0.716,
+     1.845
+    ],
+    "lampOB": [
+     0.815,
+     0.538,
+     2.141
+    ],
+    "lampB": [
+     0.69,
+     0.52,
+     2.234
+    ]
+   }
+  },
+  "cabin": {
+   "unit": "m",
+   "src": "windscreen and frame: header from the blueprint sideTop (1.11 m at z 0.33) and the top photo T (header band at u 330); centre line mid from sideTop (0.98 m at z 0.9); A-pillar inner edge from cowlS to apT, outer edge 8 cm outboard (front-34-high.png pillar width); header 10 cm deep; header rear edge raised in round 2 so the subdivided top meets props/aventador.json dims.height 1.136 m; round 3: the A-pillar and header get a 6-7 cm deep side face (apL*, hdrB*) so the frame reads as a solid black member in the side photo D (AV-entador04: pillar side band 7 cm at the door, header bar ~6 cm), not a flat plank; round 3b: the side window glass (belt1-beltM-dRT up to wRT-wRM-apLT, photo D and front-34-high.png: door glass up, its top edge meets the A-pillar) fills the gap under the pillar, the pillar side face is 2.5 cm (apL* = apO* - [0.01, 0.025, 0]) and the header 3 cm deep (hdrB* = hdrR* - 0.03 y), so the frame sits flush on the glass instead of standing up like a plank; round 3 B10: cockpit floor (cab*) at y 0.12 m, the rig floor solid's top (props/aventador.json rig.solids floor 0.06 + 0.06), so Dutch's hips and feet stay above it",
+   "value": {
+    "wsCm": [
+     0,
+     0.975,
+     0.9
+    ],
+    "wsC1": [
+     0,
+     1.11,
+     0.33
+    ],
+    "apM": [
+     0.75,
+     0.975,
+     0.85
+    ],
+    "apT": [
+     0.64,
+     1.085,
+     0.36
+    ],
+    "apOS": [
+     0.885,
+     0.86,
+     1.27
+    ],
+    "apOM": [
+     0.83,
+     0.985,
+     0.83
+    ],
+    "apOT": [
+     0.72,
+     1.085,
+     0.34
+    ],
+    "hdrRS": [
+     0.66,
+     1.115,
+     0.24
+    ],
+    "hdrRC": [
+     0,
+     1.14,
+     0.22
+    ],
+    "cabFC": [
+     0,
+     0.12,
+     0.9
+    ],
+    "cabFS": [
+     0.85,
+     0.12,
+     0.9
+    ],
+    "cabRC": [
+     0,
+     0.12,
+     -0.45
+    ],
+    "cabRS": [
+     0.85,
+     0.12,
+     -0.45
+    ],
+    "apLS": [
+     0.875,
+     0.835,
+     1.27
+    ],
+    "apLM": [
+     0.82,
+     0.96,
+     0.83
+    ],
+    "apLT": [
+     0.71,
+     1.06,
+     0.34
+    ],
+    "hdrBS": [
+     0.66,
+     1.085,
+     0.24
+    ],
+    "hdrBC": [
+     0,
+     1.11,
+     0.22
+    ],
+    "wRT": [
+     0.7,
+     1.07,
+     -0.25
+    ],
+    "wRM": [
+     0.7,
+     1.075,
+     0.1
+    ]
+   }
+  },
+  "haunch": {
+   "unit": "m",
+   "src": "rear haunch and engine cover in plan from the top photo T (AV-entador05, work/g05b.png, g05c.png: cover/haunch border u 520-688, deck border u 688-708, window corners) via ray.py on_plane at the blueprint sideTop heights; the haunch tops stand above the cover as buttresses (rear photo B, rear 3/4 photo Q)",
+   "value": {
+    "hcA": [
+     0.89,
+     0.96,
+     -0.85
+    ],
+    "hcB": [
+     0.875,
+     0.92,
+     -1.445
+    ],
+    "hb0": [
+     0.62,
+     1.0,
+     -0.42
+    ],
+    "hb1": [
+     0.64,
+     1.02,
+     -0.85
+    ],
+    "hb2": [
+     0.68,
+     0.95,
+     -1.7
+    ],
+    "deckRO": [
+     0.75,
+     0.89,
+     -1.97
+    ],
+    "sci0": [
+     0.38,
+     0.99,
+     -0.4
+    ],
+    "bhF": [
+     0,
+     1.0,
+     -0.4
+    ],
+    "cC0": [
+     0,
+     1.03,
+     -0.85
+    ],
+    "cFI": [
+     0.07,
+     1.0,
+     -0.85
+    ],
+    "cFO1": [
+     0.6,
+     0.96,
+     -0.85
+    ],
+    "cFO2": [
+     0.64,
+     0.9,
+     -1.7
+    ],
+    "cRO": [
+     0.72,
+     0.865,
+     -1.97
+    ],
+    "cRI": [
+     0.07,
+     0.865,
+     -2.06
+    ],
+    "cCR": [
+     0,
+     0.87,
+     -2.06
+    ],
+    "winFT": [
+     0.227,
+     0.975,
+     -0.87
+    ],
+    "winFU": [
+     0.115,
+     0.99,
+     -1.07
+    ],
+    "winRU": [
+     0.132,
+     0.915,
+     -1.78
+    ],
+    "winRT": [
+     0.326,
+     0.895,
+     -1.93
+    ],
+    "winRB": [
+     0.496,
+     0.91,
+     -1.7
+    ],
+    "winFB": [
+     0.486,
+     0.96,
+     -1.04
+    ]
+   }
+  },
+  "tail": {
+   "unit": "m",
+   "src": "tail-face corners: round2/fit/tail-obs.json (rear photo B) through fit/make_body.py (ray.py on_plane at z from the plan taper); round 3b: tail lamp, its lip and the tail-face top (tL*, wT*, fTC, tTC) 4 cm higher, so the lamp top meets the rear-3/4 photo Q (AV-entador09) line at 5.8 px (was 14.5) while photo B keeps <= 2.2 px",
+   "value": {
+    "tTC": [
+     0.0,
+     0.807,
+     -2.2
+    ],
+    "tLTI": [
+     0.36,
+     0.771,
+     -2.159
+    ],
+    "tLTO": [
+     0.849,
+     0.761,
+     -1.952
+    ],
+    "tLBI": [
+     0.531,
+     0.688,
+     -2.142
+    ],
+    "tLBO": [
+     0.852,
+     0.6880000000000001,
+     -1.957
+    ],
+    "tailTO": [
+     0.955,
+     0.728,
+     -1.749
+    ],
+    "tailMO": [
+     1.005,
+     0.579,
+     -1.44
+    ],
+    "tailLO": [
+     1.005,
+     0.339,
+     -1.44
+    ],
+    "tailBO": [
+     0.988,
+     0.221,
+     -1.524
+    ],
+    "grTO": [
+     0.833,
+     0.618,
+     -1.97
+    ],
+    "grTI": [
+     0.429,
+     0.604,
+     -2.149
+    ],
+    "grBI": [
+     0.367,
+     0.456,
+     -2.154
+    ],
+    "grBM": [
+     0.556,
+     0.427,
+     -2.14
+    ],
+    "grBO": [
+     0.884,
+     0.434,
+     -1.885
+    ],
+    "bmpC": [
+     0.0,
+     0.442,
+     -2.29
+    ],
+    "bmpI": [
+     0.319,
+     0.416,
+     -2.27
+    ],
+    "bmpM": [
+     0.544,
+     0.395,
+     -2.2150000000000003
+    ],
+    "bmpO": [
+     0.906,
+     0.371,
+     -1.851
+    ],
+    "lbM": [
+     0.311,
+     0.346,
+     -2.255
+    ],
+    "lbB": [
+     0.314,
+     0.182,
+     -2.2
+    ],
+    "lbC": [
+     0.0,
+     0.185,
+     -2.22
+    ],
+    "exTC": [
+     0.0,
+     0.314,
+     -2.27
+    ],
+    "exTL": [
+     0.167,
+     0.319,
+     -2.27
+    ],
+    "exL": [
+     0.19,
+     0.267,
+     -2.27
+    ],
+    "exBL": [
+     0.157,
+     0.227,
+     -2.265
+    ],
+    "exBC": [
+     0.0,
+     0.222,
+     -2.275
+    ],
+    "wTI": [
+     0.361,
+     0.784,
+     -2.215
+    ],
+    "wTO": [
+     0.843,
+     0.78,
+     -2.026
+    ],
+    "fTC": [
+     0.0,
+     0.775,
+     -2.145
+    ]
+   }
+  }
+ },
+ "parts": {
+  "bonnet": {
+   "level": "primary",
+   "fair": {
+    "iters": 20,
+    "k": 0.5,
+    "pinCrease": 0.5,
+    "unit": "passes, lerp, crease",
+    "measured": false,
+    "src": "round 3: Laplacian relax of the free bonnet cage points so each facet is a taut surface (blind reviewer: bonnet facets lumpy); the V edges and the outline stay pinned"
+   }
+  },
+  "fender": {
+   "level": "primary"
+  },
+  "bumper": {
+   "level": "primary"
+  },
+  "blades": {
+   "level": "primary"
+  },
+  "intakes": {
+   "level": "primary"
+  },
+  "lamps": {
+   "level": "primary"
+  },
+  "side": {
+   "level": "primary",
+   "joinCrease": 0.0,
+   "creaseLines": [
+    [
+     "A4",
+     "dRB"
+    ],
+    [
+     "dRB",
+     "iTF"
+    ],
+    [
+     "sF",
+     "sR"
+    ],
+    [
+     "sR",
+     "sR2"
+    ],
+    [
+     "iTF",
+     "iTR"
+    ],
+    [
+     "iTF",
+     "iBF"
+    ],
+    [
+     "iBF",
+     "sR"
+    ],
+    [
+     "iBF",
+     "iBR"
+    ],
+    [
+     "iBR",
+     "iTR"
+    ]
+   ],
+   "fair": {
+    "iters": 20,
+    "k": 0.5,
+    "pinCrease": 0.5,
+    "unit": "passes, lerp, crease",
+    "measured": false,
+    "src": "B5 round 3: Laplacian relax of free cage points (not on a crease line or the outline) so the panel has no dents"
+   },
+   "params": {
+    "subsurf": {
+     "value": 3,
+     "unit": "levels",
+     "src": "B5 round 3: one more level on the long flat panels so the zebra stripes stay smooth (B6 budget checked in round3/b6)"
+    }
+   },
+   "src": "B5 round 3: the door, scoop and rear quarter read as one surface; only the blade crease (A4-dRB-iTF), the sill line and the side intake rim stay creased (photo D, AV-entador04)",
+   "joinCreaseSrc": "crease on a side shared by two patches of this part, unless the side is in creaseLines",
+   "postSmooth": {
+    "lambda": 1.0,
+    "iters": 60,
+    "pinCrease": 0.5,
+    "unit": "lambda, passes, crease",
+    "measured": false,
+    "src": "B5 round 3: Laplacian smooth of the subdivided panel (volume kept), creased lines and outlines pinned by weight 0, so the zebra stripes run smooth across patch joins"
+   }
+  },
+  "deck": {
+   "level": "primary"
+  },
+  "tail": {
+   "level": "primary",
+   "params": {
+    "subsurf": {
+     "value": 3,
+     "unit": "levels",
+     "src": "B5 round 3: one more level on the long flat panels so the zebra stripes stay smooth (B6 budget checked in round3/b6)"
+    }
+   },
+   "joinCrease": 0.0,
+   "creaseLines": [
+    [
+     "bmpC",
+     "bmpI"
+    ],
+    [
+     "bmpI",
+     "bmpM"
+    ],
+    [
+     "bmpM",
+     "bmpO"
+    ],
+    [
+     "bmpO",
+     "tailLO"
+    ]
+   ],
+   "src": "B5 round 3: tail-face joins smooth; the bumper top line stays creased (photo B, AV-entador02)",
+   "joinCreaseSrc": "crease on a side shared by two patches of this part, unless the side is in creaseLines",
+   "postSmooth": {
+    "lambda": 1.0,
+    "iters": 60,
+    "pinCrease": 0.5,
+    "unit": "lambda, passes, crease",
+    "measured": false,
+    "src": "B5 round 3: Laplacian smooth of the subdivided panel (volume kept), creased lines and outlines pinned by weight 0, so the zebra stripes run smooth across patch joins"
+   }
+  },
+  "pillars": {
+   "level": "primary"
+  },
+  "glass": {
+   "level": "primary"
+  },
+  "cabin": {
+   "level": "primary"
+  },
+  "splitter": {
+   "level": "secondary"
+  },
+  "spine": {
+   "level": "secondary"
+  },
+  "mirrors": {
+   "level": "tertiary"
+  },
+  "wipers": {
+   "level": "tertiary",
+   "mirror": false
+  },
+  "lampparts": {
+   "level": "tertiary"
+  },
+  "intakemesh": {
+   "level": "tertiary"
+  },
+  "seats": {
+   "level": "primary"
+  },
+  "wells": {
+   "level": "primary"
+  },
+  "hoops": {
+   "level": "secondary"
+  },
+  "floor": {
+   "level": "primary"
+  },
+  "haunch": {
+   "level": "primary",
+   "params": {
+    "subsurf": {
+     "value": 3,
+     "unit": "levels",
+     "src": "B5 round 3: one more level on the long flat panels so the zebra stripes stay smooth (B6 budget checked in round3/b6)"
+    }
+   },
+   "joinCrease": 0.0,
+   "creaseLines": [
+    [
+     "hb1",
+     "hb2"
+    ],
+    [
+     "hb2",
+     "deckRO"
+    ]
+   ],
+   "fair": {
+    "iters": 20,
+    "k": 0.5,
+    "pinCrease": 0.5,
+    "unit": "passes, lerp, crease",
+    "measured": false,
+    "src": "B5 round 3: Laplacian relax of free cage points (not on a crease line or the outline) so the panel has no dents"
+   },
+   "src": "B5 round 3: haunch joins smooth; the buttress top edge stays creased (photos B, Q)",
+   "joinCreaseSrc": "crease on a side shared by two patches of this part, unless the side is in creaseLines",
+   "postSmooth": {
+    "lambda": 1.0,
+    "iters": 60,
+    "pinCrease": 0.5,
+    "unit": "lambda, passes, crease",
+    "measured": false,
+    "src": "B5 round 3: Laplacian smooth of the subdivided panel (volume kept), creased lines and outlines pinned by weight 0, so the zebra stripes run smooth across patch joins"
+   }
+  },
+  "wing": {
+   "level": "primary"
+  },
+  "frame": {
+   "level": "primary"
+  },
+  "tailparts": {
+   "level": "tertiary",
+   "src": "round 3: closed tertiary pieces of the rear (tail Y lights, diffuser fins), a part of their own so the open tail panels keep their solidify"
+  },
+  "exhaust": {
+   "level": "tertiary",
+   "src": "round 3: the hexagonal exhaust tip, its own part so it does not weld into the tail recess walls"
+  }
+ },
+ "patches": [
+  {
+   "name": "bonnet centre front",
+   "part": "bonnet",
+   "n": [
+    4,
+    4
+   ],
+   "sides": [
+    [
+     "bonC",
+     "bonK",
+     "bonV"
+    ],
+    [
+     "bonV",
+     "vMid"
+    ],
+    [
+     "vMid",
+     "midC"
+    ],
+    [
+     "midC",
+     "bonC"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    0,
+    0.8
+   ]
+  },
+  {
+   "name": "bonnet centre rear",
+   "part": "bonnet",
+   "n": [
+    4,
+    4
+   ],
+   "sides": [
+    [
+     "midC",
+     "vMid"
+    ],
+    [
+     "vMid",
+     "cowlV"
+    ],
+    [
+     "cowlV",
+     "cowlC"
+    ],
+    [
+     "cowlC",
+     "midC"
+    ]
+   ],
+   "crease": [
+    0,
+    1,
+    1,
+    0.8
+   ]
+  },
+  {
+   "name": "bonnet outer front",
+   "part": "bonnet",
+   "n": [
+    4,
+    4
+   ],
+   "sides": [
+    [
+     "bonV",
+     "lampIn",
+     "lampI2",
+     "lampTI"
+    ],
+    [
+     "lampTI",
+     "shutM"
+    ],
+    [
+     "shutM",
+     "vMid"
+    ],
+    [
+     "vMid",
+     "bonV"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "bonnet outer rear",
+   "part": "bonnet",
+   "n": [
+    4,
+    4
+   ],
+   "sides": [
+    [
+     "vMid",
+     "shutM"
+    ],
+    [
+     "shutM",
+     "cowlS"
+    ],
+    [
+     "cowlS",
+     "cowlM",
+     "cowlV"
+    ],
+    [
+     "cowlV",
+     "vMid"
+    ]
+   ],
+   "crease": [
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "fender top",
+   "part": "fender",
+   "n": [
+    3,
+    6
+   ],
+   "sides": [
+    [
+     "lampTI",
+     "lampTO"
+    ],
+    [
+     "lampTO",
+     "fenT2",
+     "fenT3"
+    ],
+    [
+     "fenT3",
+     "cowlS"
+    ],
+    [
+     "cowlS",
+     "shutM",
+     "lampTI"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "fender side",
+   "part": "fender",
+   "n": [
+    6,
+    3
+   ],
+   "sides": [
+    [
+     "fenT3",
+     "fenT2",
+     "lampTO"
+    ],
+    [
+     "lampTO",
+     "lampTO2",
+     "lampOB"
+    ],
+    [
+     "lampOB",
+     "A1",
+     "A2",
+     "A3",
+     "A4"
+    ],
+    [
+     "A4",
+     "fenT3"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "nose centre",
+   "part": "bumper",
+   "n": [
+    4,
+    3
+   ],
+   "sides": [
+    [
+     "noseLowC",
+     "intUI"
+    ],
+    [
+     "intUI",
+     "bonV"
+    ],
+    [
+     "bonV",
+     "bonK",
+     "bonC"
+    ],
+    [
+     "bonC",
+     "noseLowC"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    0.6
+   ]
+  },
+  {
+   "name": "nose side",
+   "part": "bumper",
+   "n": [
+    6,
+    3
+   ],
+   "sides": [
+    [
+     "intUI",
+     "intUO"
+    ],
+    [
+     "intUO",
+     "lampOB"
+    ],
+    [
+     "lampOB",
+     "lampB",
+     "lampIn",
+     "bonV"
+    ],
+    [
+     "bonV",
+     "intUI"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "bumper corner",
+   "part": "bumper",
+   "n": [
+    4,
+    3
+   ],
+   "sides": [
+    [
+     "bladeO",
+     "intUO"
+    ],
+    [
+     "intUO",
+     "lampOB"
+    ],
+    [
+     "lampOB",
+     "A1"
+    ],
+    [
+     "A1",
+     "A0",
+     "bladeO"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "grille top lip",
+   "part": "bumper",
+   "n": [
+    4,
+    2
+   ],
+   "sides": [
+    [
+     "noseLowC",
+     "intUI"
+    ],
+    [
+     "intUI",
+     "bladeI"
+    ],
+    [
+     "bladeI",
+     "grilleTC"
+    ],
+    [
+     "grilleTC",
+     "noseLowC"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    0.6
+   ]
+  },
+  {
+   "name": "grille slot",
+   "part": "bumper",
+   "n": [
+    4,
+    2
+   ],
+   "sides": [
+    [
+     "grilleTC",
+     "bladeI"
+    ],
+    [
+     "bladeI",
+     "grilleBO"
+    ],
+    [
+     "grilleBO",
+     "grilleBC"
+    ],
+    [
+     "grilleBC",
+     "grilleTC"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    0.6
+   ],
+   "recess": {
+    "by": [
+     0,
+     0.0,
+     -0.07
+    ],
+    "level": "secondary",
+    "part": "intakes"
+   }
+  },
+  {
+   "name": "grille bottom lip",
+   "part": "bumper",
+   "n": [
+    4,
+    2
+   ],
+   "sides": [
+    [
+     "grilleBC",
+     "grilleBO"
+    ],
+    [
+     "grilleBO",
+     "bladeT"
+    ],
+    [
+     "bladeT",
+     "splitC"
+    ],
+    [
+     "splitC",
+     "grilleBC"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    0.6
+   ]
+  },
+  {
+   "name": "blade",
+   "part": "blades",
+   "n": [
+    4,
+    2
+   ],
+   "sides": [
+    [
+     "bladeI",
+     "bladeT",
+     "bladeBO"
+    ],
+    [
+     "bladeBO",
+     "bladeO",
+     "intBR"
+    ],
+    [
+     "intBR",
+     "intBL",
+     "intIL"
+    ],
+    [
+     "intIL",
+     "intUI",
+     "bladeI"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "intake",
+   "part": "intakes",
+   "n": [
+    6,
+    3
+   ],
+   "sides": [
+    [
+     "intUI",
+     "intUO"
+    ],
+    [
+     "intUO",
+     "bladeO"
+    ],
+    [
+     "bladeO",
+     "intBR",
+     "intBL"
+    ],
+    [
+     "intBL",
+     "intIL",
+     "intUI"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "recess": {
+    "by": [
+     -0.03,
+     0.0,
+     -0.12
+    ],
+    "level": "secondary",
+    "part": "intakes"
+   }
+  },
+  {
+   "name": "lamp",
+   "part": "lamps",
+   "n": [
+    4,
+    2
+   ],
+   "sides": [
+    [
+     "lampIn",
+     "lampI2",
+     "lampTI",
+     "lampTO"
+    ],
+    [
+     "lampTO",
+     "lampTO2",
+     "lampOB"
+    ],
+    [
+     "lampOB",
+     "lampB"
+    ],
+    [
+     "lampB",
+     "lampIn"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "recess": {
+    "by": [
+     -0.03,
+     -0.02,
+     -0.07
+    ],
+    "level": "secondary",
+    "part": "lamps"
+   }
+  },
+  {
+   "name": "cockpit floor",
+   "part": "floor",
+   "n": [
+    3,
+    4
+   ],
+   "sides": [
+    [
+     "cabFC",
+     "cabFS"
+    ],
+    [
+     "cabFS",
+     "cabRS"
+    ],
+    [
+     "cabRS",
+     "cabRC"
+    ],
+    [
+     "cabRC",
+     "cabFC"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "facing": "up"
+  },
+  {
+   "name": "splitter",
+   "part": "splitter",
+   "n": [
+    4,
+    2
+   ],
+   "sides": [
+    [
+     "splitBC",
+     "splitBO"
+    ],
+    [
+     "splitBO",
+     "splitO"
+    ],
+    [
+     "splitO",
+     "splitC"
+    ],
+    [
+     "splitC",
+     "splitBC"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "name": "windscreen",
+   "part": "glass",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "cowlC",
+     "cowlV",
+     "cowlM",
+     "cowlS"
+    ],
+    [
+     "cowlS",
+     "apM",
+     "apT"
+    ],
+    [
+     "apT",
+     "wsC1"
+    ],
+    [
+     "wsC1",
+     "wsCm",
+     "cowlC"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "recess": {
+    "by": [
+     0,
+     -0.012,
+     0
+    ],
+    "level": "secondary"
+   }
+  },
+  {
+   "name": "a-pillar",
+   "part": "frame",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "cowlS",
+     "apM",
+     "apT"
+    ],
+    [
+     "apT",
+     "apOT"
+    ],
+    [
+     "apOT",
+     "apOM",
+     "apOS"
+    ],
+    [
+     "apOS",
+     "cowlS"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "header",
+   "part": "frame",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "wsC1",
+     "apT",
+     "apOT"
+    ],
+    [
+     "apOT",
+     "hdrRS"
+    ],
+    [
+     "hdrRS",
+     "hdrRC"
+    ],
+    [
+     "hdrRC",
+     "wsC1"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "door front top",
+   "part": "side",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "A4",
+     "fenT3"
+    ],
+    [
+     "fenT3",
+     "cowlS"
+    ],
+    [
+     "cowlS",
+     "belt1"
+    ],
+    [
+     "belt1",
+     "A4"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "door upper",
+   "part": "side",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "A4",
+     "dRB"
+    ],
+    [
+     "dRB",
+     "dRT"
+    ],
+    [
+     "dRT",
+     "beltM",
+     "belt1"
+    ],
+    [
+     "belt1",
+     "A4"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "door scoop",
+   "part": "side",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "sF",
+     "A5",
+     "A4"
+    ],
+    [
+     "A4",
+     "dRB",
+     "iTF"
+    ],
+    [
+     "iTF",
+     "iBF",
+     "sR"
+    ],
+    [
+     "sR",
+     "sF"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bulge": -0.03
+  },
+  {
+   "name": "sill",
+   "part": "side",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "sF",
+     "sR",
+     "sR2"
+    ],
+    [
+     "sR2",
+     "R6"
+    ],
+    [
+     "R6",
+     "A6"
+    ],
+    [
+     "A6",
+     "sF"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "side intake",
+   "part": "side",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "iTF",
+     "iTR"
+    ],
+    [
+     "iTR",
+     "iBR"
+    ],
+    [
+     "iBR",
+     "iBF"
+    ],
+    [
+     "iBF",
+     "iTF"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "recess": {
+    "by": [
+     -0.16,
+     0,
+     0
+    ],
+    "level": "secondary"
+   }
+  },
+  {
+   "name": "below intake",
+   "part": "side",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "iBF",
+     "iBR"
+    ],
+    [
+     "iBR",
+     "sR2"
+    ],
+    [
+     "sR2",
+     "sR"
+    ],
+    [
+     "sR",
+     "iBF"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "arch front",
+   "part": "side",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "iBR",
+     "iTR"
+    ],
+    [
+     "iTR",
+     "R4"
+    ],
+    [
+     "R4",
+     "R5",
+     "R6"
+    ],
+    [
+     "R6",
+     "sR2",
+     "iBR"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "quarter upper",
+   "part": "side",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "dRT",
+     "dRB"
+    ],
+    [
+     "dRB",
+     "iTF",
+     "iTR"
+    ],
+    [
+     "iTR",
+     "R4",
+     "hcA"
+    ],
+    [
+     "hcA",
+     "dRT"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "rear fender",
+   "part": "side",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "R4",
+     "R3",
+     "R2",
+     "R1",
+     "R0"
+    ],
+    [
+     "R0",
+     "tailBO"
+    ],
+    [
+     "tailBO",
+     "tailLO",
+     "tailMO",
+     "tailTO",
+     "hcB",
+     "hcA"
+    ],
+    [
+     "hcA",
+     "R4"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "shoulder",
+   "part": "haunch",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "dRT",
+     "hcA"
+    ],
+    [
+     "hcA",
+     "hb1"
+    ],
+    [
+     "hb1",
+     "hb0"
+    ],
+    [
+     "hb0",
+     "dRT"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "shoulder scoop",
+   "part": "haunch",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "sci0",
+     "hb0"
+    ],
+    [
+     "hb0",
+     "hb1"
+    ],
+    [
+     "hb1",
+     "cFO1"
+    ],
+    [
+     "cFO1",
+     "sci0"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "recess": {
+    "by": [
+     0,
+     -0.12,
+     0.03
+    ],
+    "level": "secondary"
+   }
+  },
+  {
+   "name": "haunch top",
+   "part": "haunch",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "hcA",
+     "hcB",
+     "tailTO"
+    ],
+    [
+     "tailTO",
+     "deckRO"
+    ],
+    [
+     "deckRO",
+     "hb2",
+     "hb1"
+    ],
+    [
+     "hb1",
+     "hcA"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "buttress wall",
+   "part": "haunch",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "hb1",
+     "hb2",
+     "deckRO"
+    ],
+    [
+     "deckRO",
+     "cRO"
+    ],
+    [
+     "cRO",
+     "cFO2",
+     "cFO1"
+    ],
+    [
+     "cFO1",
+     "hb1"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "hoop deck",
+   "part": "deck",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "bhF",
+     "sci0"
+    ],
+    [
+     "sci0",
+     "cFO1"
+    ],
+    [
+     "cFO1",
+     "cFI",
+     "cC0"
+    ],
+    [
+     "cC0",
+     "bhF"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    0.8
+   ]
+  },
+  {
+   "name": "cover front",
+   "part": "deck",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "cFI",
+     "cFO1"
+    ],
+    [
+     "cFO1",
+     "winFB"
+    ],
+    [
+     "winFB",
+     "winFT",
+     "winFU"
+    ],
+    [
+     "winFU",
+     "cFI"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "cover outer",
+   "part": "deck",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "cFO1",
+     "cFO2",
+     "cRO"
+    ],
+    [
+     "cRO",
+     "winRB"
+    ],
+    [
+     "winRB",
+     "winFB"
+    ],
+    [
+     "winFB",
+     "cFO1"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "cover rear",
+   "part": "deck",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "cRO",
+     "cRI"
+    ],
+    [
+     "cRI",
+     "winRU"
+    ],
+    [
+     "winRU",
+     "winRT",
+     "winRB"
+    ],
+    [
+     "winRB",
+     "cRO"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "cover inner",
+   "part": "deck",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "cRI",
+     "cFI"
+    ],
+    [
+     "cFI",
+     "winFU"
+    ],
+    [
+     "winFU",
+     "winRU"
+    ],
+    [
+     "winRU",
+     "cRI"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "engine window",
+   "part": "deck",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "winFT",
+     "winFU"
+    ],
+    [
+     "winFU",
+     "winRU"
+    ],
+    [
+     "winRU",
+     "winRT",
+     "winRB"
+    ],
+    [
+     "winRB",
+     "winFB",
+     "winFT"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "recess": {
+    "by": [
+     0,
+     -0.16,
+     0
+    ],
+    "level": "secondary"
+   }
+  },
+  {
+   "name": "spine base",
+   "part": "deck",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "cC0",
+     "cFI"
+    ],
+    [
+     "cFI",
+     "cRI"
+    ],
+    [
+     "cRI",
+     "cCR"
+    ],
+    [
+     "cCR",
+     "cC0"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    0.8
+   ]
+  },
+  {
+   "name": "wing",
+   "part": "wing",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "cCR",
+     "cRI",
+     "cRO",
+     "deckRO"
+    ],
+    [
+     "deckRO",
+     "tailTO"
+    ],
+    [
+     "tailTO",
+     "wTO",
+     "wTI",
+     "tTC"
+    ],
+    [
+     "tTC",
+     "cCR"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    0.8
+   ]
+  },
+  {
+   "name": "wing lip",
+   "part": "wing",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "tTC",
+     "wTI",
+     "wTO",
+     "tailTO"
+    ],
+    [
+     "tailTO",
+     "tLTO"
+    ],
+    [
+     "tLTO",
+     "tLTI",
+     "fTC"
+    ],
+    [
+     "fTC",
+     "tTC"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    0.8
+   ]
+  },
+  {
+   "name": "tail centre",
+   "part": "tail",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "fTC",
+     "tLTI"
+    ],
+    [
+     "tLTI",
+     "grTI",
+     "grBI",
+     "bmpI"
+    ],
+    [
+     "bmpI",
+     "bmpC"
+    ],
+    [
+     "bmpC",
+     "fTC"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    0.8
+   ],
+   "facing": "out"
+  },
+  {
+   "name": "tail lamp",
+   "part": "tail",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "tLTI",
+     "tLTO"
+    ],
+    [
+     "tLTO",
+     "tLBO"
+    ],
+    [
+     "tLBO",
+     "tLBI"
+    ],
+    [
+     "tLBI",
+     "tLTI"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "recess": {
+    "by": [
+     0,
+     0,
+     0.025
+    ],
+    "level": "secondary"
+   },
+   "recessSrc": "round 3b: 2.5 cm deep (was 6 cm): in the rear-3/4 photo Q (AV-entador09) the lamp top edge sits right under the deck lip, a 6 cm recess hid it 15 px low"
+  },
+  {
+   "name": "tail outer top",
+   "part": "tail",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "tLTO",
+     "tailTO"
+    ],
+    [
+     "tailTO",
+     "tailMO"
+    ],
+    [
+     "tailMO",
+     "grTO"
+    ],
+    [
+     "grTO",
+     "tLBO",
+     "tLTO"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "tail lamp gap",
+   "part": "tail",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "tLTI",
+     "tLBI",
+     "tLBO"
+    ],
+    [
+     "tLBO",
+     "grTO"
+    ],
+    [
+     "grTO",
+     "grTI"
+    ],
+    [
+     "grTI",
+     "tLTI"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "tail grille",
+   "part": "tail",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "grTI",
+     "grTO"
+    ],
+    [
+     "grTO",
+     "grBO"
+    ],
+    [
+     "grBO",
+     "grBM",
+     "grBI"
+    ],
+    [
+     "grBI",
+     "grTI"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "recess": {
+    "by": [
+     0,
+     0,
+     0.15
+    ],
+    "level": "secondary"
+   }
+  },
+  {
+   "name": "tail outer mid",
+   "part": "tail",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "grTO",
+     "tailMO"
+    ],
+    [
+     "tailMO",
+     "tailLO"
+    ],
+    [
+     "tailLO",
+     "bmpO"
+    ],
+    [
+     "bmpO",
+     "grBO",
+     "grTO"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "under grille",
+   "part": "tail",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "grBI",
+     "grBM",
+     "grBO"
+    ],
+    [
+     "grBO",
+     "bmpO"
+    ],
+    [
+     "bmpO",
+     "bmpM",
+     "bmpI"
+    ],
+    [
+     "bmpI",
+     "grBI"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "bumper upper",
+   "part": "tail",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "bmpC",
+     "bmpI"
+    ],
+    [
+     "bmpI",
+     "lbM"
+    ],
+    [
+     "lbM",
+     "exL",
+     "exTL",
+     "exTC"
+    ],
+    [
+     "exTC",
+     "bmpC"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    0.8
+   ]
+  },
+  {
+   "name": "exhaust",
+   "part": "tail",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "exTC",
+     "exTL"
+    ],
+    [
+     "exTL",
+     "exL",
+     "exBL"
+    ],
+    [
+     "exBL",
+     "exBC"
+    ],
+    [
+     "exBC",
+     "exTC"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "recess": {
+    "by": [
+     0,
+     0,
+     0.15
+    ],
+    "level": "secondary"
+   }
+  },
+  {
+   "name": "bumper lower",
+   "part": "tail",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "exBC",
+     "exBL",
+     "exL",
+     "lbM"
+    ],
+    [
+     "lbM",
+     "lbB"
+    ],
+    [
+     "lbB",
+     "lbC"
+    ],
+    [
+     "lbC",
+     "exBC"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    0.8
+   ]
+  },
+  {
+   "name": "bumper outer",
+   "part": "tail",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "bmpI",
+     "bmpM",
+     "bmpO",
+     "tailLO"
+    ],
+    [
+     "tailLO",
+     "tailBO"
+    ],
+    [
+     "tailBO",
+     "lbB"
+    ],
+    [
+     "lbB",
+     "lbM",
+     "bmpI"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "a-pillar side",
+   "part": "frame",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "apOS",
+     "apOM",
+     "apOT"
+    ],
+    [
+     "apOT",
+     "apLT"
+    ],
+    [
+     "apLT",
+     "apLM",
+     "apLS"
+    ],
+    [
+     "apLS",
+     "apOS"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "header end",
+   "part": "frame",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "apOT",
+     "hdrRS"
+    ],
+    [
+     "hdrRS",
+     "hdrBS"
+    ],
+    [
+     "hdrBS",
+     "apLT"
+    ],
+    [
+     "apLT",
+     "apOT"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "header back",
+   "part": "frame",
+   "n": [
+    2,
+    2
+   ],
+   "sides": [
+    [
+     "hdrRS",
+     "hdrRC"
+    ],
+    [
+     "hdrRC",
+     "hdrBC"
+    ],
+    [
+     "hdrBC",
+     "hdrBS"
+    ],
+    [
+     "hdrBS",
+     "hdrRS"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "side window",
+   "part": "glass",
+   "n": [
+    3,
+    3
+   ],
+   "sides": [
+    [
+     "belt1",
+     "beltM",
+     "dRT"
+    ],
+    [
+     "dRT",
+     "wRT"
+    ],
+    [
+     "wRT",
+     "wRM",
+     "apLT"
+    ],
+    [
+     "apLT",
+     "apLM",
+     "belt1"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ ],
+ "prims": [
+  {
+   "name": "dash",
+   "type": "box",
+   "part": "cabin",
+   "at": [
+    0,
+    0.74,
+    0.86
+   ],
+   "half": [
+    0.8,
+    0.07,
+    0.3
+   ],
+   "centre": true,
+   "src": "blueprint side view: dash top under the windscreen; rig dash solid (props/aventador.json rig.solids dash)"
+  },
+  {
+   "name": "tunnel",
+   "type": "box",
+   "part": "cabin",
+   "at": [
+    0,
+    0.42,
+    0.22
+   ],
+   "half": [
+    0.12,
+    0.14,
+    0.58
+   ],
+   "centre": true,
+   "src": "rig tunnel solid (props/aventador.json rig.solids); round 2: rear end moved to z -0.36 so it no longer shares a face with the rear bulkhead (B5 non-manifold)"
+  },
+  {
+   "name": "door inner",
+   "type": "box",
+   "part": "cabin",
+   "at": [
+    0.84,
+    0.52,
+    0.25
+   ],
+   "half": [
+    0.04,
+    0.28,
+    0.68
+   ],
+   "src": "inner door panel up to the belt line (front-34-high.png: the door top runs from the A-pillar base to the seat); round 3b: top lowered to 0.80 m and pulled in to x 0.80-0.88 so it stays inside the side window glass"
+  },
+  {
+   "name": "seat base",
+   "type": "box",
+   "part": "seats",
+   "at": [
+    0.4,
+    0.16,
+    0.2
+   ],
+   "half": [
+    0.22,
+    0.045,
+    0.24
+   ],
+   "src": "rig seat socket (0.4, 0.3, -0.15), props/aventador.json rig.sockets; round 3 B10: fitted under Dutch at the shifted seat socket (props/aventador-blender.json rigShift), cushion top 0.205 m below his hips (b10 dump)"
+  },
+  {
+   "name": "seat back",
+   "type": "box",
+   "part": "seats",
+   "at": [
+    0.4,
+    0.41,
+    -0.135
+   ],
+   "half": [
+    0.22,
+    0.21,
+    0.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "src": "seat back behind the seat socket, front-34-high.png shows its top at the belt line; round 3 B10: behind Dutch's back at the shifted socket, top 0.62 m under his head (b10 dump)"
+  },
+  {
+   "name": "wiper",
+   "type": "bar",
+   "part": "wipers",
+   "level": "tertiary",
+   "from": [
+    -0.3,
+    0.85,
+    1.49
+   ],
+   "to": [
+    0.55,
+    0.888,
+    1.27
+   ],
+   "half": [
+    0.012,
+    0.008
+   ],
+   "src": "single wiper parked at the windscreen base (front-34-high.png); lies 6% up the glass from the cowl, measured:false; round 2: laid on the glass 2 cm above the new curved windscreen base (cowlC z 1.56, cowlM z 1.31)",
+   "up": [
+    0,
+    0.97,
+    0.23
+   ]
+  },
+  {
+   "name": "rear window",
+   "type": "box",
+   "part": "hoops",
+   "level": "secondary",
+   "at": [
+    0,
+    0.92,
+    -0.55
+   ],
+   "half": [
+    0.16,
+    0.08,
+    0.02
+   ],
+   "centre": true,
+   "src": "small rear window between the hoops (rear photo B: light pane 355-462 px under the header line)"
+  },
+  {
+   "name": "rear bulkhead",
+   "type": "box",
+   "part": "cabin",
+   "at": [
+    0,
+    0.62,
+    -0.45
+   ],
+   "half": [
+    0.85,
+    0.36,
+    0.05
+   ],
+   "centre": true,
+   "src": "cabin back wall in front of the engine (rig engine deck solid starts at z -0.78)"
+  },
+  {
+   "name": "engine spine",
+   "type": "bar",
+   "part": "spine",
+   "level": "secondary",
+   "from": [
+    0,
+    1.045,
+    -0.86
+   ],
+   "to": [
+    0,
+    0.89,
+    -2.05
+   ],
+   "half": [
+    0.06,
+    0.03
+   ],
+   "src": "engine cover spine (\"spinal column\", press text P3-model/ref/SOURCE.md): 12 cm wide on the top photo T (centre block 247-280 px), top 3 cm over the cover"
+  },
+  {
+   "name": "front well",
+   "type": "liner",
+   "part": "wells",
+   "points": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "by": [
+    -0.34,
+    0,
+    0
+   ],
+   "src": "round 3: the liner hangs from the fender arch edge itself (A0-A6), so the arch reads finished, 34 cm deep to the chassis side (track 1.72 m, tyre 0.255 m: wheel inner face at x 0.6)"
+  },
+  {
+   "name": "rear well",
+   "type": "liner",
+   "part": "wells",
+   "points": [
+    "R0",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "by": [
+    -0.36,
+    0,
+    0
+   ],
+   "src": "round 3: liner from the rear arch edge R0-R6, 36 cm deep (rear track 1.70 m, tyre 0.335 m)"
+  },
+  {
+   "name": "Y stem",
+   "type": "bar",
+   "part": "lampparts",
+   "level": "tertiary",
+   "from": {
+    "lampIn": 0.7,
+    "lampB": 0.3
+   },
+   "to": {
+    "lampIn": 0.2,
+    "lampTI": 0.2,
+    "lampTO": 0.2,
+    "lampOB": 0.2,
+    "lampB": 0.2
+   },
+   "half": [
+    0.02,
+    0.012
+   ],
+   "shift": [
+    -0.018,
+    -0.012,
+    -0.042
+   ],
+   "src": "Y-shaped daytime light inside the headlight pocket (front-straight.png, front-34-low.png: a bright Y whose arms run to the outer top and outer bottom corners); round 3: thicker bars that reach the pocket corners (blind reviewer: lamps read small)"
+  },
+  {
+   "name": "Y upper arm",
+   "type": "bar",
+   "part": "lampparts",
+   "level": "tertiary",
+   "from": {
+    "lampIn": 0.2,
+    "lampTI": 0.2,
+    "lampTO": 0.2,
+    "lampOB": 0.2,
+    "lampB": 0.2
+   },
+   "to": {
+    "lampTO": 0.9,
+    "lampOB": 0.1
+   },
+   "half": [
+    0.02,
+    0.012
+   ],
+   "shift": [
+    -0.018,
+    -0.012,
+    -0.042
+   ],
+   "src": "Y-shaped daytime light inside the headlight pocket (front-straight.png, front-34-low.png: a bright Y whose arms run to the outer top and outer bottom corners); round 3: thicker bars that reach the pocket corners (blind reviewer: lamps read small)"
+  },
+  {
+   "name": "Y lower arm",
+   "type": "bar",
+   "part": "lampparts",
+   "level": "tertiary",
+   "from": {
+    "lampIn": 0.2,
+    "lampTI": 0.2,
+    "lampTO": 0.2,
+    "lampOB": 0.2,
+    "lampB": 0.2
+   },
+   "to": {
+    "lampOB": 0.9,
+    "lampB": 0.1
+   },
+   "half": [
+    0.02,
+    0.012
+   ],
+   "shift": [
+    -0.018,
+    -0.012,
+    -0.042
+   ],
+   "src": "Y-shaped daytime light inside the headlight pocket (front-straight.png, front-34-low.png: a bright Y whose arms run to the outer top and outer bottom corners); round 3: thicker bars that reach the pocket corners (blind reviewer: lamps read small)"
+  },
+  {
+   "name": "intake mesh",
+   "type": "grid",
+   "part": "intakemesh",
+   "level": "tertiary",
+   "corners": [
+    {
+     "intUI": 0.85,
+     "intIL": 0.15
+    },
+    {
+     "intUO": 0.85,
+     "bladeO": 0.15
+    },
+    {
+     "intBR": 0.9,
+     "bladeO": 0.1
+    },
+    {
+     "intBL": 0.85,
+     "intIL": 0.15
+    }
+   ],
+   "n": [
+    14,
+    6
+   ],
+   "half": [
+    0.004,
+    0.008
+   ],
+   "up": [
+    0,
+    0,
+    1
+   ],
+   "shift": [
+    -0.024,
+    0,
+    -0.096
+   ],
+   "crease": 0.6,
+   "src": "black honeycomb mesh in the front intake (front-straight.png: about 9 cells across and 5 down), as a bar grid, 80% of the intake recess depth; round 3 (blind reviewer: intake mesh crude); round 3b: 14 x 6 finer cells, 8 mm bars, closer to the honeycomb in front-straight.png"
+  },
+  {
+   "name": "intake fin",
+   "type": "bar",
+   "part": "intakemesh",
+   "level": "tertiary",
+   "from": {
+    "intUI": 0.5,
+    "intIL": 0.5
+   },
+   "to": {
+    "intUO": 0.45,
+    "intBR": 0.55
+   },
+   "half": [
+    0.012,
+    0.022
+   ],
+   "up": [
+    0,
+    0,
+    1
+   ],
+   "shift": [
+    -0.012,
+    0,
+    -0.05
+   ],
+   "src": "the horizontal fin across the intake (front-34-low.png), proud of the mesh"
+  },
+  {
+   "name": "mirror pod",
+   "type": "loft",
+   "part": "mirrors",
+   "level": "tertiary",
+   "axis": "x",
+   "crease": 0.3,
+   "sections": [
+    {
+     "t": 0.93,
+     "c": [
+      0.82,
+      0.72
+     ],
+     "h": [
+      0.03,
+      0.05
+     ]
+    },
+    {
+     "t": 0.98,
+     "c": [
+      0.83,
+      0.735
+     ],
+     "h": [
+      0.045,
+      0.085
+     ]
+    },
+    {
+     "t": 1.08,
+     "c": [
+      0.835,
+      0.745
+     ],
+     "h": [
+      0.042,
+      0.085
+     ]
+    },
+    {
+     "t": 1.13,
+     "c": [
+      0.835,
+      0.755
+     ],
+     "h": [
+      0.02,
+      0.05
+     ]
+    }
+   ],
+   "src": "mirror head: teardrop pod, width 0.2 m, height 0.085 m, depth 0.17 m (props/aventador.json mirrors.at / mirrors.half; front-34-high.png, photo D: the head narrows outward and its face leans back)"
+  },
+  {
+   "name": "mirror stalk",
+   "type": "loft",
+   "part": "mirrors",
+   "level": "tertiary",
+   "axis": "x",
+   "crease": 0.3,
+   "sections": [
+    {
+     "t": 0.84,
+     "c": [
+      0.78,
+      0.8
+     ],
+     "h": [
+      0.03,
+      0.06
+     ]
+    },
+    {
+     "t": 0.9,
+     "c": [
+      0.81,
+      0.76
+     ],
+     "h": [
+      0.018,
+      0.035
+     ]
+    },
+    {
+     "t": 0.95,
+     "c": [
+      0.825,
+      0.74
+     ],
+     "h": [
+      0.015,
+      0.025
+     ]
+    }
+   ],
+   "src": "mirror arm from the door top to the head (props/aventador.json mirrors.stalk): wide at the door, thin at the head"
+  },
+  {
+   "name": "roll hoop",
+   "type": "loft",
+   "part": "hoops",
+   "level": "secondary",
+   "axis": "x",
+   "crease": 0.4,
+   "sections": [
+    {
+     "t": 0.16,
+     "c": [
+      0.96,
+      -0.55
+     ],
+     "h": [
+      0.04,
+      0.1
+     ]
+    },
+    {
+     "t": 0.22,
+     "c": [
+      1.0,
+      -0.55
+     ],
+     "h": [
+      0.07,
+      0.11
+     ]
+    },
+    {
+     "t": 0.36,
+     "c": [
+      1.02,
+      -0.56
+     ],
+     "h": [
+      0.08,
+      0.11
+     ]
+    },
+    {
+     "t": 0.5,
+     "c": [
+      1.0,
+      -0.55
+     ],
+     "h": [
+      0.07,
+      0.11
+     ]
+    },
+    {
+     "t": 0.56,
+     "c": [
+      0.96,
+      -0.55
+     ],
+     "h": [
+      0.04,
+      0.1
+     ]
+    }
+   ],
+   "src": "roll hoop behind each seat as a rounded hump (top photo T: x 0.16-0.56, z -0.45..-0.66; rear photo B: hump top just under the header line); seat centre x 0.4 (rig seat socket)"
+  },
+  {
+   "name": "tail Y stem",
+   "type": "bar",
+   "part": "tailparts",
+   "level": "tertiary",
+   "from": {
+    "tLTI": 0.5,
+    "tLBI": 0.5
+   },
+   "to": {
+    "tLTI": 0.25,
+    "tLBI": 0.25,
+    "tLTO": 0.25,
+    "tLBO": 0.25
+   },
+   "half": [
+    0.012,
+    0.01
+   ],
+   "shift": [
+    0,
+    0,
+    0.012
+   ],
+   "src": "Y tail light inside the tail-lamp recess (rear photo B, AV-entador02: a bright Y lying on its side, stem inboard, arms to the outer top and bottom corners), 60% of the recess depth"
+  },
+  {
+   "name": "tail Y upper",
+   "type": "bar",
+   "part": "tailparts",
+   "level": "tertiary",
+   "from": {
+    "tLTI": 0.25,
+    "tLBI": 0.25,
+    "tLTO": 0.25,
+    "tLBO": 0.25
+   },
+   "to": {
+    "tLTO": 0.85,
+    "tLBO": 0.15
+   },
+   "half": [
+    0.012,
+    0.01
+   ],
+   "shift": [
+    0,
+    0,
+    0.012
+   ],
+   "src": "Y tail light upper arm (rear photo B)"
+  },
+  {
+   "name": "tail Y lower",
+   "type": "bar",
+   "part": "tailparts",
+   "level": "tertiary",
+   "from": {
+    "tLTI": 0.25,
+    "tLBI": 0.25,
+    "tLTO": 0.25,
+    "tLBO": 0.25
+   },
+   "to": {
+    "tLBO": 0.85,
+    "tLTO": 0.15
+   },
+   "half": [
+    0.012,
+    0.01
+   ],
+   "shift": [
+    0,
+    0,
+    0.012
+   ],
+   "src": "Y tail light lower arm (rear photo B)"
+  },
+  {
+   "name": "engine louvres",
+   "type": "grid",
+   "part": "spine",
+   "level": "tertiary",
+   "corners": [
+    "winFU",
+    "winFB",
+    "winRB",
+    "winRU"
+   ],
+   "n": [
+    1,
+    7
+   ],
+   "half": [
+    0.006,
+    0.02
+   ],
+   "up": [
+    0,
+    0,
+    1
+   ],
+   "shift": [
+    0,
+    -0.05,
+    0
+   ],
+   "src": "louvre slats across each engine-cover window (top photo T, AV-entador05: 6 bars per window), 5 cm below the cover"
+  },
+  {
+   "name": "diffuser fins",
+   "type": "grid",
+   "part": "tailparts",
+   "level": "tertiary",
+   "corners": [
+    [
+     0.06,
+     0.17,
+     -2.22
+    ],
+    [
+     0.42,
+     0.17,
+     -2.22
+    ],
+    [
+     0.42,
+     0.17,
+     -1.95
+    ],
+    [
+     0.06,
+     0.17,
+     -1.95
+    ]
+   ],
+   "n": [
+    4,
+    1
+   ],
+   "half": [
+    0.006,
+    0.03
+   ],
+   "up": [
+    1,
+    0,
+    0
+   ],
+   "src": "diffuser fins under the rear bumper (rear photo B: 3 dark fins each side below the bumper, 6 cm tall, inside the bumper lower edge), 0.27 m long"
+  },
+  {
+   "name": "exhaust tip",
+   "type": "liner",
+   "part": "exhaust",
+   "level": "tertiary",
+   "points": [
+    "exTC",
+    "exTL",
+    "exL",
+    "exBL",
+    "exBC"
+   ],
+   "by": [
+    0,
+    0,
+    -0.035
+   ],
+   "shift": [
+    0,
+    0,
+    0.005
+   ],
+   "src": "hexagonal exhaust tip (rear photo B: the hexagon outline exTC-exTL-exL-exBL-exBC mirrored), a 3.5 cm lip proud of the bumper"
+  },
+  {
+   "name": "tail grille mesh",
+   "type": "grid",
+   "part": "tailparts",
+   "level": "tertiary",
+   "corners": [
+    "grTI",
+    "grTO",
+    "grBO",
+    "grBI"
+   ],
+   "n": [
+    12,
+    5
+   ],
+   "half": [
+    0.004,
+    0.008
+   ],
+   "up": [
+    0,
+    0,
+    1
+   ],
+   "shift": [
+    0,
+    0,
+    0.05
+   ],
+   "crease": 0.6,
+   "src": "round 3b: honeycomb mesh in the rear grille (photo B AV-entador02: about 12 cells across and 5 down), as a bar grid 5 cm inside the grille opening"
+  }
+ ],
+ "zebraFit": {
+  "src": "models/fit/zebra_fit.py: knots moved to bring the zebra p95 under the oracle ZEBRA limit; each move <= maxMoveM",
+  "maxMoveM": 0.02,
+  "stepM": 0.005,
+  "movedM": {
+   "A6": [
+    0.015,
+    0.0,
+    0.0
+   ],
+   "dRT": [
+    -0.005,
+    0.01,
+    -0.005
+   ],
+   "dRB": [
+    0.0,
+    0.01,
+    0.0
+   ],
+   "sR": [
+    -0.01,
+    -0.01,
+    0.0
+   ],
+   "sR2": [
+    -0.005,
+    -0.01,
+    -0.005
+   ],
+   "iTF": [
+    -0.005,
+    -0.005,
+    0.005
+   ],
+   "iTR": [
+    0.0,
+    0.0,
+    -0.015
+   ],
+   "iBR": [
+    -0.005,
+    0.005,
+    0.01
+   ],
+   "iBF": [
+    0.005,
+    -0.005,
+    0.005
+   ],
+   "R6": [
+    -0.015,
+    0.0,
+    0.0
+   ],
+   "R5": [
+    0.005,
+    -0.005,
+    -0.01
+   ],
+   "R4": [
+    0.005,
+    0.005,
+    0.005
+   ],
+   "R3": [
+    -0.01,
+    -0.01,
+    0.0
+   ],
+   "R2": [
+    0.0,
+    0.0,
+    0.005
+   ],
+   "R1": [
+    0.0,
+    0.01,
+    0.0
+   ],
+   "R0": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "hcA": [
+    0.01,
+    0.01,
+    0.0
+   ],
+   "hcB": [
+    0.01,
+    0.01,
+    0.005
+   ],
+   "tLTI": [
+    -0.005,
+    0.0,
+    -0.005
+   ],
+   "tLTO": [
+    -0.005,
+    -0.005,
+    0.0
+   ],
+   "tLBI": [
+    0.005,
+    0.0,
+    0.0
+   ],
+   "tLBO": [
+    0.0,
+    0.005,
+    0.0
+   ],
+   "tailMO": [
+    0.005,
+    0.005,
+    0.0
+   ],
+   "tailLO": [
+    0.005,
+    0.01,
+    0.0
+   ],
+   "tailBO": [
+    0.0,
+    0.01,
+    0.0
+   ],
+   "grTO": [
+    -0.005,
+    0.005,
+    0.0
+   ],
+   "grTI": [
+    0.0,
+    -0.01,
+    0.0
+   ],
+   "grBI": [
+    -0.005,
+    0.005,
+    0.0
+   ],
+   "grBM": [
+    0.005,
+    0.005,
+    0.0
+   ],
+   "grBO": [
+    -0.005,
+    0.005,
+    0.0
+   ],
+   "bmpI": [
+    0.0,
+    -0.01,
+    0.0
+   ],
+   "bmpM": [
+    0.0,
+    -0.005,
+    0.005
+   ],
+   "bmpO": [
+    0.0,
+    -0.01,
+    0.0
+   ],
+   "lbM": [
+    0.0,
+    0.0,
+    -0.005
+   ],
+   "lbB": [
+    0.0,
+    -0.005,
+    0.0
+   ],
+   "lbC": [
+    0.0,
+    -0.005,
+    0.0
+   ],
+   "exTC": [
+    0.0,
+    -0.005,
+    0.0
+   ],
+   "exTL": [
+    0.01,
+    0.0,
+    0.0
+   ],
+   "exBL": [
+    0.0,
+    0.005,
+    0.005
+   ],
+   "exBC": [
+    0.0,
+    0.0,
+    -0.005
+   ],
+   "fTC": [
+    0.0,
+    -0.005,
+    0.005
+   ]
+  },
+  "log": [
+   {
+    "round": 0,
+    "p95max": 1.2973,
+    "regions": {
+     "door": {
+      "edges": 8026,
+      "p95Deg": 2.152,
+      "pass": true
+     },
+     "quarter": {
+      "edges": 5826,
+      "p95Deg": 4.625,
+      "pass": false
+     },
+     "tail": {
+      "edges": 28380,
+      "p95Deg": 4.386,
+      "pass": false
+     }
+    }
+   },
+   {
+    "round": 1,
+    "p95max": 0.5241,
+    "regions": {
+     "door": {
+      "edges": 8023,
+      "p95Deg": 2.261,
+      "pass": true
+     },
+     "quarter": {
+      "edges": 5860,
+      "p95Deg": 4.307,
+      "pass": false
+     },
+     "tail": {
+      "edges": 27994,
+      "p95Deg": 3.934,
+      "pass": true
+     }
+    },
+    "moved": [
+     "A6",
+     "R1",
+     "R2",
+     "R3",
+     "R4",
+     "R6",
+     "bmpC",
+     "bmpI",
+     "bmpM",
+     "bmpO",
+     "dRB",
+     "exBC",
+     "exBL",
+     "exL",
+     "exTL",
+     "fTC",
+     "grBI",
+     "grBM",
+     "grBO",
+     "grTI",
+     "grTO",
+     "hcB",
+     "iBF",
+     "lbB",
+     "lbC",
+     "lbM",
+     "sR",
+     "tLBI",
+     "tLBO",
+     "tLTI",
+     "tLTO",
+     "tailMO",
+     "tailTO"
+    ]
+   },
+   {
+    "round": 2,
+    "p95max": 0.4721,
+    "regions": {
+     "door": {
+      "edges": 8001,
+      "p95Deg": 2.278,
+      "pass": true
+     },
+     "quarter": {
+      "edges": 5877,
+      "p95Deg": 4.309,
+      "pass": false
+     },
+     "tail": {
+      "edges": 28143,
+      "p95Deg": 3.762,
+      "pass": true
+     }
+    },
+    "moved": [
+     "A6",
+     "R0",
+     "R3",
+     "R4",
+     "R5",
+     "R6",
+     "bmpC",
+     "bmpI",
+     "bmpM",
+     "bmpO",
+     "dRT",
+     "exBL",
+     "exL",
+     "exTC",
+     "exTL",
+     "fTC",
+     "grBI",
+     "grBM",
+     "grBO",
+     "grTI",
+     "grTO",
+     "hcA",
+     "hcB",
+     "iBF",
+     "iBR",
+     "iTF",
+     "iTR",
+     "sF",
+     "sR2",
+     "tLTI",
+     "tLTO",
+     "tailBO",
+     "tailMO",
+     "tailTO"
+    ]
+   },
+   {
+    "round": 3,
+    "p95max": 0.264,
+    "regions": {
+     "door": {
+      "edges": 7990,
+      "p95Deg": 2.071,
+      "pass": true
+     },
+     "quarter": {
+      "edges": 5915,
+      "p95Deg": 4.103,
+      "pass": false
+     },
+     "tail": {
+      "edges": 28149,
+      "p95Deg": 3.761,
+      "pass": true
+     }
+    },
+    "moved": [
+     "A6",
+     "R0",
+     "R1",
+     "R2",
+     "R3",
+     "R4",
+     "R5",
+     "R6",
+     "dRB",
+     "dRT",
+     "hcA",
+     "hcB",
+     "iBF",
+     "iBR",
+     "iTF",
+     "iTR",
+     "sF",
+     "sR",
+     "sR2",
+     "tailBO",
+     "tailLO",
+     "tailMO",
+     "tailTO"
+    ]
+   },
+   {
+    "round": 4,
+    "p95max": 0.0822,
+    "regions": {
+     "door": {
+      "edges": 7996,
+      "p95Deg": 2.22,
+      "pass": true
+     },
+     "quarter": {
+      "edges": 5861,
+      "p95Deg": 3.923,
+      "pass": true
+     },
+     "tail": {
+      "edges": 28122,
+      "p95Deg": 3.759,
+      "pass": true
+     }
+    },
+    "moved": [
+     "A6",
+     "R0",
+     "R1",
+     "R2",
+     "R3",
+     "R4",
+     "R5",
+     "R6",
+     "dRB",
+     "dRT",
+     "hcA",
+     "hcB",
+     "iBF",
+     "iBR",
+     "iTF",
+     "iTR",
+     "sF",
+     "sR",
+     "sR2",
+     "tailBO",
+     "tailLO",
+     "tailMO",
+     "tailTO"
+    ]
+   },
+   {
+    "round": 5,
+    "p95max": 0.0382,
+    "regions": {
+     "door": {
+      "edges": 7967,
+      "p95Deg": 2.347,
+      "pass": true
+     },
+     "quarter": {
+      "edges": 5907,
+      "p95Deg": 3.821,
+      "pass": true
+     },
+     "tail": {
+      "edges": 28108,
+      "p95Deg": 3.763,
+      "pass": true
+     }
+    },
+    "moved": [
+     "A6",
+     "R0",
+     "R1",
+     "R4",
+     "R5",
+     "R6",
+     "dRB",
+     "dRT",
+     "hcA",
+     "hcB",
+     "iBF",
+     "iBR",
+     "sF",
+     "sR",
+     "sR2",
+     "tailBO",
+     "tailLO"
+    ]
+   }
+  ]
+ }
+}

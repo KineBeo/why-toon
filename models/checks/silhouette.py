@@ -1,5 +1,6 @@
 """IoU and crease distance of a built model against a photo folder.
-usage: python models/checks/silhouette.py --renders <dir with <view>-mask.png, <view>-normal.png> --photos <photo folder> --oracle <oracle.json> --out <json> [--views heldout|all]
+usage: python models/checks/silhouette.py --renders <dir with <view>-mask.png, <view>-normal.png> --photos <photo folder> --oracle <oracle.json> --out <json> [--views heldout|all] [--gate all|heldout]
+--gate heldout: every selected view is measured and printed, only held-out views can fail the check (AC-11 G9 scores held-out views).
 The renders come from build.py --cams <photos>/cams.json --modes mask,normal. Edge pixels of the render = silhouette border plus pixels
 where the camera-space normal turns by more than creaseDeg within stepPx (params in the photo folder's views.json or the defaults below,
 which are the round-3 values of P3-blender/fit/measure.json). Line distance = mean distance of a traced photo line to the nearest render
@@ -61,7 +62,9 @@ for k, v in sorted(views.items()):
         r['lines'][nm] = round(float(d.mean()), 2)
     r['edgeWorstPx'] = max(r['lines'].values()) if r['lines'] else None
     r['pass'] = iou >= TH['IOU']['value'] and all(x <= TH['EDGE']['value'] for x in r['lines'].values())
-    ok = ok and r['pass']
+    gate = a.get('--gate', 'all') == 'all' or r['heldout']
+    r['gated'] = gate
+    ok = ok and (r['pass'] or not gate)
     o = np.asarray(photo).astype(float); mm = mk & ~ig; aa = m & ~ig
     o[aa & ~mm] = o[aa & ~mm] * 0.4 + np.array([255, 0, 0]) * 0.6
     o[~aa & mm] = o[~aa & mm] * 0.4 + np.array([0, 0, 255]) * 0.6
@@ -72,7 +75,7 @@ for k, v in sorted(views.items()):
     d.text((10, 10), f"{k} IoU {iou:.4f} lines max {r['edgeWorstPx']}", fill=(255, 255, 255))
     im.save(f'{rd}/{k}-overlay.png')
     res['views'][k] = r
-    print(f"MODEL.silhouette.{k} heldout={r['heldout']} iou={r['iou']} (>= {TH['IOU']['value']}) crease_max_px={r['edgeWorstPx']} (<= {TH['EDGE']['value']}) {'PASS' if r['pass'] else 'FAIL'}")
+    print(f"MODEL.silhouette.{k} heldout={r['heldout']} iou={r['iou']} (>= {TH['IOU']['value']}) crease_max_px={r['edgeWorstPx']} (<= {TH['EDGE']['value']}) {'PASS' if r['pass'] else ('FAIL' if gate else 'WARN (fit view, not gated)')}")
 exp = int(a.get('--expect', 2 if which == 'heldout' else len(VW['views'])))
 res['samples'] = len(res['views']); res['expected'] = exp
 res['pass'] = ok and res['samples'] >= exp
