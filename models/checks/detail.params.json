@@ -1,0 +1,43 @@
+{
+ "about": "Params of models/checks/detail.py (AC-11 G9 detail inside the silhouette). Pixel sizes at 1000 px photo width.",
+ "creaseDeg": {
+  "value": 12,
+  "unit": "deg",
+  "source": "same crease rule as models/checks/silhouette.py (films/why-toon-characters/P3-blender/fit/measure.json round 3); a photo folder's edgeParams win"
+ },
+ "stepPx": {
+  "value": 2,
+  "unit": "px",
+  "source": "as creaseDeg"
+ },
+ "blurPx": {
+  "value": 1.5,
+  "unit": "px",
+  "source": "B15b 13/12: smooths JPEG noise and printed key legends so the gradient keeps the shape lines"
+ },
+ "photoEdgeRel": {
+  "value": 0.25,
+  "unit": "x p99 gradient",
+  "source": "B15b 13/12: a photo line is a gradient over a quarter of the view's strong edges"
+ },
+ "erodePx": {
+  "value": 6,
+  "unit": "px",
+  "source": "B15b 13/12: keeps the outline (the silhouette check's job, EDGE limit 8 px) out of the interior"
+ },
+ "tolPx": {
+  "value": 4,
+  "unit": "px",
+  "source": "B15b 13/12: half the EDGE limit (8 px) of the signed oracle"
+ },
+ "shadeEdge": {
+  "value": 20,
+  "unit": "Sobel magnitude of 0-255 shading",
+  "source": "B15b 13/12: about 2.5 grey levels per px (the 3x3 Sobel gives about 8 per grey level per px); a flat plate gives 0, a 4.5 mm round seen at 36 px/cm about 80"
+ },
+ "floor": {
+  "value": 0.55,
+  "unit": "F1",
+  "source": "the Aventador golden (topics/why-more-road-worse-traffic/objects/aventador-zfix, glb sha 2b2785f9) measured by this check with these params on its photo folder e2e-out/b10/photos/aventador, 13/12 B15b: held-out views B 0.5726, D 0.5554 (fit views H 0.2504, L 0.3735, Q 0.621, S 0.5602, T 0.5838); floor = its worst held-out view rounded down to 2 places: a held-out model must show at least the Aventador golden's detail"
+ }
+}

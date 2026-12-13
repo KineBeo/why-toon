@@ -357,7 +357,8 @@ def build_part(name, patches, P, D, ctx, prims=()):
                     edge_crease[k] = max(edge_crease.get(k, 0), v)
                 at += c
     all_closed = not patches
-    for pr in prims:
+    cuts = [pr for pr in prims if pr.get('cut')]
+    for pr in (pr for pr in prims if not pr.get('cut')):
         faces, closed = prim_faces(pr, P)
         all_closed = all_closed and closed
         for f in faces:
@@ -408,6 +409,15 @@ def build_part(name, patches, P, D, ctx, prims=()):
         ls = ob.modifiers.new('fair', 'LAPLACIANSMOOTH')
         ls.lambda_factor = ps['lambda']; ls.iterations = int(ps['iters']); ls.vertex_group = 'fair'
         ls.use_volume_preserve = True; ls.use_normalized = True
+    for c in cuts:  # a cut prim (port, scoop) is a box subtracted after the subdivision, never mirrored
+        cm = bpy.data.meshes.new(c['name']); cb = bmesh.new()
+        cv = {}
+        for f in prim_faces(c, P)[0]:
+            cb.faces.new([cv.setdefault(key(q), cb.verts.new(car2b(q))) for q in f])
+        bmesh.ops.recalc_face_normals(cb, faces=cb.faces[:]); cb.to_mesh(cm); cb.free()
+        co = bpy.data.objects.new('cut ' + c['name'], cm); ctx['col'].objects.link(co)
+        co.hide_render = True; co.display_type = "WIRE"
+        bo = ob.modifiers.new('cut ' + c['name'], 'BOOLEAN'); bo.operation = 'DIFFERENCE'; bo.solver = 'EXACT'; bo.object = co
     bv = V(pr['bevel'])
     b = ob.modifiers.new('bevel', 'BEVEL')
     b.width = bv['width']; b.segments = bv['segments']; b.limit_method = 'ANGLE'; b.angle_limit = math.radians(bv['angleDeg']); b.harden_normals = False

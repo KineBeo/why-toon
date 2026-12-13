@@ -1,33 +1,540 @@
 {
  "id": "macbook-air-13-slabs",
- "about": "MacBook Air 13-inch (M5; photos are the same-chassis M4 13-inch, sky blue), lid open at 90 degrees as in the photos. Object frame: +x the machine's left seen from the user, y up, +z towards the user, origin on the desk under the middle of the base. Half model (x >= 0), mirrored at x = 0. Two rounded slabs (base, lid) and four feet.",
- "frame": {"value": {"x": "left", "y": "up", "z": "towards the user"}, "unit": "axes", "src": "same axes as the other objects of models/build"},
- "levels": {"value": ["primary", "secondary", "tertiary"], "unit": "order", "src": "brief B4 level order"},
+ "about": "MacBook Air 13-inch (M5; photos are the same-chassis M4 13-inch, sky blue), lid open at 90 degrees as in the photos. Object frame: +x the machine's left seen from the user, y up, +z towards the user, origin on the desk under the middle of the base. Half model (x >= 0), mirrored at x = 0. Two rounded slabs (base, lid), four feet, the keyboard (78 keys), trackpad, display glass with the camera notch, hinge, the front lid scoop and the side ports (MagSafe, 2 USB-C) cut by booleans. Detail sizes are measured on the fit photos at the base plane: top-open 46.57 px/cm (base 291-1707 px = 30.41 cm), side 36.2 px/cm (base 7.45 mm = 27 px), front-open 46.6 px/cm.",
+ "frame": {
+  "value": {
+   "x": "left",
+   "y": "up",
+   "z": "towards the user"
+  },
+  "unit": "axes",
+  "src": "same axes as the other objects of models/build"
+ },
+ "levels": {
+  "value": [
+   "primary",
+   "secondary",
+   "tertiary"
+  ],
+  "unit": "order",
+  "src": "brief B4 level order"
+ },
  "params": {
-  "subsurf": {"value": 2, "unit": "levels", "src": "corner arcs of 8 knots (11.25 deg each) need 2 levels for a dihedral under the 4 deg ZEBRA limit"},
-  "solidify": {"value": 0.0, "unit": "m", "measured": false, "src": "unused: every slab is a closed shell"},
-  "gap": {"value": 0.0, "unit": "m", "measured": false, "src": "unused"},
-  "bevel": {"value": {"width": 0.0004, "segments": 1, "angleDeg": 35}, "unit": "m, count, deg", "measured": false, "src": "softens the sharp plate edges so light catches them; 0.4 mm keeps every size within 0.1 %"},
-  "mirrorMergeM": {"value": 0.0001, "unit": "m", "measured": false, "src": "weld distance on the centre line"},
-  "weldM": {"value": 0.0001, "unit": "m", "measured": false, "src": "weld distance between patch sides"},
-  "sharpFromCrease": {"value": 0.9, "unit": "crease", "measured": false, "src": "a fully creased plate edge splits the shading normals"},
-  "sharedSideIters": {"value": 200, "unit": "passes", "measured": false, "src": "same as the other cages"}
+  "subsurf": {
+   "value": 2,
+   "unit": "levels",
+   "src": "corner arcs of 8 knots (11.25 deg each) need 2 levels for a dihedral under the 4 deg ZEBRA limit"
+  },
+  "solidify": {
+   "value": 0.0,
+   "unit": "m",
+   "measured": false,
+   "src": "unused: every slab is a closed shell"
+  },
+  "gap": {
+   "value": 0.0,
+   "unit": "m",
+   "measured": false,
+   "src": "unused"
+  },
+  "bevel": {
+   "value": {
+    "width": 0.0004,
+    "segments": 1,
+    "angleDeg": 35
+   },
+   "unit": "m, count, deg",
+   "measured": false,
+   "src": "softens the sharp plate edges so light catches them; 0.4 mm keeps every size within 0.1 %"
+  },
+  "mirrorMergeM": {
+   "value": 0.0001,
+   "unit": "m",
+   "measured": false,
+   "src": "weld distance on the centre line"
+  },
+  "weldM": {
+   "value": 0.0001,
+   "unit": "m",
+   "measured": false,
+   "src": "weld distance between patch sides"
+  },
+  "sharpFromCrease": {
+   "value": 0.9,
+   "unit": "crease",
+   "measured": false,
+   "src": "a fully creased plate edge splits the shading normals"
+  },
+  "sharedSideIters": {
+   "value": 200,
+   "unit": "passes",
+   "measured": false,
+   "src": "same as the other cages"
+  }
  },
  "parts": {
-  "base": {"level": "primary", "solidify": false, "src": "the bottom case with keyboard deck"},
-  "lid": {"level": "primary", "solidify": false, "src": "the display lid, open at 90 degrees (photo g3: the lid edge is vertical, columns 956-970 on every row)"},
-  "feet": {"level": "secondary", "solidify": false, "src": "four rubber feet"}
+  "base": {
+   "level": "primary",
+   "solidify": false,
+   "src": "the bottom case with keyboard deck"
+  },
+  "lid": {
+   "level": "primary",
+   "solidify": false,
+   "src": "the display lid, open at 90 degrees (photo g3: the lid edge is vertical, columns 956-970 on every row)"
+  },
+  "feet": {
+   "level": "secondary",
+   "solidify": false,
+   "src": "four rubber feet"
+  },
+  "keys": {
+   "level": "tertiary",
+   "solidify": false,
+   "mirror": false,
+   "params": {
+    "subsurf": {
+     "value": 0,
+     "unit": "levels",
+     "src": "box keycaps; the bevel rounds their edges"
+    }
+   },
+   "src": "the 78 keycaps, standing 0.55 mm above the deck"
+  },
+  "trim": {
+   "level": "tertiary",
+   "solidify": false,
+   "params": {
+    "subsurf": {
+     "value": 0,
+     "unit": "levels",
+     "src": "flat glass plates; the bevel rounds their edges"
+    }
+   },
+   "src": "trackpad glass and display glass (flat plates a few tenths of a mm proud)"
+  },
+  "hinge": {
+   "level": "secondary",
+   "solidify": false,
+   "params": {
+    "subsurf": {
+     "value": 0,
+     "unit": "levels",
+     "src": "a barrel box; the bevel rounds it"
+    }
+   },
+   "src": "the hinge barrel between the lid foot and the base back"
+  }
  },
  "slabs": [
-  {"name": "base", "part": "base", "centre": [0, 0, 0], "U": [1, 0, 0], "V": [0, 0, 1], "W": [0, 1, 0],
-   "a": 0.15205, "b": 0.1075, "w": [0.0012, 0.00865], "r": 0.010, "arcSegs": 8, "n": [10, 14, 3],
-   "src": "width 30.41 cm and depth 21.5 cm from Apple tech specs (sources.json); base thickness 7.45 mm = 1.13 cm spec height x 29/(29+15) px (photo g3: base 29 px, lid 15 px at 38.4 px/cm); feet 1.2 mm (g3: 5 px); corner radius 1.0 cm (photo g6 top corner profile, 45.9 px/cm)"},
-  {"name": "lid", "part": "lid", "centre": [0, 0.111225, 0], "U": [1, 0, 0], "V": [0, 1, 0], "W": [0, 0, 1],
-   "a": 0.15205, "b": 0.102575, "w": [-0.1075, -0.10365], "r": 0.010, "arcSegs": 8, "n": [10, 14, 3],
-   "src": "same width as the base; height 20.515 cm (photo g3: rows 338-1128 = 790 px at 38.42 px/cm = 20.56 cm, minus the 0.4 mm bevel); thickness 3.85 mm = 1.13 cm - base; back face flush with the base back (g3)"}
+  {
+   "name": "base",
+   "part": "base",
+   "centre": [
+    0,
+    0,
+    0
+   ],
+   "U": [
+    1,
+    0,
+    0
+   ],
+   "V": [
+    0,
+    0,
+    1
+   ],
+   "W": [
+    0,
+    1,
+    0
+   ],
+   "a": 0.15205,
+   "b": 0.1075,
+   "w": [
+    0.0012,
+    0.00865
+   ],
+   "r": 0.01,
+   "arcSegs": 8,
+   "n": [
+    10,
+    14,
+    3
+   ],
+   "src": "width 30.41 cm and depth 21.5 cm from Apple tech specs (sources.json); base thickness 7.45 mm = 1.13 cm spec height x 29/(29+15) px (photo g3: base 29 px, lid 15 px at 38.4 px/cm); feet 1.2 mm (g3: 5 px); corner radius 1.0 cm (photo g6 top corner profile, 45.9 px/cm)",
+   "round": 0.0045,
+   "roundSrc": "photo side-open-right (column 400 and 600): flat side wall rows 1129-1138, then the shading rolls away over rows 1139-1156 = 17 px at 36.2 px/cm = 4.7 mm; rounded bottom edge of 4.5 mm"
+  },
+  {
+   "name": "lid",
+   "part": "lid",
+   "centre": [
+    0,
+    0.111225,
+    0
+   ],
+   "U": [
+    1,
+    0,
+    0
+   ],
+   "V": [
+    0,
+    1,
+    0
+   ],
+   "W": [
+    0,
+    0,
+    1
+   ],
+   "a": 0.15205,
+   "b": 0.102575,
+   "w": [
+    -0.1075,
+    -0.10365
+   ],
+   "r": 0.01,
+   "arcSegs": 8,
+   "n": [
+    10,
+    14,
+    3
+   ],
+   "src": "same width as the base; height 20.515 cm (photo g3: rows 338-1128 = 790 px at 38.42 px/cm = 20.56 cm, minus the 0.4 mm bevel); thickness 3.85 mm = 1.13 cm - base; back face flush with the base back (g3)"
+  }
  ],
  "prims": [
-  {"name": "foot front", "type": "box", "part": "feet", "at": [0.1271, 0.0006, 0.0833], "half": [0.0093, 0.0006, 0.0091], "src": "photo g5: feet at x 11.78-13.64 cm from the centre (48.27 px/cm); photo g3: z 7.42-9.24 cm from the middle, 1.2 mm tall"},
-  {"name": "foot back", "type": "box", "part": "feet", "at": [0.1271, 0.0006, -0.0786], "half": [0.0093, 0.0006, 0.0091], "src": "photo g3: z -6.95 to -8.77 cm"}
- ]
+  {
+   "name": "foot front",
+   "type": "box",
+   "part": "feet",
+   "at": [
+    0.1271,
+    0.0006,
+    0.0833
+   ],
+   "half": [
+    0.0093,
+    0.0006,
+    0.0091
+   ],
+   "src": "photo g5: feet at x 11.78-13.64 cm from the centre (48.27 px/cm); photo g3: z 7.42-9.24 cm from the middle, 1.2 mm tall"
+  },
+  {
+   "name": "foot back",
+   "type": "box",
+   "part": "feet",
+   "at": [
+    0.1271,
+    0.0006,
+    -0.0786
+   ],
+   "half": [
+    0.0093,
+    0.0006,
+    0.0091
+   ],
+   "src": "photo g3: z -6.95 to -8.77 cm"
+  },
+  {
+   "name": "trackpad",
+   "type": "box",
+   "part": "trim",
+   "centre": true,
+   "at": [
+    0,
+    0.00855,
+    0.0616
+   ],
+   "half": [
+    0.0642,
+    0.0003,
+    0.0407
+   ],
+   "src": "photo top-open: edges at x 699/1297 px (12.84 cm) and y 921/1300 px (z 2.09 to 10.23 cm from the middle); top 0.2 mm above the deck"
+  },
+  {
+   "name": "display",
+   "type": "box",
+   "part": "trim",
+   "centre": true,
+   "at": [
+    0,
+    0.11225,
+    -0.10365
+   ],
+   "half": [
+    0.146,
+    0.09055,
+    5e-05
+   ],
+   "src": "photo front-open: display glass 0.6 cm in from the lid sides, top bezel 0.6 cm, chin 1.3 cm; the notch row (0.5 cm) is the two strips below; glass 0.05 mm proud of the lid face so the side outline keeps the lid thickness"
+  },
+  {
+   "name": "display notch side",
+   "type": "box",
+   "part": "trim",
+   "at": [
+    0.081,
+    0.2053,
+    -0.10365
+   ],
+   "half": [
+    0.065,
+    0.0025,
+    5e-05
+   ],
+   "src": "camera notch 3.2 cm wide, 0.5 cm tall (photo front-open); the glass runs on either side of it"
+  },
+  {
+   "name": "hinge",
+   "type": "box",
+   "part": "hinge",
+   "centre": true,
+   "at": [
+    0,
+    0.0055,
+    -0.1056
+   ],
+   "half": [
+    0.13,
+    0.003,
+    0.0019
+   ],
+   "src": "photo side-open-right: the lid foot hangs 5 mm below the deck behind the base back, barrel across 26 cm (photo top-open)"
+  },
+  {
+   "name": "front scoop",
+   "type": "box",
+   "part": "base",
+   "cut": true,
+   "at": [
+    0,
+    0.00865,
+    0.1075
+   ],
+   "half": [
+    0.0258,
+    0.0012,
+    0.003
+   ],
+   "src": "photo top-open: lid-opening scoop 880-1120 px = 5.15 cm on the front edge"
+  },
+  {
+   "name": "port magsafe",
+   "type": "box",
+   "part": "base",
+   "cut": true,
+   "at": [
+    -0.15205,
+    0.00597,
+    -0.08395
+   ],
+   "half": [
+    0.004,
+    0.0016,
+    0.00865
+   ],
+   "src": "photo side-open-right: 106-171 px from the back corner at 50 px, 37.6 px/cm along the side; centre 9.7 px under the deck at 36.2 px/cm"
+  },
+  {
+   "name": "port usb-c 1",
+   "type": "box",
+   "part": "base",
+   "cut": true,
+   "at": [
+    -0.15205,
+    0.00597,
+    -0.0656
+   ],
+   "half": [
+    0.004,
+    0.0013,
+    0.0041
+   ],
+   "src": "photo side-open-right: 192-223 px, 2.6 mm tall"
+  },
+  {
+   "name": "port usb-c 2",
+   "type": "box",
+   "part": "base",
+   "cut": true,
+   "at": [
+    -0.15205,
+    0.00597,
+    -0.05065
+   ],
+   "half": [
+    0.004,
+    0.0013,
+    0.0041
+   ],
+   "src": "photo side-open-right: 248-279 px, 2.6 mm tall"
+  },
+  {
+   "name": "keyboard well",
+   "type": "box",
+   "part": "base",
+   "cut": true,
+   "at": [
+    0,
+    0.00865,
+    -0.0378
+   ],
+   "half": [
+    0.1381,
+    0.001,
+    0.0565
+   ],
+   "src": "the key field (keyboards.key) plus 1 mm all round, 1 mm deep"
+  }
+ ],
+ "keyboards": [
+  {
+   "name": "key",
+   "part": "keys",
+   "x": [
+    -0.1371,
+    0.1371
+   ],
+   "z0": -0.09333,
+   "y": [
+    0.0078,
+    0.0085
+   ],
+   "gap": 0.0018,
+   "src": "photo top-open: dark key columns 361-1638 px = 27.42 cm, 6 rows 393-902 px, row pitch 86.2 px = 1.851 cm, cap gap 8 px = 1.8 mm; US ANSI MacBook layout (esc 1.5 u, tab 1.5, caps 1.75, shift 2.25, space 5, half-height arrows); caps sit in a 1 mm keyboard well, tops 0.15 mm under the deck (photo side-open-right: nothing stands above the deck line)",
+   "rows": [
+    {
+     "pitch": 0.01851,
+     "keys": [
+      1.5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "pitch": 0.01851,
+     "keys": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1.5
+     ]
+    },
+    {
+     "pitch": 0.01851,
+     "keys": [
+      1.5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "pitch": 0.01851,
+     "keys": [
+      1.75,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1.75
+     ]
+    },
+    {
+     "pitch": 0.01851,
+     "keys": [
+      2.25,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2.25
+     ]
+    },
+    {
+     "pitch": 0.01851,
+     "keys": [
+      1,
+      1,
+      1,
+      1.25,
+      5,
+      1.25,
+      1,
+      [
+       1,
+       0,
+       0.5
+      ],
+      [
+       1,
+       0.5,
+       1,
+       0
+      ],
+      [
+       1,
+       0,
+       0.5
+      ],
+      [
+       1,
+       0,
+       0.5
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "detailSrcNote": "No fit photo shows the keyboard, trackpad or ports, so their places were read on the held-out photos top-open (T) and side-open-right (R). The outline score (IoU, crease) on T and R stays blind; the detail score there is not blind, the same as the Aventador golden, whose held-out views D and B were also used in its fit (e2e-out/b10/photos/aventador/views.json)."
 }

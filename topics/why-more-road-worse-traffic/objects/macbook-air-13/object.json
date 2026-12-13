@@ -1,5 +1,5 @@
 {
- "about": "Object data for models/build/build.py: the AC-11 G9 held-out object MacBook Air 13-inch (Kai 13/12). The builder reads only this file and the cage it names; the cage is written by models/fit/slab.py from slabs.json.",
+ "about": "Object data for models/build/build.py: the AC-11 G9 held-out object MacBook Air 13-inch (Kai 13/12). The builder reads only this file and the cage it names; the cage is written by models/fit/slab.py from slabs.json (slabs, rounded bottom edge, keyboard, trim, cut ports).",
  "name": "macbook-air-13",
  "cage": "cage.json",
  "cageSrc": "python3 models/fit/slab.py slabs.json cage.json",
@@ -18,10 +18,10 @@
   "src": "unused by these patches (every patch names its facing); kept because build.py needs a core box"
  },
  "golden": {
-  "glb": "films/why-more-road-worse-traffic/e2e-out/b15/macbook/macbook-air-13.glb",
-  "glbSha256": "8774a39f453d992b4323e078f91b726d7c072171d5799788134a454e6382cffe",
+  "glb": "films/why-more-road-worse-traffic/e2e-out/b15/macbook2/macbook-air-13.glb",
+  "glbSha256": "90f53ccb42602dcf508d8ce521d35c39605a71e036840ca590ce2cc575f5d04c",
   "level": "tertiary",
-  "src": "built by B15 13/12 from this object data with the pinned Blender (models/build/blender.json)"
+  "src": "rebuilt with real detail by B15b 13/12 from this object data with the pinned Blender (models/build/blender.json); the first plain-slab glb (sha 8774a39f) is kept in e2e-out/b15/macbook"
  },
  "checks": {
   "zebra": {
@@ -126,6 +126,38 @@
     ],
     "kills": "budget",
     "why": "a 3 % deeper machine must fail the size check"
+   },
+   {
+    "id": "plain-slab",
+    "drop": {
+     "parts": [
+      "keys",
+      "trim",
+      "hinge"
+     ],
+     "prims": [
+      "front scoop",
+      "port magsafe",
+      "port usb-c 1",
+      "port usb-c 2",
+      "keyboard well"
+     ]
+    },
+    "kills": "detail",
+    "why": "Kai 13/12: the rounded slabs alone (no keys, trackpad, display glass, notch, hinge, scoop or ports) keep the outline and must fail the detail check"
+   },
+   {
+    "id": "no-keyboard",
+    "drop": {
+     "parts": [
+      "keys"
+     ],
+     "prims": [
+      "keyboard well"
+     ]
+    },
+    "kills": "detail",
+    "why": "a MacBook without its keyboard must fail the detail check on the held-out top view"
    }
   ]
  }
