@@ -9,7 +9,7 @@ import { readJSON, writeJSON, rowResult, evDir, A, param, python, sh, REPO, pars
 export function measure(ctx, d) {
   const L = lockReel(ctx), p = k => param(ctx, k), beats = readJSON(ctx.P(ctx.topic.beatsheet));
   const r = sh(python(ctx.film), [path.join(REPO, 'tools/checks/g8_measure.py'), '--reel', ctx.art.reel, '--w', String(p('RES_FINAL_W')), '--h', String(p('RES_FINAL_H')),
-    '--mask-y0', String(p('G8_MASK_Y0')), '--mask-y1', String(p('G8_MASK_Y1')), '--thr', String(p('G8_PIXEL_DELTA')), '--fps', String(L.fps)], { timeout: 600e3 });
+    '--mask-y0', String(p('G8_MASK_Y0')), '--mask-y1', String(p('G8_MASK_Y1')), '--mask-ref-h', String(p('G8_MASK_REF_H')), '--thr', String(p('G8_PIXEL_DELTA')), '--fps', String(L.fps)], { timeout: 600e3 });
   if (r.code) throw new Error('g8_measure.py failed: ' + r.stderr.slice(-500));
   const m = JSON.parse(r.stdout);
   m.shots = beats.map((b, i) => ({ id: b.id, from: Math.round(b.t0 * L.fps), to: i + 1 < beats.length ? Math.round(beats[i + 1].t0 * L.fps) : m.frames }));

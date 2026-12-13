@@ -19,6 +19,7 @@
     },
     "G8_MASK_Y0": { "value": 570, "unit": "px at 480x854", "source": "Kai 13/12 Màn 2 (brief to builder m2tools): subtitle band y 570-625 is masked" },
     "G8_MASK_Y1": { "value": 625, "unit": "px at 480x854", "source": "Kai 13/12 Màn 2 (brief to builder m2tools): subtitle band y 570-625 is masked" },
+    "G8_MASK_REF_H": { "value": 854, "unit": "px: the frame height G8_MASK_Y0/Y1 are given at", "source": "the unit of G8_MASK_Y0/Y1 (px at 480x854); g8_measure.py scales the band by RES_FINAL_H / G8_MASK_REF_H" },
     "LIGHT_SIG_DE": { "value": 5, "unit": "dE76 between a shot's preset signature and its reference", "source": "ước tính (B18): under COLOUR_DIFF 10; a wrong preset moves the key region by 15+ dE on the keyframes" },
     "LOUD_I": {
       "value": -14,
