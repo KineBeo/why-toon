@@ -1,10 +1,14 @@
-// G16 PHONE: SRT rules ({CAPTION}: chars per second, chars per line, lines, time on screen; each fails on fewer cues than
-// spoken lines; no cue spans two spoken lines, so cues ≥ spoken lines holds by construction), caption words equal to the locked take's words, every caption box inside the one caption band (post/params.json captions.band_pct: golden short + cited safe zone, never mid-screen; PHONE.CAPTION-BAND), and no burned caption box touching an on-screen label
-// (post/labels.py measures labels on the picture, independent of where post placed the captions). OCR of burned captions, contrast and the 360 px phone reader are not built (the film's phone test
-// calls a model reader, not a headless check).
+// G16 PHONE: captions as the golden short shows them (Kai 13/12 "Phụ đề theo hẳn video mẫu"; signed CAPTION_* rows of the topic's
+// oracle additions): every cue 1-3 words, one line, at most CAPTION_CHARS_MAX chars, inside CAPTION_BAND, font CAPTION_FONT, white bold
+// with a black outline and no box. Text rules on the SRT; band, lines, font and style also on the burned pixels (post/capstyle.py:
+// reel frame minus the picture frame under it, at every cue's middle frame). Caption words equal the locked take's words, no cue spans
+// two spoken lines. Four planted faults (mid-screen, 5-word cue, two-line cue, boxed cue) must FAIL (post/capstyle.py --mutants).
+// PHONE.LABELS reports caption boxes touching an on-screen label; the label moves (label-moves.json), never the caption.
+// The Netflix rules (chars per second, time on screen) are no longer signed and are not checked. OCR, contrast and the 360 px phone
+// reader are not built.
 import fs from 'node:fs';
 import path from 'node:path';
-import { readJSON, writeJSON, rowResult, evDir, A, param, nonEmpty, sh, python, REPO } from '../lib/core.mjs';
+import { readJSON, writeJSON, rowResult, evDir, A, nonEmpty, sh, python, REPO } from '../lib/core.mjs';
 
 const ts = s => { const m = /(\d+):(\d+):(\d+)[,.](\d+)/.exec(s); return m ? +m[1] * 3600 + +m[2] * 60 + +m[3] + +m[4] / 1000 : NaN; };
 function parseSrt(text) {
@@ -16,22 +20,32 @@ function parseSrt(text) {
 }
 const words = s => s.toLowerCase().replace(/[^\p{L}\p{N}' ]+/gu, ' ').split(/\s+/).filter(Boolean);
 
+// the signed golden caption rows, by the names post/params.json captions.oracle_rows gives them
+function golden(ctx) {
+  const PP = readJSON(path.join(REPO, 'post/params.json')), names = PP.captions.oracle_rows.value;
+  const add = readJSON(path.join(path.dirname(ctx.topicFile), ctx.topic.topic, 'oracle.additions.json')).thresholds;
+  const G = {};
+  for (const [k, id] of Object.entries(names)) { const r = add.find(t => t.id === id); if (!r || !r.source) throw new Error(`${id} missing or unsourced in oracle additions`); G[k] = r.value; }
+  return { G, PP };
+}
+
 export async function run(ctx) {
   const d = evDir(ctx, 'G16'), lt = readJSON(ctx.P(ctx.topic.words)), expected = lt.lines.length;
   if (!nonEmpty(ctx.art.captions)) return rowResult('G16', { asserts: [A('PHONE.A9-G20-SRT', false, 'post/captions.srt missing', 'SRT sidecar present')], samples: { n: 0, expected, what: 'captions' }, note: 'no captions: post step did not produce post/captions.srt' });
-  const cues = parseSrt(fs.readFileSync(ctx.art.captions, 'utf8')), p = k => param(ctx, k);
-  const rows = cues.map((c, i) => { const dur = c.t1 - c.t0, chars = c.lines.join(' ').length;
-    return { i: i + 1, t0: c.t0, t1: c.t1, dur: +dur.toFixed(3), cps: +(chars / Math.max(dur, 1e-3)).toFixed(1), maxLine: Math.max(0, ...c.lines.map(x => x.length)), lines: c.lines.length, text: c.lines.join(' / ') }; });
-  const bad = (k, f) => rows.filter(f).map(r => `#${r.i} ${r[k]}`);
-  const over = { cps: bad('cps', r => r.cps > p('CAPTION_CPS_MAX')), line: bad('maxLine', r => r.maxLine > p('CAPTION_LINE_MAX')), lines: bad('lines', r => r.lines > p('CAPTION_LINES_MAX')),
-    dur: bad('dur', r => r.dur < p('CAPTION_MIN_S') || r.dur > p('CAPTION_MAX_S')) };
+  const { G, PP } = golden(ctx), S = PP.captions.style_check.value;
+  const cues = parseSrt(fs.readFileSync(ctx.art.captions, 'utf8'));
+  const rows = cues.map((c, i) => ({ i: i + 1, t0: c.t0, t1: c.t1, words: words(c.lines.join(' ')).length, chars: Math.max(0, ...c.lines.map(x => x.length)), lines: c.lines.length, text: c.lines.join(' / ') }));
+  const bad = (k, f) => rows.filter(f).map(r => `#${r.i} ${r[k]} "${r.text}"`);
+  const over = { words: bad('words', r => r.words < G.words[0] || r.words > G.words[1]), lines: bad('lines', r => r.lines > G.lines), chars: bad('chars', r => r.chars > G.chars) };
   const want = words(lt.lines.flatMap(l => l.words.map(w => w.w)).join(' ')), got = words(cues.map(c => c.lines.join(' ')).join(' '));
   let firstDiff = -1; for (let i = 0; i < Math.max(want.length, got.length); i++) if (want[i] !== got[i]) { firstDiff = i; break; }
   // each cue holds words of one spoken line: cue words, in order, against the locked words tagged with their line
   const lineOf = lt.lines.flatMap((l, k) => words(l.words.map(w => w.w).join(' ')).map(() => k)); let at = 0;
   const spans = cues.map((c, i) => { const n = words(c.lines.join(' ')).length, ls = new Set(lineOf.slice(at, at + n)); at += n; return { i: i + 1, lines: [...ls].map(k => lt.lines[k].id || k) }; }).filter(c => c.lines.length > 1);
-  const selfTest = sh(python(ctx.film), [path.join(REPO, 'post/captions.py'), '--self-test', '--params', path.join(REPO, 'post/params.json')]);
-  writeJSON(path.join(d, 'captions.json'), { rows, over, spans, selfTest: selfTest.stdout.trim(), words: { want: want.length, got: got.length, firstDiff, near: firstDiff < 0 ? null : { want: want.slice(firstDiff, firstDiff + 6), got: got.slice(firstDiff, firstDiff + 6) } } });
+  const py = python(ctx.film), topicArgs = ['--topic', ctx.topicFile, '--params', path.join(REPO, 'post/params.json')];
+  const selfTest = sh(py, [path.join(REPO, 'post/captions.py'), '--self-test', ...topicArgs]);
+  const mut = sh(py, [path.join(REPO, 'post/capstyle.py'), '--mutants', ...topicArgs, '--out', path.join(d, 'mutants')]);
+  writeJSON(path.join(d, 'captions.json'), { rows, over, spans, selfTest: selfTest.stdout.trim(), mutants: mut.stdout.trim(), words: { want: want.length, got: got.length, firstDiff, near: firstDiff < 0 ? null : { want: want.slice(firstDiff, firstDiff + 6), got: got.slice(firstDiff, firstDiff + 6) } } });
   // a rule holds only when every expected cue was measured: zero cues prove nothing
   const A1 = (tag, list, lim) => A(tag, list.length === 0 && rows.length >= expected,
     rows.length < expected ? `${rows.length} cues measured, ${expected} expected` : list.length ? `${list.length} over: ${list.slice(0, 5).join(', ')}` : `0 over in ${rows.length} cues`, lim);
@@ -43,29 +57,32 @@ export async function run(ctx) {
     if (r.code) labErr = r.stderr.slice(-300); else lab = JSON.parse(r.stdout.trim().split('\n').at(-1));
   }
   if (lab) writeJSON(path.join(d, 'labels.json'), lab);
-  // caption band: every box of post/captions.json inside captions.band_pct of post/params.json (whole pixels, as post rounds them)
-  const PP = readJSON(path.join(REPO, 'post/params.json')), bp = PP.captions.band_pct, Hpx = PP.delivery.height.value;
-  const band = bp && bp.source ? [Math.ceil(Hpx * bp.value.top / 100), Math.floor(Hpx * bp.value.bottom / 100)] : null;
-  const capBoxes = nonEmpty(capJson) ? readJSON(capJson).map((c, i) => ({ i: i + 1, box: c.box })) : [];
-  const outBand = band ? capBoxes.filter(c => !c.box || c.box[1] < band[0] || c.box[3] > band[1]) : capBoxes;
-  writeJSON(path.join(d, 'band.json'), { band_px: band, band_pct: bp, boxes: capBoxes.length, outside: outBand });
+  // band, lines, font, style on the burned pixels, plus band on the boxes of post/captions.json
+  let px = null, pxErr = '';
+  if (!nonEmpty(capJson) || !nonEmpty(ctx.art.reel) || !nonEmpty(ctx.art.picture)) pxErr = 'missing captions.json, reel or picture';
+  else { const r = sh(py, [path.join(REPO, 'post/capstyle.py'), '--check', '--reel', ctx.art.reel, '--picture', ctx.art.picture, '--captions', capJson, ...topicArgs]);
+    if (r.code) pxErr = r.stderr.slice(-300); else px = JSON.parse(r.stdout.trim().split('\n').at(-1)); }
+  if (px) writeJSON(path.join(d, 'pixels.json'), px);
+  const R = k => px ? px.rules[k] : [], all = px && px.sampled >= px.cues && px.cues >= expected && R('missing').length === 0;
+  const pxMsg = (k, extra = '') => !px ? `not measured: ${pxErr}` : `${R(k).length} of ${px.cues} cues${extra}${R(k).length ? ': ' + R(k).slice(0, 3).map(c => `#${c.i} "${c.text}" ${JSON.stringify(c.pixel_fault ?? c.text_fault)}`).join(', ') : ''} (${px.sampled} burned frames measured)`;
+  const fontLow = px ? +(G.font * S.cap_ratio * (1 - S.font_tol)).toFixed(2) : null, fontHigh = +(G.font * (1 + S.font_tol)).toFixed(2);
   const labOk = !!lab && lab.cues >= expected && lab.frames_sampled > 0 && lab.touching.length === 0;
   const asserts = [
     A('PHONE.A9-G20-SRT', true, `${cues.length} cues`, 'SRT sidecar present'),
-    A1('PHONE.CPS', over.cps, `≤ ${p('CAPTION_CPS_MAX')} chars/s`),
-    A1('PHONE.LINE', over.line, `≤ ${p('CAPTION_LINE_MAX')} chars/line`),
-    A1('PHONE.LINES', over.lines, `≤ ${p('CAPTION_LINES_MAX')} lines`),
-    A1('PHONE.DURATION', over.dur, `${p('CAPTION_MIN_S')} to ${p('CAPTION_MAX_S')} s`),
+    A1('PHONE.CAPTION-WORDS', over.words, `${G.words[0]}-${G.words[1]} words a cue (CAPTION_WORDS)`),
+    A('PHONE.CAPTION-LINES', !!px && all && over.lines.length === 0 && R('lines').length === 0, `SRT: ${over.lines.length} cues over; ${pxMsg('lines', ' with more than one line of white glyphs')}`, `${G.lines} line (CAPTION_LINES), SRT and pixels`),
+    A1('PHONE.CAPTION-CHARS', over.chars, `≤ ${G.chars} chars (CAPTION_CHARS_MAX)`),
+    A('PHONE.CAPTION-BAND', !!px && all && R('band').length === 0, pxMsg('band', ` outside y ${px ? px.band_px.join('-') : '?'} px (box or ink)`) + (px ? `; ink rows ${px.ink_y.join('-')}` : ''), `box and burned ink inside ${G.band[0]}-${G.band[1]} % of height (CAPTION_BAND); planted mid-screen caption FAILs`),
+    A('PHONE.CAPTION-FONT', !!px && all && R('font').length === 0 && px.glyph_pct_max >= fontLow, px ? `font ${px.font_px} px; white glyph height max ${px.glyph_pct_max} %, median ${px.glyph_pct_median} % of height; ${R('font').length} cues over ${fontHigh} %` : `not measured: ${pxErr}`, `em ${G.font} % (CAPTION_FONT): tallest glyph ${fontLow}-${fontHigh} %`),
+    A('PHONE.CAPTION-STYLE', !!px && all && R('style').length === 0, pxMsg('style') + (px ? `; outline share min ${px.outline_frac_min}, far-from-glyph ink max ${px.far_frac_max}` : ''), `${G.style}: white glyphs, ≥ ${S.outline_frac_min} of ink dark outline, ≤ ${S.far_frac_max} of ink farther than the outline (a box); planted boxed caption FAILs`),
     A('PHONE.LINE-BREAK', firstDiff < 0 && spans.length === 0 && rows.length >= expected, firstDiff >= 0 ? 'words differ, cannot map cues to lines' : spans.length ? `${spans.length} cues span two spoken lines: ${spans.slice(0, 3).map(c => `#${c.i} ${c.lines.join('+')}`).join(', ')}` : `0 of ${rows.length} cues span two spoken lines`, 'every cue inside one spoken line (so cues ≥ spoken lines)'),
-    A('PHONE.CAPTIONS-SELFTEST', selfTest.code === 0, selfTest.stdout.trim().split('\n').at(-1) || selfTest.stderr.slice(-200), 'post/captions.py --self-test: a planted pair of short lines is never one cue; a planted mid-screen caption is outside the band'),
+    A('PHONE.CAPTIONS-SELFTEST', selfTest.code === 0, selfTest.stdout.trim().split('\n').at(-1) || selfTest.stderr.slice(-200), 'post/captions.py --self-test: a planted pair of short lines is never one cue; no cue over 3 words or 15 chars'),
+    A('PHONE.CAPTION-MUTANTS', mut.code === 0, mut.stdout.trim().split('\n').at(-1) || mut.stderr.slice(-200), 'post/capstyle.py --mutants: mid-screen, 5-word, two-line and boxed captions each FAIL; a clean control passes'),
     A('PHONE.A9-G20-WORDS', firstDiff < 0, firstDiff < 0 ? `${got.length} words equal` : `first difference at word ${firstDiff}`, 'caption words = the locked take words'),
-    A('PHONE.CAPTION-BAND', !!band && capBoxes.length >= expected && outBand.length === 0,
-      !band ? 'captions.band_pct missing or unsourced' : capBoxes.length < expected ? `${capBoxes.length} caption boxes, ${expected} expected` : `${outBand.length} of ${capBoxes.length} caption boxes outside y ${band[0]}-${band[1]} px${outBand.length ? ': ' + outBand.slice(0, 3).map(c => `#${c.i} ${c.box}`).join(', ') : ''}`,
-      `0 caption boxes outside the band (${bp ? bp.value.top + '-' + bp.value.bottom : '?'} % of height); planted mid-screen caption FAILs in post/captions.py --self-test`),
     A('PHONE.LABELS', labOk, lab ? `${lab.touching.length} of ${lab.cues} caption boxes touch a label (${lab.frames_with_labels} of ${lab.frames_sampled} frames have labels)${lab.touching.length ? ': ' + lab.touching.slice(0, 3).map(t => `#${t.i} at ${t.hits[0].slice(0, 1)} s box ${t.box} label ${t.hits[0].slice(1)}`).join(', ') : ''}` : `not measured: ${labErr}`, `0 caption boxes within ${lab ? lab.margin_px : '?'} px of an on-screen label`),
     A('PHONE.OCR', null, 'OCR of 5 burned frames not built', 'OCR = caption words'),
     A('PHONE.CONTRAST', null, 'not built', '≥ 4.5'),
     A('PHONE.A9-G24', null, 'phone reader at 360 px is a model run, not headless', '0 red cards at 360 px'),
   ];
-  return rowResult('G16', { asserts, samples: { n: cues.length, expected, what: 'captions (one or more per spoken line)' }, evidence: [path.join(d, 'captions.json'), path.join(d, 'band.json'), ctx.art.captions, ...(lab ? [path.join(d, 'labels.json')] : [])] });
+  return rowResult('G16', { asserts, samples: { n: cues.length, expected, what: 'captions (one or more per spoken line)' }, evidence: [path.join(d, 'captions.json'), ...(px ? [path.join(d, 'pixels.json')] : []), ctx.art.captions, ...(lab ? [path.join(d, 'labels.json')] : [])] });
 }
