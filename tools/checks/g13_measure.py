@@ -70,6 +70,8 @@ lag = lag_i * ds / SR if voice_found else None
 words = json.load(open(SP['words'])); W_ = {l['id']: l['words'] for l in words['lines']}
 fps = SP['fps']; faces = []
 for f in SP['faces']:
+    if f.get('frame_on') is None:  # the render's schedule for this face was not found (lookup_error): unmeasured, the face assert fails on it
+        faces.append({**f, 'word_text': None, 'word_t': None, 'heard_t': None, 'face_t': None, 'offset_frames': None}); continue
     w = min((x_ for x_ in W_[f['line']] if x_['w'].strip('.,!?').lower() == f['word'].lower()), key=lambda x_: abs(x_['t0'] - f['word_t0']))
     heard = w['t0'] + lag if lag is not None else None
     faces.append({**f, 'word_text': w['w'], 'word_t': w['t0'], 'heard_t': heard, 'face_t': f['frame_on'] / fps,
