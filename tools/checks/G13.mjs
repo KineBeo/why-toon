@@ -16,12 +16,49 @@ function addParam(ctx, id) {
 
 const ROOT_OF = film => { for (let d = film; d !== path.dirname(d); d = path.dirname(d)) if (fs.existsSync(path.join(d, 'core', 'audio', 'sfx.py'))) return d; throw new Error('no core/audio above ' + film); };
 
+// The face frames the render really uses: read (only read) from the cast.js of the topic's renderer (runner_dir), not from the hand-written face-track.json.
+// face-track.json still names which word each face change must land on; its frame is replaced by the render's.
+// Only when runner_dir has no cast.js at all is previs/v3/world-prod/cast.js read, and every face says so (fallback).
+// A face whose schedule is not found keeps frame_on null and a lookup_error: SYNC.A9-G7-FACE fails on it, the check does not crash.
+const reEsc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+export function faceWindows(src, face) {
+  const F = reEsc(face), names = [...src.matchAll(new RegExp(`\\b(\\w+)\\s*=\\s*(['"\`])${F}\\2`, 'g'))].map(m => m[1]);
+  const lit = `(['"\`])${F}\\5`, wins = [];  // group 5: the quote (groups 1-4 are the window)
+  // f >= A && f < B && NAME   or   NAME && f >= A && f < B   (any spacing, <= / > variants; the literal face name also counts)
+  for (const nm of [...new Set(names)].map(reEsc).concat([null])) {
+    const who = nm ? `${nm}\\b` : null;
+    const ge = '\\bf\\s*(>=|>)\\s*(\\d+)\\s*&&\\s*f\\s*(<|<=)\\s*(\\d+)';
+    const pats = who ? [`${ge}\\s*&&\\s*!?${who}`, `${who}\\s*&&\\s*${ge}`] : [`${ge}\\s*\\)?\\s*[^;\\n]{0,80}?setFace\\(\\s*${lit}`];
+    for (const p of pats) for (const m of src.matchAll(new RegExp(p, 'g'))) {
+      const g = m.slice(1, 5);
+      const on = +g[1] + (g[0] === '>' ? 1 : 0), off = +g[3] + (g[2] === '<=' ? 1 : 0);
+      if (!wins.some(w => w.on === on && w.off === off)) wins.push({ on, off, by: nm ? nm.replace(/\\/g, '') : `'${face}'`, line: src.slice(0, m.index).split('\n').length });
+    }
+  }
+  return wins;
+}
+export function renderFaces(ctx, ft) {
+  const own = path.join(ctx.P(ctx.topic.runner_dir), 'cast.js'), prod = path.join(ctx.film, 'previs', 'v3', 'world-prod', 'cast.js');
+  const fallback = !fs.existsSync(own), cast = fallback ? prod : own;
+  const src = fs.existsSync(cast) ? fs.readFileSync(cast, 'utf8') : null;
+  return ft.events.map(e => {
+    const base = { ...e, frame_hand: e.frame_on, cast, fallback };
+    const err = msg => ({ ...base, src: undefined, frame_on: null, frame_off: null, lookup_error: msg + (fallback ? ` (runner_dir ${ctx.topic.runner_dir} has no cast.js; fell back to world-prod)` : '') });
+    if (!src) return err(`no cast.js at ${cast}`);
+    const ws = faceWindows(src, e.face);
+    if (!ws.length) return err(`face ${e.face} (${e.figure}): no render schedule for it in ${path.relative(ctx.film, cast)}`);
+    const w = ws.reduce((b, x) => Math.abs(x.on - e.frame_on) < Math.abs(b.on - e.frame_on) ? x : b);  // every window is read; the one nearest the hand frame is this event's
+    return { ...base, frame_on: w.on, frame_off: w.off, windows: ws.map(x => [x.on, x.off]),
+      src: `${path.relative(ctx.film, cast)}:${w.line}: f in [${w.on}, ${w.off}) && ${w.by} ('${e.face}')${fallback ? ' FALLBACK world-prod: runner_dir has no cast.js' : ''}` };
+  });
+}
+
 function spec(ctx, mutant = null) {
   const post = path.dirname(ctx.art.reel), k = {};
   for (const [id, p] of Object.entries(ctx.params)) if (id.startsWith('G13_')) { if (!p.source) throw new Error(`${id} has no source`); k[id.slice(4)] = p.value; }
   const faceFile = path.join(REPO, 'topics', ctx.topic.topic, 'face-track.json'), ft = readJSON(faceFile);
   return { stems: ctx.art.stems, mix: ctx.art.mix, voice_ref: ctx.P(ctx.topic.voice), words: ctx.P(ctx.topic.words),
-    hits: readJSON(path.join(post, 'sound-table.json')).hits, cues: readJSON(path.join(post, 'music-cues.json')), faces: ft.events, fps: ft.fps,
+    hits: readJSON(path.join(post, 'sound-table.json')).hits, cues: readJSON(path.join(post, 'music-cues.json')), faces: renderFaces(ctx, ft), fps: ft.fps,
     sound_py: path.join(REPO, 'post/sound.py'), core_audio: path.join(ROOT_OF(ctx.film), 'core', 'audio'), k, mutant, faceFile };
 }
 
@@ -48,7 +85,7 @@ export function asserts(ctx, m, av) {
   const L = (xs, f) => xs.slice(0, 6).map(f).join(', ');
   return [
     A('SYNC.VOICE-LOCK', m.voice.found, m.voice.found ? `voice stem = locked take, lag ${(m.voice.lag_s * fps).toFixed(2)} frames (xcorr ${m.voice.xcorr})` : `voice stem not the locked take (xcorr ${m.voice.xcorr})`, 'voice stem matches the locked take'),
-    A('SYNC.A9-G7-FACE', m.faces.length > 0 && fBad.length === 0, m.faces.map(f => `${f.figure} ${f.face} f${f.frame_on} vs "${f.word_text}" ${f.offset_frames ?? 'unheard'} frames`).join('; '), `|face - word| ≤ ${face} frames (FACE_SYNC)`),
+    A('SYNC.A9-G7-FACE', m.faces.length > 0 && fBad.length === 0, m.faces.map(f => f.lookup_error ? `${f.figure} ${f.face}: ${f.lookup_error}` : `${f.figure} ${f.face} f${f.frame_on} vs "${f.word_text}" ${f.offset_frames ?? 'unheard'} frames${f.fallback ? ' (cast.js FALLBACK world-prod)' : ''}`).join('; '), `|face - word| ≤ ${face} frames (FACE_SYNC)`),
     A('SYNC.AV-START', Number.isFinite(avOff) && avOff < avMax, `video ${av.v} s, audio ${av.a} s: ${avOff.toFixed(2)} frames`, `< ${avMax} frame (AV_START_OFFSET)`),
     A('SYNC.A9-G16-HIT', hMiss.length === 0, hMiss.length ? `${hMiss.length} of ${m.hits.length} off: ${L(hMiss, h => `${h.class}@${h.t} ${h.present ? (h.offset_s * 1000).toFixed(0) + ' ms' : 'missing'}`)}` : `${m.hits.length} of ${m.hits.length} within ${hitS} s`, `each hit onset within ${hitS} s (SOUND_HIT)`),
     A('SYNC.SOUND-CLASS', cMiss.length === 0, cMiss.length ? `${cMiss.length} of ${m.hits.length} under: ${L(cMiss, h => `${h.class}@${h.t} ${h.corr} (best ${h.best_class})`)}` : `${m.hits.length} of ${m.hits.length} ≥ ${cc}`, `spectrogram corr ≥ ${cc} to its class (SOUND_CLASS_CORR)`),
