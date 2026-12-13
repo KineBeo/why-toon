@@ -1,0 +1,52 @@
+{
+ "why": "Per-shot light presets for the e2e light layer (production/light-layer.js). Applied after the world rig's own update each frame: key, fill and rim are camera-relative directional lights aimed at the shot's camera target; the rig's hemisphere and sun are scaled; the fog is tinted; exposure multiplies every light. Kai 13/12 (decisions.json lighting-swarm-free): the swarm designs the light freely.",
+ "sources": {
+  "W-CCT": "https://en.wikipedia.org/wiki/Color_temperature : daylight 5,000-6,500 K, overcast 6,500-7,500 K, tungsten lamp about 3,200 K, golden hour about 3,500 K (the same refs as world-pv/engine/light-presets.js)",
+  "W-3PT": "https://en.wikipedia.org/wiki/Three-point_lighting : key, fill at a lower intensity, back (rim) light separating the subject from the background",
+  "W-KFR": "https://en.wikipedia.org/wiki/Lighting_ratio : key-to-fill 2:1 bright comedy, 4:1 and up for drama",
+  "EST": "ước tính (B18, tuned on the 480x854 keyframes)"
+ },
+ "face_rig": { "why": "how the layer finds a character's head in the scene: the why-toon rig's headCenter node is a plain Object3D with a childless Object3D child head_top straight above it at y = head radius, and at least six plain Object3D ancestors", "parents": 6, "min_radius_px": 8, "min_radius_px_src": "ước tính: a face under 8 px radius at 480x854 is not readable on a phone" },
+ "fields": {
+  "key": "kelvin, i (intensity), az (deg from the camera axis, + = camera right), el (deg up)",
+  "fill": "kelvin, i, az, el: opposite side, lower; key/fill = lighting ratio",
+  "rim": "kelvin, i, az (deg from straight behind the subject), el",
+  "exposure": "multiplies every light in the frame",
+  "ambient": "multiplies the rig hemisphere light",
+  "sun": "multiplies the rig sun",
+  "fog": "hex and amt: the fog colour is pulled toward hex by amt"
+ },
+ "presets": {
+  "idea-morning":   { "key": { "kelvin": 4300, "i": 1.3, "az": 35, "el": 30 }, "fill": { "kelvin": 6500, "i": 0.5, "az": -50, "el": 10 }, "rim": { "kelvin": 3500, "i": 1.0, "az": 30, "el": 35 }, "exposure": 1.05, "ambient": 0.9, "sun": 1.0, "fog": null,
+    "src": "key 4,300 K = the engine morning [W-CCT]; ratio 2.6:1 light comedy [W-KFR]; rim warm to lift the engineer off the office wall [W-3PT]; intensities [EST]" },
+  "mock-morning":   { "key": { "kelvin": 5000, "i": 1.1, "az": 40, "el": 28 }, "fill": { "kelvin": 6500, "i": 0.45, "az": -50, "el": 10 }, "rim": { "kelvin": 4000, "i": 1.0, "az": -25, "el": 30 }, "exposure": 1.05, "ambient": 0.95, "sun": 1.0, "fog": { "hex": "#cfe0ec", "amt": 0.1 },
+    "src": "key 5,000 K horizon daylight [W-CCT]; ratio 2.4:1 [W-KFR]; rim [W-3PT]; intensities and fog [EST]" },
+  "plan-noon":      { "key": { "kelvin": 5700, "i": 0.5, "az": 20, "el": 60 }, "fill": { "kelvin": 7000, "i": 0.25, "az": -60, "el": 30 }, "rim": { "kelvin": 5700, "i": 0.0, "az": 0, "el": 40 }, "exposure": 1.0, "ambient": 1.05, "sun": 1.0, "fog": { "hex": "#d6e8f2", "amt": 0.15 },
+    "src": "high plan shot: no faces, so no rim; 5,700 K vertical daylight [W-CCT]; a clean cool haze so the map reads [EST]" },
+  "rush-noon":      { "key": { "kelvin": 5300, "i": 1.1, "az": 30, "el": 40 }, "fill": { "kelvin": 6800, "i": 0.45, "az": -55, "el": 10 }, "rim": { "kelvin": 3800, "i": 1.1, "az": 20, "el": 30 }, "exposure": 1.1, "ambient": 1.0, "sun": 1.05, "fog": null,
+    "src": "the shortcut works: brightest beat; 5,300 K daylight [W-CCT]; ratio 2.4:1 [W-KFR]; rim [W-3PT]; exposure [EST]" },
+  "jam-afternoon":  { "key": { "kelvin": 3800, "i": 1.0, "az": 50, "el": 25 }, "fill": { "kelvin": 4500, "i": 0.25, "az": -50, "el": 5 }, "rim": { "kelvin": 3200, "i": 1.3, "az": -20, "el": 25 }, "exposure": 0.95, "ambient": 0.75, "sun": 0.9, "fog": { "hex": "#d8b48a", "amt": 0.35 },
+    "src": "the jam: hot, hazy, harder light; key/fill 4:1 drama [W-KFR]; 3,800 K late afternoon [W-CCT]; smog fog tint and exposure [EST]" },
+  "close-dusk":     { "key": { "kelvin": 3300, "i": 1.2, "az": 55, "el": 15 }, "fill": { "kelvin": 7500, "i": 0.35, "az": -50, "el": 10 }, "rim": { "kelvin": 3000, "i": 1.3, "az": 25, "el": 20 }, "exposure": 0.95, "ambient": 0.8, "sun": 1.0, "fog": { "hex": "#e0b896", "amt": 0.2 },
+    "src": "the city closes the road at day's end: golden key 3,300 K [W-CCT] against a cool 7,500 K sky fill; ratio 3.4:1 [W-KFR]; fog [EST]" },
+  "relief-morning": { "key": { "kelvin": 5600, "i": 1.15, "az": 35, "el": 30 }, "fill": { "kelvin": 7500, "i": 0.55, "az": -50, "el": 10 }, "rim": { "kelvin": 5000, "i": 0.9, "az": -25, "el": 30 }, "exposure": 1.1, "ambient": 1.05, "sun": 1.0, "fog": { "hex": "#cfe2ee", "amt": 0.15 },
+    "src": "next morning, traffic gone: fresh cool light; 5,600 K daylight [W-CCT]; soft 2.1:1 [W-KFR]; fog [EST]" },
+  "insight-study":  { "key": { "kelvin": 3300, "i": 1.4, "az": 45, "el": 35 }, "fill": { "kelvin": 6500, "i": 0.35, "az": -55, "el": 10 }, "rim": { "kelvin": 4500, "i": 1.0, "az": 25, "el": 30 }, "exposure": 1.0, "ambient": 0.8, "sun": 0.9, "fog": null,
+    "src": "the engineer at his desk: a desk-lamp key 3,300 K tungsten [W-CCT]; ratio 4:1 [W-KFR]; rim [W-3PT]; intensities [EST]" },
+  "resolve-golden": { "key": { "kelvin": 3400, "i": 1.1, "az": 45, "el": 15 }, "fill": { "kelvin": 6000, "i": 0.4, "az": -50, "el": 10 }, "rim": { "kelvin": 2900, "i": 1.3, "az": 20, "el": 20 }, "exposure": 1.0, "ambient": 0.95, "sun": 1.0, "fog": { "hex": "#e8c39c", "amt": 0.2 },
+    "src": "the end: golden hour 3,400 K [W-CCT], warm rim [W-3PT]; fog [EST]" }
+ },
+ "shots": [
+  { "shot": "S1",  "preset": "idea-morning",   "key_t": 3.52 },
+  { "shot": "S2",  "preset": "mock-morning",   "key_t": 13.157 },
+  { "shot": "S3",  "preset": "plan-noon",      "key_t": 32.561 },
+  { "shot": "S4",  "preset": "rush-noon",      "key_t": 37.776 },
+  { "shot": "S5",  "preset": "jam-afternoon",  "key_t": 56.403 },
+  { "shot": "S6",  "preset": "close-dusk",     "key_t": 64.91 },
+  { "shot": "S7",  "preset": "relief-morning", "key_t": 74.356 },
+  { "shot": "S8",  "preset": "plan-noon",      "key_t": 79.65 },
+  { "shot": "S9",  "preset": "insight-study",  "key_t": 87.328 },
+  { "shot": "S10", "preset": "resolve-golden", "key_t": 99.953 }
+ ],
+ "shots_src": "key_t = the shot's first main sub-beat in previs/v3/beatsheet.json (the S5 key is the taxi crawling past the engineer: the face beat)"
+}

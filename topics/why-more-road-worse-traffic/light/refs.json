@@ -1,0 +1,138 @@
+{
+ "why": "G12 preset references: the signature (mean Lab of the key-light region: the largest readable face, else the centre box) of each shot keyframe rendered with its preset; file paths relative to the film folder",
+ "presets_sha256": "a900c9c629946f2ca1ef0000cb6c1d649787ebeae244994b813a3335011e5ec9",
+ "refs": [
+  {
+   "shot": "S1",
+   "frame": 106,
+   "preset": "idea-morning",
+   "key_region": "face",
+   "signature_lab": [
+    49.17,
+    11.75,
+    17.3
+   ],
+   "file": "e2e-out/b18/ref/S1-0106.jpg",
+   "sha256": "8486a1aa1543fd15902d798f454fb754a2b0931804d08ff582eb1171a0a32efd"
+  },
+  {
+   "shot": "S2",
+   "frame": 395,
+   "preset": "mock-morning",
+   "key_region": "face",
+   "signature_lab": [
+    30.61,
+    -2.49,
+    -2.72
+   ],
+   "file": "e2e-out/b18/ref/S2-0395.jpg",
+   "sha256": "4686fd55c67f30041e89507738564dcb2495e943d26fb83927f80dfda3b19b18"
+  },
+  {
+   "shot": "S3",
+   "frame": 977,
+   "preset": "plan-noon",
+   "key_region": "centre box",
+   "signature_lab": [
+    87.84,
+    -20.48,
+    17.53
+   ],
+   "file": "e2e-out/b18/ref/S3-0977.jpg",
+   "sha256": "b89240b75320e2fcc696b636c8b669e503b07f04927cabcb5cab16a64e3775b2"
+  },
+  {
+   "shot": "S4",
+   "frame": 1133,
+   "preset": "rush-noon",
+   "key_region": "centre box",
+   "signature_lab": [
+    78.57,
+    -38.67,
+    -10.55
+   ],
+   "file": "e2e-out/b18/ref/S4-1133.jpg",
+   "sha256": "c044810ba4253fd5a203dfdff028a35ca1f844fe04268b43eeaa4e9c378826d5"
+  },
+  {
+   "shot": "S5",
+   "frame": 1692,
+   "preset": "jam-afternoon",
+   "key_region": "face",
+   "signature_lab": [
+    38.48,
+    -0.09,
+    5.8
+   ],
+   "file": "e2e-out/b18/ref/S5-1692.jpg",
+   "sha256": "bab8bd0fb3f21fac19c32be81291c95b1e09b41192237d72dca6dc2e7a020415"
+  },
+  {
+   "shot": "S6",
+   "frame": 1947,
+   "preset": "close-dusk",
+   "key_region": "face",
+   "signature_lab": [
+    66.34,
+    11.15,
+    14.45
+   ],
+   "file": "e2e-out/b18/ref/S6-1947.jpg",
+   "sha256": "ad9d06a61850e0da717cd4966cab721ec7901631559369850bd9e53893fd664d"
+  },
+  {
+   "shot": "S7",
+   "frame": 2231,
+   "preset": "relief-morning",
+   "key_region": "face",
+   "signature_lab": [
+    35.56,
+    -1.14,
+    0.1
+   ],
+   "file": "e2e-out/b18/ref/S7-2231.jpg",
+   "sha256": "23962507188dea3ac1fb670e8a17ed164b2424d79deceacbe5d9b91cf3fba1e9"
+  },
+  {
+   "shot": "S8",
+   "frame": 2390,
+   "preset": "plan-noon",
+   "key_region": "centre box",
+   "signature_lab": [
+    85.79,
+    -18.08,
+    14.48
+   ],
+   "file": "e2e-out/b18/ref/S8-2390.jpg",
+   "sha256": "46212725e4462fd554c7b1bcdab741f932f52693f598e7da2284e89c14f49116"
+  },
+  {
+   "shot": "S9",
+   "frame": 2620,
+   "preset": "insight-study",
+   "key_region": "face",
+   "signature_lab": [
+    31.4,
+    13.84,
+    32.91
+   ],
+   "file": "e2e-out/b18/ref/S9-2620.jpg",
+   "sha256": "a8289609c5694d6832dc2faa037e3e759ec92de33638f6434382379fe3a49783"
+  },
+  {
+   "shot": "S10",
+   "frame": 2999,
+   "preset": "resolve-golden",
+   "key_region": "face",
+   "signature_lab": [
+    30.65,
+    10.86,
+    13.75
+   ],
+   "file": "e2e-out/b18/ref/S10-2999.jpg",
+   "sha256": "34d961524616aaf9cae0859489500b813f48ed216d761067be1da72cc4b32efd"
+  }
+ ],
+ "faces_file": "e2e-out/b18/ref/light.json",
+ "frames_note": "ref/light.json: shot, preset and face circles per keyframe from the reference run (the faces are camera geometry, so they hold for any render of the lock)"
+}
