@@ -1,4 +1,4 @@
-"""Where each on-screen label (badge, sign) that a caption touches should move: the label moves, never the caption.
+"""Where each on-screen label (badge, sign) that a caption still touches after its dodge (captions.py) should move.
 
 python post/label_moves.py --captions captions.json --film FILM --topic TOPIC.json --params params.json --out label-moves.json
 Reads the label hits post/captions.py stored per cue, groups them by cue and label, names the shot (topic beatsheet) and the frame

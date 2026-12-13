@@ -39,18 +39,25 @@ def font_for(C, size):
     return ImageFont.truetype(next(f for f in C['font_files'] if os.path.exists(f)), size)
 
 
-def draw(lines, font, C, W, H, band, LR, y_centre=None, boxed=False):
-    """One cue as an RGBA layer: white bold text, black outline, no box, centred in the safe width and in the band.
-    y_centre and boxed exist only for the planted faults."""
+def size_of(lines, font, C):
+    """(bw, bh): the box of one cue, outline included."""
+    s = C['stroke_px']; asc, desc = font.getmetrics()
+    return max(font.getlength(l) for l in lines) + 2 * s, (asc + desc) * len(lines) + 2 * s
+
+
+def draw(lines, font, C, W, H, band, LR, y_centre=None, boxed=False, at=None):
+    """One cue as an RGBA layer: white bold text, dark outline (fill_rgb, stroke_rgb), no box, centred in the safe width and in the band,
+    or with its box's top-left at `at` (the dodge spot captions.py picks). y_centre and boxed exist only for the planted faults."""
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); s = C['stroke_px']
     asc, desc = font.getmetrics(); lh = asc + desc
     tw = max(font.getlength(l) for l in lines); bw, bh = tw + 2 * s, lh * len(lines) + 2 * s
     x0 = (LR[0] + LR[1] - bw) / 2
     y0 = ((band[0] + band[1]) / 2 if y_centre is None else y_centre) - bh / 2
+    if at is not None: x0, y0 = at
     box = [math.floor(x0), math.floor(y0), math.ceil(x0 + bw), math.ceil(y0 + bh)]
     if boxed: d.rectangle([box[0] - 10, box[1] - 6, box[2] + 10, box[3] + 6], fill=(0, 0, 0, 200))
     for j, l in enumerate(lines):
-        d.text((x0 + s + (tw - font.getlength(l)) / 2, y0 + s + j * lh), l, font=font, fill=(255, 255, 255, 255), stroke_width=s, stroke_fill=(0, 0, 0, 255))
+        d.text((x0 + s + (tw - font.getlength(l)) / 2, y0 + s + j * lh), l, font=font, fill=(*C.get('fill_rgb', (255, 255, 255)), 255), stroke_width=s, stroke_fill=(*C.get('stroke_rgb', (0, 0, 0)), 255))
     return im, box
 
 

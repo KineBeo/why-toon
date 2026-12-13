@@ -4,14 +4,14 @@ in one fixed band (the signed CAPTION_* rows of the topic's oracle additions; po
 python post/captions.py --film FILM --topic TOPIC.json --video PICTURE.mp4 --dur SECONDS --out DIR --params params.json
 Writes DIR/captions.srt, DIR/captions.json, DIR/cap/*.png, DIR/cap/list.txt; prints stats JSON.
 Each cue shows for its own words' time (first word start to last word end; a gap under gap_fill_s to the next cue is closed).
-A cue never holds words of two spoken lines. A cue whose box touches an on-screen label (labels.py) stays in the band and the
-touch is reported (captions.json label_hits, label-moves.json): the label moves, never the caption.
+A cue never holds words of two spoken lines. A cue whose centred box would touch an on-screen label or face (labels.py) steps aside
+inside the band and the safe width (dodge); what still touches is reported (captions.json label_hits, label-moves.json).
 """
 import argparse, json, math, os, sys
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from labels import label_track, touches, params as label_params
-from capstyle import load, geometry, font_for, draw, cue_faults
+from labels import label_track, frames_track, touches, params as label_params
+from capstyle import load, geometry, font_for, draw, cue_faults, size_of
 
 
 def fits(ws, G):
@@ -43,6 +43,25 @@ def chunk(words, G):
     return cues[::-1]
 
 
+def dodge(text, t0, t1, font, C, band, LR, track):
+    """Top-left of the cue box: the spot inside the band and the safe width, nearest the centre, whose box (grown by dodge.margin_px)
+    touches no label or face sampled while the cue is on screen. No clear spot: the one touching the fewest. Returns (x0, y0, hits)."""
+    bw, bh = size_of([text], font, C); D = C['dodge']; m = D['margin_px']
+    cx, cy = (LR[0] + LR[1] - bw) / 2, (band[0] + band[1]) / 2 - bh / 2
+    xs = sorted({cx, LR[0], LR[1] - bw} | {LR[0] + k * D['x_step_px'] for k in range(int((LR[1] - bw - LR[0]) // D['x_step_px']) + 1)}, key=lambda x: abs(x - cx))
+    ys = sorted({cy, float(band[0]), band[1] - bh}, key=lambda y: abs(y - cy))
+    best = None
+    for y in ys:
+        for x in xs:
+            box = [math.floor(x), math.floor(y), math.ceil(x + bw), math.ceil(y + bh)]
+            h = touches(box, t0, t1, track, m)
+            key = (len(h), abs(x - cx) + 3 * abs(y - cy))
+            if best is None or key < best[0]: best = (key, x, y, h)
+            if not h: break
+        if best[0][0] == 0: break
+    return best[1], best[2], best[3]
+
+
 def words_of(lines):
     return [dict(w, line=k) for k, l in enumerate(lines) for w in l['words']]
 
@@ -61,11 +80,18 @@ if '--self-test' in sys.argv:  # planted: two short spoken lines close together;
     long_ = [{'w': w, 't0': k * .2, 't1': k * .2 + .2, 'line': 0} for k, w in enumerate('more roads mean more cars on every road'.split())]
     big = [c for c in chunk(long_, G) if not fits([x['w'] for x in c], G)]
     print(f"SELFTEST no-cue-over-3-words-or-15-chars: {'MISSED ' + str(big) if big else 'CAUGHT'}")
-    caught = (0 if span else 1) + (0 if big else 1)
-    print(f"SELFTEST caught {caught} of 2"); sys.exit(0 if caught == 2 else 1)
+    W, H, band, LR, size = geometry(P, C, G); font = font_for(C, size)  # planted: a minute badge sits on the band's centre for the cue
+    badge = [int(W / 2 - 50), band[0] - 10, int(W / 2 + 50), band[1] + 10]
+    x, y, hits = dodge('roads.', 1.0, 2.0, font, C, band, LR, [(1.5, [badge])])
+    bw, bh = size_of(['roads.'], font, C); inside = LR[0] - 1 <= x and x + bw <= LR[1] + 1 and band[0] <= y and y + bh <= band[1]
+    ok3 = not hits and inside
+    print(f"SELFTEST dodge-a-badge-in-the-band: {'CAUGHT' if ok3 else 'MISSED'} (box at {round(x)},{round(y)}, {len(hits)} hits, inside band and safe width: {inside})")
+    caught = (0 if span else 1) + (0 if big else 1) + ok3
+    print(f"SELFTEST caught {caught} of 3"); sys.exit(0 if caught == 3 else 1)
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--film', required=True); ap.add_argument('--topic', required=True); ap.add_argument('--video', required=True)
+ap.add_argument('--frames', help='light-render folder of the picture: labels and faces read from its frames instead of the video')
 ap.add_argument('--dur', type=float, required=True)
 ap.add_argument('--out', required=True); ap.add_argument('--params', required=True)
 A = ap.parse_args()
@@ -97,10 +123,11 @@ font = font_for(C, size)
 shrunk = max(font.getlength(c['text']) for c in out) + 2 * C['stroke_px'] > LR[1] - LR[0]  # reported; 15 chars fit at 3.5 % em
 os.makedirs(os.path.join(A.out, 'cap'), exist_ok=True)
 blank = os.path.join(A.out, 'cap', 'blank.png'); Image.new('RGBA', (W, H), (0, 0, 0, 0)).save(blank)
-LP = label_params(P); track = label_track(A.video, W, H, LP)
+LP = label_params(P); track = frames_track(A.frames, W, H, LP, FPS) if A.frames else label_track(A.video, W, H, LP)
 for k, c in enumerate(out):
-    im, c['box'] = draw(c['lines'], font, C, W, H, band, LR)
-    c['label_hits'] = touches(c['box'], c['t0'], c['t1'], track, LP['margin_px'])  # reported, never dodged
+    x0, y0, _ = dodge(c['text'], c['t0'], c['t1'], font, C, band, LR, track)  # the caption steps aside inside its band (item 54)
+    im, c['box'] = draw(c['lines'], font, C, W, H, band, LR, at=(x0, y0))
+    c['label_hits'] = touches(c['box'], c['t0'], c['t1'], track, LP['margin_px'])  # what still touches after the dodge
     c['png'] = os.path.join(A.out, 'cap', f'c{k:03d}.png'); im.save(c['png'])
 
 # concat list: blank in the gaps, each entry a whole number of frames

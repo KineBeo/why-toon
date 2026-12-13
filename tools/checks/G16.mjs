@@ -3,7 +3,8 @@
 // with a black outline and no box. Text rules on the SRT; band, lines, font and style also on the burned pixels (post/capstyle.py:
 // reel frame minus the picture frame under it, at every cue's middle frame). Caption words equal the locked take's words, no cue spans
 // two spoken lines. Four planted faults (mid-screen, 5-word cue, two-line cue, boxed cue) must FAIL (post/capstyle.py --mutants).
-// PHONE.LABELS reports caption boxes touching an on-screen label; the label moves (label-moves.json), never the caption.
+// PHONE.LABELS reports caption boxes touching an on-screen label or a visible face (faces only from a light-render folder `frames/` beside
+// the picture: clean/NNNN.jpg + light.json); each cue dodges inside the band first (post/captions.py), what still touches is the label's to move.
 // The Netflix rules (chars per second, time on screen) are no longer signed and are not checked. OCR, contrast and the 360 px phone
 // reader are not built.
 import fs from 'node:fs';
@@ -44,6 +45,7 @@ export async function run(ctx) {
   const spans = cues.map((c, i) => { const n = words(c.lines.join(' ')).length, ls = new Set(lineOf.slice(at, at + n)); at += n; return { i: i + 1, lines: [...ls].map(k => lt.lines[k].id || k) }; }).filter(c => c.lines.length > 1);
   const py = python(ctx.film), topicArgs = ['--topic', ctx.topicFile, '--params', path.join(REPO, 'post/params.json')];
   const selfTest = sh(py, [path.join(REPO, 'post/captions.py'), '--self-test', ...topicArgs]);
+  const labTest = sh(py, [path.join(REPO, 'post/labels.py'), '--self-test', '--params', path.join(REPO, 'post/params.json')]);
   const mut = sh(py, [path.join(REPO, 'post/capstyle.py'), '--mutants', ...topicArgs, '--out', path.join(d, 'mutants')]);
   writeJSON(path.join(d, 'captions.json'), { rows, over, spans, selfTest: selfTest.stdout.trim(), mutants: mut.stdout.trim(), words: { want: want.length, got: got.length, firstDiff, near: firstDiff < 0 ? null : { want: want.slice(firstDiff, firstDiff + 6), got: got.slice(firstDiff, firstDiff + 6) } } });
   // a rule holds only when every expected cue was measured: zero cues prove nothing
@@ -53,7 +55,8 @@ export async function run(ctx) {
   let lab = null, labErr = '';
   if (!nonEmpty(capJson) || !nonEmpty(ctx.art.picture)) labErr = `missing ${nonEmpty(capJson) ? ctx.art.picture : capJson}`;
   else {
-    const r = sh(python(ctx.film), [path.join(REPO, 'post/labels.py'), '--video', ctx.art.picture, '--params', path.join(REPO, 'post/params.json'), '--captions', capJson]);
+    const fr = path.join(path.dirname(ctx.art.picture), 'frames'), src = fs.existsSync(path.join(fr, 'light.json')) ? ['--frames', fr] : ['--video', ctx.art.picture];
+    const r = sh(python(ctx.film), [path.join(REPO, 'post/labels.py'), ...src, '--params', path.join(REPO, 'post/params.json'), '--captions', capJson]);
     if (r.code) labErr = r.stderr.slice(-300); else lab = JSON.parse(r.stdout.trim().split('\n').at(-1));
   }
   if (lab) writeJSON(path.join(d, 'labels.json'), lab);
@@ -76,10 +79,11 @@ export async function run(ctx) {
     A('PHONE.CAPTION-FONT', !!px && all && R('font').length === 0 && px.glyph_pct_max >= fontLow, px ? `font ${px.font_px} px; white glyph height max ${px.glyph_pct_max} %, median ${px.glyph_pct_median} % of height; ${R('font').length} cues over ${fontHigh} %` : `not measured: ${pxErr}`, `em ${G.font} % (CAPTION_FONT): tallest glyph ${fontLow}-${fontHigh} %`),
     A('PHONE.CAPTION-STYLE', !!px && all && R('style').length === 0, pxMsg('style') + (px ? `; outline share min ${px.outline_frac_min}, far-from-glyph ink max ${px.far_frac_max}` : ''), `${G.style}: white glyphs, ≥ ${S.outline_frac_min} of ink dark outline, ≤ ${S.far_frac_max} of ink farther than the outline (a box); planted boxed caption FAILs`),
     A('PHONE.LINE-BREAK', firstDiff < 0 && spans.length === 0 && rows.length >= expected, firstDiff >= 0 ? 'words differ, cannot map cues to lines' : spans.length ? `${spans.length} cues span two spoken lines: ${spans.slice(0, 3).map(c => `#${c.i} ${c.lines.join('+')}`).join(', ')}` : `0 of ${rows.length} cues span two spoken lines`, 'every cue inside one spoken line (so cues ≥ spoken lines)'),
-    A('PHONE.CAPTIONS-SELFTEST', selfTest.code === 0, selfTest.stdout.trim().split('\n').at(-1) || selfTest.stderr.slice(-200), 'post/captions.py --self-test: a planted pair of short lines is never one cue; no cue over 3 words or 15 chars'),
+    A('PHONE.CAPTIONS-SELFTEST', selfTest.code === 0, selfTest.stdout.trim().split('\n').at(-1) || selfTest.stderr.slice(-200), 'post/captions.py --self-test: a planted pair of short lines is never one cue; no cue over 3 words or 15 chars; a cue steps off a planted badge on the band centre, staying in the band'),
+    A('PHONE.LABELS-SELFTEST', labTest.code === 0, labTest.stdout.trim().split('\n').at(-1) || labTest.stderr.slice(-200), 'post/labels.py --self-test: a frame-sized bright region and a bright deck with glints give no label (the int16 luma overflow made the deck one); a badge gives one'),
     A('PHONE.CAPTION-MUTANTS', mut.code === 0, mut.stdout.trim().split('\n').at(-1) || mut.stderr.slice(-200), 'post/capstyle.py --mutants: mid-screen, 5-word, two-line and boxed captions each FAIL; a clean control passes'),
     A('PHONE.A9-G20-WORDS', firstDiff < 0, firstDiff < 0 ? `${got.length} words equal` : `first difference at word ${firstDiff}`, 'caption words = the locked take words'),
-    A('PHONE.LABELS', labOk, lab ? `${lab.touching.length} of ${lab.cues} caption boxes touch a label (${lab.frames_with_labels} of ${lab.frames_sampled} frames have labels)${lab.touching.length ? ': ' + lab.touching.slice(0, 3).map(t => `#${t.i} at ${t.hits[0].slice(0, 1)} s box ${t.box} label ${t.hits[0].slice(1)}`).join(', ') : ''}` : `not measured: ${labErr}`, `0 caption boxes within ${lab ? lab.margin_px : '?'} px of an on-screen label`),
+    A('PHONE.LABELS', labOk, lab ? `${lab.touching.length} of ${lab.cues} caption boxes touch a label or face (${lab.touching_faces ?? 0} a face; ${lab.frames_with_labels} of ${lab.frames_sampled} ${lab.source || 'video'} frames have labels)${lab.touching.length ? ': ' + lab.touching.slice(0, 3).map(t => `#${t.i} at ${t.hits[0].slice(0, 1)} s box ${t.box} label ${t.hits[0].slice(1)}`).join(', ') : ''}` : `not measured: ${labErr}`, `0 caption boxes within ${lab ? lab.margin_px : '?'} px of an on-screen label or face`),
     A('PHONE.OCR', null, 'OCR of 5 burned frames not built', 'OCR = caption words'),
     A('PHONE.CONTRAST', null, 'not built', '≥ 4.5'),
     A('PHONE.A9-G24', null, 'phone reader at 360 px is a model run, not headless', '0 red cards at 360 px'),
