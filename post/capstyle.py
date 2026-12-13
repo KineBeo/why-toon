@@ -10,7 +10,7 @@ must FAIL its rule and the control must PASS every rule. Exit 0 only when all ar
 import argparse, json, math, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from scipy.ndimage import binary_dilation, binary_opening
+from scipy.ndimage import binary_dilation, binary_fill_holes, binary_opening
 
 
 def load(topic_file, params_file):
@@ -77,7 +77,9 @@ def pixel_measure(reel, pic, C, H):
     S = C['style_check']; r = reel.astype(np.int32); p = pic.astype(np.int32)
     ink = binary_opening(np.abs(r - p).max(-1) >= S['diff_min'], np.ones((S['open_px'], S['open_px']), bool))  # drops 1-2 px codec edge noise
     if ink.sum() < S['min_ink_px']: return {'ink': int(ink.sum())}
-    white = ink & (r.min(-1) >= S['white_min'])
+    # glyph fill = white reel pixels enclosed by caption ink: on a sunlit pavement (#67 'This time,', picture ~(250,235,200)) the warm-white
+    # fill differs from the picture by < diff_min, so 'white & ink' lost a third of the glyphs and their outline read as a box (far 0.22)
+    white = binary_fill_holes(ink) & (r.min(-1) >= S['white_min'])
     lum = (r[..., 0] * 299 + r[..., 1] * 587 + r[..., 2] * 114) // 1000
     dark = ink & (lum <= S['dark_lum_max'])
     near = binary_dilation(white, iterations=C['stroke_px'] + S['near_px'])
