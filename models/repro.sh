@@ -4,7 +4,7 @@
 #      PY = python with numpy/scipy/PIL (default python3), HELDOUT_PHOTOS = folder holding <pool id>/ photo folders.
 #      REPRO_BL = Blender command (default models/build/blender.sh), REPRO_STOP_AFTER_REPLAY=1 = stop after step 1 (models/repro-selftest.sh).
 # 1 replay: the golden data built twice by the pinned Blender with the golden glb unreadable; both sha256 must equal the golden.
-# 2 checks on the golden: zebra, silhouette (IoU + crease, every view), budget (triangles + size).
+# 2 checks on the golden: zebra, silhouette (IoU + crease, every view), budget (triangles + size), detail (lines inside the outline).
 # 3 mutants from object.checks.mutants: each must turn its check red.
 # 4 held-out rebuild: models/rebuild.sh on the held-out photo folder, timed against MODEL_TIME.
 # Prints one MODEL.* line per assert; exit 0 PASS, 1 FAIL, 2 BLOCKED (held-out photos missing).
@@ -44,7 +44,8 @@ $BL "$M/build/build.py" - -- --object "$G" --blend "$R/model.blend" --cams "$GP/
 $BL "$M/checks/zebra.py" "$R/model.blend" -- --object "$G" --oracle "$ORACLE" --out "$R/zebra.json" 2>/dev/null | grep '^MODEL' || true
 $PY "$M/checks/silhouette.py" --renders "$R" --photos "$GP" --oracle "$ORACLE" --out "$R/silhouette.json" --views all --gate heldout
 $PY "$M/checks/budget.py" --glb "$SB/run1.glb" --object "$G" --oracle "$ORACLE" --out "$R/budget.json"
-for c in zebra silhouette budget; do [ "$(j "$R/$c.json" "d['pass']")" = True ] || FAIL=1; done
+$PY "$M/checks/detail.py" --renders "$R" --photos "$GP" --params "$M/checks/detail.params.json" --out "$R/detail.json" --views all --gate heldout
+for c in zebra silhouette budget detail; do [ "$(j "$R/$c.json" "d['pass']")" = True ] || FAIL=1; done
 
 # 3 mutants: each must turn its check red
 for id in $(j "$G" "' '.join(m['id'] for m in d['checks']['mutants'])"); do
@@ -53,9 +54,10 @@ for id in $(j "$G" "' '.join(m['id'] for m in d['checks']['mutants'])"); do
   case $K in
     zebra) $BL "$M/build/build.py" - -- --object "$MD/object.json" --blend "$MD/m.blend" > "$MD/build.log" 2>&1
            $BL "$M/checks/zebra.py" "$MD/m.blend" -- --object "$MD/object.json" --oracle "$ORACLE" --out "$MD/check.json" > /dev/null 2>&1 ;;
-    silhouette) python3 -c "import json,sys;c=json.load(open(sys.argv[1]));v=json.load(open(sys.argv[2]))['views'];c['cams']={k:x for k,x in c['cams'].items() if v.get(k,{}).get('heldout')};json.dump(c,open(sys.argv[3],'w'))" "$GP/cams.json" "$GP/views.json" "$MD/cams.json"
+    silhouette|detail) python3 -c "import json,sys;c=json.load(open(sys.argv[1]));v=json.load(open(sys.argv[2]))['views'];c['cams']={k:x for k,x in c['cams'].items() if v.get(k,{}).get('heldout')};json.dump(c,open(sys.argv[3],'w'))" "$GP/cams.json" "$GP/views.json" "$MD/cams.json"
            $BL "$M/build/build.py" - -- --object "$MD/object.json" --cams "$MD/cams.json" --outdir "$MD" --modes mask,normal > "$MD/build.log" 2>&1
-           $PY "$M/checks/silhouette.py" --renders "$MD" --photos "$GP" --oracle "$ORACLE" --out "$MD/check.json" --views heldout > /dev/null ;;
+           if [ "$K" = detail ]; then $PY "$M/checks/detail.py" --renders "$MD" --photos "$GP" --params "$M/checks/detail.params.json" --out "$MD/check.json" --views heldout > /dev/null
+           else $PY "$M/checks/silhouette.py" --renders "$MD" --photos "$GP" --oracle "$ORACLE" --out "$MD/check.json" --views heldout > /dev/null; fi ;;
     budget) $BL "$M/build/build.py" - -- --object "$MD/object.json" --glb "$MD/m.glb" > "$MD/build.log" 2>&1
            $PY "$M/checks/budget.py" --glb "$MD/m.glb" --object "$MD/object.json" --oracle "$ORACLE" --out "$MD/check.json" > /dev/null ;;
   esac
@@ -70,6 +72,7 @@ print(all(v['pass'] for v in d['views'].values() if v.get('heldout')) if 'views'
 import json,sys
 d=json.load(open(sys.argv[1]))
 if 'regions' in d: print(' '.join(f\"{k}={v['p95Deg']}\" for k,v in d['regions'].items()))
+elif d.get('check') == 'detail': print(' '.join(f\"{k}:detail={v.get('score')}\" for k,v in d['views'].items()), 'floor=%s' % d['params']['floor']['value'])
 elif 'views' in d: print(' '.join(f\"{k}:iou={v.get('iou')},crease={v.get('edgeWorstPx')}\" for k,v in d['views'].items()))
 else: print('tris=%s' % d['tris'], ' '.join(f\"{k}={v['errPct']}%\" for k,v in d['dims'].items()))" "$MD/check.json" 2>/dev/null)
   echo "MODEL.mutant.$id check=$K $S $r"

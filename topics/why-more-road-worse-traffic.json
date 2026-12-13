@@ -20,7 +20,7 @@
   "decisions": "review/decisions.json",
   "music": "animatic/music.wav",
   "music_cues": "animatic/cues.json",
-  "model_golden_core": "topics/why-more-road-worse-traffic/objects/aventador/object.json",
+  "model_golden_core": "topics/why-more-road-worse-traffic/objects/aventador-zfix/object.json",
   "model_lib": "../..",
   "model_heldout": "draw",
   "model_golden_photos": "e2e-out/b10/photos/aventador",
