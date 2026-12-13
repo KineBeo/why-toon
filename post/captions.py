@@ -132,7 +132,7 @@ for k, c in enumerate(out):
     tw = max(font.getlength(l) for l in c['lines'])
     bw, bh = tw + 2 * stroke, lh * len(c['lines']) + 2 * stroke
     x0 = (L + R - bw) / 2  # centred in the safe zone's width
-    y0 = (band[0] + band[1] - bh) / 2  # centred in the band, the same height for every cue
+    y0 = band[1] - bh  # bottom-anchored in the band: every cue's last line sits on the same baseline
     c['box'] = [math.floor(x0), math.floor(y0), math.ceil(x0 + bw), math.ceil(y0 + bh)]
     c['label_hits'] = touches(c['box'], c['t0'], c['t1'], track, LP['margin_px'])  # reported, never dodged
     for j, l in enumerate(c['lines']):
