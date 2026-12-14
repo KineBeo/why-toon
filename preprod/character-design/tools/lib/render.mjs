@@ -6,7 +6,7 @@ import { pathToFileURL } from 'url';
 import { GATE_DIR, FPS, readJson } from './specs.mjs';
 import { readWav, sfxRows, masterLoudness, measureLoud } from './audio.mjs';
 
-const LIB = (() => { let d = GATE_DIR; while (!fs.existsSync(path.join(d, 'core/render/page.mjs'))) { const up = path.dirname(d); if (up === d) throw new Error('no library root above the gate'); d = up; } return d; })();
+const LIB = process.env.LEMO_LIB || (() => { throw new Error('LEMO_LIB not set: the caller passes the library root (the folder with core/render/page.mjs)'); })();
 const PY = fs.existsSync(path.join(LIB, '.venv/bin/python')) ? path.join(LIB, '.venv/bin/python') : 'python3';
 const fmt = (x, d = 3) => (x === 0 ? '0' : Number(x).toFixed(d));
 const row = (layer, check, num, bar, pass, detail = '', unit = '') => ({ layer, check, num, value: `${fmt(num)}${unit}`, bar, pass, detail });

@@ -14,7 +14,7 @@ const V = o => o.value;
 const fmt = x => (typeof x === 'number' ? (Math.abs(x) >= 100 ? x.toFixed(0) : x.toFixed(4)) : String(x));
 const tryOr = (fn, fallback) => { try { return fn(); } catch (err) { return fallback(err); } };
 const row = (check, num, bar, pass, detail = '') => ({ layer: 'CAR', check, num, value: fmt(num), bar, pass, detail });
-let LIB = process.env.CAR_LIB || (() => { let d = GATE_DIR; while (!fs.existsSync(path.join(d, 'core'))) { if (path.dirname(d) === d) return null; d = path.dirname(d); } return d; })();
+let LIB = process.env.CAR_LIB || process.env.LEMO_LIB || null;   // library root, passed by the caller (gate-proof.sh exports LEMO_LIB)
 
 export async function carContext(root) {
   const b = B(), imp = rel => import(pathToFileURL(path.join(root, rel)).href);

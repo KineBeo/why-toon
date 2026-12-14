@@ -4,7 +4,7 @@ import fs from 'fs'; import path from 'path'; import crypto from 'crypto';
 import { HERE, WHY, CHARS, loadBoard, derive, headOf, transitionKind, fmt, readJson, makeProjector, cameraAt } from './lib.mjs';
 import { fieldsOf, shotRows } from './fields.mjs';
 import { measureFrame } from './frame.mjs';
-let LIB = WHY; while (!fs.existsSync(path.join(LIB, 'core/render/page.mjs'))) { const up = path.dirname(LIB); if (up === LIB) { console.error('library root (core/render/page.mjs) not found above ' + WHY); process.exit(2); } LIB = up; }
+const LIB = process.env.LEMO_LIB; if (!LIB || !fs.existsSync(path.join(LIB, 'core/render/page.mjs'))) { console.error('LEMO_LIB must name the library root (core/render/page.mjs); got ' + LIB); process.exit(2); }
 const args = process.argv.slice(2), filmDir = args.find(a => !a.startsWith('--')), only = (args.find(a => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
 if (!filmDir) { console.error('usage: node board.mjs <film-dir> [--only=id,id]'); process.exit(2); }
 const { dir, board, script, thr } = loadBoard(filmDir), D = derive({ board, script, thr }), { B, W, H } = D;

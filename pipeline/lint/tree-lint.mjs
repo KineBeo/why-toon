@@ -129,8 +129,9 @@ if (OPT.film) {
   if (skipped.length) console.log(`  not walked (LEGACY.md or nested repo): ${skipped.join(', ')}`);
   console.log(bad.length ? `TREE FAIL ${bad.length} findings, ${dirs} dirs scanned` : `TREE PASS 0 findings, ${dirs} dirs scanned`); process.exit(bad.length ? 1 : 0);
 }
-// AC-12 mode (the old tools/tree-lint.mjs): film root is three levels above this file, or --root
-const root = path.resolve(arg('root') || path.join(HERE, '..', '..', '..'));
+// AC-12 mode (the old tools/tree-lint.mjs): the film root comes from --root (the caller passes it; the core never guesses where the film is)
+if (!arg('root')) { console.log('TREE FAIL --root <film folder> is required'); process.exit(2); }
+const root = path.resolve(arg('root'));
 const bad = lint(root); for (const b of bad) console.log('  ' + b);
 let ok = bad.length === 0; if (has('mutants')) ok = mutants(root) && ok;
 console.log(bad.length ? `TREE FAIL ${bad.length} findings` : 'TREE PASS 0 findings (G2 TREE, G5 NO-COPY)'); process.exit(ok ? 0 : 1);

@@ -7,7 +7,8 @@
 import * as THREE from 'three';
 import { makeSet, disposeTree } from './motion-set.js';
 
-const RUN = new URL('../../../previs/v3/', import.meta.url), FPS_FALLBACK = 30;
+const RUN = new URL('previs/v3/', new URL(globalThis.CREATOR_FILM, location.href)),   // CREATOR_FILM: the film folder, set by the page (index.html), never guessed here
+  FPS_FALLBACK = 30;
 const SHOT_IDS = ['S1', 'S2', 'S6', 'S9', 'S10'];
 const css = `
 #mvdock{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);width:min(860px,calc(100% - 32px));box-sizing:border-box;display:none;flex-direction:column;gap:8px;padding:10px 12px;border-radius:12px;background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(12px);z-index:5}

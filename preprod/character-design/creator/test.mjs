@@ -2,6 +2,7 @@
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import { execFileSync } from 'child_process';
 import * as M from './model.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..');
+const LIB = () => process.env.LEMO_LIB || (() => { throw new Error('LEMO_LIB not set: the caller passes the library root (node_modules/playwright-core, core/render)'); })();
 const rj = f => JSON.parse(fs.readFileSync(path.join(CHAR, f), 'utf8'));
 const STYLE = Object.fromEntries(['body', 'face', 'look', 'palette', 'clearance'].map(n => [n, rj(`style/${n}.json`)]));
 const { index } = await import('./serve.mjs'); const IDX = index(), PARTS = IDX.parts;
@@ -81,8 +82,8 @@ T.coverage = () => {
   return line(AC_IDS.length === 28 && !missing.length && !noCtl.length && !empty.length && !literal.length, `G20 coverage: ${AC_IDS.length - missing.length - noCtl.length}/${AC_IDS.length} layers of the AC list have a control in app.js (creator/layers.json), ${LAYERS.layers.length - empty.length}/${LAYERS.layers.length} read options from data, ${literal.length} options typed in app.js/index.html`);
 };
 async function page() {
-  const { chromium } = await import(path.resolve(CHAR, '../../../../node_modules/playwright-core/index.mjs'));
-  const { EXE, ARGS } = await import(path.resolve(CHAR, '../../../../core/render/browser.mjs'));
+  const { chromium } = await import(path.join(LIB(), 'node_modules/playwright-core/index.mjs'));
+  const { EXE, ARGS } = await import(path.join(LIB(), 'core/render/browser.mjs'));
   const { start } = await import('./serve.mjs'), { server, url } = await start(0);
   const b = await chromium.launch({ executablePath: EXE, args: ARGS }), p = await b.newPage({ viewport: { width: 1440, height: 900 } });
   p.on('pageerror', e => console.log('  page error:', e.message));
@@ -151,8 +152,8 @@ async function exportLoad(p) {
   });
 }
 async function browser(kind) {
-  const { chromium } = await import(path.resolve(CHAR, '../../../../node_modules/playwright-core/index.mjs'));
-  const { EXE, ARGS } = await import(path.resolve(CHAR, '../../../../core/render/browser.mjs'));
+  const { chromium } = await import(path.join(LIB(), 'node_modules/playwright-core/index.mjs'));
+  const { EXE, ARGS } = await import(path.join(LIB(), 'core/render/browser.mjs'));
   const { start } = await import('./serve.mjs'), { server, url } = await start(0);
   const b = await chromium.launch({ executablePath: EXE, args: ARGS }), p = await b.newPage({ viewport: { width: 1440, height: 900 } });
   await p.goto(url + '?fresh=1'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForFunction(() => window.READY, null, { timeout: 90000 });
@@ -167,8 +168,8 @@ async function browser(kind) {
     const r = await p.evaluate(async () => { const C = window.CREATOR; C.edit('size:headwear:x', 0); return null; }).catch(() => null);
     const ex = await p.evaluate(async () => { const C = window.CREATOR; C.H.reset(C.M.clone(C.H.now)); C.edit('body:scales:girth', 0.95); await C.actions.export(); return C.lastExport; });
     const shot = rj('shots/idle-engineer.json'); shot.cast = ex.file; const sf = `shots/creator-${ex.id}.json`; fs.writeFileSync(path.join(CHAR, sf), JSON.stringify(shot, null, 1));
-    const LIB = path.resolve(CHAR, '../../../..'), out = path.resolve(CHAR, '../../visual-dev/characters/creator');
-    execFileSync('node', [path.join(LIB, 'core/render/still.mjs'), CHAR, '0.5', '--size', '480x854', '--out', out, '--prefix', `G11-${ex.id}_`, '--q', `mode=sheet&view=front&shot=creator-${ex.id}&at=0.5`], { cwd: LIB, stdio: 'pipe' });
+    const out = path.resolve(CHAR, '../../visual-dev/characters/creator');
+    execFileSync('node', [path.join(LIB(), 'core/render/still.mjs'), CHAR, '0.5', '--size', '480x854', '--out', out, '--prefix', `G11-${ex.id}_`, '--q', `mode=sheet&view=front&shot=creator-${ex.id}&at=0.5`], { cwd: LIB(), stdio: 'pipe' });
     ok = line(fs.existsSync(path.join(out, `G11-${ex.id}_0.5.jpg`)), `G11 shot: exported ${ex.file} (engineer, girth 0.95) rendered by core/render/still.mjs via ${sf} -> visual-dev/characters/creator/G11-${ex.id}_0.5.jpg`);
   }
   await b.close(); server.close(); return ok;
@@ -210,8 +211,8 @@ async function browserAC7(kind) {
 
 // G28 USE-IN-A-ROW (AC-7): one session like the owner's, every step checked: one figure, no red toast, the figure inside the stage, a whole pose, no page error
 async function sequence() {
-  const { chromium } = await import(path.resolve(CHAR, '../../../../node_modules/playwright-core/index.mjs'));
-  const { EXE, ARGS } = await import(path.resolve(CHAR, '../../../../core/render/browser.mjs'));
+  const { chromium } = await import(path.join(LIB(), 'node_modules/playwright-core/index.mjs'));
+  const { EXE, ARGS } = await import(path.join(LIB(), 'core/render/browser.mjs'));
   const { start } = await import('./serve.mjs'), { server, url } = await start(0);
   const b = await chromium.launch({ executablePath: EXE, args: ARGS }), p = await b.newPage({ viewport: { width: 1440, height: 900 } });
   let errs = []; p.on('pageerror', e => errs.push(e.message));
@@ -265,8 +266,8 @@ const MOTION_MUT = [   // [name, motion.js text to replace, planted text, the ch
   ['B4 header keeps the Creator figure', 'if (S.open && S.fig) {', 'if (false) {', 'B4'],
 ];
 async function motionRun(mut) {
-  const { chromium } = await import(path.resolve(CHAR, '../../../../node_modules/playwright-core/index.mjs'));
-  const { EXE, ARGS } = await import(path.resolve(CHAR, '../../../../core/render/browser.mjs'));
+  const { chromium } = await import(path.join(LIB(), 'node_modules/playwright-core/index.mjs'));
+  const { EXE, ARGS } = await import(path.join(LIB(), 'core/render/browser.mjs'));
   const { start } = await import('./serve.mjs'), { server, url } = await start(0);
   const b = await chromium.launch({ executablePath: EXE, args: ARGS }), p = await b.newPage({ viewport: { width: 1280, height: 800 } }), errs = [], fails = [], res = [];
   p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });

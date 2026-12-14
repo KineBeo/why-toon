@@ -5,7 +5,7 @@ import { execFileSync } from 'child_process';
 import { pathToFileURL } from 'url';
 import { GATE_DIR, readJson } from './specs.mjs';
 
-const LIB = (() => { let d = GATE_DIR; while (!fs.existsSync(path.join(d, 'core/render/page.mjs'))) { const up = path.dirname(d); if (up === d) throw new Error('no library root above the gate'); d = up; } return d; })();
+const LIB = process.env.LEMO_LIB || (() => { throw new Error('LEMO_LIB not set: the caller passes the library root (the folder with core/render/page.mjs)'); })();
 const PY = fs.existsSync(path.join(LIB, '.venv/bin/python')) ? path.join(LIB, '.venv/bin/python') : 'python3';
 const TMP = { casts: 'casts/_clearance', shots: 'shots/_clearance', faces: '_clearance/faces', part: 'parts/face/_brows.json' };
 const FACE_AT = 0.5;

@@ -11,7 +11,7 @@ import { lintPlace } from './lint.mjs';
 import { validateSpec, probeTimes, withPreset } from '../engine/spec.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), WORLD = path.resolve(HERE, '..');
-let LIB = WORLD; while (!fs.existsSync(path.join(LIB, 'core/render/page.mjs'))) { const up = path.dirname(LIB); if (up === LIB) throw new Error('no library root (core/render) above ' + WORLD); LIB = up; }
+const LIB = process.env.LEMO_LIB || (() => { throw new Error('LEMO_LIB not set: the caller passes the library root (the folder with core/render/page.mjs)'); })();
 const { openDemo, closeServer } = await import(pathToFileURL(path.join(LIB, 'core/render/page.mjs')));
 const args = process.argv.slice(2), opt = k => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : null; };
 const outArg = opt('--out'), presetArg = opt('--preset'), name = args[0];   // --preset <name>: gate the place under a day-cycle preset

@@ -17,6 +17,7 @@ const cfgFile = path.resolve(opt.config || path.join(FILM, 'pipeline', 'same.con
 if (!fs.existsSync(cfgFile)) die('config missing: ' + cfgFile);
 const CFG = JSON.parse(fs.readFileSync(cfgFile, 'utf8'));
 const P = s => { const r = String(s).replaceAll('{FILM}', FILM).replaceAll('{CORE}', CORE).replaceAll('{E2E}', E2E).replaceAll('{SLUG}', SLUG); return path.isAbsolute(r) ? r : path.join(FILM, r); };
+if (CFG.lib && !process.env.LEMO_LIB) process.env.LEMO_LIB = P(CFG.lib);   // library root for core tools (storyboard, Creator tests): the config names it, the core never climbs to find it
 const PY = opt.python || process.env.SAME_PYTHON || (CFG.python ? P(CFG.python) : 'python3');
 const REC = t => path.join(FILM, 'pipeline', 'records', t);
 const sha = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');

@@ -4,7 +4,7 @@
 // (env for place.js, wrapper group per prop, prop pose per frame from data.json), because scene.js itself starts a whole second renderer and cannot be imported.
 import * as THREE from 'three';
 
-const FILM = new URL('../../../', import.meta.url), WP = new URL('world-pv/', FILM), V3 = new URL('previs/v3/', FILM), CHARS = new URL('why-toon/characters/', FILM);
+const FILM = new URL(globalThis.CREATOR_FILM, location.href), WP = new URL('world-pv/', FILM), V3 = new URL('previs/v3/', FILM), CHARS = new URL('why-toon/characters/', FILM);
 const PLACE_OF = { S1: 'stuttgart-city-hall', S2: 'neckar-bridge', S6: 'closed-section', S9: 'braess-desk', S10: 'cafe-bench' };   // world-run LIGHT_TABLE place column
 const R = u => new URL(u, CHARS).href, A = u => new URL('assets/' + u, V3).href;
 const PR = {   // world-run/scene.js PR: id -> [asset js, asset json, base offset]

@@ -1,17 +1,18 @@
 #!/bin/sh
 # Re-run the proof in GATE-PROOF.md (about 8 minutes; run it in the background): sh <world>/tools/gate-proof.sh
 # 1. the cheap tests, 2. the orchard through the engine (must PASS), 3. v1 and the test10 set from their delivered mp4s (must FAIL; only
-# where films/why-toon-test exists), 4. mutants, each a scratch copy of the engine or a place with one rule broken, that must FAIL on exactly
+# where the film's test_films_dir exists), 4. mutants, each a scratch copy of the engine or a place with one rule broken, that must FAIL on exactly
 # the row that guards the rule: black ink (ink row), the day light state read as dawn (sky and midday-key rows), a dark desk with no lamp
 # (lead-is-lit rows), the grove measured in room-size depth bands (depth rows). Output: <world>/out/proof/<name>/result.json and RESULT lines.
 HERE=$(cd "$(dirname "$0")" && pwd); WORLD=$(dirname "$HERE"); LIB=$WORLD
 while [ ! -f "$LIB/core/render/page.mjs" ] && [ "$LIB" != "/" ]; do LIB=$(dirname "$LIB"); done
-cd "$LIB"; PY=.venv/bin/python; T="$HERE"; REL=$(echo "$WORLD" | sed "s#^$LIB/##"); P="$WORLD/out/proof"; mkdir -p "$P"
+export LEMO_LIB="$LIB"; cd "$LIB"; PY=.venv/bin/python; T="$HERE"; REL=$(echo "$WORLD" | sed "s#^$LIB/##"); P="$WORLD/out/proof"; mkdir -p "$P"
 node $T/test.mjs
 node $T/gate.mjs orchard --out $P/orchard; $PY $T/measure.py $P/orchard --json | tail -1
-if [ -d films/why-toon-test/world10 ]; then
-  node $T/legacy.mjs films/why-toon-test/world10 films/why-toon-test/world10/out/new.mp4 --out $P/v1 > /dev/null; $PY $T/measure.py $P/v1 --json | tail -1
-  node $T/legacy.mjs films/why-toon-test/world10/old films/why-toon-test/world10/out/old.mp4 --out $P/test10 > /dev/null; $PY $T/measure.py $P/test10 --json | tail -1
+FILM=$(cd "$WORLD/../../../.." && pwd); TF=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("test_films_dir",""))' "$FILM/topic.json" 2>/dev/null)
+if [ -n "$TF" ] && [ -d "$TF/world10" ]; then
+  node $T/legacy.mjs $TF/world10 $TF/world10/out/new.mp4 --out $P/v1 > /dev/null; $PY $T/measure.py $P/v1 --json | tail -1
+  node $T/legacy.mjs $TF/world10/old $TF/world10/out/old.mp4 --out $P/test10 > /dev/null; $PY $T/measure.py $P/test10 --json | tail -1
 fi
 # mutant: copy the world (not out/), apply one edit with python, run the gate on a place, print the rows that FAIL
 mutant() {   # name place edit-file-relative-to-copy 'python statement on s (the file text)'

@@ -18,7 +18,7 @@ export async function measureFrame(page, p, W, H, subjectPoint, T, disc) {
   const draw = () => page.evaluate(t => window.render(t), T);
   const setVis = (idx, v) => page.evaluate(({ idx, v }) => { let s = window.CHAR.rig.root; while (s.parent) s = s.parent; for (const i of idx) s.children[i].visible = v; }, { idx, v });
   const N = await shot();
-  const dbg = process.env.SBDEBUG && ((n, b64) => import('fs').then(fs => fs.writeFileSync(`/private/tmp/claude-501/s/891271509346/scratchpad/sb2/dbg-${p.id}-${n}.png`, Buffer.from(b64, 'base64'))));
+  const dbg = process.env.SBDEBUG && ((n, b64) => import('fs').then(fs => fs.writeFileSync(`${process.env.SBDEBUG}/dbg-${p.id}-${n}.png`, Buffer.from(b64, 'base64'))));
   await page.evaluate(() => window.CHAR.view('subjectOnly')); await draw(); const B = await shot(); if (dbg) await dbg('B', B);
   await page.evaluate(() => { window.CHAR.view('noSubject'); window.CHAR.hide(['face', 'dress']); }); await draw(); const Ss = await shot(); if (dbg) await dbg('S', Ss); await page.evaluate(() => window.CHAR.view('all'));
   let O = null;

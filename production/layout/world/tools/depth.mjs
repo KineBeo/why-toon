@@ -4,7 +4,7 @@
 // Then tools/depth.py composes the breakdown image, the phone test and depth.json from these files.
 import fs from 'fs'; import path from 'path'; import { fileURLToPath, pathToFileURL } from 'url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), WORLD = path.resolve(HERE, '..');
-let LIB = WORLD; while (!fs.existsSync(path.join(LIB, 'core/render/page.mjs'))) { const up = path.dirname(LIB); if (up === LIB) throw new Error('no library root'); LIB = up; }
+const LIB = process.env.LEMO_LIB || (() => { throw new Error('LEMO_LIB not set: the caller passes the library root (the folder with core/render/page.mjs)'); })();
 const { openDemo, closeServer } = await import(pathToFileURL(path.join(LIB, 'core/render/page.mjs')));
 const args = process.argv.slice(2), opt = k => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : null; };
 const probeIdx = +(opt('--probe') ?? 1), [name, outArg] = args;

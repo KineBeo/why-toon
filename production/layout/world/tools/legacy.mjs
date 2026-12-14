@@ -9,7 +9,7 @@ import { pathToFileURL } from 'url';
 import { SHAPING } from '../engine/constants.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-let LIB = HERE; while (!fs.existsSync(path.join(LIB, 'core/render/page.mjs'))) { const up = path.dirname(LIB); if (up === LIB) throw new Error('no library root (core/render) above ' + HERE); LIB = up; }
+const LIB = process.env.LEMO_LIB || (() => { throw new Error('LEMO_LIB not set: the caller passes the library root (the folder with core/render/page.mjs)'); })();
 const { openDemo, closeServer } = await import(pathToFileURL(path.join(LIB, 'core/render/page.mjs')));
 const args = process.argv.slice(2), oi = args.indexOf('--out'), out = path.resolve(args.splice(oi, 2)[1]); const [dir, mp4] = args;
 fs.mkdirSync(out, { recursive: true });
