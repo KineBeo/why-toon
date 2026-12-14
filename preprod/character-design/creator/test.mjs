@@ -1,4 +1,4 @@
-// Creator tests, AC-5 G1-G11. Run from the library root: node films/why-more-road-worse-traffic/why-toon/characters/creator/test.mjs <cmd>
+// Creator tests, AC-5 G1-G11. Run from the library root: node <core>/preprod/character-design/creator/test.mjs <cmd>
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import { execFileSync } from 'child_process';
 import * as M from './model.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..');
@@ -168,9 +168,9 @@ async function browser(kind) {
     const r = await p.evaluate(async () => { const C = window.CREATOR; C.edit('size:headwear:x', 0); return null; }).catch(() => null);
     const ex = await p.evaluate(async () => { const C = window.CREATOR; C.H.reset(C.M.clone(C.H.now)); C.edit('body:scales:girth', 0.95); await C.actions.export(); return C.lastExport; });
     const shot = rj('shots/idle-engineer.json'); shot.cast = ex.file; const sf = `shots/creator-${ex.id}.json`; fs.writeFileSync(path.join(CHAR, sf), JSON.stringify(shot, null, 1));
-    const out = path.resolve(CHAR, '../../visual-dev/characters/creator');
+    const out = path.resolve(CHAR, '../..', JSON.parse(fs.readFileSync(path.join(process.env.LEMO_FILM || '', 'topic.json'), 'utf8')).design_dir, 'characters/creator');
     execFileSync('node', [path.join(LIB(), 'core/render/still.mjs'), CHAR, '0.5', '--size', '480x854', '--out', out, '--prefix', `G11-${ex.id}_`, '--q', `mode=sheet&view=front&shot=creator-${ex.id}&at=0.5`], { cwd: LIB(), stdio: 'pipe' });
-    ok = line(fs.existsSync(path.join(out, `G11-${ex.id}_0.5.jpg`)), `G11 shot: exported ${ex.file} (engineer, girth 0.95) rendered by core/render/still.mjs via ${sf} -> visual-dev/characters/creator/G11-${ex.id}_0.5.jpg`);
+    ok = line(fs.existsSync(path.join(out, `G11-${ex.id}_0.5.jpg`)), `G11 shot: exported ${ex.file} (engineer, girth 0.95) rendered by core/render/still.mjs via ${sf} -> <film design>/characters/creator/G11-${ex.id}_0.5.jpg`);
   }
   await b.close(); server.close(); return ok;
 }
