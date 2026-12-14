@@ -44,7 +44,7 @@ for (const [h, rel] of rows) {
 const found = how.path + how.map + how.moved + how.git;
 console.log(`  manifest ${path.relative(FILM, MAN)}: ${rows.length} lines; found ${found} (at path ${how.path}, path-map ${how.map}, moved ${how.moved}, git history ${how.git}), git state ${gitState}, ${lost.length} differ or missing`);
 for (const l of lost.slice(0, +(opt.show || 8))) console.log('    differ ' + l);
-const TAR = opt.tar ? path.resolve(FILM, opt.tar) : (fs.readdirSync(path.join(FILM, 'pipeline', 'backup'), { withFileTypes: true }).find(e => /\.tar/.test(e.name)) || {}).name;
+const TAR = opt.tar ? path.resolve(FILM, opt.tar) : ((fs.existsSync(path.join(FILM, 'pipeline', 'backup')) ? fs.readdirSync(path.join(FILM, 'pipeline', 'backup'), { withFileTypes: true }) : []).find(e => /\.tar/.test(e.name)) || {}).name;
 let t = 'skip';
 if (TAR) { const tf = path.isAbsolute(TAR) ? TAR : path.join(FILM, 'pipeline', 'backup', TAR); const r = spawnSync('tar', ['-tvf', tf], { encoding: 'utf8', maxBuffer: 1 << 30 });
   t = r.stdout.split('\n').filter(l => l.startsWith('-') && !/(^|\/)\.DS_Store$/.test(l)).length; console.log(`  tar ${path.relative(FILM, tf)}: ${t} regular files (no .DS_Store)`); }
