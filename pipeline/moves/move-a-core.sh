@@ -170,7 +170,7 @@ old_refs() { # code files in the film naming this old path (media and records ex
   [ "$DRY" = 1 ] && { echo "?"; return; }
   grep -rlF --include='*.mjs' --include='*.js' --include='*.cjs' --include='*.py' --include='*.sh' --include='*.json' --include='*.html' \
     --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=records --exclude-dir=backup --exclude-dir=e2e-out --exclude-dir=_legacy \
-    -- "$1" "$FILM" 2>/dev/null | wc -l | tr -d ' '; }
+    -- "$1" "$FILM" 2>/dev/null | wc -l | tr -d ' ' || true; }
 
 for n in 1 2 3 4 5 6; do [ "$n" -le "$UNTIL" ] || break; "step$n"; done
 # steps 4..6 add shims whose rows step 6 writes: on a partial run (--until < 6) re-run later with the full range
