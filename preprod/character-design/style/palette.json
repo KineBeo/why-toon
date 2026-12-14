@@ -239,151 +239,151 @@
    "value": "#b0bfd8",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "film-local: off-white dress shirt of the engineer (film design B1); a cool light blue-grey value because the toon grade warms light colours (a warm white and a pale white both rendered as skin)"
+   "src": "film-local: off-white dress shirt of the engineer (visual-dev B1); a cool light blue-grey value because the toon grade warms light colours (a warm white and a pale white both rendered as skin)"
   },
   "tie-dark": {
    "value": "#26262e",
    "unit": "hex colour",
    "group": "accent",
-   "src": "film-local: narrow dark tie, 1960s West German office wear (film design B1)"
+   "src": "film-local: narrow dark tie, 1960s West German office wear (visual-dev B1)"
   },
   "trouser-charcoal": {
    "value": "#3a3b42",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "film-local: charcoal office trousers of the engineer (film design B1)"
+   "src": "film-local: charcoal office trousers of the engineer (visual-dev B1)"
   },
   "cap-grey": {
    "value": "#5d6672",
    "unit": "hex colour",
    "group": "accent",
-   "src": "film-local: grey wool flat cap of the taxi driver (film design B1); dark slate value because the grade warms it to a mid grey-brown"
+   "src": "film-local: grey wool flat cap of the taxi driver (visual-dev B1); dark slate value because the grade warms it to a mid grey-brown"
   },
   "cardigan-cream": {
    "value": "#e4ead8",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "film-local: cream driver cardigan (film design B1); slightly green-cool value because the toon grade warms light colours to orange"
+   "src": "film-local: cream driver cardigan (visual-dev B1); slightly green-cool value because the toon grade warms light colours to orange"
   },
   "trouser-brown": {
    "value": "#5a4636",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "film-local: brown work trousers of the taxi driver (film design B1)"
+   "src": "film-local: brown work trousers of the taxi driver (visual-dev B1)"
   },
   "sweater-teal": {
    "value": "#4f9a96",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "film-local: teal sweater of the mathematician, the one saturated colour among the three (film design B1)"
+   "src": "film-local: teal sweater of the mathematician, the one saturated colour among the three (visual-dev B1)"
   },
   "trouser-navy": {
    "value": "#2e3a52",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "film-local: navy trousers of the mathematician (film design B1)"
+   "src": "film-local: navy trousers of the mathematician (visual-dev B1)"
   },
   "glasses-black": {
    "value": "#202026",
    "unit": "hex colour",
    "group": "accent",
-   "src": "film-local wardrobe (film design round 2): near-black round spectacle frames of the engineer; a dark value so the toon grade keeps them readable against pale skin"
+   "src": "film-local wardrobe (visual-dev round 2): near-black round spectacle frames of the engineer; a dark value so the toon grade keeps them readable against pale skin"
   },
   "jacket-trim": {
    "value": "#7a6652",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "film-local wardrobe (film design round 2): brown rib and collar trim of the driver jacket; a mid brown that the grade warms but keeps darker than the cream body"
+   "src": "film-local wardrobe (visual-dev round 2): brown rib and collar trim of the driver jacket; a mid brown that the grade warms but keeps darker than the cream body"
   },
   "zip-dark": {
    "value": "#3b3b42",
    "unit": "hex colour",
    "group": "accent",
-   "src": "film-local wardrobe (film design round 2): dark zip line and buttons of the driver jacket"
+   "src": "film-local wardrobe (visual-dev round 2): dark zip line and buttons of the driver jacket"
   },
   "sweater-trim": {
    "value": "#2f6a67",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "film-local wardrobe (film design round 2): darker teal rib and V-neck trim of the mathematician sweater; one step darker than sweater-teal"
+   "src": "film-local wardrobe (visual-dev round 2): darker teal rib and V-neck trim of the mathematician sweater; one step darker than sweater-teal"
   },
   "skin-day": {
    "value": "#efd3c2",
    "unit": "hex colour",
    "group": "skin",
-   "src": "film design round 3: skin-pale (#eef0ff) is an albedo tuned for the warm dawn key of the orchard (lit L* 76, b* 27 in die-bitch); under the neutral bright day key of neckar-bridge it lit to L* 91, b* 1.5 (grey-white, round 2 sf-doubt-2). This albedo lit by the same key reads L* 78-84, b* 18-24, inside the skin rows of style/clearance.json (skinLMax, skinBMin)"
+   "src": "visual-dev round 3: skin-pale (#eef0ff) is an albedo tuned for the warm dawn key of the orchard (lit L* 76, b* 27 in die-bitch); under the neutral bright day key of neckar-bridge it lit to L* 91, b* 1.5 (grey-white, round 2 sf-doubt-2). This albedo lit by the same key reads L* 78-84, b* 18-24, inside the skin rows of style/clearance.json (skinLMax, skinBMin)"
   },
   "cap-band": {
    "value": "#444c57",
    "unit": "hex colour",
    "group": "accent",
-   "src": "film design round 4: band of the taxi driver ivy cap, a step darker than cap-grey (#5d6672) so the band reads against the crown"
+   "src": "visual-dev round 4: band of the taxi driver ivy cap, a step darker than cap-grey (#5d6672) so the band reads against the crown"
   },
   "glint-white": {
    "value": "#f2f4ff",
    "unit": "hex colour",
    "group": "accent",
-   "src": "film design round 4: lens highlight of the round glasses; a cool near-white because the toon grade warms light colours"
+   "src": "visual-dev round 4: lens highlight of the round glasses; a cool near-white because the toon grade warms light colours"
   },
   "hardhat-yellow": {
    "value": "#f2c230",
    "unit": "hex colour",
    "group": "accent",
-   "src": "road-worker hard hat: safety yellow, EN 397 allows yellow; storyboard L07 sketch shows a yellow hard hat on both workers; film-local (film design round 5)"
+   "src": "road-worker hard hat: safety yellow, EN 397 allows yellow; storyboard L07 sketch shows a yellow hard hat on both workers; film-local (visual-dev round 5)"
   },
   "hardhat-band": {
    "value": "#c99a1c",
    "unit": "hex colour",
    "group": "accent",
-   "src": "darker band of the same yellow, 20 percent less light, so the hat band reads; film-local (film design round 5)"
+   "src": "darker band of the same yellow, 20 percent less light, so the hat band reads; film-local (visual-dev round 5)"
   },
   "overall-blue": {
    "value": "#35567f",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "road-worker blue work trousers (storyboard L07 sketch), a step darker than denim so the legs read against the grey road; film-local (film design round 5)"
+   "src": "road-worker blue work trousers (storyboard L07 sketch), a step darker than denim so the legs read against the grey road; film-local (visual-dev round 5)"
   },
   "shirt-work-beige": {
    "value": "#d9c7a1",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "road-worker long-sleeve work shirt, beige (storyboard L07 sketch); film-local (film design round 5)"
+   "src": "road-worker long-sleeve work shirt, beige (storyboard L07 sketch); film-local (visual-dev round 5)"
   },
   "suit-tobacco": {
    "value": "#6e5a58",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "film-local: the engineer two-button suit jacket, a tobacco brown (film design round 6). Mid value so the jacket reads against the charcoal trousers and the pale shirt; a warm colour that no other actor wears (driver cream, mathematician teal); 1969 office suits were brown, grey and tan; round 8: a deep espresso (#6e5a58); a lighter camel (#a08470) graded to orange and read cheap, the darker suit frames the white shirt and the burgundy tie"
+   "src": "film-local: the engineer two-button suit jacket, a tobacco brown (visual-dev round 6). Mid value so the jacket reads against the charcoal trousers and the pale shirt; a warm colour that no other actor wears (driver cream, mathematician teal); 1969 office suits were brown, grey and tan; round 8: a deep espresso (#6e5a58); a lighter camel (#a08470) graded to orange and read cheap, the darker suit frames the white shirt and the burgundy tie"
   },
   "suit-lapel": {
    "value": "#2c2026",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "film-local: lapel and welt of the engineer jacket, one step darker than suit-tobacco (#8a6246) so the lapel edge reads without an ink line only (film design round 6); round 8: a near-black chocolate (#2c2026), two steps under the jacket so the lapel V reads at 360 px"
+   "src": "film-local: lapel and welt of the engineer jacket, one step darker than suit-tobacco (#8a6246) so the lapel edge reads without an ink line only (visual-dev round 6); round 8: a near-black chocolate (#2c2026), two steps under the jacket so the lapel V reads at 360 px"
   },
   "sliderule-ivory": {
    "value": "#e8dcc0",
    "unit": "hex colour",
    "group": "accent",
-   "src": "film-local: the celluloid body of a pocket slide rule (film design round 6); a warm off-white, brighter than the shirt-white (#b0bfd8) so the rule reads on the brown jacket"
+   "src": "film-local: the celluloid body of a pocket slide rule (visual-dev round 6); a warm off-white, brighter than the shirt-white (#b0bfd8) so the rule reads on the brown jacket"
   },
   "cursor-black": {
    "value": "#2a2630",
    "unit": "hex colour",
    "group": "accent",
-   "src": "film-local: the sliding cursor of the slide rule, near the ink colour (film design round 6)"
+   "src": "film-local: the sliding cursor of the slide rule, near the ink colour (visual-dev round 6)"
   },
   "pencil-red": {
    "value": "#b8402e",
    "unit": "hex colour",
    "group": "accent",
-   "src": "film-local: a red pencil in the jacket pocket, the single warm accent of the engineer (film design round 6); same hue family as kerchief-red (#c8382c) but a step darker"
+   "src": "film-local: a red pencil in the jacket pocket, the single warm accent of the engineer (visual-dev round 6); same hue family as kerchief-red (#c8382c) but a step darker"
   },
   "horn-black": {
    "value": "#17141a",
    "unit": "hex colour",
    "group": "accent",
-   "src": "film-local: thick horn-rimmed frames of the engineer, 1960s West German spectacles (film design round 6); darker than glasses-black (#202026) so the heavy rim reads as a shape at 360 px"
+   "src": "film-local: thick horn-rimmed frames of the engineer, 1960s West German spectacles (visual-dev round 6); darker than glasses-black (#202026) so the heavy rim reads as a shape at 360 px"
   },
   "tie-burgundy": {
    "value": "#8e2434",
@@ -431,145 +431,145 @@
    "value": "#f47a20",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "reflect-yellow": {
    "value": "#f2e85a",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "reflect-silver": {
    "value": "#dfe3e8",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "ermine-white": {
    "value": "#f7f3ea",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "ermine-black": {
    "value": "#1b1919",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "gold-bright": {
    "value": "#f0c23e",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "gem-blue": {
    "value": "#2d5fd4",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "gem-green": {
    "value": "#2f9e5c",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "velvet-red": {
    "value": "#a4202c",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "tweed-brown": {
    "value": "#7c5838",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "tweed-fleck": {
    "value": "#a98458",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "vest-tan": {
    "value": "#b89870",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "shirt-lightblue": {
    "value": "#8cc0f0",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "khaki-tan": {
    "value": "#c8b088",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "farmer-brown": {
    "value": "#8a6248",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "farmer-dark": {
    "value": "#3e3b38",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "navy-deep": {
    "value": "#2c4472",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "paper-white": {
    "value": "#f2f2ee",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "hardhat-white": {
    "value": "#b4c8f0",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "tee-royal": {
    "value": "#3f6fc4",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "plans-blue": {
    "value": "#4a78b8",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "steel-grey": {
    "value": "#9aa1ab",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "case-brown": {
    "value": "#6e4428",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   },
   "wood-brown": {
    "value": "#8a5a32",
    "unit": "hex colour",
    "group": "cloth",
-   "src": "AC-7 step 1.1: identity colour read off the reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png"
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
   }
  }
 }

@@ -870,7 +870,7 @@
       0.001,
       0.004
      ],
-     "src": "film-local wardrobe (film design round 6, engineer jacket chest welt): same weight as the garment trim outline of this file; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "src": "film-local wardrobe (visual-dev round 6, engineer jacket chest welt): same weight as the garment trim outline of this file; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
      "measured": false
     },
     "thickMeshUnits": {
@@ -880,7 +880,7 @@
       0.003,
       0.012
      ],
-     "src": "film-local wardrobe (film design round 6, engineer jacket chest welt): same weight as the garment trim outline of this file; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "src": "film-local wardrobe (visual-dev round 6, engineer jacket chest welt): same weight as the garment trim outline of this file; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
      "measured": false
     }
    },
@@ -892,7 +892,7 @@
       0.00075,
       0.003
      ],
-     "src": "film-local wardrobe (film design round 6, slide rule): a thin object, so a step lighter than the welt; it must stay under the rule width at 480x854; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "src": "film-local wardrobe (visual-dev round 6, slide rule): a thin object, so a step lighter than the welt; it must stay under the rule width at 480x854; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
      "measured": false
     },
     "thickMeshUnits": {
@@ -902,7 +902,7 @@
       0.002,
       0.008
      ],
-     "src": "film-local wardrobe (film design round 6, slide rule): a thin object, so a step lighter than the welt; it must stay under the rule width at 480x854; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "src": "film-local wardrobe (visual-dev round 6, slide rule): a thin object, so a step lighter than the welt; it must stay under the rule width at 480x854; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
      "measured": false
     }
    },
@@ -914,7 +914,7 @@
       0.00075,
       0.003
      ],
-     "src": "film-local wardrobe (film design round 6, pencil): same weight as the slide rule; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "src": "film-local wardrobe (visual-dev round 6, pencil): same weight as the slide rule; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
      "measured": false
     },
     "thickMeshUnits": {
@@ -924,7 +924,7 @@
       0.002,
       0.008
      ],
-     "src": "film-local wardrobe (film design round 6, pencil): same weight as the slide rule; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "src": "film-local wardrobe (visual-dev round 6, pencil): same weight as the slide rule; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
      "measured": false
     }
    }
