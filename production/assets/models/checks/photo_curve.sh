@@ -9,7 +9,7 @@
 # Prints one table row per count, MODEL.photo_curve ... PASS|FAIL and writes photo-curve.png (IoU and crease px against photo count).
 # PASS: IoU never drops by more than 0.005 and crease px never rises by more than 0.5 px from one count to the next (AC G9 margin,
 # only when the next count recovers it), and the all-photos build beats the 3-photo build on both.
-set -u
+set -u; set -o pipefail 2>/dev/null || true
 M=$(cd "$(dirname "$0")/.." && pwd); ID=${1:?id}; COUNTS=${2:-3,5,8,all}; PY=${PY:-python3}
 HR=${HERO_ROOT:-${LANE:?set HERO_ROOT or LANE}/hero}
 VER=${3:-$(ls "$HR/$ID" | grep -E '^v[0-9]+$' | sort | tail -1)}; B=$HR/$ID/$VER/build
