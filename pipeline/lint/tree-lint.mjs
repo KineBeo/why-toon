@@ -118,7 +118,10 @@ const OPT = {}; for (let i = 2; i < process.argv.length; i++) { const a = proces
 if (OPT.split) {
   const core = path.resolve(typeof OPT.core === 'string' ? OPT.core : CORE_DIR), W = filmWords(path.resolve(typeof OPT.words === 'string' ? OPT.words : path.join(HERE, 'film-words.txt')));
   if (!W.ok) { console.log(`SPLIT FAIL film word list changed: sha256 ${W.got.slice(0, 12)} is not the frozen ${String(W.want).slice(0, 12)} (${W.shaFile})`); process.exit(1); }
-  const h = split(core, W), files = Object.keys(h), total = files.reduce((a, f) => a + h[f], 0);
+  const h = split(core, W), xf = path.join(core, 'pipeline/gates/split-locked.json'), X = fs.existsSync(xf) ? JSON.parse(fs.readFileSync(xf, 'utf8')).files : [];
+  for (const x of X) { const k = Object.keys(h).find(f => f === x.path || f.endsWith('/' + x.path)), p = path.join(core, x.path);
+    if (k && fs.existsSync(p) && crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex') === x.sha256) { console.log(`  locked exception: ${x.path} (${h[k]} words, until ${x.until})`); delete h[k]; } }
+  const files = Object.keys(h), total = files.reduce((a, f) => a + h[f], 0);
   for (const f of files.sort((a, b) => h[b] - h[a]).slice(0, 15)) console.log(`  ${h[f]}\t${f}`);
   console.log(`  word list: ${W.words.length} entries, sha256 ${W.got.slice(0, 12)} (frozen)`);
   console.log(total ? `SPLIT FAIL ${total} film words in ${files.length} core files` : 'SPLIT PASS 0 film words in core'); process.exit(total ? 1 : 0);

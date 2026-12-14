@@ -1,0 +1,23 @@
+{
+ "why": "AC-13 G6 exceptions: core files locked by the film's lock that still name the film. Kai 14/12: \"A nh\u00e9\". A file counts only while its sha256 equals the entry; any edit puts its words back in the G6 count.",
+ "files": [
+  {
+   "path": "preprod/character-design/style/clearance.json",
+   "sha256": "ad1e70873187600dbd1b26024f76bbd5f81aaa8ef688638d1da6eb36d14f240d",
+   "until": "previs delivered (lock LOCK-1312 lifted): then remove the film name from its src notes",
+   "reason": "locked by previs/v3/LOCK-1312/lock.json; lock bytes win over G6"
+  },
+  {
+   "path": "preprod/character-design/style/look.json",
+   "sha256": "e6bfb9b071b1d3d653ae9cb87547d6494c20e1d2aad17455a718499cffc054bf",
+   "until": "previs delivered (lock LOCK-1312 lifted): then remove the film name from its src notes",
+   "reason": "locked by previs/v3/LOCK-1312/lock.json; lock bytes win over G6"
+  },
+  {
+   "path": "preprod/character-design/style/palette.json",
+   "sha256": "0e6d58737896abb35e091ab01fc446d2cd61c13ad33f70ea196674cb155cb52f",
+   "until": "previs delivered (lock LOCK-1312 lifted): then remove the film name from its src notes",
+   "reason": "locked by previs/v3/LOCK-1312/lock.json; lock bytes win over G6"
+  }
+ ]
+}
