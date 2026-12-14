@@ -76,7 +76,8 @@ def main():
         for k in fitv:
             ks, X, uv = obs(k, P); r.append(((proj(C[k], X, size[k]) - uv) * 1000 / size[k][0]).ravel()); r.append(front(C[k], X))
         if L.get('shared_focal'):   # one camera and lens for the whole set (one sale listing): focal lengths tied within 5 %
-            fs = np.array([C[k][6] for k in fitv]); r.append((fs - fs.mean()) / (0.05 * fs.mean()) * 3)
+            # tied to the median, not the mean: one side-on camera can run off to a telephoto (f -> inf), and a mean follows it
+            fs = np.array([C[k][6] for k in fitv]); m = np.median(fs); r.append((fs - m) / (0.05 * m) * 3)
         for key, pr in L.get('priors', {}).items():
             n, ax = key.split('.')
             if n in P: r.append(np.array([(P[n]['xyz'.index(ax)] - pr['value']) / pr['sigma']]))
