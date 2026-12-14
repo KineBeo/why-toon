@@ -1,0 +1,7 @@
+--- a/faults.json
++++ b/faults.json
+@@ -29,3 +29,3 @@
+    "mutant": {
+-    "kind": "revert-fix",
++    "kind": "nothing",
+     "root": "film",

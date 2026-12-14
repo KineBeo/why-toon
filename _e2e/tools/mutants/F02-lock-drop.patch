@@ -1,0 +1,6 @@
+--- a/previs/v3/LOCK-1312/lock.json
++++ b/previs/v3/LOCK-1312/lock.json
+@@ -5,3 +5,2 @@
+  "files": {
+-  "previs/v3/A/shotlist.json": "c0ff0d18f550bffd6f9ae996acdfe51797c634b78a5c440446bcd6e808e17fbf",
+   "previs/v3/acting/acting.json": "24879c650a41ac2ae7efd2a45759068d7c31fad5070c74713644f721a04da20f",

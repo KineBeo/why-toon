@@ -1,0 +1,3462 @@
+{
+ "id": "macbook-air-13-slabs",
+ "about": "written by models/fit/slab.py from slabs.json; do not edit by hand",
+ "frame": {
+  "value": {
+   "x": "left",
+   "y": "up",
+   "z": "towards the user"
+  },
+  "unit": "axes",
+  "src": "same axes as the other objects of models/build"
+ },
+ "levels": {
+  "value": [
+   "primary",
+   "secondary",
+   "tertiary"
+  ],
+  "unit": "order",
+  "src": "brief B4 level order"
+ },
+ "params": {
+  "subsurf": {
+   "value": 2,
+   "unit": "levels",
+   "src": "corner arcs of 8 knots (11.25 deg each) need 2 levels for a dihedral under the 4 deg ZEBRA limit"
+  },
+  "solidify": {
+   "value": 0.0,
+   "unit": "m",
+   "measured": false,
+   "src": "unused: every slab is a closed shell"
+  },
+  "gap": {
+   "value": 0.0,
+   "unit": "m",
+   "measured": false,
+   "src": "unused"
+  },
+  "bevel": {
+   "value": {
+    "width": 0.0004,
+    "segments": 1,
+    "angleDeg": 35
+   },
+   "unit": "m, count, deg",
+   "measured": false,
+   "src": "softens the sharp plate edges so light catches them; 0.4 mm keeps every size within 0.1 %"
+  },
+  "mirrorMergeM": {
+   "value": 0.0001,
+   "unit": "m",
+   "measured": false,
+   "src": "weld distance on the centre line"
+  },
+  "weldM": {
+   "value": 0.0001,
+   "unit": "m",
+   "measured": false,
+   "src": "weld distance between patch sides"
+  },
+  "sharpFromCrease": {
+   "value": 0.9,
+   "unit": "crease",
+   "measured": false,
+   "src": "a fully creased plate edge splits the shading normals"
+  },
+  "sharedSideIters": {
+   "value": 200,
+   "unit": "passes",
+   "measured": false,
+   "src": "same as the other cages"
+  }
+ },
+ "points": {
+  "base": {
+   "unit": "m",
+   "src": "width 30.41 cm and depth 21.5 cm from Apple tech specs (sources.json); base thickness 7.45 mm = 1.13 cm spec height x 29/(29+15) px (photo g3: base 29 px, lid 15 px at 38.4 px/cm); feet 1.2 mm (g3: 5 px); corner radius 1.0 cm (photo g6 top corner profile, 45.9 px/cm)",
+   "value": {
+    "base.t.F0": [
+     0.0,
+     0.00865,
+     0.1075
+    ],
+    "base.t.Fs": [
+     0.14205,
+     0.00865,
+     0.1075
+    ],
+    "base.t.fa1": [
+     0.144001,
+     0.00865,
+     0.107308
+    ],
+    "base.t.fa2": [
+     0.145877,
+     0.00865,
+     0.106739
+    ],
+    "base.t.fa3": [
+     0.147606,
+     0.00865,
+     0.105815
+    ],
+    "base.t.fa4": [
+     0.149121,
+     0.00865,
+     0.104571
+    ],
+    "base.t.fa5": [
+     0.150365,
+     0.00865,
+     0.103056
+    ],
+    "base.t.fa6": [
+     0.151289,
+     0.00865,
+     0.101327
+    ],
+    "base.t.fa7": [
+     0.151858,
+     0.00865,
+     0.099451
+    ],
+    "base.t.Q1": [
+     0.15205,
+     0.00865,
+     0.0975
+    ],
+    "base.t.Q2": [
+     0.15205,
+     0.00865,
+     -0.0975
+    ],
+    "base.t.ra1": [
+     0.151858,
+     0.00865,
+     -0.099451
+    ],
+    "base.t.ra2": [
+     0.151289,
+     0.00865,
+     -0.101327
+    ],
+    "base.t.ra3": [
+     0.150365,
+     0.00865,
+     -0.103056
+    ],
+    "base.t.ra4": [
+     0.149121,
+     0.00865,
+     -0.104571
+    ],
+    "base.t.ra5": [
+     0.147606,
+     0.00865,
+     -0.105815
+    ],
+    "base.t.ra6": [
+     0.145877,
+     0.00865,
+     -0.106739
+    ],
+    "base.t.ra7": [
+     0.144001,
+     0.00865,
+     -0.107308
+    ],
+    "base.t.Rs": [
+     0.14205,
+     0.00865,
+     -0.1075
+    ],
+    "base.t.R0": [
+     0.0,
+     0.00865,
+     -0.1075
+    ],
+    "base.b.F0": [
+     0.0,
+     0.0012,
+     0.103
+    ],
+    "base.b.Fs": [
+     0.14205,
+     0.0012,
+     0.103
+    ],
+    "base.b.fa1": [
+     0.143123,
+     0.0012,
+     0.102894
+    ],
+    "base.b.fa2": [
+     0.144155,
+     0.0012,
+     0.102581
+    ],
+    "base.b.fa3": [
+     0.145106,
+     0.0012,
+     0.102073
+    ],
+    "base.b.fa4": [
+     0.145939,
+     0.0012,
+     0.101389
+    ],
+    "base.b.fa5": [
+     0.146623,
+     0.0012,
+     0.100556
+    ],
+    "base.b.fa6": [
+     0.147131,
+     0.0012,
+     0.099605
+    ],
+    "base.b.fa7": [
+     0.147444,
+     0.0012,
+     0.098573
+    ],
+    "base.b.Q1": [
+     0.14755,
+     0.0012,
+     0.0975
+    ],
+    "base.b.Q2": [
+     0.14755,
+     0.0012,
+     -0.0975
+    ],
+    "base.b.ra1": [
+     0.147444,
+     0.0012,
+     -0.098573
+    ],
+    "base.b.ra2": [
+     0.147131,
+     0.0012,
+     -0.099605
+    ],
+    "base.b.ra3": [
+     0.146623,
+     0.0012,
+     -0.100556
+    ],
+    "base.b.ra4": [
+     0.145939,
+     0.0012,
+     -0.101389
+    ],
+    "base.b.ra5": [
+     0.145106,
+     0.0012,
+     -0.102073
+    ],
+    "base.b.ra6": [
+     0.144155,
+     0.0012,
+     -0.102581
+    ],
+    "base.b.ra7": [
+     0.143123,
+     0.0012,
+     -0.102894
+    ],
+    "base.b.Rs": [
+     0.14205,
+     0.0012,
+     -0.103
+    ],
+    "base.b.R0": [
+     0.0,
+     0.0012,
+     -0.103
+    ],
+    "base.m.F0": [
+     0.0,
+     0.0057,
+     0.1075
+    ],
+    "base.m.Fs": [
+     0.14205,
+     0.0057,
+     0.1075
+    ],
+    "base.m.fa1": [
+     0.144001,
+     0.0057,
+     0.107308
+    ],
+    "base.m.fa2": [
+     0.145877,
+     0.0057,
+     0.106739
+    ],
+    "base.m.fa3": [
+     0.147606,
+     0.0057,
+     0.105815
+    ],
+    "base.m.fa4": [
+     0.149121,
+     0.0057,
+     0.104571
+    ],
+    "base.m.fa5": [
+     0.150365,
+     0.0057,
+     0.103056
+    ],
+    "base.m.fa6": [
+     0.151289,
+     0.0057,
+     0.101327
+    ],
+    "base.m.fa7": [
+     0.151858,
+     0.0057,
+     0.099451
+    ],
+    "base.m.Q1": [
+     0.15205,
+     0.0057,
+     0.0975
+    ],
+    "base.m.Q2": [
+     0.15205,
+     0.0057,
+     -0.0975
+    ],
+    "base.m.ra1": [
+     0.151858,
+     0.0057,
+     -0.099451
+    ],
+    "base.m.ra2": [
+     0.151289,
+     0.0057,
+     -0.101327
+    ],
+    "base.m.ra3": [
+     0.150365,
+     0.0057,
+     -0.103056
+    ],
+    "base.m.ra4": [
+     0.149121,
+     0.0057,
+     -0.104571
+    ],
+    "base.m.ra5": [
+     0.147606,
+     0.0057,
+     -0.105815
+    ],
+    "base.m.ra6": [
+     0.145877,
+     0.0057,
+     -0.106739
+    ],
+    "base.m.ra7": [
+     0.144001,
+     0.0057,
+     -0.107308
+    ],
+    "base.m.Rs": [
+     0.14205,
+     0.0057,
+     -0.1075
+    ],
+    "base.m.R0": [
+     0.0,
+     0.0057,
+     -0.1075
+    ],
+    "base.c1.F0": [
+     0.0,
+     0.004822,
+     0.107414
+    ],
+    "base.c1.Fs": [
+     0.14205,
+     0.004822,
+     0.107414
+    ],
+    "base.c1.fa1": [
+     0.143984,
+     0.004822,
+     0.107223
+    ],
+    "base.c1.fa2": [
+     0.145844,
+     0.004822,
+     0.106659
+    ],
+    "base.c1.fa3": [
+     0.147558,
+     0.004822,
+     0.105743
+    ],
+    "base.c1.fa4": [
+     0.14906,
+     0.004822,
+     0.10451
+    ],
+    "base.c1.fa5": [
+     0.150293,
+     0.004822,
+     0.103008
+    ],
+    "base.c1.fa6": [
+     0.151209,
+     0.004822,
+     0.101294
+    ],
+    "base.c1.fa7": [
+     0.151773,
+     0.004822,
+     0.099434
+    ],
+    "base.c1.Q1": [
+     0.151964,
+     0.004822,
+     0.0975
+    ],
+    "base.c1.Q2": [
+     0.151964,
+     0.004822,
+     -0.0975
+    ],
+    "base.c1.ra1": [
+     0.151773,
+     0.004822,
+     -0.099434
+    ],
+    "base.c1.ra2": [
+     0.151209,
+     0.004822,
+     -0.101294
+    ],
+    "base.c1.ra3": [
+     0.150293,
+     0.004822,
+     -0.103008
+    ],
+    "base.c1.ra4": [
+     0.14906,
+     0.004822,
+     -0.10451
+    ],
+    "base.c1.ra5": [
+     0.147558,
+     0.004822,
+     -0.105743
+    ],
+    "base.c1.ra6": [
+     0.145844,
+     0.004822,
+     -0.106659
+    ],
+    "base.c1.ra7": [
+     0.143984,
+     0.004822,
+     -0.107223
+    ],
+    "base.c1.Rs": [
+     0.14205,
+     0.004822,
+     -0.107414
+    ],
+    "base.c1.R0": [
+     0.0,
+     0.004822,
+     -0.107414
+    ],
+    "base.c2.F0": [
+     0.0,
+     0.003978,
+     0.107157
+    ],
+    "base.c2.Fs": [
+     0.14205,
+     0.003978,
+     0.107157
+    ],
+    "base.c2.fa1": [
+     0.143934,
+     0.003978,
+     0.106972
+    ],
+    "base.c2.fa2": [
+     0.145746,
+     0.003978,
+     0.106422
+    ],
+    "base.c2.fa3": [
+     0.147415,
+     0.003978,
+     0.10553
+    ],
+    "base.c2.fa4": [
+     0.148879,
+     0.003978,
+     0.104329
+    ],
+    "base.c2.fa5": [
+     0.15008,
+     0.003978,
+     0.102865
+    ],
+    "base.c2.fa6": [
+     0.150972,
+     0.003978,
+     0.101196
+    ],
+    "base.c2.fa7": [
+     0.151522,
+     0.003978,
+     0.099384
+    ],
+    "base.c2.Q1": [
+     0.151707,
+     0.003978,
+     0.0975
+    ],
+    "base.c2.Q2": [
+     0.151707,
+     0.003978,
+     -0.0975
+    ],
+    "base.c2.ra1": [
+     0.151522,
+     0.003978,
+     -0.099384
+    ],
+    "base.c2.ra2": [
+     0.150972,
+     0.003978,
+     -0.101196
+    ],
+    "base.c2.ra3": [
+     0.15008,
+     0.003978,
+     -0.102865
+    ],
+    "base.c2.ra4": [
+     0.148879,
+     0.003978,
+     -0.104329
+    ],
+    "base.c2.ra5": [
+     0.147415,
+     0.003978,
+     -0.10553
+    ],
+    "base.c2.ra6": [
+     0.145746,
+     0.003978,
+     -0.106422
+    ],
+    "base.c2.ra7": [
+     0.143934,
+     0.003978,
+     -0.106972
+    ],
+    "base.c2.Rs": [
+     0.14205,
+     0.003978,
+     -0.107157
+    ],
+    "base.c2.R0": [
+     0.0,
+     0.003978,
+     -0.107157
+    ],
+    "base.c3.F0": [
+     0.0,
+     0.0032,
+     0.106742
+    ],
+    "base.c3.Fs": [
+     0.14205,
+     0.0032,
+     0.106742
+    ],
+    "base.c3.fa1": [
+     0.143853,
+     0.0032,
+     0.106564
+    ],
+    "base.c3.fa2": [
+     0.145587,
+     0.0032,
+     0.106038
+    ],
+    "base.c3.fa3": [
+     0.147184,
+     0.0032,
+     0.105184
+    ],
+    "base.c3.fa4": [
+     0.148585,
+     0.0032,
+     0.104035
+    ],
+    "base.c3.fa5": [
+     0.149734,
+     0.0032,
+     0.102634
+    ],
+    "base.c3.fa6": [
+     0.150588,
+     0.0032,
+     0.101037
+    ],
+    "base.c3.fa7": [
+     0.151114,
+     0.0032,
+     0.099303
+    ],
+    "base.c3.Q1": [
+     0.151292,
+     0.0032,
+     0.0975
+    ],
+    "base.c3.Q2": [
+     0.151292,
+     0.0032,
+     -0.0975
+    ],
+    "base.c3.ra1": [
+     0.151114,
+     0.0032,
+     -0.099303
+    ],
+    "base.c3.ra2": [
+     0.150588,
+     0.0032,
+     -0.101037
+    ],
+    "base.c3.ra3": [
+     0.149734,
+     0.0032,
+     -0.102634
+    ],
+    "base.c3.ra4": [
+     0.148585,
+     0.0032,
+     -0.104035
+    ],
+    "base.c3.ra5": [
+     0.147184,
+     0.0032,
+     -0.105184
+    ],
+    "base.c3.ra6": [
+     0.145587,
+     0.0032,
+     -0.106038
+    ],
+    "base.c3.ra7": [
+     0.143853,
+     0.0032,
+     -0.106564
+    ],
+    "base.c3.Rs": [
+     0.14205,
+     0.0032,
+     -0.106742
+    ],
+    "base.c3.R0": [
+     0.0,
+     0.0032,
+     -0.106742
+    ],
+    "base.c4.F0": [
+     0.0,
+     0.002518,
+     0.106182
+    ],
+    "base.c4.Fs": [
+     0.14205,
+     0.002518,
+     0.106182
+    ],
+    "base.c4.fa1": [
+     0.143744,
+     0.002518,
+     0.106015
+    ],
+    "base.c4.fa2": [
+     0.145372,
+     0.002518,
+     0.105521
+    ],
+    "base.c4.fa3": [
+     0.146873,
+     0.002518,
+     0.104719
+    ],
+    "base.c4.fa4": [
+     0.148189,
+     0.002518,
+     0.103639
+    ],
+    "base.c4.fa5": [
+     0.149269,
+     0.002518,
+     0.102323
+    ],
+    "base.c4.fa6": [
+     0.150071,
+     0.002518,
+     0.100822
+    ],
+    "base.c4.fa7": [
+     0.150565,
+     0.002518,
+     0.099194
+    ],
+    "base.c4.Q1": [
+     0.150732,
+     0.002518,
+     0.0975
+    ],
+    "base.c4.Q2": [
+     0.150732,
+     0.002518,
+     -0.0975
+    ],
+    "base.c4.ra1": [
+     0.150565,
+     0.002518,
+     -0.099194
+    ],
+    "base.c4.ra2": [
+     0.150071,
+     0.002518,
+     -0.100822
+    ],
+    "base.c4.ra3": [
+     0.149269,
+     0.002518,
+     -0.102323
+    ],
+    "base.c4.ra4": [
+     0.148189,
+     0.002518,
+     -0.103639
+    ],
+    "base.c4.ra5": [
+     0.146873,
+     0.002518,
+     -0.104719
+    ],
+    "base.c4.ra6": [
+     0.145372,
+     0.002518,
+     -0.105521
+    ],
+    "base.c4.ra7": [
+     0.143744,
+     0.002518,
+     -0.106015
+    ],
+    "base.c4.Rs": [
+     0.14205,
+     0.002518,
+     -0.106182
+    ],
+    "base.c4.R0": [
+     0.0,
+     0.002518,
+     -0.106182
+    ],
+    "base.c5.F0": [
+     0.0,
+     0.001958,
+     0.1055
+    ],
+    "base.c5.Fs": [
+     0.14205,
+     0.001958,
+     0.1055
+    ],
+    "base.c5.fa1": [
+     0.143611,
+     0.001958,
+     0.105346
+    ],
+    "base.c5.fa2": [
+     0.145111,
+     0.001958,
+     0.104891
+    ],
+    "base.c5.fa3": [
+     0.146495,
+     0.001958,
+     0.104152
+    ],
+    "base.c5.fa4": [
+     0.147707,
+     0.001958,
+     0.103157
+    ],
+    "base.c5.fa5": [
+     0.148702,
+     0.001958,
+     0.101945
+    ],
+    "base.c5.fa6": [
+     0.149441,
+     0.001958,
+     0.100561
+    ],
+    "base.c5.fa7": [
+     0.149896,
+     0.001958,
+     0.099061
+    ],
+    "base.c5.Q1": [
+     0.15005,
+     0.001958,
+     0.0975
+    ],
+    "base.c5.Q2": [
+     0.15005,
+     0.001958,
+     -0.0975
+    ],
+    "base.c5.ra1": [
+     0.149896,
+     0.001958,
+     -0.099061
+    ],
+    "base.c5.ra2": [
+     0.149441,
+     0.001958,
+     -0.100561
+    ],
+    "base.c5.ra3": [
+     0.148702,
+     0.001958,
+     -0.101945
+    ],
+    "base.c5.ra4": [
+     0.147707,
+     0.001958,
+     -0.103157
+    ],
+    "base.c5.ra5": [
+     0.146495,
+     0.001958,
+     -0.104152
+    ],
+    "base.c5.ra6": [
+     0.145111,
+     0.001958,
+     -0.104891
+    ],
+    "base.c5.ra7": [
+     0.143611,
+     0.001958,
+     -0.105346
+    ],
+    "base.c5.Rs": [
+     0.14205,
+     0.001958,
+     -0.1055
+    ],
+    "base.c5.R0": [
+     0.0,
+     0.001958,
+     -0.1055
+    ],
+    "base.c6.F0": [
+     0.0,
+     0.001543,
+     0.104722
+    ],
+    "base.c6.Fs": [
+     0.14205,
+     0.001543,
+     0.104722
+    ],
+    "base.c6.fa1": [
+     0.143459,
+     0.001543,
+     0.104583
+    ],
+    "base.c6.fa2": [
+     0.144814,
+     0.001543,
+     0.104172
+    ],
+    "base.c6.fa3": [
+     0.146062,
+     0.001543,
+     0.103505
+    ],
+    "base.c6.fa4": [
+     0.147157,
+     0.001543,
+     0.102607
+    ],
+    "base.c6.fa5": [
+     0.148055,
+     0.001543,
+     0.101512
+    ],
+    "base.c6.fa6": [
+     0.148722,
+     0.001543,
+     0.100264
+    ],
+    "base.c6.fa7": [
+     0.149133,
+     0.001543,
+     0.098909
+    ],
+    "base.c6.Q1": [
+     0.149272,
+     0.001543,
+     0.0975
+    ],
+    "base.c6.Q2": [
+     0.149272,
+     0.001543,
+     -0.0975
+    ],
+    "base.c6.ra1": [
+     0.149133,
+     0.001543,
+     -0.098909
+    ],
+    "base.c6.ra2": [
+     0.148722,
+     0.001543,
+     -0.100264
+    ],
+    "base.c6.ra3": [
+     0.148055,
+     0.001543,
+     -0.101512
+    ],
+    "base.c6.ra4": [
+     0.147157,
+     0.001543,
+     -0.102607
+    ],
+    "base.c6.ra5": [
+     0.146062,
+     0.001543,
+     -0.103505
+    ],
+    "base.c6.ra6": [
+     0.144814,
+     0.001543,
+     -0.104172
+    ],
+    "base.c6.ra7": [
+     0.143459,
+     0.001543,
+     -0.104583
+    ],
+    "base.c6.Rs": [
+     0.14205,
+     0.001543,
+     -0.104722
+    ],
+    "base.c6.R0": [
+     0.0,
+     0.001543,
+     -0.104722
+    ],
+    "base.c7.F0": [
+     0.0,
+     0.001286,
+     0.103878
+    ],
+    "base.c7.Fs": [
+     0.14205,
+     0.001286,
+     0.103878
+    ],
+    "base.c7.fa1": [
+     0.143294,
+     0.001286,
+     0.103755
+    ],
+    "base.c7.fa2": [
+     0.144491,
+     0.001286,
+     0.103392
+    ],
+    "base.c7.fa3": [
+     0.145593,
+     0.001286,
+     0.102803
+    ],
+    "base.c7.fa4": [
+     0.14656,
+     0.001286,
+     0.10201
+    ],
+    "base.c7.fa5": [
+     0.147353,
+     0.001286,
+     0.101043
+    ],
+    "base.c7.fa6": [
+     0.147942,
+     0.001286,
+     0.099941
+    ],
+    "base.c7.fa7": [
+     0.148305,
+     0.001286,
+     0.098744
+    ],
+    "base.c7.Q1": [
+     0.148428,
+     0.001286,
+     0.0975
+    ],
+    "base.c7.Q2": [
+     0.148428,
+     0.001286,
+     -0.0975
+    ],
+    "base.c7.ra1": [
+     0.148305,
+     0.001286,
+     -0.098744
+    ],
+    "base.c7.ra2": [
+     0.147942,
+     0.001286,
+     -0.099941
+    ],
+    "base.c7.ra3": [
+     0.147353,
+     0.001286,
+     -0.101043
+    ],
+    "base.c7.ra4": [
+     0.14656,
+     0.001286,
+     -0.10201
+    ],
+    "base.c7.ra5": [
+     0.145593,
+     0.001286,
+     -0.102803
+    ],
+    "base.c7.ra6": [
+     0.144491,
+     0.001286,
+     -0.103392
+    ],
+    "base.c7.ra7": [
+     0.143294,
+     0.001286,
+     -0.103755
+    ],
+    "base.c7.Rs": [
+     0.14205,
+     0.001286,
+     -0.103878
+    ],
+    "base.c7.R0": [
+     0.0,
+     0.001286,
+     -0.103878
+    ]
+   }
+  },
+  "lid": {
+   "unit": "m",
+   "src": "same width as the base; height 20.515 cm (photo g3: rows 338-1128 = 790 px at 38.42 px/cm = 20.56 cm, minus the 0.4 mm bevel); thickness 3.85 mm = 1.13 cm - base; back face flush with the base back (g3)",
+   "value": {
+    "lid.t.F0": [
+     0.0,
+     0.2138,
+     -0.10365
+    ],
+    "lid.t.Fs": [
+     0.14205,
+     0.2138,
+     -0.10365
+    ],
+    "lid.t.fa1": [
+     0.144001,
+     0.213608,
+     -0.10365
+    ],
+    "lid.t.fa2": [
+     0.145877,
+     0.213039,
+     -0.10365
+    ],
+    "lid.t.fa3": [
+     0.147606,
+     0.212115,
+     -0.10365
+    ],
+    "lid.t.fa4": [
+     0.149121,
+     0.210871,
+     -0.10365
+    ],
+    "lid.t.fa5": [
+     0.150365,
+     0.209356,
+     -0.10365
+    ],
+    "lid.t.fa6": [
+     0.151289,
+     0.207627,
+     -0.10365
+    ],
+    "lid.t.fa7": [
+     0.151858,
+     0.205751,
+     -0.10365
+    ],
+    "lid.t.Q1": [
+     0.15205,
+     0.2038,
+     -0.10365
+    ],
+    "lid.t.Q2": [
+     0.15205,
+     0.01865,
+     -0.10365
+    ],
+    "lid.t.ra1": [
+     0.151858,
+     0.016699,
+     -0.10365
+    ],
+    "lid.t.ra2": [
+     0.151289,
+     0.014823,
+     -0.10365
+    ],
+    "lid.t.ra3": [
+     0.150365,
+     0.013094,
+     -0.10365
+    ],
+    "lid.t.ra4": [
+     0.149121,
+     0.011579,
+     -0.10365
+    ],
+    "lid.t.ra5": [
+     0.147606,
+     0.010335,
+     -0.10365
+    ],
+    "lid.t.ra6": [
+     0.145877,
+     0.009411,
+     -0.10365
+    ],
+    "lid.t.ra7": [
+     0.144001,
+     0.008842,
+     -0.10365
+    ],
+    "lid.t.Rs": [
+     0.14205,
+     0.00865,
+     -0.10365
+    ],
+    "lid.t.R0": [
+     0.0,
+     0.00865,
+     -0.10365
+    ],
+    "lid.b.F0": [
+     0.0,
+     0.2138,
+     -0.1075
+    ],
+    "lid.b.Fs": [
+     0.14205,
+     0.2138,
+     -0.1075
+    ],
+    "lid.b.fa1": [
+     0.144001,
+     0.213608,
+     -0.1075
+    ],
+    "lid.b.fa2": [
+     0.145877,
+     0.213039,
+     -0.1075
+    ],
+    "lid.b.fa3": [
+     0.147606,
+     0.212115,
+     -0.1075
+    ],
+    "lid.b.fa4": [
+     0.149121,
+     0.210871,
+     -0.1075
+    ],
+    "lid.b.fa5": [
+     0.150365,
+     0.209356,
+     -0.1075
+    ],
+    "lid.b.fa6": [
+     0.151289,
+     0.207627,
+     -0.1075
+    ],
+    "lid.b.fa7": [
+     0.151858,
+     0.205751,
+     -0.1075
+    ],
+    "lid.b.Q1": [
+     0.15205,
+     0.2038,
+     -0.1075
+    ],
+    "lid.b.Q2": [
+     0.15205,
+     0.01865,
+     -0.1075
+    ],
+    "lid.b.ra1": [
+     0.151858,
+     0.016699,
+     -0.1075
+    ],
+    "lid.b.ra2": [
+     0.151289,
+     0.014823,
+     -0.1075
+    ],
+    "lid.b.ra3": [
+     0.150365,
+     0.013094,
+     -0.1075
+    ],
+    "lid.b.ra4": [
+     0.149121,
+     0.011579,
+     -0.1075
+    ],
+    "lid.b.ra5": [
+     0.147606,
+     0.010335,
+     -0.1075
+    ],
+    "lid.b.ra6": [
+     0.145877,
+     0.009411,
+     -0.1075
+    ],
+    "lid.b.ra7": [
+     0.144001,
+     0.008842,
+     -0.1075
+    ],
+    "lid.b.Rs": [
+     0.14205,
+     0.00865,
+     -0.1075
+    ],
+    "lid.b.R0": [
+     0.0,
+     0.00865,
+     -0.1075
+    ]
+   }
+  }
+ },
+ "parts": {
+  "base": {
+   "level": "primary",
+   "solidify": false,
+   "src": "the bottom case with keyboard deck"
+  },
+  "lid": {
+   "level": "primary",
+   "solidify": false,
+   "src": "the display lid, open at 90 degrees (photo g3: the lid edge is vertical, columns 956-970 on every row)"
+  },
+  "feet": {
+   "level": "secondary",
+   "solidify": false,
+   "src": "four rubber feet"
+  },
+  "keys": {
+   "level": "tertiary",
+   "solidify": false,
+   "mirror": false,
+   "params": {
+    "subsurf": {
+     "value": 0,
+     "unit": "levels",
+     "src": "box keycaps; the bevel rounds their edges"
+    }
+   },
+   "src": "the 78 keycaps, standing 0.55 mm above the deck"
+  },
+  "trim": {
+   "level": "tertiary",
+   "solidify": false,
+   "params": {
+    "subsurf": {
+     "value": 0,
+     "unit": "levels",
+     "src": "flat glass plates; the bevel rounds their edges"
+    }
+   },
+   "src": "trackpad glass and display glass (flat plates a few tenths of a mm proud)"
+  },
+  "hinge": {
+   "level": "secondary",
+   "solidify": false,
+   "params": {
+    "subsurf": {
+     "value": 0,
+     "unit": "levels",
+     "src": "a barrel box; the bevel rounds it"
+    }
+   },
+   "src": "the hinge barrel between the lid foot and the base back"
+  }
+ },
+ "patches": [
+  {
+   "name": "base top",
+   "part": "base",
+   "n": [
+    18,
+    14
+   ],
+   "facing": [
+    0,
+    1,
+    0
+   ],
+   "sides": [
+    [
+     "base.t.F0",
+     "base.t.Fs",
+     "base.t.fa1",
+     "base.t.fa2",
+     "base.t.fa3",
+     "base.t.fa4",
+     "base.t.fa5",
+     "base.t.fa6",
+     "base.t.fa7",
+     "base.t.Q1"
+    ],
+    [
+     "base.t.Q1",
+     "base.t.Q2"
+    ],
+    [
+     "base.t.Q2",
+     "base.t.ra1",
+     "base.t.ra2",
+     "base.t.ra3",
+     "base.t.ra4",
+     "base.t.ra5",
+     "base.t.ra6",
+     "base.t.ra7",
+     "base.t.Rs",
+     "base.t.R0"
+    ],
+    [
+     "base.t.R0",
+     "base.t.F0"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "base bottom",
+   "part": "base",
+   "n": [
+    18,
+    14
+   ],
+   "facing": [
+    0,
+    -1,
+    0
+   ],
+   "sides": [
+    [
+     "base.b.F0",
+     "base.b.Fs",
+     "base.b.fa1",
+     "base.b.fa2",
+     "base.b.fa3",
+     "base.b.fa4",
+     "base.b.fa5",
+     "base.b.fa6",
+     "base.b.fa7",
+     "base.b.Q1"
+    ],
+    [
+     "base.b.Q1",
+     "base.b.Q2"
+    ],
+    [
+     "base.b.Q2",
+     "base.b.ra1",
+     "base.b.ra2",
+     "base.b.ra3",
+     "base.b.ra4",
+     "base.b.ra5",
+     "base.b.ra6",
+     "base.b.ra7",
+     "base.b.Rs",
+     "base.b.R0"
+    ],
+    [
+     "base.b.R0",
+     "base.b.F0"
+    ]
+   ],
+   "crease": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "base wall front",
+   "part": "base",
+   "n": [
+    18,
+    3
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "sides": [
+    [
+     "base.t.F0",
+     "base.t.Fs",
+     "base.t.fa1",
+     "base.t.fa2",
+     "base.t.fa3",
+     "base.t.fa4",
+     "base.t.fa5",
+     "base.t.fa6",
+     "base.t.fa7",
+     "base.t.Q1"
+    ],
+    [
+     "base.t.Q1",
+     "base.m.Q1"
+    ],
+    [
+     "base.m.Q1",
+     "base.m.fa7",
+     "base.m.fa6",
+     "base.m.fa5",
+     "base.m.fa4",
+     "base.m.fa3",
+     "base.m.fa2",
+     "base.m.fa1",
+     "base.m.Fs",
+     "base.m.F0"
+    ],
+    [
+     "base.m.F0",
+     "base.t.F0"
+    ]
+   ],
+   "crease": [
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "base round front",
+   "part": "base",
+   "n": [
+    18,
+    8
+   ],
+   "facing": [
+    0,
+    -1,
+    1
+   ],
+   "sides": [
+    [
+     "base.m.F0",
+     "base.m.Fs",
+     "base.m.fa1",
+     "base.m.fa2",
+     "base.m.fa3",
+     "base.m.fa4",
+     "base.m.fa5",
+     "base.m.fa6",
+     "base.m.fa7",
+     "base.m.Q1"
+    ],
+    [
+     "base.m.Q1",
+     "base.c1.Q1",
+     "base.c2.Q1",
+     "base.c3.Q1",
+     "base.c4.Q1",
+     "base.c5.Q1",
+     "base.c6.Q1",
+     "base.c7.Q1",
+     "base.b.Q1"
+    ],
+    [
+     "base.b.Q1",
+     "base.b.fa7",
+     "base.b.fa6",
+     "base.b.fa5",
+     "base.b.fa4",
+     "base.b.fa3",
+     "base.b.fa2",
+     "base.b.fa1",
+     "base.b.Fs",
+     "base.b.F0"
+    ],
+    [
+     "base.b.F0",
+     "base.c7.F0",
+     "base.c6.F0",
+     "base.c5.F0",
+     "base.c4.F0",
+     "base.c3.F0",
+     "base.c2.F0",
+     "base.c1.F0",
+     "base.m.F0"
+    ]
+   ],
+   "crease": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "base wall side",
+   "part": "base",
+   "n": [
+    14,
+    3
+   ],
+   "facing": [
+    1,
+    0,
+    0
+   ],
+   "sides": [
+    [
+     "base.t.Q1",
+     "base.t.Q2"
+    ],
+    [
+     "base.t.Q2",
+     "base.m.Q2"
+    ],
+    [
+     "base.m.Q2",
+     "base.m.Q1"
+    ],
+    [
+     "base.m.Q1",
+     "base.t.Q1"
+    ]
+   ],
+   "crease": [
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "base round side",
+   "part": "base",
+   "n": [
+    14,
+    8
+   ],
+   "facing": [
+    1,
+    -1,
+    0
+   ],
+   "sides": [
+    [
+     "base.m.Q1",
+     "base.m.Q2"
+    ],
+    [
+     "base.m.Q2",
+     "base.c1.Q2",
+     "base.c2.Q2",
+     "base.c3.Q2",
+     "base.c4.Q2",
+     "base.c5.Q2",
+     "base.c6.Q2",
+     "base.c7.Q2",
+     "base.b.Q2"
+    ],
+    [
+     "base.b.Q2",
+     "base.b.Q1"
+    ],
+    [
+     "base.b.Q1",
+     "base.c7.Q1",
+     "base.c6.Q1",
+     "base.c5.Q1",
+     "base.c4.Q1",
+     "base.c3.Q1",
+     "base.c2.Q1",
+     "base.c1.Q1",
+     "base.m.Q1"
+    ]
+   ],
+   "crease": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "base wall back",
+   "part": "base",
+   "n": [
+    18,
+    3
+   ],
+   "facing": [
+    0,
+    0,
+    -1
+   ],
+   "sides": [
+    [
+     "base.t.Q2",
+     "base.t.ra1",
+     "base.t.ra2",
+     "base.t.ra3",
+     "base.t.ra4",
+     "base.t.ra5",
+     "base.t.ra6",
+     "base.t.ra7",
+     "base.t.Rs",
+     "base.t.R0"
+    ],
+    [
+     "base.t.R0",
+     "base.m.R0"
+    ],
+    [
+     "base.m.R0",
+     "base.m.Rs",
+     "base.m.ra7",
+     "base.m.ra6",
+     "base.m.ra5",
+     "base.m.ra4",
+     "base.m.ra3",
+     "base.m.ra2",
+     "base.m.ra1",
+     "base.m.Q2"
+    ],
+    [
+     "base.m.Q2",
+     "base.t.Q2"
+    ]
+   ],
+   "crease": [
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "base round back",
+   "part": "base",
+   "n": [
+    18,
+    8
+   ],
+   "facing": [
+    0,
+    -1,
+    -1
+   ],
+   "sides": [
+    [
+     "base.m.Q2",
+     "base.m.ra1",
+     "base.m.ra2",
+     "base.m.ra3",
+     "base.m.ra4",
+     "base.m.ra5",
+     "base.m.ra6",
+     "base.m.ra7",
+     "base.m.Rs",
+     "base.m.R0"
+    ],
+    [
+     "base.m.R0",
+     "base.c1.R0",
+     "base.c2.R0",
+     "base.c3.R0",
+     "base.c4.R0",
+     "base.c5.R0",
+     "base.c6.R0",
+     "base.c7.R0",
+     "base.b.R0"
+    ],
+    [
+     "base.b.R0",
+     "base.b.Rs",
+     "base.b.ra7",
+     "base.b.ra6",
+     "base.b.ra5",
+     "base.b.ra4",
+     "base.b.ra3",
+     "base.b.ra2",
+     "base.b.ra1",
+     "base.b.Q2"
+    ],
+    [
+     "base.b.Q2",
+     "base.c7.Q2",
+     "base.c6.Q2",
+     "base.c5.Q2",
+     "base.c4.Q2",
+     "base.c3.Q2",
+     "base.c2.Q2",
+     "base.c1.Q2",
+     "base.m.Q2"
+    ]
+   ],
+   "crease": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "lid top",
+   "part": "lid",
+   "n": [
+    18,
+    14
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "sides": [
+    [
+     "lid.t.F0",
+     "lid.t.Fs",
+     "lid.t.fa1",
+     "lid.t.fa2",
+     "lid.t.fa3",
+     "lid.t.fa4",
+     "lid.t.fa5",
+     "lid.t.fa6",
+     "lid.t.fa7",
+     "lid.t.Q1"
+    ],
+    [
+     "lid.t.Q1",
+     "lid.t.Q2"
+    ],
+    [
+     "lid.t.Q2",
+     "lid.t.ra1",
+     "lid.t.ra2",
+     "lid.t.ra3",
+     "lid.t.ra4",
+     "lid.t.ra5",
+     "lid.t.ra6",
+     "lid.t.ra7",
+     "lid.t.Rs",
+     "lid.t.R0"
+    ],
+    [
+     "lid.t.R0",
+     "lid.t.F0"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "lid bottom",
+   "part": "lid",
+   "n": [
+    18,
+    14
+   ],
+   "facing": [
+    0,
+    0,
+    -1
+   ],
+   "sides": [
+    [
+     "lid.b.F0",
+     "lid.b.Fs",
+     "lid.b.fa1",
+     "lid.b.fa2",
+     "lid.b.fa3",
+     "lid.b.fa4",
+     "lid.b.fa5",
+     "lid.b.fa6",
+     "lid.b.fa7",
+     "lid.b.Q1"
+    ],
+    [
+     "lid.b.Q1",
+     "lid.b.Q2"
+    ],
+    [
+     "lid.b.Q2",
+     "lid.b.ra1",
+     "lid.b.ra2",
+     "lid.b.ra3",
+     "lid.b.ra4",
+     "lid.b.ra5",
+     "lid.b.ra6",
+     "lid.b.ra7",
+     "lid.b.Rs",
+     "lid.b.R0"
+    ],
+    [
+     "lid.b.R0",
+     "lid.b.F0"
+    ]
+   ],
+   "crease": [
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "lid wall front",
+   "part": "lid",
+   "n": [
+    18,
+    3
+   ],
+   "facing": [
+    0,
+    1,
+    0
+   ],
+   "sides": [
+    [
+     "lid.t.F0",
+     "lid.t.Fs",
+     "lid.t.fa1",
+     "lid.t.fa2",
+     "lid.t.fa3",
+     "lid.t.fa4",
+     "lid.t.fa5",
+     "lid.t.fa6",
+     "lid.t.fa7",
+     "lid.t.Q1"
+    ],
+    [
+     "lid.t.Q1",
+     "lid.b.Q1"
+    ],
+    [
+     "lid.b.Q1",
+     "lid.b.fa7",
+     "lid.b.fa6",
+     "lid.b.fa5",
+     "lid.b.fa4",
+     "lid.b.fa3",
+     "lid.b.fa2",
+     "lid.b.fa1",
+     "lid.b.Fs",
+     "lid.b.F0"
+    ],
+    [
+     "lid.b.F0",
+     "lid.t.F0"
+    ]
+   ],
+   "crease": [
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "lid wall side",
+   "part": "lid",
+   "n": [
+    14,
+    3
+   ],
+   "facing": [
+    1,
+    0,
+    0
+   ],
+   "sides": [
+    [
+     "lid.t.Q1",
+     "lid.t.Q2"
+    ],
+    [
+     "lid.t.Q2",
+     "lid.b.Q2"
+    ],
+    [
+     "lid.b.Q2",
+     "lid.b.Q1"
+    ],
+    [
+     "lid.b.Q1",
+     "lid.t.Q1"
+    ]
+   ],
+   "crease": [
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "lid wall back",
+   "part": "lid",
+   "n": [
+    18,
+    3
+   ],
+   "facing": [
+    0,
+    -1,
+    0
+   ],
+   "sides": [
+    [
+     "lid.t.Q2",
+     "lid.t.ra1",
+     "lid.t.ra2",
+     "lid.t.ra3",
+     "lid.t.ra4",
+     "lid.t.ra5",
+     "lid.t.ra6",
+     "lid.t.ra7",
+     "lid.t.Rs",
+     "lid.t.R0"
+    ],
+    [
+     "lid.t.R0",
+     "lid.b.R0"
+    ],
+    [
+     "lid.b.R0",
+     "lid.b.Rs",
+     "lid.b.ra7",
+     "lid.b.ra6",
+     "lid.b.ra5",
+     "lid.b.ra4",
+     "lid.b.ra3",
+     "lid.b.ra2",
+     "lid.b.ra1",
+     "lid.b.Q2"
+    ],
+    [
+     "lid.b.Q2",
+     "lid.t.Q2"
+    ]
+   ],
+   "crease": [
+    1,
+    0,
+    1,
+    0
+   ]
+  }
+ ],
+ "prims": [
+  {
+   "name": "foot front",
+   "type": "box",
+   "part": "feet",
+   "at": [
+    0.1271,
+    0.0006,
+    0.0833
+   ],
+   "half": [
+    0.0093,
+    0.0006,
+    0.0091
+   ],
+   "src": "photo g5: feet at x 11.78-13.64 cm from the centre (48.27 px/cm); photo g3: z 7.42-9.24 cm from the middle, 1.2 mm tall"
+  },
+  {
+   "name": "foot back",
+   "type": "box",
+   "part": "feet",
+   "at": [
+    0.1271,
+    0.0006,
+    -0.0786
+   ],
+   "half": [
+    0.0093,
+    0.0006,
+    0.0091
+   ],
+   "src": "photo g3: z -6.95 to -8.77 cm"
+  },
+  {
+   "name": "trackpad",
+   "type": "box",
+   "part": "trim",
+   "centre": true,
+   "at": [
+    0,
+    0.00855,
+    0.0616
+   ],
+   "half": [
+    0.0642,
+    0.0003,
+    0.0407
+   ],
+   "src": "photo top-open: edges at x 699/1297 px (12.84 cm) and y 921/1300 px (z 2.09 to 10.23 cm from the middle); top 0.2 mm above the deck"
+  },
+  {
+   "name": "display",
+   "type": "box",
+   "part": "trim",
+   "centre": true,
+   "at": [
+    0,
+    0.11225,
+    -0.10365
+   ],
+   "half": [
+    0.146,
+    0.09055,
+    5e-05
+   ],
+   "src": "photo front-open: display glass 0.6 cm in from the lid sides, top bezel 0.6 cm, chin 1.3 cm; the notch row (0.5 cm) is the two strips below; glass 0.05 mm proud of the lid face so the side outline keeps the lid thickness"
+  },
+  {
+   "name": "display notch side",
+   "type": "box",
+   "part": "trim",
+   "at": [
+    0.081,
+    0.2053,
+    -0.10365
+   ],
+   "half": [
+    0.065,
+    0.0025,
+    5e-05
+   ],
+   "src": "camera notch 3.2 cm wide, 0.5 cm tall (photo front-open); the glass runs on either side of it"
+  },
+  {
+   "name": "hinge",
+   "type": "box",
+   "part": "hinge",
+   "centre": true,
+   "at": [
+    0,
+    0.0055,
+    -0.1056
+   ],
+   "half": [
+    0.13,
+    0.003,
+    0.0019
+   ],
+   "src": "photo side-open-right: the lid foot hangs 5 mm below the deck behind the base back, barrel across 26 cm (photo top-open)"
+  },
+  {
+   "name": "front scoop",
+   "type": "box",
+   "part": "base",
+   "cut": true,
+   "at": [
+    0,
+    0.00865,
+    0.1075
+   ],
+   "half": [
+    0.0258,
+    0.0012,
+    0.003
+   ],
+   "src": "photo top-open: lid-opening scoop 880-1120 px = 5.15 cm on the front edge"
+  },
+  {
+   "name": "port magsafe",
+   "type": "box",
+   "part": "base",
+   "cut": true,
+   "at": [
+    -0.15205,
+    0.00597,
+    -0.08395
+   ],
+   "half": [
+    0.004,
+    0.0016,
+    0.00865
+   ],
+   "src": "photo side-open-right: 106-171 px from the back corner at 50 px, 37.6 px/cm along the side; centre 9.7 px under the deck at 36.2 px/cm"
+  },
+  {
+   "name": "port usb-c 1",
+   "type": "box",
+   "part": "base",
+   "cut": true,
+   "at": [
+    -0.15205,
+    0.00597,
+    -0.0656
+   ],
+   "half": [
+    0.004,
+    0.0013,
+    0.0041
+   ],
+   "src": "photo side-open-right: 192-223 px, 2.6 mm tall"
+  },
+  {
+   "name": "port usb-c 2",
+   "type": "box",
+   "part": "base",
+   "cut": true,
+   "at": [
+    -0.15205,
+    0.00597,
+    -0.05065
+   ],
+   "half": [
+    0.004,
+    0.0013,
+    0.0041
+   ],
+   "src": "photo side-open-right: 248-279 px, 2.6 mm tall"
+  },
+  {
+   "name": "keyboard well",
+   "type": "box",
+   "part": "base",
+   "cut": true,
+   "at": [
+    0,
+    0.00865,
+    -0.0378
+   ],
+   "half": [
+    0.1381,
+    0.001,
+    0.0565
+   ],
+   "src": "the key field (keyboards.key) plus 1 mm all round, 1 mm deep"
+  },
+  {
+   "name": "key r0k0",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.122917,
+    0.008150000000000001,
+    -0.084075
+   ],
+   "half": [
+    0.013283,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 0 key 0"
+  },
+  {
+   "name": "key r0k1",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.099279,
+    0.008150000000000001,
+    -0.084075
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 0 key 1"
+  },
+  {
+   "name": "key r0k2",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.080369,
+    0.008150000000000001,
+    -0.084075
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 0 key 2"
+  },
+  {
+   "name": "key r0k3",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.061459,
+    0.008150000000000001,
+    -0.084075
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 0 key 3"
+  },
+  {
+   "name": "key r0k4",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.042548,
+    0.008150000000000001,
+    -0.084075
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 0 key 4"
+  },
+  {
+   "name": "key r0k5",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.023638,
+    0.008150000000000001,
+    -0.084075
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 0 key 5"
+  },
+  {
+   "name": "key r0k6",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.004728,
+    0.008150000000000001,
+    -0.084075
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 0 key 6"
+  },
+  {
+   "name": "key r0k7",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.014183,
+    0.008150000000000001,
+    -0.084075
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 0 key 7"
+  },
+  {
+   "name": "key r0k8",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.033093,
+    0.008150000000000001,
+    -0.084075
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 0 key 8"
+  },
+  {
+   "name": "key r0k9",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.052003,
+    0.008150000000000001,
+    -0.084075
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 0 key 9"
+  },
+  {
+   "name": "key r0k10",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.070914,
+    0.008150000000000001,
+    -0.084075
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 0 key 10"
+  },
+  {
+   "name": "key r0k11",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.089824,
+    0.008150000000000001,
+    -0.084075
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 0 key 11"
+  },
+  {
+   "name": "key r0k12",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.108734,
+    0.008150000000000001,
+    -0.084075
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 0 key 12"
+  },
+  {
+   "name": "key r0k13",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.127645,
+    0.008150000000000001,
+    -0.084075
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 0 key 13"
+  },
+  {
+   "name": "key r1k0",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.127645,
+    0.008150000000000001,
+    -0.065565
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 1 key 0"
+  },
+  {
+   "name": "key r1k1",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.108734,
+    0.008150000000000001,
+    -0.065565
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 1 key 1"
+  },
+  {
+   "name": "key r1k2",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.089824,
+    0.008150000000000001,
+    -0.065565
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 1 key 2"
+  },
+  {
+   "name": "key r1k3",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.070914,
+    0.008150000000000001,
+    -0.065565
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 1 key 3"
+  },
+  {
+   "name": "key r1k4",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.052003,
+    0.008150000000000001,
+    -0.065565
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 1 key 4"
+  },
+  {
+   "name": "key r1k5",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.033093,
+    0.008150000000000001,
+    -0.065565
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 1 key 5"
+  },
+  {
+   "name": "key r1k6",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.014183,
+    0.008150000000000001,
+    -0.065565
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 1 key 6"
+  },
+  {
+   "name": "key r1k7",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.004728,
+    0.008150000000000001,
+    -0.065565
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 1 key 7"
+  },
+  {
+   "name": "key r1k8",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.023638,
+    0.008150000000000001,
+    -0.065565
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 1 key 8"
+  },
+  {
+   "name": "key r1k9",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.042548,
+    0.008150000000000001,
+    -0.065565
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 1 key 9"
+  },
+  {
+   "name": "key r1k10",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.061459,
+    0.008150000000000001,
+    -0.065565
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 1 key 10"
+  },
+  {
+   "name": "key r1k11",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.080369,
+    0.008150000000000001,
+    -0.065565
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 1 key 11"
+  },
+  {
+   "name": "key r1k12",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.099279,
+    0.008150000000000001,
+    -0.065565
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 1 key 12"
+  },
+  {
+   "name": "key r1k13",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.122917,
+    0.008150000000000001,
+    -0.065565
+   ],
+   "half": [
+    0.013283,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 1 key 13"
+  },
+  {
+   "name": "key r2k0",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.122917,
+    0.008150000000000001,
+    -0.047055
+   ],
+   "half": [
+    0.013283,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 2 key 0"
+  },
+  {
+   "name": "key r2k1",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.099279,
+    0.008150000000000001,
+    -0.047055
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 2 key 1"
+  },
+  {
+   "name": "key r2k2",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.080369,
+    0.008150000000000001,
+    -0.047055
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 2 key 2"
+  },
+  {
+   "name": "key r2k3",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.061459,
+    0.008150000000000001,
+    -0.047055
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 2 key 3"
+  },
+  {
+   "name": "key r2k4",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.042548,
+    0.008150000000000001,
+    -0.047055
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 2 key 4"
+  },
+  {
+   "name": "key r2k5",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.023638,
+    0.008150000000000001,
+    -0.047055
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 2 key 5"
+  },
+  {
+   "name": "key r2k6",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.004728,
+    0.008150000000000001,
+    -0.047055
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 2 key 6"
+  },
+  {
+   "name": "key r2k7",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.014183,
+    0.008150000000000001,
+    -0.047055
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 2 key 7"
+  },
+  {
+   "name": "key r2k8",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.033093,
+    0.008150000000000001,
+    -0.047055
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 2 key 8"
+  },
+  {
+   "name": "key r2k9",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.052003,
+    0.008150000000000001,
+    -0.047055
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 2 key 9"
+  },
+  {
+   "name": "key r2k10",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.070914,
+    0.008150000000000001,
+    -0.047055
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 2 key 10"
+  },
+  {
+   "name": "key r2k11",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.089824,
+    0.008150000000000001,
+    -0.047055
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 2 key 11"
+  },
+  {
+   "name": "key r2k12",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.108734,
+    0.008150000000000001,
+    -0.047055
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 2 key 12"
+  },
+  {
+   "name": "key r2k13",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.127645,
+    0.008150000000000001,
+    -0.047055
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 2 key 13"
+  },
+  {
+   "name": "key r3k0",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.120553,
+    0.008150000000000001,
+    -0.028545
+   ],
+   "half": [
+    0.015647,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 3 key 0"
+  },
+  {
+   "name": "key r3k1",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.094552,
+    0.008150000000000001,
+    -0.028545
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 3 key 1"
+  },
+  {
+   "name": "key r3k2",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.075641,
+    0.008150000000000001,
+    -0.028545
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 3 key 2"
+  },
+  {
+   "name": "key r3k3",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.056731,
+    0.008150000000000001,
+    -0.028545
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 3 key 3"
+  },
+  {
+   "name": "key r3k4",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.037821,
+    0.008150000000000001,
+    -0.028545
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 3 key 4"
+  },
+  {
+   "name": "key r3k5",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.01891,
+    0.008150000000000001,
+    -0.028545
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 3 key 5"
+  },
+  {
+   "name": "key r3k6",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.0,
+    0.008150000000000001,
+    -0.028545
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 3 key 6"
+  },
+  {
+   "name": "key r3k7",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.01891,
+    0.008150000000000001,
+    -0.028545
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 3 key 7"
+  },
+  {
+   "name": "key r3k8",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.037821,
+    0.008150000000000001,
+    -0.028545
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 3 key 8"
+  },
+  {
+   "name": "key r3k9",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.056731,
+    0.008150000000000001,
+    -0.028545
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 3 key 9"
+  },
+  {
+   "name": "key r3k10",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.075641,
+    0.008150000000000001,
+    -0.028545
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 3 key 10"
+  },
+  {
+   "name": "key r3k11",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.094552,
+    0.008150000000000001,
+    -0.028545
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 3 key 11"
+  },
+  {
+   "name": "key r3k12",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.120553,
+    0.008150000000000001,
+    -0.028545
+   ],
+   "half": [
+    0.015647,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 3 key 12"
+  },
+  {
+   "name": "key r4k0",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.115826,
+    0.008150000000000001,
+    -0.010035
+   ],
+   "half": [
+    0.020374,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 4 key 0"
+  },
+  {
+   "name": "key r4k1",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.085097,
+    0.008150000000000001,
+    -0.010035
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 4 key 1"
+  },
+  {
+   "name": "key r4k2",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.066186,
+    0.008150000000000001,
+    -0.010035
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 4 key 2"
+  },
+  {
+   "name": "key r4k3",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.047276,
+    0.008150000000000001,
+    -0.010035
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 4 key 3"
+  },
+  {
+   "name": "key r4k4",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.028366,
+    0.008150000000000001,
+    -0.010035
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 4 key 4"
+  },
+  {
+   "name": "key r4k5",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.009455,
+    0.008150000000000001,
+    -0.010035
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 4 key 5"
+  },
+  {
+   "name": "key r4k6",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.009455,
+    0.008150000000000001,
+    -0.010035
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 4 key 6"
+  },
+  {
+   "name": "key r4k7",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.028366,
+    0.008150000000000001,
+    -0.010035
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 4 key 7"
+  },
+  {
+   "name": "key r4k8",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.047276,
+    0.008150000000000001,
+    -0.010035
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 4 key 8"
+  },
+  {
+   "name": "key r4k9",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.066186,
+    0.008150000000000001,
+    -0.010035
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 4 key 9"
+  },
+  {
+   "name": "key r4k10",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.085097,
+    0.008150000000000001,
+    -0.010035
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 4 key 10"
+  },
+  {
+   "name": "key r4k11",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.115826,
+    0.008150000000000001,
+    -0.010035
+   ],
+   "half": [
+    0.020374,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 4 key 11"
+  },
+  {
+   "name": "key r5k0",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.127645,
+    0.008150000000000001,
+    0.008475
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 5 key 0"
+  },
+  {
+   "name": "key r5k1",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.108734,
+    0.008150000000000001,
+    0.008475
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 5 key 1"
+  },
+  {
+   "name": "key r5k2",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.089824,
+    0.008150000000000001,
+    0.008475
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 5 key 2"
+  },
+  {
+   "name": "key r5k3",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.06855,
+    0.008150000000000001,
+    0.008475
+   ],
+   "half": [
+    0.010919,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 5 key 3"
+  },
+  {
+   "name": "key r5k4",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    -0.009455,
+    0.008150000000000001,
+    0.008475
+   ],
+   "half": [
+    0.046376,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 5 key 4"
+  },
+  {
+   "name": "key r5k5",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.04964,
+    0.008150000000000001,
+    0.008475
+   ],
+   "half": [
+    0.010919,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 5 key 5"
+  },
+  {
+   "name": "key r5k6",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.070914,
+    0.008150000000000001,
+    0.008475
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.008355
+   ],
+   "src": "keyboards.key row 5 key 6"
+  },
+  {
+   "name": "key r5k7",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.089824,
+    0.008150000000000001,
+    0.013102
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.003727
+   ],
+   "src": "keyboards.key row 5 key 7"
+  },
+  {
+   "name": "key r5k8",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.108734,
+    0.008150000000000001,
+    0.003847
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.003727
+   ],
+   "src": "keyboards.key row 5 key 8"
+  },
+  {
+   "name": "key r5k9",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.108734,
+    0.008150000000000001,
+    0.013102
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.003727
+   ],
+   "src": "keyboards.key row 5 key 9"
+  },
+  {
+   "name": "key r5k10",
+   "type": "box",
+   "part": "keys",
+   "at": [
+    0.127645,
+    0.008150000000000001,
+    0.013102
+   ],
+   "half": [
+    0.008555,
+    0.0003500000000000005,
+    0.003727
+   ],
+   "src": "keyboards.key row 5 key 10"
+  }
+ ]
+}

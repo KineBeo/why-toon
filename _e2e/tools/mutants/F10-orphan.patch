@@ -1,0 +1,4 @@
+--- /dev/null
++++ b/production/orphan.mjs
+@@ -0,0 +1 @@
++export function orphan() { return 1; }

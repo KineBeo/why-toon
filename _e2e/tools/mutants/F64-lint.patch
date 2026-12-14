@@ -1,0 +1,17 @@
+--- a/tools/review-lint.mjs
++++ b/tools/review-lint.mjs
+@@ -127,3 +127,3 @@
+   const dec = JSON.parse(fs.readFileSync(path.join(path.dirname(path.resolve(src)), 'decisions.json'), 'utf8'));
+-  const phoneSrc = (JSON.parse(fs.readFileSync(path.join(filmDir, 'review/vd-slots.json'), 'utf8')).find(r => r.phone) || {}).phone || 'visual-dev/phone/phone.json'; const phone = fs.existsSync(path.join(filmDir, phoneSrc)) ? JSON.parse(fs.readFileSync(path.join(filmDir, phoneSrc), 'utf8')) : { items: [] };
++  const phoneSrc = (JSON.parse(fs.readFileSync(path.join(filmDir, 'review/vd-slots.json'), 'utf8')).find(r => r.phone) || {}).phone || 'visual-dev/phone/phone.json'; const phone = JSON.parse(fs.readFileSync(path.join(filmDir, phoneSrc), 'utf8'));
+   const v2 = await pg.evaluate(() => [...document.querySelectorAll('#p-visual .slot[data-asset]')].map(s => {
+@@ -144,3 +144,3 @@
+   row('LATEST', v2.flatMap(s => s.imgs.filter(r => r !== s.round).map(r => `${s.a} shows an image of round "${r}", slot is "${s.round}"`)));
+-  if (v2.some(s => s.a === 'phone')) { const ph = v2.find(s => s.a === 'phone'), O = { red: 0, amber: 1, green: 2 }, want = phone.items.map(i => i.id).sort(), got = ph ? ph.badges.map(b => b[0]).sort() : [];
++  { const ph = v2.find(s => s.a === 'phone'), O = { red: 0, amber: 1, green: 2 }, want = phone.items.map(i => i.id).sort(), got = ph ? ph.badges.map(b => b[0]).sort() : [];
+     const bad = []; if (want.join() !== got.join()) bad.push(`badges ${got.length} vs phone.json items ${want.length}`);
+@@ -148,3 +148,3 @@
+     row('PHONE', bad); }
+-  if (v2.some(s => s.a === 'styleframe')) { const sf = v2.find(s => s.a === 'styleframe'), bad = [];
++  { const sf = v2.find(s => s.a === 'styleframe'), bad = [];
+     if (!sf || !/engineer|kỹ sư/.test(sf.golden) || !/taxi r5/.test(sf.golden) || !/mood board/.test(sf.golden) || !/mặt|faces/.test(sf.golden)) bad.push('style frame does not name the film golden (engineer r9, faces r8, taxi r5, mood board)');

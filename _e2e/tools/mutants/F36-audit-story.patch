@@ -1,0 +1,27 @@
+--- a/tools/preprod-audit.mjs
++++ b/tools/preprod-audit.mjs
+@@ -6,4 +6,2 @@
+ //            braess: braess-ok; background extras: ac7-done, "con lai 8")
+-//   story    a story prop lost the drawing the script needs (STORY below: S1 map = red X over the new road + BOOM, L01); a swap to a
+-//            real asset must keep it (13/12: the audit swap to road-map dropped it). --mutants also asks for a missing name and needs FAIL.
+ //   blocks   a grey block / placeholder / previs actor is still visible in any sampled frame (every 15th frame, DBG.setState on the runner page:
+@@ -54,3 +52,2 @@
+ }
+-const STORY = [{ f: 135, name: 'prop-map-plan', why: 'S1 L01: the red-X + BOOM plan on the map' }];
+ async function blocks() {
+@@ -58,5 +55,2 @@
+   const { browser, page } = await openDemo(RUN, { w: 480, h: 854 });
+-  const story = await page.evaluate(L => { const D = window.DBG, vis = o => { for (let p = o; p; p = p.parent) if (p.visible === false) return false; return true; };
+-    return L.map(s => { D.setState(s.f); let n = 0; D.scene.traverse(o => { if (o.isMesh && o.name === s.name && vis(o)) n++; }); return { ...s, n }; }); },
+-    [...STORY, ...(process.argv.includes('--mutants') ? [{ f: 135, name: 'prop-map-plan-MUTANT', why: 'mutant: a story drawing that is not there', mut: 1 }] : [])]);
+   const res = await page.evaluate(() => { const D = window.DBG, bad = {}, perFrame = []; let frames = 0;
+@@ -69,3 +63,3 @@
+     return { fallback, nf, places: Object.keys(wi.places).length, cars: wi.cars, props: wi.props, frames, bad: Object.entries(bad).map(([k, fs]) => [k, fs.length, fs[0], fs[fs.length - 1]]), perFrame }; });
+-  await browser.close(); closeServer(); res.story = story; return res;
++  await browser.close(); closeServer(); return res;
+ }
+@@ -90,4 +84,2 @@
+     console.log(`== background filler (no swap.json entry, no asset exists; not a stand-in): ${b.nf} meshes named filler-block at f0, e.g. ground, far skyline, street houses; open item for production`);
+-    for (const s of b.story) { console.log(`${s.mut ? (s.n ? 'MUTANT MISSED' : 'MUTANT CAUGHT') : s.n ? 'ok  ' : 'FAIL'} story f${s.f} ${s.name}: ${s.n} visible (${s.why})`);
+-      if (s.mut ? s.n : !s.n) fails.push(`story: ${s.why} ${s.mut ? 'mutant missed' : 'not visible at f' + s.f}`); }
+     for (const x of b.fallback) fails.push('blocks: place fell back to a grey block: ' + x);

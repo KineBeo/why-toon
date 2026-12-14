@@ -1,0 +1,428 @@
+{
+ "note": "Checks the pyramid runs, cheapest layer first. A check is BUILT when its entry file exists in core; a built check that exits 3 or prints NOT_BUILT is NOT_BUILT too. Commands get {CORE} {FILM} {ORACLE} {OUT}, and env FILM, E2E_FILM, E2E_CORE point at the mutated copies.",
+ "layer_order": {
+  "value": [
+   "codebase shape",
+   "static",
+   "testing",
+   "formal",
+   "runtime",
+   "feedback loop",
+   "agent judgment"
+  ],
+  "source": "AC-11 Deterministic Heuristics (construction < static < planted-fault < runtime < owner eye) mapped onto the 7 layers of the PStack guide (AC-10 v3)"
+ },
+ "timeout_s": {
+  "value": {
+   "codebase shape": 60,
+   "static": 300,
+   "testing": 900,
+   "formal": 900,
+   "runtime": 1800,
+   "feedback loop": 900,
+   "agent judgment": 60
+  },
+  "source": "builder default, \u01b0\u1edbc t\u00ednh: a stuck check fails as TIMEOUT instead of hanging the run"
+ },
+ "checks": [
+  {
+   "id": "schema",
+   "layer": "codebase shape",
+   "builtin": "schema",
+   "note": "every file a schemas/*.schema.json names in x-files is validated"
+  },
+  {
+   "id": "G1",
+   "row": "G1",
+   "layer": "static",
+   "entry": "tools/run.mjs",
+   "cmd": [
+    "node",
+    "{CORE}/tools/run.mjs",
+    "check",
+    "lock",
+    "--oracle",
+    "{ORACLE}"
+   ]
+  },
+  {
+   "id": "G2",
+   "row": "G2",
+   "layer": "codebase shape",
+   "entry": "tools/run.mjs",
+   "cmd": [
+    "node",
+    "{CORE}/tools/run.mjs",
+    "--self-test",
+    "--oracle",
+    "{ORACLE}"
+   ]
+  },
+  {
+   "id": "G3",
+   "row": "G3",
+   "layer": "static",
+   "entry": "tools/guard.mjs",
+   "cmd": [
+    "node",
+    "{CORE}/tools/guard.mjs",
+    "--base",
+    "origin/main",
+    "--oracle",
+    "{ORACLE}"
+   ]
+  },
+  {
+   "id": "G4",
+   "row": "G4",
+   "layer": "static",
+   "entry": "tools/core-shape.mjs",
+   "json": true,
+   "scope": "core",
+   "cmd": [
+    "node",
+    "{CORE}/tools/core-shape.mjs",
+    "--oracle",
+    "{ORACLE}",
+    "--root",
+    "{CORE}",
+    "--json"
+   ]
+  },
+  {
+   "id": "G5",
+   "row": "G5",
+   "layer": "testing",
+   "entry": "preprod/repro/repro.sh",
+   "cmd": [
+    "sh",
+    "{CORE}/preprod/repro/repro.sh"
+   ]
+  },
+  {
+   "id": "G6",
+   "row": "G6",
+   "layer": "testing",
+   "entry": "characters/tools/compare.mjs",
+   "cmd": [
+    "node",
+    "{CORE}/characters/tools/compare.mjs",
+    "--casts",
+    "--deny-read-images",
+    "--oracle",
+    "{ORACLE}"
+   ]
+  },
+  {
+   "id": "G7",
+   "row": "G7",
+   "layer": "testing",
+   "entry": "world/tools/test.mjs",
+   "cmd": [
+    "node",
+    "{CORE}/world/tools/test.mjs",
+    "--gaps",
+    "--no-film",
+    "--oracle",
+    "{ORACLE}"
+   ]
+  },
+  {
+   "id": "G8",
+   "row": "G8",
+   "layer": "testing",
+   "entry": "tools/run.mjs",
+   "cmd": [
+    "node",
+    "{CORE}/tools/run.mjs",
+    "check",
+    "motion",
+    "--stage",
+    "proxy",
+    "--mutants",
+    "--oracle",
+    "{ORACLE}"
+   ]
+  },
+  {
+   "id": "G9",
+   "row": "G9",
+   "layer": "testing",
+   "entry": "models/g9.sh",
+   "cmd": [
+    "sh",
+    "{CORE}/models/g9.sh",
+    "{FILM}",
+    "{ORACLE}",
+    "{OUT}/g9"
+   ]
+  },
+  {
+   "id": "G10",
+   "row": "G10",
+   "layer": "runtime",
+   "entry": "tools/run.mjs",
+   "cmd": [
+    "node",
+    "{CORE}/tools/run.mjs",
+    "check",
+    "swap",
+    "--oracle",
+    "{ORACLE}"
+   ]
+  },
+  {
+   "id": "G11",
+   "row": "G11",
+   "layer": "runtime",
+   "entry": "tools/run.mjs",
+   "cmd": [
+    "node",
+    "{CORE}/tools/run.mjs",
+    "check",
+    "blind",
+    "--choices",
+    "6",
+    "--control",
+    "no-prop",
+    "--oracle",
+    "{ORACLE}"
+   ]
+  },
+  {
+   "id": "G12",
+   "row": "G12",
+   "layer": "runtime",
+   "entry": "tools/run.mjs",
+   "cmd": [
+    "node",
+    "{CORE}/tools/run.mjs",
+    "check",
+    "light",
+    "--oracle",
+    "{ORACLE}"
+   ]
+  },
+  {
+   "id": "G13",
+   "row": "G13",
+   "layer": "runtime",
+   "entry": "tools/run.mjs",
+   "cmd": [
+    "node",
+    "{CORE}/tools/run.mjs",
+    "check",
+    "sync",
+    "--oracle",
+    "{ORACLE}"
+   ]
+  },
+  {
+   "id": "G14",
+   "row": "G14",
+   "layer": "runtime",
+   "entry": "tools/run.mjs",
+   "cmd": [
+    "node",
+    "{CORE}/tools/run.mjs",
+    "check",
+    "render",
+    "--stage",
+    "proxy",
+    "--oracle",
+    "{ORACLE}"
+   ]
+  },
+  {
+   "id": "G15",
+   "row": "G15",
+   "layer": "runtime",
+   "entry": "tools/run.mjs",
+   "cmd": [
+    "node",
+    "{CORE}/tools/run.mjs",
+    "check",
+    "mix",
+    "--oracle",
+    "{ORACLE}"
+   ]
+  },
+  {
+   "id": "G16",
+   "row": "G16",
+   "layer": "runtime",
+   "entry": "tools/run.mjs",
+   "cmd": [
+    "node",
+    "{CORE}/tools/run.mjs",
+    "check",
+    "phone",
+    "--oracle",
+    "{ORACLE}"
+   ]
+  },
+  {
+   "id": "G17",
+   "row": "G17",
+   "layer": "static",
+   "entry": "tools/run.mjs",
+   "cmd": [
+    "node",
+    "{CORE}/tools/run.mjs",
+    "check",
+    "page",
+    "--oracle",
+    "{ORACLE}"
+   ]
+  },
+  {
+   "id": "G18",
+   "row": "G18",
+   "layer": "runtime",
+   "entry": "tools/run.mjs",
+   "cmd": [
+    "node",
+    "{CORE}/tools/run.mjs",
+    "--proxy",
+    "--report",
+    "--oracle",
+    "{ORACLE}"
+   ]
+  },
+  {
+   "id": "G19",
+   "row": "G19",
+   "layer": "runtime",
+   "entry": "tools/run.mjs",
+   "cmd": [
+    "node",
+    "{CORE}/tools/run.mjs",
+    "ladder",
+    "--next",
+    "--ratchet",
+    "--oracle",
+    "{ORACLE}"
+   ]
+  },
+  {
+   "id": "G20",
+   "row": "G20",
+   "layer": "runtime",
+   "entry": "run.mjs",
+   "cmd": [
+    "node",
+    "{CORE}/run.mjs",
+    "--topic-by-hash",
+    "{ORACLE}",
+    "--proxy",
+    "--no-film",
+    "--oracle",
+    "{ORACLE}"
+   ]
+  },
+  {
+   "id": "G21",
+   "row": "G21",
+   "layer": "runtime",
+   "entry": "tools/extension-test.sh",
+   "cmd": [
+    "sh",
+    "{CORE}/tools/extension-test.sh"
+   ]
+  },
+  {
+   "id": "G22",
+   "row": "G22",
+   "layer": "runtime",
+   "entry": "run.mjs",
+   "cmd": [
+    "node",
+    "{CORE}/run.mjs",
+    "--stage",
+    "preprod",
+    "--report",
+    "--oracle",
+    "{ORACLE}"
+   ]
+  },
+  {
+   "id": "G23",
+   "row": "G23",
+   "layer": "runtime",
+   "entry": "run.mjs",
+   "cmd": [
+    "node",
+    "{CORE}/run.mjs",
+    "--final",
+    "--report",
+    "--oracle",
+    "{ORACLE}"
+   ]
+  },
+  {
+   "id": "G24.lint",
+   "row": "G24",
+   "layer": "static",
+   "entry": "tools/pyramid.mjs",
+   "json": true,
+   "scope": "all",
+   "cmd": [
+    "node",
+    "{CORE}/tools/pyramid.mjs",
+    "--oracle",
+    "{ORACLE}",
+    "--ledger",
+    "{CORE}/faults.json",
+    "--lint",
+    "--json"
+   ]
+  },
+  {
+   "id": "G24",
+   "row": "G24",
+   "layer": "testing",
+   "entry": "tools/pyramid.mjs",
+   "self": true,
+   "cmd": [
+    "node",
+    "{CORE}/tools/pyramid.mjs",
+    "--oracle",
+    "{ORACLE}",
+    "--ledger",
+    "{CORE}/faults.json",
+    "--out",
+    "{OUT}"
+   ]
+  },
+  {
+   "id": "G25",
+   "row": "G25",
+   "layer": "agent judgment",
+   "entry": "tools/run.mjs",
+   "cmd": [
+    "node",
+    "{CORE}/tools/run.mjs",
+    "check",
+    "quote",
+    "close",
+    "--oracle",
+    "{ORACLE}"
+   ]
+  },
+  {
+   "id": "G26",
+   "row": "G26",
+   "layer": "agent judgment",
+   "entry": "tools/run.mjs",
+   "cmd": [
+    "node",
+    "{CORE}/tools/run.mjs",
+    "check",
+    "quote",
+    "ship",
+    "--oracle",
+    "{ORACLE}"
+   ]
+  }
+ ]
+}

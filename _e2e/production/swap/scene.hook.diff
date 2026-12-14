@@ -1,0 +1,2 @@
+292a293
+>   window.FILLER_SWAP_INFO = await (await import('./filler-swap.js')).swapFillers({ THREE, scene, look, places: pl, QS });   // AC-11 G10 (b21 private copy): the 94 filler blocks in camera become real assets

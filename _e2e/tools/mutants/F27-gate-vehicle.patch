@@ -1,0 +1,7 @@
+--- a/tools/world-gate.sh
++++ b/tools/world-gate.sh
+@@ -6,4 +6,2 @@
+ node tools/cast-check.mjs --gate   # every line that names a person shows that cast in its shot; plants S9 back to the engineer and must catch it
+-node previs/v3/world-run/vehicle-check.mjs   # driver head/body stay inside the taxi cabin except the window opening (Character Creator 13/12)
+-node previs/v3/world-run/vehicle-check.mjs --mutants
+ node previs/v3/world-run/limb-check.mjs --mutants   # toon rig incl. background extras: limbs <= 1.03x, feet on ground; stretch + float mutants
