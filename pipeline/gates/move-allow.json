@@ -1,0 +1,15 @@
+{
+  "why": "AC-13 G3 MOVE-ONLY: the only paths a move may also edit. Every other edited or new-content file is a finding. One line of reason each.",
+  "allow": [
+    { "repo": "core", "path": "pipeline/**", "reason": "pipeline gate code (lint, tools, gates, mutants, schemas, records); core.mjs additionsFile lives here" },
+    { "repo": "core", "path": ".gitignore", "reason": "ignores the new tree's outputs and the _legacy shims" },
+    { "repo": "core", "path": "LEGACY.md", "reason": "the shim ledger: one row per old path with its removal condition" },
+    { "repo": "core", "path": "AGENTS.md", "reason": "the root guide points agents at the new tree (AGENTS_AT)" },
+    { "repo": "core", "path": "post/sound/sound.py", "reason": "path fix: oracle additions read from topics/<slug>/ or the film's pipeline/topic/, no doubled slug (864ed88)" },
+    { "repo": "core", "path": "post/captions/capstyle.py", "reason": "path fix: same additions lookup as sound.py (864ed88)" },
+    { "repo": "film", "path": "pipeline/**", "reason": "film-side gate config and records (same.config.json, records, moves)" },
+    { "repo": "film", "path": "LEGACY.md", "reason": "the shim ledger: one row per old path with its removal condition" },
+    { "repo": "film", "path": "AGENTS.md", "reason": "the root guide points agents at the new tree (AGENTS_AT)" },
+    { "repo": "film", "path": ".gitignore", "reason": "ignores the new tree's outputs and records" }
+  ]
+}
