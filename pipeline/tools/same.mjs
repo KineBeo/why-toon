@@ -94,7 +94,12 @@ function rerun(T) {
     fs.writeFileSync(path.join(R, 'storyboard.sha256'), walkFiles(outDir).map(f => `${sha(f)}  ${path.relative(outDir, f)}`).join('\n') + '\n');
     restore(saved); const fresh = walkFiles(outDir).filter(f => !before.has(f)); fs.writeFileSync(path.join(R, 'storyboard-new-files.txt'), fresh.map(f => path.relative(FILM, f)).join('\n')); }
   if (rr.post) run('post', 'node', [P(rr.post.run_post), '--stage', 'final', '--video', P(rr.post.video), '--film', FILM, '--topic', P(CFG.topic), '--out', path.join(R, 'post')], FILM);
-  for (const t of (rr.creator && rr.creator.tests) || []) run('creator-' + t.replace(/\.mjs$/, ''), 'node', [t], P(rr.creator.dir));
+  if (rr.creator) {   // Creator tests rewrite their own outputs in the core: hash what they produce (that is the behaviour), then put the core back
+    const cd = P(rr.creator.dir), pre = new Set(walkFiles(cd)), saved = backup([...pre]);
+    for (const t of rr.creator.tests || []) run('creator-' + t.replace(/\.mjs$/, ''), 'node', [t], cd);
+    const now = walkFiles(cd), changed = now.filter(f => !pre.has(f) || !saved.find(s => s.f === f).b.equals(fs.readFileSync(f)));
+    fs.writeFileSync(path.join(R, 'creator-outputs.sha256'), changed.map(f => [path.relative(cd, f), sha(f)]).sort((x, y) => x[0] < y[0] ? -1 : 1).map(([r, h]) => `${h}  ${r}`).join('\n') + '\n');
+    restore(saved); for (const f of now) if (!pre.has(f)) fs.rmSync(f, { force: true }); }
   for (const g of rr.gate_proof || []) { const saved = backup([P(g.proof)]); run('gate-proof-' + g.name, 'sh', [P(g.script)], FILM); restore(saved);
     const lines = fs.readFileSync(path.join(R, 'gate-proof-' + g.name + '.txt'), 'utf8').split('\n').filter(l => /RESULT|PASS|FAIL|exit/.test(l));
     fs.writeFileSync(path.join(R, 'gate-proof-' + g.name + '.txt'), lines.join('\n') + '\n'); }
