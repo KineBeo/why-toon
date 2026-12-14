@@ -7,11 +7,11 @@
   "subsurf": {"value": 2, "unit": "levels", "src": ""},
   "solidify": {"value": 0.012, "unit": "m", "src": ""},
   "gap": {"value": 0.004, "unit": "m", "src": ""},
-  "bevel": {"value": {"width": 0.004, "segments": 2, "angleDeg": 35}, "unit": "m, count, deg", "src": ""},
-  "mirrorMergeM": {"value": 0.0005, "unit": "m", "src": ""},
-  "weldM": {"value": 0.0005, "unit": "m", "src": ""},
-  "sharpFromCrease": {"value": 0.9, "unit": "crease", "src": ""},
-  "sharedSideIters": {"value": 200, "unit": "passes", "src": ""}
+  "bevel": {"value": {"width": 0.004, "segments": 2, "angle_deg": 35}, "unit": "m, count, deg", "src": ""},
+  "mirror_merge_m": {"value": 0.0005, "unit": "m", "src": ""},
+  "weld_m": {"value": 0.0005, "unit": "m", "src": ""},
+  "sharp_from_crease": {"value": 0.9, "unit": "crease", "src": ""},
+  "shared_side_iters": {"value": 200, "unit": "passes", "src": ""}
  },
  "points": {},
  "parts": {},

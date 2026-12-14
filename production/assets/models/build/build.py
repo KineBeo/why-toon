@@ -1,4 +1,4 @@
-import bpy, bmesh, json, math, sys, os
+import bpy, bmesh, json, math, sys, os, re
 from mathutils import Vector, Matrix
 
 ARGV = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
@@ -316,14 +316,14 @@ def build_part(name, patches, P, D, ctx, prims=()):
         except ValueError:
             pass
 
-    jc = D['parts'][name].get('joinCrease')
+    jc = D['parts'][name].get('join_crease')
     join = {}
     if jc is not None:
         use = {}
         for pt in patches:
             for k in {seg_key(a, b) for sd in pt['sides'] for a, b in zip(sd, sd[1:])}:
                 use[k] = use.get(k, 0) + 1
-        lines = {seg_key(*ab) for ab in D['parts'][name].get('creaseLines', [])}
+        lines = {seg_key(*ab) for ab in D['parts'][name].get('crease_lines', [])}
         join = {k: (1.0 if k in lines else jc) for k, u in use.items() if u >= 2}
     for pt in patches:
         G = coons(dict(pt, spline=pt.get('spline', D['parts'][name].get('spline'))), P, ctx['segs'])
@@ -365,7 +365,7 @@ def build_part(name, patches, P, D, ctx, prims=()):
             quad([vert(q) for q in f], pr.get('flip', False))
             for a, b in zip(f, f[1:] + f[:1]):
                 edge_crease[frozenset((key(a), key(b)))] = pr.get('crease', 1.0)
-    close_t_junctions(bm, V(D['params']['weldM']), edge_crease, key)
+    close_t_junctions(bm, V(D['params']['weld_m']), edge_crease, key)
     ctx.setdefault('ngons', {})[name] = sum(1 for f in bm.faces if len(f.verts) != 4)
     consistent_normals(bm)
     bm.edges.ensure_lookup_table()
@@ -376,7 +376,7 @@ def build_part(name, patches, P, D, ctx, prims=()):
             e[crease] = 1.0
     fair = D['parts'][name].get('fair')
     if fair:
-        pin = {v for e in bm.edges if e[crease] >= fair['pinCrease'] or e.is_boundary for v in e.verts}
+        pin = {v for e in bm.edges if e[crease] >= fair['pin_crease'] or e.is_boundary for v in e.verts}
         free = [v for v in bm.verts if v not in pin]
         for _ in range(int(fair['iters'])):
             nxt = {v: sum((e.other_vert(v).co for e in v.link_edges), Vector()) / len(v.link_edges) for v in free}
@@ -392,18 +392,18 @@ def build_part(name, patches, P, D, ctx, prims=()):
     cr = me.attributes['crease_edge'].data
     sh = me.attributes.new('sharp_edge', 'BOOLEAN', 'EDGE')
     pp = dict(D['params'], **D['parts'][name].get('params', {}))
-    lim = V(pp['sharpFromCrease'])
+    lim = V(pp['sharp_from_crease'])
     for i, d in enumerate(cr):
         sh.data[i].value = d.value >= lim
     pr = pp
     m = ob.modifiers.new('mirror', 'MIRROR')
     m.show_viewport = m.show_render = D['parts'][name].get('mirror', True)
-    m.use_axis = (True, False, False); m.use_clip = True; m.use_mirror_merge = True; m.merge_threshold = V(pr['mirrorMergeM'])
+    m.use_axis = (True, False, False); m.use_clip = True; m.use_mirror_merge = True; m.merge_threshold = V(pr['mirror_merge_m'])
     s = ob.modifiers.new('subsurf', 'SUBSURF')
     s.levels = s.render_levels = int(arg('--subsurf', V(pr['subsurf']))); s.use_creases = True; s.boundary_smooth = 'PRESERVE_CORNERS'
-    ps = D['parts'][name].get('postSmooth')
+    ps = D['parts'][name].get('post_smooth')
     if ps:
-        pin = {v for e, d in zip(me.edges, cr) if d.value >= ps['pinCrease'] for v in e.vertices}
+        pin = {v for e, d in zip(me.edges, cr) if d.value >= ps['pin_crease'] for v in e.vertices}
         vg = ob.vertex_groups.new(name='fair')
         vg.add([i for i in range(len(me.vertices)) if i not in pin], 1.0, 'REPLACE')
         ls = ob.modifiers.new('fair', 'LAPLACIANSMOOTH')
@@ -420,7 +420,7 @@ def build_part(name, patches, P, D, ctx, prims=()):
         bo = ob.modifiers.new('cut ' + c['name'], 'BOOLEAN'); bo.operation = 'DIFFERENCE'; bo.solver = 'EXACT'; bo.object = co
     bv = V(pr['bevel'])
     b = ob.modifiers.new('bevel', 'BEVEL')
-    b.width = bv['width']; b.segments = bv['segments']; b.limit_method = 'ANGLE'; b.angle_limit = math.radians(bv['angleDeg']); b.harden_normals = False
+    b.width = bv['width']; b.segments = bv['segments']; b.limit_method = 'ANGLE'; b.angle_limit = math.radians(bv['angle_deg']); b.harden_normals = False
     if not all_closed and D['parts'][name].get('solidify', True):
         so = ob.modifiers.new('solidify', 'SOLIDIFY')
         so.thickness = V(pr['solidify']); so.offset = -1; so.use_rim = True; so.use_even_offset = False; so.thickness_clamp = 1.0; so.use_quality_normals = True
@@ -453,7 +453,7 @@ def setup_scene(name):
 
 
 def cam_from_fit(c, sc, name):
-    R = Matrix(c['R'])
+    R = Matrix(c['r'])
     t = Vector(c['t'])
     Dm = Matrix(((1, 0, 0), (0, -1, 0), (0, 0, -1)))
     M = Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))
@@ -545,6 +545,11 @@ def render(sc, cam, size, path, mode, scale=1.0):
     bpy.ops.render.render(write_still=True)
 
 
+def snake_key(x):  # JSON keys and knot names are snake_case (the key rule: lower, _ at case changes, '.' ' ' '-' to _)
+    x = re.sub(r'(?<=[a-z0-9])(?=[A-Z])', '_', x.replace('IoU', 'Iou')); x = re.sub(r'(?<=[A-Z])(?=[A-Z][a-z])', '_', x)
+    return re.sub(r'[^a-z0-9_]', '_', x.lower())
+
+
 def stats(objs):
     dg = bpy.context.evaluated_depsgraph_get()
     out = {}
@@ -563,9 +568,9 @@ def stats(objs):
         for v in bm.verts:
             w = ob.matrix_world @ v.co
             lo = Vector(map(min, lo, w)); hi = Vector(map(max, hi, w))
-        out[ob.name] = {'tris': tris, 'nonManifold': nm, 'flippedNormals': flipped}
+        out[snake_key(ob.name)] = {'tris': tris, 'non_manifold': nm, 'flipped_normals': flipped}
         bm.free(); ev.to_mesh_clear()
-    out['_bbox_car'] = {'x': [lo.x, hi.x], 'y': [lo.z, hi.z], 'z': [-hi.y, -lo.y]}
+    out['bbox_car'] = {'x': [lo.x, hi.x], 'y': [lo.z, hi.z], 'z': [-hi.y, -lo.y]}
     return out
 
 
@@ -583,7 +588,7 @@ def main():
     rank = V(D['levels'])
     ctx = {'col': col, 'core': core, 'rank': rank.index, 'level': rank.index(level)}
     live = [p for p in D['patches'] if rank.index(D['parts'][p['part']]['level']) <= rank.index(level) and rank.index(p.get('level', D['parts'][p['part']]['level'])) <= rank.index(level)]
-    ctx['segs'] = shared_counts(live, P, int(V(D['params']['sharedSideIters'])))
+    ctx['segs'] = shared_counts(live, P, int(V(D['params']['shared_side_iters'])))
     objs = []
     only = set(arg('--parts').split(',')) if arg('--parts') else None
     for name, part in D['parts'].items():
@@ -596,7 +601,7 @@ def main():
     if not only:
         objs += cylinders(O, ctx)
     st = stats(objs)
-    st['_cageNonQuads'] = ctx.get('ngons', {})
+    st['cage_non_quads'] = ctx.get('ngons', {})
     if arg('--stats'):
         json.dump(st, open(arg('--stats'), 'w'), indent=1)
     if arg('--cams'):

@@ -19,7 +19,7 @@ T0=$(date +%s)
 # 1 replay: the REAL golden glb (the path build.py could read under $LIB) is chmod 000 while both builds run, and its
 # mode is restored by a trap on any exit; the probe reads that same path. A copy is kept for the hash compare.
 SB=$OUT/sandbox; rm -rf "$SB"; mkdir -p "$SB"
-GLB=$LIB/$(j "$G" "d['golden']['glb']"); WANT=$(j "$G" "d['golden']['glbSha256']")
+GLB=$LIB/$(j "$G" "d['golden']['glb']"); WANT=$(j "$G" "d['golden']['glb_sha256']")
 cp "$GLB" "$SB/golden.glb"
 MODE=$(python3 -c "import os,sys;print(oct(os.stat(sys.argv[1]).st_mode & 0o7777)[2:])" "$GLB")
 trap 'chmod "$MODE" "$GLB"' EXIT; trap 'chmod "$MODE" "$GLB"; exit 130' INT TERM HUP
@@ -35,7 +35,7 @@ for k in run1:$H1 run2:$H2 golden-file:$HG; do
   n=${k%%:*}; h=${k#*:}; [ "$h" = "$WANT" ] && r=PASS || { r=FAIL; FAIL=1; }
   echo "MODEL.replay.$n sha256=$h want=$WANT $r"
 done
-printf '{"run1":"%s","run2":"%s","goldenFile":"%s","recorded":"%s"}\n' "$H1" "$H2" "$HG" "$WANT" > "$OUT/replay.json"
+printf '{"run1":"%s","run2":"%s","golden_file":"%s","recorded":"%s"}\n' "$H1" "$H2" "$HG" "$WANT" > "$OUT/replay.json"
 [ -n "${REPRO_STOP_AFTER_REPLAY:-}" ] && { [ $FAIL -eq 0 ] && echo "MODEL.replay-only PASS" || echo "MODEL.replay-only FAIL"; exit $FAIL; }
 
 # 2 checks on the golden
@@ -51,7 +51,7 @@ for c in zebra silhouette budget detail; do [ "$(j "$R/$c.json" "d['pass']")" = 
 # 3 mutants: each must turn its check red
 for id in $(j "$G" "' '.join(m['id'] for m in d['checks']['mutants'])"); do
   MD=$OUT/mutant-$id; rm -rf "$MD"; $PY "$M/checks/mutate.py" --object "$G" --id "$id" --out "$MD" > /dev/null
-  K=$(j "$MD/object.json" "next(m['kills'] for m in d['checks']['mutants'] if m['id']==d['mutantOf'])")
+  K=$(j "$MD/object.json" "next(m['kills'] for m in d['checks']['mutants'] if m['id']==d['mutant_of'])")
   case $K in
     zebra) $BL "$M/build/build.py" - -- --object "$MD/object.json" --blend "$MD/m.blend" > "$MD/build.log" 2>&1
            $BL "$M/checks/zebra.py" "$MD/m.blend" -- --object "$MD/object.json" --oracle "$ORACLE" --out "$MD/check.json" > /dev/null 2>&1 ;;
@@ -72,10 +72,10 @@ print(all(v['pass'] for v in d['views'].values() if v.get('heldout')) if 'views'
   S=$(python3 -c "
 import json,sys
 d=json.load(open(sys.argv[1]))
-if 'regions' in d: print(' '.join(f\"{k}={v['p95Deg']}\" for k,v in d['regions'].items()))
+if 'regions' in d: print(' '.join(f\"{k}={v['p95_deg']}\" for k,v in d['regions'].items()))
 elif d.get('check') == 'detail': print(' '.join(f\"{k}:detail={v.get('score')}\" for k,v in d['views'].items()), 'floor=%s' % d['params']['floor']['value'])
-elif 'views' in d: print(' '.join(f\"{k}:iou={v.get('iou')},crease={v.get('edgeWorstPx')}\" for k,v in d['views'].items()))
-else: print('tris=%s' % d['tris'], ' '.join(f\"{k}={v['errPct']}%\" for k,v in d['dims'].items()))" "$MD/check.json" 2>/dev/null)
+elif 'views' in d: print(' '.join(f\"{k}:iou={v.get('iou')},crease={v.get('edge_worst_px')}\" for k,v in d['views'].items()))
+else: print('tris=%s' % d['tris'], ' '.join(f\"{k}={v['err_pct']}%\" for k,v in d['dims'].items()))" "$MD/check.json" 2>/dev/null)
   echo "MODEL.mutant.$id check=$K $S $r"
 done
 echo "MODEL.golden wall=$(( $(date +%s) - T0 ))s"

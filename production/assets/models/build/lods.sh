@@ -1,7 +1,7 @@
 #!/bin/sh
 # Three levels of detail in one grey clay glb: sh models/build/lods.sh <object.json> <model.glb>
-# LOD n = build.py at object.lod[n].level with subsurf = cage subsurf - object.lod[n].subsurfDrop (at least 1; it overrides part subsurf values);
-# subsurfDrop 0 keeps the cage's own subsurf and every part's override, so LOD 0 equals the checked build.
+# LOD n = build.py at object.lod[n].level with subsurf = cage subsurf - object.lod[n].subsurf_drop (at least 1; it overrides part subsurf values);
+# subsurf_drop 0 keeps the cage's own subsurf and every part's override, so LOD 0 equals the checked build.
 # Default when object.json has no "lod": tertiary/0, secondary/1, primary/1 (every level of the cage, finest first).
 # Then build/lods.py joins them under the nodes <name>-lod-0, -lod-1, -lod-2, gives every part one grey material slot named
 # after the part (step 9a: named parts, material slots, no colour) and writes the glb. Prints LODS lines.
@@ -12,8 +12,8 @@ python3 - "$O" > "$T/plan" <<'PY'
 import json, os, sys
 O = json.load(open(sys.argv[1])); C = json.load(open(os.path.join(os.path.dirname(sys.argv[1]), O['cage'])))
 s = C['params']['subsurf']; s = s['value'] if isinstance(s, dict) else s
-L = O.get('lod', {}).get('levels') or [{'level': 'tertiary', 'subsurfDrop': 0}, {'level': 'secondary', 'subsurfDrop': 1}, {'level': 'primary', 'subsurfDrop': 1}]
-for i, l in enumerate(L): print(i, l['level'], max(1, s - l['subsurfDrop']) if l.get('subsurfDrop') else 'cage')   # drop 0: the cage's own subsurf, part overrides kept
+L = O.get('lod', {}).get('levels') or [{'level': 'tertiary', 'subsurf_drop': 0}, {'level': 'secondary', 'subsurf_drop': 1}, {'level': 'primary', 'subsurf_drop': 1}]
+for i, l in enumerate(L): print(i, l['level'], max(1, s - l['subsurf_drop']) if l.get('subsurf_drop') else 'cage')   # drop 0: the cage's own subsurf, part overrides kept
 PY
 while read -r i lv ss; do
   SS=; [ "$ss" = cage ] || SS="--subsurf $ss"

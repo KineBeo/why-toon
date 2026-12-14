@@ -2,7 +2,7 @@
  "about": "Candidate golden: the round-3 Aventador cage with the zebra fault fixed by moving 41 knots of the side and tail patches by <= 2 cm (models/fit/zebra_fit.py, log inside cage.json zebraFit). Not the golden until Kai approves its glb hash.",
  "name": "aventador",
  "cage": "cage.json",
- "cageSrc": "models/fit/zebra_fit.py (commit 880d42e; removed from core 13/12 as an authoring tool the chain does not run) on ../aventador/cage.json, 5 rounds, step 5 mm, max move 2 cm",
+ "cage_src": "models/fit/zebra_fit.py (commit 880d42e; removed from core 13/12 as an authoring tool the chain does not run) on ../aventador/cage.json, 5 rounds, step 5 mm, max move 2 cm",
  "core": {
   "lo": [
    0,
@@ -66,15 +66,15 @@
  },
  "golden": {
   "glb": "",
-  "glbSha256": "2b2785f9074700c0e5dbb8b5f698215f3e7a2f5364e8306bf2edbf0ebcdd3e38",
+  "glb_sha256": "2b2785f9074700c0e5dbb8b5f698215f3e7a2f5364e8306bf2edbf0ebcdd3e38",
   "level": "tertiary",
   "src": "see golden.json; the glb itself stays with the film that built it (no binaries or photos in this repo)"
  },
  "checks": {
   "zebra": {
    "src": "round3/fit/fair-regions.json: the B5 regions; box lo/hi in car frame (x left, y up, z forward); an edge counts when both ends are inside and its dihedral angle is under creaseDeg (a real crease is not wobble)",
-   "creaseDeg": 8,
-   "minEdges": 200,
+   "crease_deg": 8,
+   "min_edges": 200,
    "regions": {
     "door": {
      "part": "side",
@@ -118,8 +118,8 @@
    }
   },
   "size": {
-   "tolPct": 1,
-   "tolSrc": "films/why-toon-characters/plan/BRIEF-blender-2.md B7: sizes within 1 % of the cited values (no oracle number for size)",
+   "tol_pct": 1,
+   "tol_src": "films/why-toon-characters/plan/BRIEF-blender-2.md B7: sizes within 1 % of the cited values (no oracle number for size)",
    "dims": {
     "length": {
      "value": 4.78,
@@ -136,7 +136,7 @@
      ],
      "src": "props/aventador.json dims.width (without mirrors)"
     },
-    "widthMirrors": {
+    "width_mirrors": {
      "value": 2.265,
      "axis": 0,
      "src": "props/aventador.json dims.widthMirrors"

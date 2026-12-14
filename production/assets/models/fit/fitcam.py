@@ -5,11 +5,11 @@ sys.path.insert(0, 'fit')
 from cam import *
 a = dict(zip(sys.argv[1::2], sys.argv[2::2]))
 VS = json.load(open(a['--views'])); P = points3d(a['--json'], a['--views'])
-k = a['--view']; view = VS['views'][k]; stem = view['img'].split('/')[-1][:-4]
+k = a['--view']; view = VS['views'][k]; stem = view.get('stem') or sys.exit(f"fitcam: views.json view '{k}' has no 'stem' (photo file name without extension)")
 mask = np.asarray(Image.open(f'work/mask-{stem}.png')) > 127; ign = np.asarray(Image.open(f'work/ignore-{stem}.png')) > 127
 size = mask.shape[::-1]
 fr = Image.new('L', size, 0)
-for poly in view.get('fitIgnore', []): ImageDraw.Draw(fr).polygon([tuple(q) for q in poly], fill=255)
+for poly in view.get('fit_ignore', []): ImageDraw.Draw(fr).polygon([tuple(q) for q in poly], fill=255)
 ign = ign | (np.asarray(fr) > 127)
 Vx, Fx = load_obj(a['--obj'])
 out = json.load(open(a['--out'])) if os.path.exists(a['--out']) else {'cams': {}}

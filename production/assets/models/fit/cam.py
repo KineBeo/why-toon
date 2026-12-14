@@ -29,11 +29,11 @@ def proj(p, X, size):
 
 def cam_dict(p, size):
     R = rot(p[:3])
-    return {'R': R.tolist(), 't': p[3:6].tolist(), 'f': float(p[6]), 'cx': float(p[7]), 'cy': float(p[8]), 'size': list(size), 'eye': (-R.T @ p[3:6]).tolist()}
+    return {'r': R.tolist(), 't': p[3:6].tolist(), 'f': float(p[6]), 'cx': float(p[7]), 'cy': float(p[8]), 'size': list(size), 'eye': (-R.T @ p[3:6]).tolist()}
 
 
 def from_dict(c):
-    return np.array(list(r2v(np.array(c['R']))) + list(c['t']) + [c['f'], c.get('cx', 0), c.get('cy', 0)])
+    return np.array(list(r2v(np.array(c['r']))) + list(c['t']) + [c['f'], c.get('cx', 0), c.get('cy', 0)])
 
 
 def points3d(blend, views):

@@ -6,7 +6,7 @@ set -u
 M=$(cd "$(dirname "$0")" && pwd); T=$1; rm -rf "$T"; mkdir -p "$T/lib/props"
 printf 'golden bytes\n' > "$T/lib/props/g.glb"; chmod 644 "$T/lib/props/g.glb"; cp "$T/lib/props/g.glb" "$T/src.glb"
 SHA=$(shasum -a 256 "$T/src.glb" | cut -c1-64)
-printf '{"golden":{"glb":"props/g.glb","glbSha256":"%s"},"checks":{"mutants":[]}}\n' "$SHA" > "$T/object.json"
+printf '{"golden":{"glb":"props/g.glb","glb_sha256":"%s"},"checks":{"mutants":[]}}\n' "$SHA" > "$T/object.json"
 cat > "$T/fake-blender.sh" <<'FB'
 # stand-in for blender.sh: args "<script> - -- --object O --glb OUT"; tries the real golden path, then writes the replay
 out=; while [ $# -gt 0 ]; do [ "$1" = --glb ] && out=$2; shift; done

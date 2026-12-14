@@ -1,19 +1,25 @@
 """Write a patch cage (models/build/build.py format) for objects made of rounded slabs: a flat plate with rounded corners
 in its plane, mirrored at x = 0. usage: python3 models/fit/slab.py <slabs.json> <cage.json>
 slabs.json: {"params": {...build params...}, "parts": {...}, "prims": [...], "slabs": [{"name", "part", "centre": [x,y,z],
- "U": axis of the half width a (the mirror axis, x), "V": in-plane axis of the half length b, "W": thickness axis,
- "a", "b", "w": [w0, w1] (thickness range along W from the centre), "r": corner radius, "arcSegs", "n": [straight along U,
+ "u_axis": axis of the half width a (the mirror axis, x), "v_axis": in-plane axis of the half length b, "w_axis": thickness axis,
+ "a", "b", "w": [w0, w1] (thickness range along w_axis from the centre), "r": corner radius, "arc_segs", "n": [straight along U,
  straight along V, rows across the thickness], "round": optional radius (m) of a rounded bottom edge}]}. Each slab gives a top patch (w1), a bottom patch (w0) and three wall patches
- (front +V, side +U, back -V); the corner arcs are polylines of arcSegs knots that the subdivision smooths.
+ (front +V, side +U, back -V); the corner arcs are polylines of arc_segs knots that the subdivision smooths.
 "keyboards": [{"name", "part", "x": [left edge, right edge] (m), "z0": back edge (m), "y": [key bottom, key top] (m), "gap": m between caps,
  "rows": [{"pitch": row depth (m), "keys": [width in units | [width, h0, h1(, advance 0|1)] = a key over the fraction h0..h1 of the row, 0 = front; advance 0 = the next key shares its column]}]}]
  expands into one box prim per key; the unit is the keyboard width over the widest row's unit count."""
-import json, math, sys
+import json, math, sys, re
+
+
+def kn(x):  # knot names are snake_case: the key rule (lower, _ at case changes), '.' and '-' become '_'
+    x = re.sub(r'(?<=[a-z0-9])(?=[A-Z])', '_', x.replace('IoU', 'Iou')); x = re.sub(r'(?<=[A-Z])(?=[A-Z][a-z])', '_', x)
+    return x.lower().replace('.', '_').replace('-', '_')
+
 
 S = json.load(open(sys.argv[1]))
 pts, patches = {}, []
 for s in S['slabs']:
-    c, U, V, W = s['centre'], s['U'], s['V'], s['W']; a, b, r, k = s['a'], s['b'], s['r'], s['arcSegs']
+    c, U, V, W = s['centre'], s['u_axis'], s['v_axis'], s['w_axis']; a, b, r, k = s['a'], s['b'], s['r'], s['arc_segs']
     P3 = lambda u, v, w: [round(c[i] + u * U[i] + v * V[i] + w * W[i], 6) for i in range(3)]
     def ring(a, b, r):
         o = [('F0', 0, b), ('Fs', a - r, b)]
@@ -24,16 +30,16 @@ for s in S['slabs']:
     outline = ring(a, b, r); e = s.get('round', 0)
     g = {}
     lays = [('t', s['w'][1], outline), ('b', s['w'][0], ring(a - e, b - e, max(r - e, r / 4)) if e else outline)]
-    if e:  # quarter circle from the wall foot (m) to the bottom (b) through arcSegs - 1 rings
+    if e:  # quarter circle from the wall foot (m) to the bottom (b) through arc_segs - 1 rings
         lays.append(('m', s['w'][0] + e, outline))
         for i in range(1, k):
             f = math.pi / 2 * i / k; d = e * (1 - math.cos(f))
             lays.append((f'c{i}', s['w'][0] + e * (1 - math.sin(f)), ring(a - d, b - d, r - d)))
     for lay, w, ol in lays:
         for nm, u, v in ol:
-            g[f"{s['name']}.{lay}.{nm}"] = P3(u, v, w)
+            g[kn(f"{s['name']}.{lay}.{nm}")] = P3(u, v, w)
     pts[s['name']] = {'unit': 'm', 'src': s.get('src', 'models/fit/slab.py'), 'value': g}
-    N = lambda lay, names: [f"{s['name']}.{lay}.{x}" for x in names]
+    N = lambda lay, names: [kn(f"{s['name']}.{lay}.{x}") for x in names]
     names = [o[0] for o in outline]
     A, C = names[:names.index('Q1') + 1], names[names.index('Q2'):]
     nu, nv, nw = s['n']

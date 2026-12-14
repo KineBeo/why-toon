@@ -41,31 +41,31 @@
    "value": {
     "width": 0.004,
     "segments": 2,
-    "angleDeg": 35
+    "angle_deg": 35
    },
    "unit": "m, count, deg",
    "measured": false,
    "src": "softens the facet edges after subdivision so the toon light reads them as highlights, limit by angle"
   },
-  "mirrorMergeM": {
+  "mirror_merge_m": {
    "value": 0.0005,
    "unit": "m",
    "measured": false,
    "src": "weld distance on the centre line"
   },
-  "weldM": {
+  "weld_m": {
    "value": 0.0005,
    "unit": "m",
    "measured": false,
    "src": "weld distance between patch sides of one part"
   },
-  "sharpFromCrease": {
+  "sharp_from_crease": {
    "value": 0.9,
    "unit": "crease",
    "measured": false,
    "src": "an edge creased at least this much also splits the shading normals, so a facet edge reads as a hard line in the toon light"
   },
-  "sharedSideIters": {
+  "shared_side_iters": {
    "value": 200,
    "unit": "passes",
    "measured": false,
@@ -77,47 +77,47 @@
    "unit": "m",
    "src": "bundle adjustment of 13 landmarks on front-straight.png and front-34-low.png plus the front wheel hub (P3-blender/fit/landmarks-ba2.json, fit/ba.py, rms 2.2 px), scale and origin pinned by the wheel hub (dims, tyres), the blade tip on the blueprint bottom line 0.13 m, the blade outer corner at 0.91 m half width (front-straight.png ratio to the 1.015 m half width) and the badge 4 cm behind the blueprint front point z 2.49; bonV moved onto the traced bonnet V line (fit/onl.py)",
    "value": {
-    "bonC": [
+    "bon_c": [
      0.0,
      0.581,
      2.356
     ],
-    "bonK": [
+    "bon_k": [
      0.091,
      0.561,
      2.367
     ],
-    "bonV": [
+    "bon_v": [
      0.417,
      0.584,
      2.255
     ],
-    "intUI": [
+    "int_ui": [
      0.419,
      0.405,
      2.432
     ],
-    "intUO": [
+    "int_uo": [
      0.77,
      0.429,
      2.197
     ],
-    "bladeI": [
+    "blade_i": [
      0.358,
      0.283,
      2.373
     ],
-    "bladeT": [
+    "blade_t": [
      0.464,
      0.13,
      2.449
     ],
-    "bladeBO": [
+    "blade_bo": [
      0.773,
      0.131,
      2.243
     ],
-    "bladeO": [
+    "blade_o": [
      0.907,
      0.241,
      2.088
@@ -128,42 +128,42 @@
    "unit": "m",
    "src": "front-straight.png centre column (nose lower crease 445 px, grille slot 480-505 px, splitter lip 564 px) on the blueprint front point z 2.49; splitC triangulated (fit/tri-obs.json); the slot corners sit on the blade inner arm",
    "value": {
-    "noseLowC": [
+    "nose_low_c": [
      0,
      0.41,
      2.49
     ],
-    "grilleTC": [
+    "grille_tc": [
      0,
      0.31,
      2.49
     ],
-    "grilleBC": [
+    "grille_bc": [
      0,
      0.22,
      2.485
     ],
-    "grilleBO": [
+    "grille_bo": [
      0.41,
      0.21,
      2.41
     ],
-    "splitC": [
+    "split_c": [
      0.0,
      0.121,
      2.487
     ],
-    "splitO": [
+    "split_o": [
      0.43,
      0.115,
      2.42
     ],
-    "splitBC": [
+    "split_bc": [
      0,
      0.11,
      2.15
     ],
-    "splitBO": [
+    "split_bo": [
      0.62,
      0.11,
      2.15
@@ -174,22 +174,22 @@
    "unit": "m",
    "src": "cowlS triangulated from all three photos (fit/tri-obs.json, residual <= 10 px); the cowl centre and the V end on the blueprint side profile (sideTop 0.87 m at z 1.3) and front-straight.png (bonnet V edge ends at 688 px = 0.30 m half width); cowlM (round 2): mid knot of the glass base so the windscreen base can curve",
    "value": {
-    "cowlC": [
+    "cowl_c": [
      0,
      0.885,
      1.31
     ],
-    "cowlV": [
+    "cowl_v": [
      0.3,
      0.81,
      1.31
     ],
-    "cowlS": [
+    "cowl_s": [
      0.82,
      0.86,
      1.326
     ],
-    "cowlM": [
+    "cowl_m": [
      0.6,
      0.865,
      1.31
@@ -200,47 +200,47 @@
    "unit": "m",
    "src": "fender crest from the lamp rear tip to the A-pillar base; side half width from the blueprint plan (profiles.planHalfWidth 0.97-1.0 m at z 1.4-1.8); arch round the front wheel (centre z 1.35, y 0.33, tyre radius 0.33 + 0.045 clearance, props/aventador.json arches) drawn as the Aventador's angular arch",
    "value": {
-    "fenT2": [
+    "fen_t2": [
      0.97,
      0.76,
      1.58
     ],
-    "fenT3": [
+    "fen_t3": [
      0.93,
      0.84,
      1.33
     ],
-    "A0": [
+    "a0": [
      0.95,
      0.14,
      1.8
     ],
-    "A1": [
+    "a1": [
      0.985,
      0.42,
      1.77
     ],
-    "A2": [
+    "a2": [
      1.0,
      0.66,
      1.6
     ],
-    "A3": [
+    "a3": [
      1.0,
      0.73,
      1.32
     ],
-    "A4": [
+    "a4": [
      0.995,
      0.67,
      1.06
     ],
-    "A5": [
+    "a5": [
      0.985,
      0.42,
      0.95
     ],
-    "A6": [
+    "a6": [
      0.99,
      0.14,
      0.93
@@ -256,87 +256,87 @@
      0.835,
      0.9
     ],
-    "beltM": [
+    "belt_m": [
      0.865,
      0.925,
      0.14
     ],
-    "dRT": [
+    "d_rt": [
      0.795,
      0.96,
      -0.365
     ],
-    "dRB": [
+    "d_rb": [
      0.96,
      0.81,
      -0.43
     ],
-    "sF": [
+    "s_f": [
      0.981,
      0.3,
      0.941
     ],
-    "sR": [
+    "s_r": [
      0.94,
      0.37,
      -0.41
     ],
-    "sR2": [
+    "s_r2": [
      0.965,
      0.32,
      -0.865
     ],
-    "iTF": [
+    "i_tf": [
      0.9349999999999999,
      0.785,
      -0.575
     ],
-    "iTR": [
+    "i_tr": [
      0.96,
      0.73,
      -0.835
     ],
-    "iBR": [
+    "i_br": [
      0.9349999999999999,
      0.385,
      -0.55
     ],
-    "iBF": [
+    "i_bf": [
      0.925,
      0.575,
      -0.525
     ],
-    "R6": [
+    "r6": [
      0.975,
      0.14,
      -0.9
     ],
-    "R5": [
+    "r5": [
      1.0,
      0.455,
      -0.91
     ],
-    "R4": [
+    "r4": [
      0.99,
      0.745,
      -1.0750000000000002
     ],
-    "R3": [
+    "r3": [
      0.98,
      0.79,
      -1.35
     ],
-    "R2": [
+    "r2": [
      0.965,
      0.74,
      -1.635
     ],
-    "R1": [
+    "r1": [
      0.945,
      0.47000000000000003,
      -1.8
     ],
-    "R0": [
+    "r0": [
      0.93,
      0.18,
      -1.8399999999999996
@@ -358,17 +358,17 @@
    "unit": "m",
    "src": "triangulated from front-straight.png (both sides) and front-34-low.png with the fitted cameras (P3-blender/fit/tri-obs.json, fit/tri.py, residuals <= 7 px but intBR 10 px)",
    "value": {
-    "intIL": [
+    "int_il": [
      0.41,
      0.315,
      2.324
     ],
-    "intBL": [
+    "int_bl": [
      0.502,
      0.199,
      2.324
     ],
-    "intBR": [
+    "int_br": [
      0.8,
      0.181,
      2.136
@@ -379,17 +379,17 @@
    "unit": "m",
    "src": "middle row of the bonnet: centre just below the blueprint side line (sideTop 0.742 m at z 1.77 is the fender crest); the V edge sits 6.5 cm lower so the centre facet falls 10 deg to it and the outer facet climbs 14 deg to the shut line (front-straight.png: the dark band of the outer facet starts at the V edge); shut line point halfway lampTI-cowlS",
    "value": {
-    "midC": [
+    "mid_c": [
      0.0,
      0.755,
      1.8
     ],
-    "vMid": [
+    "v_mid": [
      0.358,
      0.675,
      1.78
     ],
-    "shutM": [
+    "shut_m": [
      0.735,
      0.757,
      1.7
@@ -400,37 +400,37 @@
    "unit": "m",
    "src": "headlight pocket corners triangulated from the traced outline in front-straight.png (both lamps), front-34-low.png and front-34-high.png with the fitted cameras (P3-blender/fit/tri-obs2.json, residuals <= 7 px); lampI2, lampTO2 = the two small chamfers of the outline, from the front view with a depth prior",
    "value": {
-    "lampIn": [
+    "lamp_in": [
      0.57,
      0.592,
      2.191
     ],
-    "lampI2": [
+    "lamp_i2": [
      0.58,
      0.643,
      2.172
     ],
-    "lampTI": [
+    "lamp_ti": [
      0.632,
      0.644,
      2.044
     ],
-    "lampTO": [
+    "lamp_to": [
      0.854,
      0.714,
      1.837
     ],
-    "lampTO2": [
+    "lamp_to2": [
      0.857,
      0.716,
      1.845
     ],
-    "lampOB": [
+    "lamp_ob": [
      0.815,
      0.538,
      2.141
     ],
-    "lampB": [
+    "lamp_b": [
      0.69,
      0.52,
      2.234
@@ -441,102 +441,102 @@
    "unit": "m",
    "src": "windscreen and frame: header from the blueprint sideTop (1.11 m at z 0.33) and the top photo T (header band at u 330); centre line mid from sideTop (0.98 m at z 0.9); A-pillar inner edge from cowlS to apT, outer edge 8 cm outboard (front-34-high.png pillar width); header 10 cm deep; header rear edge raised in round 2 so the subdivided top meets props/aventador.json dims.height 1.136 m; round 3: the A-pillar and header get a 6-7 cm deep side face (apL*, hdrB*) so the frame reads as a solid black member in the side photo D (AV-entador04: pillar side band 7 cm at the door, header bar ~6 cm), not a flat plank; round 3b: the side window glass (belt1-beltM-dRT up to wRT-wRM-apLT, photo D and front-34-high.png: door glass up, its top edge meets the A-pillar) fills the gap under the pillar, the pillar side face is 2.5 cm (apL* = apO* - [0.01, 0.025, 0]) and the header 3 cm deep (hdrB* = hdrR* - 0.03 y), so the frame sits flush on the glass instead of standing up like a plank; round 3 B10: cockpit floor (cab*) at y 0.12 m, the rig floor solid's top (props/aventador.json rig.solids floor 0.06 + 0.06), so Dutch's hips and feet stay above it",
    "value": {
-    "wsCm": [
+    "ws_cm": [
      0,
      0.975,
      0.9
     ],
-    "wsC1": [
+    "ws_c1": [
      0,
      1.11,
      0.33
     ],
-    "apM": [
+    "ap_m": [
      0.75,
      0.975,
      0.85
     ],
-    "apT": [
+    "ap_t": [
      0.64,
      1.085,
      0.36
     ],
-    "apOS": [
+    "ap_os": [
      0.885,
      0.86,
      1.27
     ],
-    "apOM": [
+    "ap_om": [
      0.83,
      0.985,
      0.83
     ],
-    "apOT": [
+    "ap_ot": [
      0.72,
      1.085,
      0.34
     ],
-    "hdrRS": [
+    "hdr_rs": [
      0.66,
      1.115,
      0.24
     ],
-    "hdrRC": [
+    "hdr_rc": [
      0,
      1.14,
      0.22
     ],
-    "cabFC": [
+    "cab_fc": [
      0,
      0.12,
      0.9
     ],
-    "cabFS": [
+    "cab_fs": [
      0.85,
      0.12,
      0.9
     ],
-    "cabRC": [
+    "cab_rc": [
      0,
      0.12,
      -0.45
     ],
-    "cabRS": [
+    "cab_rs": [
      0.85,
      0.12,
      -0.45
     ],
-    "apLS": [
+    "ap_ls": [
      0.875,
      0.835,
      1.27
     ],
-    "apLM": [
+    "ap_lm": [
      0.82,
      0.96,
      0.83
     ],
-    "apLT": [
+    "ap_lt": [
      0.71,
      1.06,
      0.34
     ],
-    "hdrBS": [
+    "hdr_bs": [
      0.66,
      1.085,
      0.24
     ],
-    "hdrBC": [
+    "hdr_bc": [
      0,
      1.11,
      0.22
     ],
-    "wRT": [
+    "w_rt": [
      0.7,
      1.07,
      -0.25
     ],
-    "wRM": [
+    "w_rm": [
      0.7,
      1.075,
      0.1
@@ -547,12 +547,12 @@
    "unit": "m",
    "src": "rear haunch and engine cover in plan from the top photo T (AV-entador05, work/g05b.png, g05c.png: cover/haunch border u 520-688, deck border u 688-708, window corners) via ray.py on_plane at the blueprint sideTop heights; the haunch tops stand above the cover as buttresses (rear photo B, rear 3/4 photo Q)",
    "value": {
-    "hcA": [
+    "hc_a": [
      0.89,
      0.96,
      -0.85
     ],
-    "hcB": [
+    "hc_b": [
      0.875,
      0.92,
      -1.445
@@ -572,7 +572,7 @@
      0.95,
      -1.7
     ],
-    "deckRO": [
+    "deck_ro": [
      0.75,
      0.89,
      -1.97
@@ -582,72 +582,72 @@
      0.99,
      -0.4
     ],
-    "bhF": [
+    "bh_f": [
      0,
      1.0,
      -0.4
     ],
-    "cC0": [
+    "c_c0": [
      0,
      1.03,
      -0.85
     ],
-    "cFI": [
+    "c_fi": [
      0.07,
      1.0,
      -0.85
     ],
-    "cFO1": [
+    "c_fo1": [
      0.6,
      0.96,
      -0.85
     ],
-    "cFO2": [
+    "c_fo2": [
      0.64,
      0.9,
      -1.7
     ],
-    "cRO": [
+    "c_ro": [
      0.72,
      0.865,
      -1.97
     ],
-    "cRI": [
+    "c_ri": [
      0.07,
      0.865,
      -2.06
     ],
-    "cCR": [
+    "c_cr": [
      0,
      0.87,
      -2.06
     ],
-    "winFT": [
+    "win_ft": [
      0.227,
      0.975,
      -0.87
     ],
-    "winFU": [
+    "win_fu": [
      0.115,
      0.99,
      -1.07
     ],
-    "winRU": [
+    "win_ru": [
      0.132,
      0.915,
      -1.78
     ],
-    "winRT": [
+    "win_rt": [
      0.326,
      0.895,
      -1.93
     ],
-    "winRB": [
+    "win_rb": [
      0.496,
      0.91,
      -1.7
     ],
-    "winFB": [
+    "win_fb": [
      0.486,
      0.96,
      -1.04
@@ -658,147 +658,147 @@
    "unit": "m",
    "src": "tail-face corners: round2/fit/tail-obs.json (rear photo B) through fit/make_body.py (ray.py on_plane at z from the plan taper); round 3b: tail lamp, its lip and the tail-face top (tL*, wT*, fTC, tTC) 4 cm higher, so the lamp top meets the rear-3/4 photo Q (AV-entador09) line at 5.8 px (was 14.5) while photo B keeps <= 2.2 px",
    "value": {
-    "tTC": [
+    "t_tc": [
      0.0,
      0.807,
      -2.2
     ],
-    "tLTI": [
+    "t_lti": [
      0.36,
      0.771,
      -2.159
     ],
-    "tLTO": [
+    "t_lto": [
      0.849,
      0.761,
      -1.952
     ],
-    "tLBI": [
+    "t_lbi": [
      0.531,
      0.688,
      -2.142
     ],
-    "tLBO": [
+    "t_lbo": [
      0.852,
      0.6880000000000001,
      -1.957
     ],
-    "tailTO": [
+    "tail_to": [
      0.955,
      0.728,
      -1.749
     ],
-    "tailMO": [
+    "tail_mo": [
      1.005,
      0.579,
      -1.44
     ],
-    "tailLO": [
+    "tail_lo": [
      1.005,
      0.339,
      -1.44
     ],
-    "tailBO": [
+    "tail_bo": [
      0.988,
      0.221,
      -1.524
     ],
-    "grTO": [
+    "gr_to": [
      0.833,
      0.618,
      -1.97
     ],
-    "grTI": [
+    "gr_ti": [
      0.429,
      0.604,
      -2.149
     ],
-    "grBI": [
+    "gr_bi": [
      0.367,
      0.456,
      -2.154
     ],
-    "grBM": [
+    "gr_bm": [
      0.556,
      0.427,
      -2.14
     ],
-    "grBO": [
+    "gr_bo": [
      0.884,
      0.434,
      -1.885
     ],
-    "bmpC": [
+    "bmp_c": [
      0.0,
      0.442,
      -2.29
     ],
-    "bmpI": [
+    "bmp_i": [
      0.319,
      0.416,
      -2.27
     ],
-    "bmpM": [
+    "bmp_m": [
      0.544,
      0.395,
      -2.2150000000000003
     ],
-    "bmpO": [
+    "bmp_o": [
      0.906,
      0.371,
      -1.851
     ],
-    "lbM": [
+    "lb_m": [
      0.311,
      0.346,
      -2.255
     ],
-    "lbB": [
+    "lb_b": [
      0.314,
      0.182,
      -2.2
     ],
-    "lbC": [
+    "lb_c": [
      0.0,
      0.185,
      -2.22
     ],
-    "exTC": [
+    "ex_tc": [
      0.0,
      0.314,
      -2.27
     ],
-    "exTL": [
+    "ex_tl": [
      0.167,
      0.319,
      -2.27
     ],
-    "exL": [
+    "ex_l": [
      0.19,
      0.267,
      -2.27
     ],
-    "exBL": [
+    "ex_bl": [
      0.157,
      0.227,
      -2.265
     ],
-    "exBC": [
+    "ex_bc": [
      0.0,
      0.222,
      -2.275
     ],
-    "wTI": [
+    "w_ti": [
      0.361,
      0.784,
      -2.215
     ],
-    "wTO": [
+    "w_to": [
      0.843,
      0.78,
      -2.026
     ],
-    "fTC": [
+    "f_tc": [
      0.0,
      0.775,
      -2.145
@@ -812,7 +812,7 @@
    "fair": {
     "iters": 20,
     "k": 0.5,
-    "pinCrease": 0.5,
+    "pin_crease": 0.5,
     "unit": "passes, lerp, crease",
     "measured": false,
     "src": "round 3: Laplacian relax of the free bonnet cage points so each facet is a taut surface (blind reviewer: bonnet facets lumpy); the V edges and the outline stay pinned"
@@ -835,49 +835,49 @@
   },
   "side": {
    "level": "primary",
-   "joinCrease": 0.0,
-   "creaseLines": [
+   "join_crease": 0.0,
+   "crease_lines": [
     [
-     "A4",
-     "dRB"
+     "a4",
+     "d_rb"
     ],
     [
-     "dRB",
-     "iTF"
+     "d_rb",
+     "i_tf"
     ],
     [
-     "sF",
-     "sR"
+     "s_f",
+     "s_r"
     ],
     [
-     "sR",
-     "sR2"
+     "s_r",
+     "s_r2"
     ],
     [
-     "iTF",
-     "iTR"
+     "i_tf",
+     "i_tr"
     ],
     [
-     "iTF",
-     "iBF"
+     "i_tf",
+     "i_bf"
     ],
     [
-     "iBF",
-     "sR"
+     "i_bf",
+     "s_r"
     ],
     [
-     "iBF",
-     "iBR"
+     "i_bf",
+     "i_br"
     ],
     [
-     "iBR",
-     "iTR"
+     "i_br",
+     "i_tr"
     ]
    ],
    "fair": {
     "iters": 20,
     "k": 0.5,
-    "pinCrease": 0.5,
+    "pin_crease": 0.5,
     "unit": "passes, lerp, crease",
     "measured": false,
     "src": "B5 round 3: Laplacian relax of free cage points (not on a crease line or the outline) so the panel has no dents"
@@ -890,11 +890,11 @@
     }
    },
    "src": "B5 round 3: the door, scoop and rear quarter read as one surface; only the blade crease (A4-dRB-iTF), the sill line and the side intake rim stay creased (photo D, AV-entador04)",
-   "joinCreaseSrc": "crease on a side shared by two patches of this part, unless the side is in creaseLines",
-   "postSmooth": {
+   "join_crease_src": "crease on a side shared by two patches of this part, unless the side is in creaseLines",
+   "post_smooth": {
     "lambda": 1.0,
     "iters": 60,
-    "pinCrease": 0.5,
+    "pin_crease": 0.5,
     "unit": "lambda, passes, crease",
     "measured": false,
     "src": "B5 round 3: Laplacian smooth of the subdivided panel (volume kept), creased lines and outlines pinned by weight 0, so the zebra stripes run smooth across patch joins"
@@ -912,31 +912,31 @@
      "src": "B5 round 3: one more level on the long flat panels so the zebra stripes stay smooth (B6 budget checked in round3/b6)"
     }
    },
-   "joinCrease": 0.0,
-   "creaseLines": [
+   "join_crease": 0.0,
+   "crease_lines": [
     [
-     "bmpC",
-     "bmpI"
+     "bmp_c",
+     "bmp_i"
     ],
     [
-     "bmpI",
-     "bmpM"
+     "bmp_i",
+     "bmp_m"
     ],
     [
-     "bmpM",
-     "bmpO"
+     "bmp_m",
+     "bmp_o"
     ],
     [
-     "bmpO",
-     "tailLO"
+     "bmp_o",
+     "tail_lo"
     ]
    ],
    "src": "B5 round 3: tail-face joins smooth; the bumper top line stays creased (photo B, AV-entador02)",
-   "joinCreaseSrc": "crease on a side shared by two patches of this part, unless the side is in creaseLines",
-   "postSmooth": {
+   "join_crease_src": "crease on a side shared by two patches of this part, unless the side is in creaseLines",
+   "post_smooth": {
     "lambda": 1.0,
     "iters": 60,
-    "pinCrease": 0.5,
+    "pin_crease": 0.5,
     "unit": "lambda, passes, crease",
     "measured": false,
     "src": "B5 round 3: Laplacian smooth of the subdivided panel (volume kept), creased lines and outlines pinned by weight 0, so the zebra stripes run smooth across patch joins"
@@ -991,31 +991,31 @@
      "src": "B5 round 3: one more level on the long flat panels so the zebra stripes stay smooth (B6 budget checked in round3/b6)"
     }
    },
-   "joinCrease": 0.0,
-   "creaseLines": [
+   "join_crease": 0.0,
+   "crease_lines": [
     [
      "hb1",
      "hb2"
     ],
     [
      "hb2",
-     "deckRO"
+     "deck_ro"
     ]
    ],
    "fair": {
     "iters": 20,
     "k": 0.5,
-    "pinCrease": 0.5,
+    "pin_crease": 0.5,
     "unit": "passes, lerp, crease",
     "measured": false,
     "src": "B5 round 3: Laplacian relax of free cage points (not on a crease line or the outline) so the panel has no dents"
    },
    "src": "B5 round 3: haunch joins smooth; the buttress top edge stays creased (photos B, Q)",
-   "joinCreaseSrc": "crease on a side shared by two patches of this part, unless the side is in creaseLines",
-   "postSmooth": {
+   "join_crease_src": "crease on a side shared by two patches of this part, unless the side is in creaseLines",
+   "post_smooth": {
     "lambda": 1.0,
     "iters": 60,
-    "pinCrease": 0.5,
+    "pin_crease": 0.5,
     "unit": "lambda, passes, crease",
     "measured": false,
     "src": "B5 round 3: Laplacian smooth of the subdivided panel (volume kept), creased lines and outlines pinned by weight 0, so the zebra stripes run smooth across patch joins"
@@ -1046,21 +1046,21 @@
    ],
    "sides": [
     [
-     "bonC",
-     "bonK",
-     "bonV"
+     "bon_c",
+     "bon_k",
+     "bon_v"
     ],
     [
-     "bonV",
-     "vMid"
+     "bon_v",
+     "v_mid"
     ],
     [
-     "vMid",
-     "midC"
+     "v_mid",
+     "mid_c"
     ],
     [
-     "midC",
-     "bonC"
+     "mid_c",
+     "bon_c"
     ]
    ],
    "crease": [
@@ -1079,20 +1079,20 @@
    ],
    "sides": [
     [
-     "midC",
-     "vMid"
+     "mid_c",
+     "v_mid"
     ],
     [
-     "vMid",
-     "cowlV"
+     "v_mid",
+     "cowl_v"
     ],
     [
-     "cowlV",
-     "cowlC"
+     "cowl_v",
+     "cowl_c"
     ],
     [
-     "cowlC",
-     "midC"
+     "cowl_c",
+     "mid_c"
     ]
    ],
    "crease": [
@@ -1111,22 +1111,22 @@
    ],
    "sides": [
     [
-     "bonV",
-     "lampIn",
-     "lampI2",
-     "lampTI"
+     "bon_v",
+     "lamp_in",
+     "lamp_i2",
+     "lamp_ti"
     ],
     [
-     "lampTI",
-     "shutM"
+     "lamp_ti",
+     "shut_m"
     ],
     [
-     "shutM",
-     "vMid"
+     "shut_m",
+     "v_mid"
     ],
     [
-     "vMid",
-     "bonV"
+     "v_mid",
+     "bon_v"
     ]
    ],
    "crease": [
@@ -1145,21 +1145,21 @@
    ],
    "sides": [
     [
-     "vMid",
-     "shutM"
+     "v_mid",
+     "shut_m"
     ],
     [
-     "shutM",
-     "cowlS"
+     "shut_m",
+     "cowl_s"
     ],
     [
-     "cowlS",
-     "cowlM",
-     "cowlV"
+     "cowl_s",
+     "cowl_m",
+     "cowl_v"
     ],
     [
-     "cowlV",
-     "vMid"
+     "cowl_v",
+     "v_mid"
     ]
    ],
    "crease": [
@@ -1178,22 +1178,22 @@
    ],
    "sides": [
     [
-     "lampTI",
-     "lampTO"
+     "lamp_ti",
+     "lamp_to"
     ],
     [
-     "lampTO",
-     "fenT2",
-     "fenT3"
+     "lamp_to",
+     "fen_t2",
+     "fen_t3"
     ],
     [
-     "fenT3",
-     "cowlS"
+     "fen_t3",
+     "cowl_s"
     ],
     [
-     "cowlS",
-     "shutM",
-     "lampTI"
+     "cowl_s",
+     "shut_m",
+     "lamp_ti"
     ]
    ],
    "crease": [
@@ -1212,25 +1212,25 @@
    ],
    "sides": [
     [
-     "fenT3",
-     "fenT2",
-     "lampTO"
+     "fen_t3",
+     "fen_t2",
+     "lamp_to"
     ],
     [
-     "lampTO",
-     "lampTO2",
-     "lampOB"
+     "lamp_to",
+     "lamp_to2",
+     "lamp_ob"
     ],
     [
-     "lampOB",
-     "A1",
-     "A2",
-     "A3",
-     "A4"
+     "lamp_ob",
+     "a1",
+     "a2",
+     "a3",
+     "a4"
     ],
     [
-     "A4",
-     "fenT3"
+     "a4",
+     "fen_t3"
     ]
    ],
    "crease": [
@@ -1249,21 +1249,21 @@
    ],
    "sides": [
     [
-     "noseLowC",
-     "intUI"
+     "nose_low_c",
+     "int_ui"
     ],
     [
-     "intUI",
-     "bonV"
+     "int_ui",
+     "bon_v"
     ],
     [
-     "bonV",
-     "bonK",
-     "bonC"
+     "bon_v",
+     "bon_k",
+     "bon_c"
     ],
     [
-     "bonC",
-     "noseLowC"
+     "bon_c",
+     "nose_low_c"
     ]
    ],
    "crease": [
@@ -1282,22 +1282,22 @@
    ],
    "sides": [
     [
-     "intUI",
-     "intUO"
+     "int_ui",
+     "int_uo"
     ],
     [
-     "intUO",
-     "lampOB"
+     "int_uo",
+     "lamp_ob"
     ],
     [
-     "lampOB",
-     "lampB",
-     "lampIn",
-     "bonV"
+     "lamp_ob",
+     "lamp_b",
+     "lamp_in",
+     "bon_v"
     ],
     [
-     "bonV",
-     "intUI"
+     "bon_v",
+     "int_ui"
     ]
    ],
    "crease": [
@@ -1316,21 +1316,21 @@
    ],
    "sides": [
     [
-     "bladeO",
-     "intUO"
+     "blade_o",
+     "int_uo"
     ],
     [
-     "intUO",
-     "lampOB"
+     "int_uo",
+     "lamp_ob"
     ],
     [
-     "lampOB",
-     "A1"
+     "lamp_ob",
+     "a1"
     ],
     [
-     "A1",
-     "A0",
-     "bladeO"
+     "a1",
+     "a0",
+     "blade_o"
     ]
    ],
    "crease": [
@@ -1349,20 +1349,20 @@
    ],
    "sides": [
     [
-     "noseLowC",
-     "intUI"
+     "nose_low_c",
+     "int_ui"
     ],
     [
-     "intUI",
-     "bladeI"
+     "int_ui",
+     "blade_i"
     ],
     [
-     "bladeI",
-     "grilleTC"
+     "blade_i",
+     "grille_tc"
     ],
     [
-     "grilleTC",
-     "noseLowC"
+     "grille_tc",
+     "nose_low_c"
     ]
    ],
    "crease": [
@@ -1381,20 +1381,20 @@
    ],
    "sides": [
     [
-     "grilleTC",
-     "bladeI"
+     "grille_tc",
+     "blade_i"
     ],
     [
-     "bladeI",
-     "grilleBO"
+     "blade_i",
+     "grille_bo"
     ],
     [
-     "grilleBO",
-     "grilleBC"
+     "grille_bo",
+     "grille_bc"
     ],
     [
-     "grilleBC",
-     "grilleTC"
+     "grille_bc",
+     "grille_tc"
     ]
    ],
    "crease": [
@@ -1422,20 +1422,20 @@
    ],
    "sides": [
     [
-     "grilleBC",
-     "grilleBO"
+     "grille_bc",
+     "grille_bo"
     ],
     [
-     "grilleBO",
-     "bladeT"
+     "grille_bo",
+     "blade_t"
     ],
     [
-     "bladeT",
-     "splitC"
+     "blade_t",
+     "split_c"
     ],
     [
-     "splitC",
-     "grilleBC"
+     "split_c",
+     "grille_bc"
     ]
    ],
    "crease": [
@@ -1454,24 +1454,24 @@
    ],
    "sides": [
     [
-     "bladeI",
-     "bladeT",
-     "bladeBO"
+     "blade_i",
+     "blade_t",
+     "blade_bo"
     ],
     [
-     "bladeBO",
-     "bladeO",
-     "intBR"
+     "blade_bo",
+     "blade_o",
+     "int_br"
     ],
     [
-     "intBR",
-     "intBL",
-     "intIL"
+     "int_br",
+     "int_bl",
+     "int_il"
     ],
     [
-     "intIL",
-     "intUI",
-     "bladeI"
+     "int_il",
+     "int_ui",
+     "blade_i"
     ]
    ],
    "crease": [
@@ -1490,22 +1490,22 @@
    ],
    "sides": [
     [
-     "intUI",
-     "intUO"
+     "int_ui",
+     "int_uo"
     ],
     [
-     "intUO",
-     "bladeO"
+     "int_uo",
+     "blade_o"
     ],
     [
-     "bladeO",
-     "intBR",
-     "intBL"
+     "blade_o",
+     "int_br",
+     "int_bl"
     ],
     [
-     "intBL",
-     "intIL",
-     "intUI"
+     "int_bl",
+     "int_il",
+     "int_ui"
     ]
    ],
    "crease": [
@@ -1533,23 +1533,23 @@
    ],
    "sides": [
     [
-     "lampIn",
-     "lampI2",
-     "lampTI",
-     "lampTO"
+     "lamp_in",
+     "lamp_i2",
+     "lamp_ti",
+     "lamp_to"
     ],
     [
-     "lampTO",
-     "lampTO2",
-     "lampOB"
+     "lamp_to",
+     "lamp_to2",
+     "lamp_ob"
     ],
     [
-     "lampOB",
-     "lampB"
+     "lamp_ob",
+     "lamp_b"
     ],
     [
-     "lampB",
-     "lampIn"
+     "lamp_b",
+     "lamp_in"
     ]
    ],
    "crease": [
@@ -1577,20 +1577,20 @@
    ],
    "sides": [
     [
-     "cabFC",
-     "cabFS"
+     "cab_fc",
+     "cab_fs"
     ],
     [
-     "cabFS",
-     "cabRS"
+     "cab_fs",
+     "cab_rs"
     ],
     [
-     "cabRS",
-     "cabRC"
+     "cab_rs",
+     "cab_rc"
     ],
     [
-     "cabRC",
-     "cabFC"
+     "cab_rc",
+     "cab_fc"
     ]
    ],
    "crease": [
@@ -1610,20 +1610,20 @@
    ],
    "sides": [
     [
-     "splitBC",
-     "splitBO"
+     "split_bc",
+     "split_bo"
     ],
     [
-     "splitBO",
-     "splitO"
+     "split_bo",
+     "split_o"
     ],
     [
-     "splitO",
-     "splitC"
+     "split_o",
+     "split_c"
     ],
     [
-     "splitC",
-     "splitBC"
+     "split_c",
+     "split_bc"
     ]
    ],
    "crease": [
@@ -1643,24 +1643,24 @@
    ],
    "sides": [
     [
-     "cowlC",
-     "cowlV",
-     "cowlM",
-     "cowlS"
+     "cowl_c",
+     "cowl_v",
+     "cowl_m",
+     "cowl_s"
     ],
     [
-     "cowlS",
-     "apM",
-     "apT"
+     "cowl_s",
+     "ap_m",
+     "ap_t"
     ],
     [
-     "apT",
-     "wsC1"
+     "ap_t",
+     "ws_c1"
     ],
     [
-     "wsC1",
-     "wsCm",
-     "cowlC"
+     "ws_c1",
+     "ws_cm",
+     "cowl_c"
     ]
    ],
    "crease": [
@@ -1687,22 +1687,22 @@
    ],
    "sides": [
     [
-     "cowlS",
-     "apM",
-     "apT"
+     "cowl_s",
+     "ap_m",
+     "ap_t"
     ],
     [
-     "apT",
-     "apOT"
+     "ap_t",
+     "ap_ot"
     ],
     [
-     "apOT",
-     "apOM",
-     "apOS"
+     "ap_ot",
+     "ap_om",
+     "ap_os"
     ],
     [
-     "apOS",
-     "cowlS"
+     "ap_os",
+     "cowl_s"
     ]
    ],
    "crease": [
@@ -1721,21 +1721,21 @@
    ],
    "sides": [
     [
-     "wsC1",
-     "apT",
-     "apOT"
+     "ws_c1",
+     "ap_t",
+     "ap_ot"
     ],
     [
-     "apOT",
-     "hdrRS"
+     "ap_ot",
+     "hdr_rs"
     ],
     [
-     "hdrRS",
-     "hdrRC"
+     "hdr_rs",
+     "hdr_rc"
     ],
     [
-     "hdrRC",
-     "wsC1"
+     "hdr_rc",
+     "ws_c1"
     ]
    ],
    "crease": [
@@ -1754,20 +1754,20 @@
    ],
    "sides": [
     [
-     "A4",
-     "fenT3"
+     "a4",
+     "fen_t3"
     ],
     [
-     "fenT3",
-     "cowlS"
+     "fen_t3",
+     "cowl_s"
     ],
     [
-     "cowlS",
+     "cowl_s",
      "belt1"
     ],
     [
      "belt1",
-     "A4"
+     "a4"
     ]
    ],
    "crease": [
@@ -1786,21 +1786,21 @@
    ],
    "sides": [
     [
-     "A4",
-     "dRB"
+     "a4",
+     "d_rb"
     ],
     [
-     "dRB",
-     "dRT"
+     "d_rb",
+     "d_rt"
     ],
     [
-     "dRT",
-     "beltM",
+     "d_rt",
+     "belt_m",
      "belt1"
     ],
     [
      "belt1",
-     "A4"
+     "a4"
     ]
    ],
    "crease": [
@@ -1819,23 +1819,23 @@
    ],
    "sides": [
     [
-     "sF",
-     "A5",
-     "A4"
+     "s_f",
+     "a5",
+     "a4"
     ],
     [
-     "A4",
-     "dRB",
-     "iTF"
+     "a4",
+     "d_rb",
+     "i_tf"
     ],
     [
-     "iTF",
-     "iBF",
-     "sR"
+     "i_tf",
+     "i_bf",
+     "s_r"
     ],
     [
-     "sR",
-     "sF"
+     "s_r",
+     "s_f"
     ]
    ],
    "crease": [
@@ -1855,21 +1855,21 @@
    ],
    "sides": [
     [
-     "sF",
-     "sR",
-     "sR2"
+     "s_f",
+     "s_r",
+     "s_r2"
     ],
     [
-     "sR2",
-     "R6"
+     "s_r2",
+     "r6"
     ],
     [
-     "R6",
-     "A6"
+     "r6",
+     "a6"
     ],
     [
-     "A6",
-     "sF"
+     "a6",
+     "s_f"
     ]
    ],
    "crease": [
@@ -1888,20 +1888,20 @@
    ],
    "sides": [
     [
-     "iTF",
-     "iTR"
+     "i_tf",
+     "i_tr"
     ],
     [
-     "iTR",
-     "iBR"
+     "i_tr",
+     "i_br"
     ],
     [
-     "iBR",
-     "iBF"
+     "i_br",
+     "i_bf"
     ],
     [
-     "iBF",
-     "iTF"
+     "i_bf",
+     "i_tf"
     ]
    ],
    "crease": [
@@ -1928,20 +1928,20 @@
    ],
    "sides": [
     [
-     "iBF",
-     "iBR"
+     "i_bf",
+     "i_br"
     ],
     [
-     "iBR",
-     "sR2"
+     "i_br",
+     "s_r2"
     ],
     [
-     "sR2",
-     "sR"
+     "s_r2",
+     "s_r"
     ],
     [
-     "sR",
-     "iBF"
+     "s_r",
+     "i_bf"
     ]
    ],
    "crease": [
@@ -1960,22 +1960,22 @@
    ],
    "sides": [
     [
-     "iBR",
-     "iTR"
+     "i_br",
+     "i_tr"
     ],
     [
-     "iTR",
-     "R4"
+     "i_tr",
+     "r4"
     ],
     [
-     "R4",
-     "R5",
-     "R6"
+     "r4",
+     "r5",
+     "r6"
     ],
     [
-     "R6",
-     "sR2",
-     "iBR"
+     "r6",
+     "s_r2",
+     "i_br"
     ]
    ],
    "crease": [
@@ -1994,22 +1994,22 @@
    ],
    "sides": [
     [
-     "dRT",
-     "dRB"
+     "d_rt",
+     "d_rb"
     ],
     [
-     "dRB",
-     "iTF",
-     "iTR"
+     "d_rb",
+     "i_tf",
+     "i_tr"
     ],
     [
-     "iTR",
-     "R4",
-     "hcA"
+     "i_tr",
+     "r4",
+     "hc_a"
     ],
     [
-     "hcA",
-     "dRT"
+     "hc_a",
+     "d_rt"
     ]
    ],
    "crease": [
@@ -2028,27 +2028,27 @@
    ],
    "sides": [
     [
-     "R4",
-     "R3",
-     "R2",
-     "R1",
-     "R0"
+     "r4",
+     "r3",
+     "r2",
+     "r1",
+     "r0"
     ],
     [
-     "R0",
-     "tailBO"
+     "r0",
+     "tail_bo"
     ],
     [
-     "tailBO",
-     "tailLO",
-     "tailMO",
-     "tailTO",
-     "hcB",
-     "hcA"
+     "tail_bo",
+     "tail_lo",
+     "tail_mo",
+     "tail_to",
+     "hc_b",
+     "hc_a"
     ],
     [
-     "hcA",
-     "R4"
+     "hc_a",
+     "r4"
     ]
    ],
    "crease": [
@@ -2067,11 +2067,11 @@
    ],
    "sides": [
     [
-     "dRT",
-     "hcA"
+     "d_rt",
+     "hc_a"
     ],
     [
-     "hcA",
+     "hc_a",
      "hb1"
     ],
     [
@@ -2080,7 +2080,7 @@
     ],
     [
      "hb0",
-     "dRT"
+     "d_rt"
     ]
    ],
    "crease": [
@@ -2108,10 +2108,10 @@
     ],
     [
      "hb1",
-     "cFO1"
+     "c_fo1"
     ],
     [
-     "cFO1",
+     "c_fo1",
      "sci0"
     ]
    ],
@@ -2139,22 +2139,22 @@
    ],
    "sides": [
     [
-     "hcA",
-     "hcB",
-     "tailTO"
+     "hc_a",
+     "hc_b",
+     "tail_to"
     ],
     [
-     "tailTO",
-     "deckRO"
+     "tail_to",
+     "deck_ro"
     ],
     [
-     "deckRO",
+     "deck_ro",
      "hb2",
      "hb1"
     ],
     [
      "hb1",
-     "hcA"
+     "hc_a"
     ]
    ],
    "crease": [
@@ -2175,19 +2175,19 @@
     [
      "hb1",
      "hb2",
-     "deckRO"
+     "deck_ro"
     ],
     [
-     "deckRO",
-     "cRO"
+     "deck_ro",
+     "c_ro"
     ],
     [
-     "cRO",
-     "cFO2",
-     "cFO1"
+     "c_ro",
+     "c_fo2",
+     "c_fo1"
     ],
     [
-     "cFO1",
+     "c_fo1",
      "hb1"
     ]
    ],
@@ -2207,21 +2207,21 @@
    ],
    "sides": [
     [
-     "bhF",
+     "bh_f",
      "sci0"
     ],
     [
      "sci0",
-     "cFO1"
+     "c_fo1"
     ],
     [
-     "cFO1",
-     "cFI",
-     "cC0"
+     "c_fo1",
+     "c_fi",
+     "c_c0"
     ],
     [
-     "cC0",
-     "bhF"
+     "c_c0",
+     "bh_f"
     ]
    ],
    "crease": [
@@ -2240,21 +2240,21 @@
    ],
    "sides": [
     [
-     "cFI",
-     "cFO1"
+     "c_fi",
+     "c_fo1"
     ],
     [
-     "cFO1",
-     "winFB"
+     "c_fo1",
+     "win_fb"
     ],
     [
-     "winFB",
-     "winFT",
-     "winFU"
+     "win_fb",
+     "win_ft",
+     "win_fu"
     ],
     [
-     "winFU",
-     "cFI"
+     "win_fu",
+     "c_fi"
     ]
    ],
    "crease": [
@@ -2273,21 +2273,21 @@
    ],
    "sides": [
     [
-     "cFO1",
-     "cFO2",
-     "cRO"
+     "c_fo1",
+     "c_fo2",
+     "c_ro"
     ],
     [
-     "cRO",
-     "winRB"
+     "c_ro",
+     "win_rb"
     ],
     [
-     "winRB",
-     "winFB"
+     "win_rb",
+     "win_fb"
     ],
     [
-     "winFB",
-     "cFO1"
+     "win_fb",
+     "c_fo1"
     ]
    ],
    "crease": [
@@ -2306,21 +2306,21 @@
    ],
    "sides": [
     [
-     "cRO",
-     "cRI"
+     "c_ro",
+     "c_ri"
     ],
     [
-     "cRI",
-     "winRU"
+     "c_ri",
+     "win_ru"
     ],
     [
-     "winRU",
-     "winRT",
-     "winRB"
+     "win_ru",
+     "win_rt",
+     "win_rb"
     ],
     [
-     "winRB",
-     "cRO"
+     "win_rb",
+     "c_ro"
     ]
    ],
    "crease": [
@@ -2339,20 +2339,20 @@
    ],
    "sides": [
     [
-     "cRI",
-     "cFI"
+     "c_ri",
+     "c_fi"
     ],
     [
-     "cFI",
-     "winFU"
+     "c_fi",
+     "win_fu"
     ],
     [
-     "winFU",
-     "winRU"
+     "win_fu",
+     "win_ru"
     ],
     [
-     "winRU",
-     "cRI"
+     "win_ru",
+     "c_ri"
     ]
    ],
    "crease": [
@@ -2371,22 +2371,22 @@
    ],
    "sides": [
     [
-     "winFT",
-     "winFU"
+     "win_ft",
+     "win_fu"
     ],
     [
-     "winFU",
-     "winRU"
+     "win_fu",
+     "win_ru"
     ],
     [
-     "winRU",
-     "winRT",
-     "winRB"
+     "win_ru",
+     "win_rt",
+     "win_rb"
     ],
     [
-     "winRB",
-     "winFB",
-     "winFT"
+     "win_rb",
+     "win_fb",
+     "win_ft"
     ]
    ],
    "crease": [
@@ -2413,20 +2413,20 @@
    ],
    "sides": [
     [
-     "cC0",
-     "cFI"
+     "c_c0",
+     "c_fi"
     ],
     [
-     "cFI",
-     "cRI"
+     "c_fi",
+     "c_ri"
     ],
     [
-     "cRI",
-     "cCR"
+     "c_ri",
+     "c_cr"
     ],
     [
-     "cCR",
-     "cC0"
+     "c_cr",
+     "c_c0"
     ]
    ],
    "crease": [
@@ -2445,24 +2445,24 @@
    ],
    "sides": [
     [
-     "cCR",
-     "cRI",
-     "cRO",
-     "deckRO"
+     "c_cr",
+     "c_ri",
+     "c_ro",
+     "deck_ro"
     ],
     [
-     "deckRO",
-     "tailTO"
+     "deck_ro",
+     "tail_to"
     ],
     [
-     "tailTO",
-     "wTO",
-     "wTI",
-     "tTC"
+     "tail_to",
+     "w_to",
+     "w_ti",
+     "t_tc"
     ],
     [
-     "tTC",
-     "cCR"
+     "t_tc",
+     "c_cr"
     ]
    ],
    "crease": [
@@ -2481,23 +2481,23 @@
    ],
    "sides": [
     [
-     "tTC",
-     "wTI",
-     "wTO",
-     "tailTO"
+     "t_tc",
+     "w_ti",
+     "w_to",
+     "tail_to"
     ],
     [
-     "tailTO",
-     "tLTO"
+     "tail_to",
+     "t_lto"
     ],
     [
-     "tLTO",
-     "tLTI",
-     "fTC"
+     "t_lto",
+     "t_lti",
+     "f_tc"
     ],
     [
-     "fTC",
-     "tTC"
+     "f_tc",
+     "t_tc"
     ]
    ],
    "crease": [
@@ -2516,22 +2516,22 @@
    ],
    "sides": [
     [
-     "fTC",
-     "tLTI"
+     "f_tc",
+     "t_lti"
     ],
     [
-     "tLTI",
-     "grTI",
-     "grBI",
-     "bmpI"
+     "t_lti",
+     "gr_ti",
+     "gr_bi",
+     "bmp_i"
     ],
     [
-     "bmpI",
-     "bmpC"
+     "bmp_i",
+     "bmp_c"
     ],
     [
-     "bmpC",
-     "fTC"
+     "bmp_c",
+     "f_tc"
     ]
    ],
    "crease": [
@@ -2551,20 +2551,20 @@
    ],
    "sides": [
     [
-     "tLTI",
-     "tLTO"
+     "t_lti",
+     "t_lto"
     ],
     [
-     "tLTO",
-     "tLBO"
+     "t_lto",
+     "t_lbo"
     ],
     [
-     "tLBO",
-     "tLBI"
+     "t_lbo",
+     "t_lbi"
     ],
     [
-     "tLBI",
-     "tLTI"
+     "t_lbi",
+     "t_lti"
     ]
    ],
    "crease": [
@@ -2581,7 +2581,7 @@
     ],
     "level": "secondary"
    },
-   "recessSrc": "round 3b: 2.5 cm deep (was 6 cm): in the rear-3/4 photo Q (AV-entador09) the lamp top edge sits right under the deck lip, a 6 cm recess hid it 15 px low"
+   "recess_src": "round 3b: 2.5 cm deep (was 6 cm): in the rear-3/4 photo Q (AV-entador09) the lamp top edge sits right under the deck lip, a 6 cm recess hid it 15 px low"
   },
   {
    "name": "tail outer top",
@@ -2592,21 +2592,21 @@
    ],
    "sides": [
     [
-     "tLTO",
-     "tailTO"
+     "t_lto",
+     "tail_to"
     ],
     [
-     "tailTO",
-     "tailMO"
+     "tail_to",
+     "tail_mo"
     ],
     [
-     "tailMO",
-     "grTO"
+     "tail_mo",
+     "gr_to"
     ],
     [
-     "grTO",
-     "tLBO",
-     "tLTO"
+     "gr_to",
+     "t_lbo",
+     "t_lto"
     ]
    ],
    "crease": [
@@ -2625,21 +2625,21 @@
    ],
    "sides": [
     [
-     "tLTI",
-     "tLBI",
-     "tLBO"
+     "t_lti",
+     "t_lbi",
+     "t_lbo"
     ],
     [
-     "tLBO",
-     "grTO"
+     "t_lbo",
+     "gr_to"
     ],
     [
-     "grTO",
-     "grTI"
+     "gr_to",
+     "gr_ti"
     ],
     [
-     "grTI",
-     "tLTI"
+     "gr_ti",
+     "t_lti"
     ]
    ],
    "crease": [
@@ -2658,21 +2658,21 @@
    ],
    "sides": [
     [
-     "grTI",
-     "grTO"
+     "gr_ti",
+     "gr_to"
     ],
     [
-     "grTO",
-     "grBO"
+     "gr_to",
+     "gr_bo"
     ],
     [
-     "grBO",
-     "grBM",
-     "grBI"
+     "gr_bo",
+     "gr_bm",
+     "gr_bi"
     ],
     [
-     "grBI",
-     "grTI"
+     "gr_bi",
+     "gr_ti"
     ]
    ],
    "crease": [
@@ -2699,21 +2699,21 @@
    ],
    "sides": [
     [
-     "grTO",
-     "tailMO"
+     "gr_to",
+     "tail_mo"
     ],
     [
-     "tailMO",
-     "tailLO"
+     "tail_mo",
+     "tail_lo"
     ],
     [
-     "tailLO",
-     "bmpO"
+     "tail_lo",
+     "bmp_o"
     ],
     [
-     "bmpO",
-     "grBO",
-     "grTO"
+     "bmp_o",
+     "gr_bo",
+     "gr_to"
     ]
    ],
    "crease": [
@@ -2732,22 +2732,22 @@
    ],
    "sides": [
     [
-     "grBI",
-     "grBM",
-     "grBO"
+     "gr_bi",
+     "gr_bm",
+     "gr_bo"
     ],
     [
-     "grBO",
-     "bmpO"
+     "gr_bo",
+     "bmp_o"
     ],
     [
-     "bmpO",
-     "bmpM",
-     "bmpI"
+     "bmp_o",
+     "bmp_m",
+     "bmp_i"
     ],
     [
-     "bmpI",
-     "grBI"
+     "bmp_i",
+     "gr_bi"
     ]
    ],
    "crease": [
@@ -2766,22 +2766,22 @@
    ],
    "sides": [
     [
-     "bmpC",
-     "bmpI"
+     "bmp_c",
+     "bmp_i"
     ],
     [
-     "bmpI",
-     "lbM"
+     "bmp_i",
+     "lb_m"
     ],
     [
-     "lbM",
-     "exL",
-     "exTL",
-     "exTC"
+     "lb_m",
+     "ex_l",
+     "ex_tl",
+     "ex_tc"
     ],
     [
-     "exTC",
-     "bmpC"
+     "ex_tc",
+     "bmp_c"
     ]
    ],
    "crease": [
@@ -2800,21 +2800,21 @@
    ],
    "sides": [
     [
-     "exTC",
-     "exTL"
+     "ex_tc",
+     "ex_tl"
     ],
     [
-     "exTL",
-     "exL",
-     "exBL"
+     "ex_tl",
+     "ex_l",
+     "ex_bl"
     ],
     [
-     "exBL",
-     "exBC"
+     "ex_bl",
+     "ex_bc"
     ],
     [
-     "exBC",
-     "exTC"
+     "ex_bc",
+     "ex_tc"
     ]
    ],
    "crease": [
@@ -2841,22 +2841,22 @@
    ],
    "sides": [
     [
-     "exBC",
-     "exBL",
-     "exL",
-     "lbM"
+     "ex_bc",
+     "ex_bl",
+     "ex_l",
+     "lb_m"
     ],
     [
-     "lbM",
-     "lbB"
+     "lb_m",
+     "lb_b"
     ],
     [
-     "lbB",
-     "lbC"
+     "lb_b",
+     "lb_c"
     ],
     [
-     "lbC",
-     "exBC"
+     "lb_c",
+     "ex_bc"
     ]
    ],
    "crease": [
@@ -2875,23 +2875,23 @@
    ],
    "sides": [
     [
-     "bmpI",
-     "bmpM",
-     "bmpO",
-     "tailLO"
+     "bmp_i",
+     "bmp_m",
+     "bmp_o",
+     "tail_lo"
     ],
     [
-     "tailLO",
-     "tailBO"
+     "tail_lo",
+     "tail_bo"
     ],
     [
-     "tailBO",
-     "lbB"
+     "tail_bo",
+     "lb_b"
     ],
     [
-     "lbB",
-     "lbM",
-     "bmpI"
+     "lb_b",
+     "lb_m",
+     "bmp_i"
     ]
    ],
    "crease": [
@@ -2910,22 +2910,22 @@
    ],
    "sides": [
     [
-     "apOS",
-     "apOM",
-     "apOT"
+     "ap_os",
+     "ap_om",
+     "ap_ot"
     ],
     [
-     "apOT",
-     "apLT"
+     "ap_ot",
+     "ap_lt"
     ],
     [
-     "apLT",
-     "apLM",
-     "apLS"
+     "ap_lt",
+     "ap_lm",
+     "ap_ls"
     ],
     [
-     "apLS",
-     "apOS"
+     "ap_ls",
+     "ap_os"
     ]
    ],
    "crease": [
@@ -2944,20 +2944,20 @@
    ],
    "sides": [
     [
-     "apOT",
-     "hdrRS"
+     "ap_ot",
+     "hdr_rs"
     ],
     [
-     "hdrRS",
-     "hdrBS"
+     "hdr_rs",
+     "hdr_bs"
     ],
     [
-     "hdrBS",
-     "apLT"
+     "hdr_bs",
+     "ap_lt"
     ],
     [
-     "apLT",
-     "apOT"
+     "ap_lt",
+     "ap_ot"
     ]
    ],
    "crease": [
@@ -2976,20 +2976,20 @@
    ],
    "sides": [
     [
-     "hdrRS",
-     "hdrRC"
+     "hdr_rs",
+     "hdr_rc"
     ],
     [
-     "hdrRC",
-     "hdrBC"
+     "hdr_rc",
+     "hdr_bc"
     ],
     [
-     "hdrBC",
-     "hdrBS"
+     "hdr_bc",
+     "hdr_bs"
     ],
     [
-     "hdrBS",
-     "hdrRS"
+     "hdr_bs",
+     "hdr_rs"
     ]
    ],
    "crease": [
@@ -3009,21 +3009,21 @@
    "sides": [
     [
      "belt1",
-     "beltM",
-     "dRT"
+     "belt_m",
+     "d_rt"
     ],
     [
-     "dRT",
-     "wRT"
+     "d_rt",
+     "w_rt"
     ],
     [
-     "wRT",
-     "wRM",
-     "apLT"
+     "w_rt",
+     "w_rm",
+     "ap_lt"
     ],
     [
-     "apLT",
-     "apLM",
+     "ap_lt",
+     "ap_lm",
      "belt1"
     ]
    ],
@@ -3210,13 +3210,13 @@
    "type": "liner",
    "part": "wells",
    "points": [
-    "A0",
-    "A1",
-    "A2",
-    "A3",
-    "A4",
-    "A5",
-    "A6"
+    "a0",
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6"
    ],
    "by": [
     -0.34,
@@ -3230,13 +3230,13 @@
    "type": "liner",
    "part": "wells",
    "points": [
-    "R0",
-    "R1",
-    "R2",
-    "R3",
-    "R4",
-    "R5",
-    "R6"
+    "r0",
+    "r1",
+    "r2",
+    "r3",
+    "r4",
+    "r5",
+    "r6"
    ],
    "by": [
     -0.36,
@@ -3251,15 +3251,15 @@
    "part": "lampparts",
    "level": "tertiary",
    "from": {
-    "lampIn": 0.7,
-    "lampB": 0.3
+    "lamp_in": 0.7,
+    "lamp_b": 0.3
    },
    "to": {
-    "lampIn": 0.2,
-    "lampTI": 0.2,
-    "lampTO": 0.2,
-    "lampOB": 0.2,
-    "lampB": 0.2
+    "lamp_in": 0.2,
+    "lamp_ti": 0.2,
+    "lamp_to": 0.2,
+    "lamp_ob": 0.2,
+    "lamp_b": 0.2
    },
    "half": [
     0.02,
@@ -3278,15 +3278,15 @@
    "part": "lampparts",
    "level": "tertiary",
    "from": {
-    "lampIn": 0.2,
-    "lampTI": 0.2,
-    "lampTO": 0.2,
-    "lampOB": 0.2,
-    "lampB": 0.2
+    "lamp_in": 0.2,
+    "lamp_ti": 0.2,
+    "lamp_to": 0.2,
+    "lamp_ob": 0.2,
+    "lamp_b": 0.2
    },
    "to": {
-    "lampTO": 0.9,
-    "lampOB": 0.1
+    "lamp_to": 0.9,
+    "lamp_ob": 0.1
    },
    "half": [
     0.02,
@@ -3305,15 +3305,15 @@
    "part": "lampparts",
    "level": "tertiary",
    "from": {
-    "lampIn": 0.2,
-    "lampTI": 0.2,
-    "lampTO": 0.2,
-    "lampOB": 0.2,
-    "lampB": 0.2
+    "lamp_in": 0.2,
+    "lamp_ti": 0.2,
+    "lamp_to": 0.2,
+    "lamp_ob": 0.2,
+    "lamp_b": 0.2
    },
    "to": {
-    "lampOB": 0.9,
-    "lampB": 0.1
+    "lamp_ob": 0.9,
+    "lamp_b": 0.1
    },
    "half": [
     0.02,
@@ -3333,20 +3333,20 @@
    "level": "tertiary",
    "corners": [
     {
-     "intUI": 0.85,
-     "intIL": 0.15
+     "int_ui": 0.85,
+     "int_il": 0.15
     },
     {
-     "intUO": 0.85,
-     "bladeO": 0.15
+     "int_uo": 0.85,
+     "blade_o": 0.15
     },
     {
-     "intBR": 0.9,
-     "bladeO": 0.1
+     "int_br": 0.9,
+     "blade_o": 0.1
     },
     {
-     "intBL": 0.85,
-     "intIL": 0.15
+     "int_bl": 0.85,
+     "int_il": 0.15
     }
    ],
    "n": [
@@ -3376,12 +3376,12 @@
    "part": "intakemesh",
    "level": "tertiary",
    "from": {
-    "intUI": 0.5,
-    "intIL": 0.5
+    "int_ui": 0.5,
+    "int_il": 0.5
    },
    "to": {
-    "intUO": 0.45,
-    "intBR": 0.55
+    "int_uo": 0.45,
+    "int_br": 0.55
    },
    "half": [
     0.012,
@@ -3570,14 +3570,14 @@
    "part": "tailparts",
    "level": "tertiary",
    "from": {
-    "tLTI": 0.5,
-    "tLBI": 0.5
+    "t_lti": 0.5,
+    "t_lbi": 0.5
    },
    "to": {
-    "tLTI": 0.25,
-    "tLBI": 0.25,
-    "tLTO": 0.25,
-    "tLBO": 0.25
+    "t_lti": 0.25,
+    "t_lbi": 0.25,
+    "t_lto": 0.25,
+    "t_lbo": 0.25
    },
    "half": [
     0.012,
@@ -3596,14 +3596,14 @@
    "part": "tailparts",
    "level": "tertiary",
    "from": {
-    "tLTI": 0.25,
-    "tLBI": 0.25,
-    "tLTO": 0.25,
-    "tLBO": 0.25
+    "t_lti": 0.25,
+    "t_lbi": 0.25,
+    "t_lto": 0.25,
+    "t_lbo": 0.25
    },
    "to": {
-    "tLTO": 0.85,
-    "tLBO": 0.15
+    "t_lto": 0.85,
+    "t_lbo": 0.15
    },
    "half": [
     0.012,
@@ -3622,14 +3622,14 @@
    "part": "tailparts",
    "level": "tertiary",
    "from": {
-    "tLTI": 0.25,
-    "tLBI": 0.25,
-    "tLTO": 0.25,
-    "tLBO": 0.25
+    "t_lti": 0.25,
+    "t_lbi": 0.25,
+    "t_lto": 0.25,
+    "t_lbo": 0.25
    },
    "to": {
-    "tLBO": 0.85,
-    "tLTO": 0.15
+    "t_lbo": 0.85,
+    "t_lto": 0.15
    },
    "half": [
     0.012,
@@ -3648,10 +3648,10 @@
    "part": "spine",
    "level": "tertiary",
    "corners": [
-    "winFU",
-    "winFB",
-    "winRB",
-    "winRU"
+    "win_fu",
+    "win_fb",
+    "win_rb",
+    "win_ru"
    ],
    "n": [
     1,
@@ -3721,11 +3721,11 @@
    "part": "exhaust",
    "level": "tertiary",
    "points": [
-    "exTC",
-    "exTL",
-    "exL",
-    "exBL",
-    "exBC"
+    "ex_tc",
+    "ex_tl",
+    "ex_l",
+    "ex_bl",
+    "ex_bc"
    ],
    "by": [
     0,
@@ -3745,10 +3745,10 @@
    "part": "tailparts",
    "level": "tertiary",
    "corners": [
-    "grTI",
-    "grTO",
-    "grBO",
-    "grBI"
+    "gr_ti",
+    "gr_to",
+    "gr_bo",
+    "gr_bi"
    ],
    "n": [
     12,
@@ -3772,212 +3772,212 @@
    "src": "round 3b: honeycomb mesh in the rear grille (photo B AV-entador02: about 12 cells across and 5 down), as a bar grid 5 cm inside the grille opening"
   }
  ],
- "zebraFit": {
+ "zebra_fit": {
   "src": "models/fit/zebra_fit.py: knots moved to bring the zebra p95 under the oracle ZEBRA limit; each move <= maxMoveM",
-  "maxMoveM": 0.02,
-  "stepM": 0.005,
-  "movedM": {
-   "A6": [
+  "max_move_m": 0.02,
+  "step_m": 0.005,
+  "moved_m": {
+   "a6": [
     0.015,
     0.0,
     0.0
    ],
-   "dRT": [
+   "d_rt": [
     -0.005,
     0.01,
     -0.005
    ],
-   "dRB": [
+   "d_rb": [
     0.0,
     0.01,
     0.0
    ],
-   "sR": [
+   "s_r": [
     -0.01,
     -0.01,
     0.0
    ],
-   "sR2": [
+   "s_r2": [
     -0.005,
     -0.01,
     -0.005
    ],
-   "iTF": [
+   "i_tf": [
     -0.005,
     -0.005,
     0.005
    ],
-   "iTR": [
+   "i_tr": [
     0.0,
     0.0,
     -0.015
    ],
-   "iBR": [
+   "i_br": [
     -0.005,
     0.005,
     0.01
    ],
-   "iBF": [
+   "i_bf": [
     0.005,
     -0.005,
     0.005
    ],
-   "R6": [
+   "r6": [
     -0.015,
     0.0,
     0.0
    ],
-   "R5": [
+   "r5": [
     0.005,
     -0.005,
     -0.01
    ],
-   "R4": [
+   "r4": [
     0.005,
     0.005,
     0.005
    ],
-   "R3": [
+   "r3": [
     -0.01,
     -0.01,
     0.0
    ],
-   "R2": [
+   "r2": [
     0.0,
     0.0,
     0.005
    ],
-   "R1": [
+   "r1": [
     0.0,
     0.01,
     0.0
    ],
-   "R0": [
+   "r0": [
     0.0,
     0.0,
     -0.02
    ],
-   "hcA": [
+   "hc_a": [
     0.01,
     0.01,
     0.0
    ],
-   "hcB": [
+   "hc_b": [
     0.01,
     0.01,
     0.005
    ],
-   "tLTI": [
+   "t_lti": [
     -0.005,
     0.0,
     -0.005
    ],
-   "tLTO": [
+   "t_lto": [
     -0.005,
     -0.005,
     0.0
    ],
-   "tLBI": [
+   "t_lbi": [
     0.005,
     0.0,
     0.0
    ],
-   "tLBO": [
+   "t_lbo": [
     0.0,
     0.005,
     0.0
    ],
-   "tailMO": [
+   "tail_mo": [
     0.005,
     0.005,
     0.0
    ],
-   "tailLO": [
+   "tail_lo": [
     0.005,
     0.01,
     0.0
    ],
-   "tailBO": [
+   "tail_bo": [
     0.0,
     0.01,
     0.0
    ],
-   "grTO": [
+   "gr_to": [
     -0.005,
     0.005,
     0.0
    ],
-   "grTI": [
+   "gr_ti": [
     0.0,
     -0.01,
     0.0
    ],
-   "grBI": [
+   "gr_bi": [
     -0.005,
     0.005,
     0.0
    ],
-   "grBM": [
+   "gr_bm": [
     0.005,
     0.005,
     0.0
    ],
-   "grBO": [
+   "gr_bo": [
     -0.005,
     0.005,
     0.0
    ],
-   "bmpI": [
+   "bmp_i": [
     0.0,
     -0.01,
     0.0
    ],
-   "bmpM": [
+   "bmp_m": [
     0.0,
     -0.005,
     0.005
    ],
-   "bmpO": [
+   "bmp_o": [
     0.0,
     -0.01,
     0.0
    ],
-   "lbM": [
+   "lb_m": [
     0.0,
     0.0,
     -0.005
    ],
-   "lbB": [
+   "lb_b": [
     0.0,
     -0.005,
     0.0
    ],
-   "lbC": [
+   "lb_c": [
     0.0,
     -0.005,
     0.0
    ],
-   "exTC": [
+   "ex_tc": [
     0.0,
     -0.005,
     0.0
    ],
-   "exTL": [
+   "ex_tl": [
     0.01,
     0.0,
     0.0
    ],
-   "exBL": [
+   "ex_bl": [
     0.0,
     0.005,
     0.005
    ],
-   "exBC": [
+   "ex_bc": [
     0.0,
     0.0,
     -0.005
    ],
-   "fTC": [
+   "f_tc": [
     0.0,
     -0.005,
     0.005
@@ -3990,17 +3990,17 @@
     "regions": {
      "door": {
       "edges": 8026,
-      "p95Deg": 2.152,
+      "p95_deg": 2.152,
       "pass": true
      },
      "quarter": {
       "edges": 5826,
-      "p95Deg": 4.625,
+      "p95_deg": 4.625,
       "pass": false
      },
      "tail": {
       "edges": 28380,
-      "p95Deg": 4.386,
+      "p95_deg": 4.386,
       "pass": false
      }
     }
@@ -4011,54 +4011,54 @@
     "regions": {
      "door": {
       "edges": 8023,
-      "p95Deg": 2.261,
+      "p95_deg": 2.261,
       "pass": true
      },
      "quarter": {
       "edges": 5860,
-      "p95Deg": 4.307,
+      "p95_deg": 4.307,
       "pass": false
      },
      "tail": {
       "edges": 27994,
-      "p95Deg": 3.934,
+      "p95_deg": 3.934,
       "pass": true
      }
     },
     "moved": [
-     "A6",
-     "R1",
-     "R2",
-     "R3",
-     "R4",
-     "R6",
-     "bmpC",
-     "bmpI",
-     "bmpM",
-     "bmpO",
-     "dRB",
-     "exBC",
-     "exBL",
-     "exL",
-     "exTL",
-     "fTC",
-     "grBI",
-     "grBM",
-     "grBO",
-     "grTI",
-     "grTO",
-     "hcB",
-     "iBF",
-     "lbB",
-     "lbC",
-     "lbM",
-     "sR",
-     "tLBI",
-     "tLBO",
-     "tLTI",
-     "tLTO",
-     "tailMO",
-     "tailTO"
+     "a6",
+     "r1",
+     "r2",
+     "r3",
+     "r4",
+     "r6",
+     "bmp_c",
+     "bmp_i",
+     "bmp_m",
+     "bmp_o",
+     "d_rb",
+     "ex_bc",
+     "ex_bl",
+     "ex_l",
+     "ex_tl",
+     "f_tc",
+     "gr_bi",
+     "gr_bm",
+     "gr_bo",
+     "gr_ti",
+     "gr_to",
+     "hc_b",
+     "i_bf",
+     "lb_b",
+     "lb_c",
+     "lb_m",
+     "s_r",
+     "t_lbi",
+     "t_lbo",
+     "t_lti",
+     "t_lto",
+     "tail_mo",
+     "tail_to"
     ]
    },
    {
@@ -4067,55 +4067,55 @@
     "regions": {
      "door": {
       "edges": 8001,
-      "p95Deg": 2.278,
+      "p95_deg": 2.278,
       "pass": true
      },
      "quarter": {
       "edges": 5877,
-      "p95Deg": 4.309,
+      "p95_deg": 4.309,
       "pass": false
      },
      "tail": {
       "edges": 28143,
-      "p95Deg": 3.762,
+      "p95_deg": 3.762,
       "pass": true
      }
     },
     "moved": [
-     "A6",
-     "R0",
-     "R3",
-     "R4",
-     "R5",
-     "R6",
-     "bmpC",
-     "bmpI",
-     "bmpM",
-     "bmpO",
-     "dRT",
-     "exBL",
-     "exL",
-     "exTC",
-     "exTL",
-     "fTC",
-     "grBI",
-     "grBM",
-     "grBO",
-     "grTI",
-     "grTO",
-     "hcA",
-     "hcB",
-     "iBF",
-     "iBR",
-     "iTF",
-     "iTR",
-     "sF",
-     "sR2",
-     "tLTI",
-     "tLTO",
-     "tailBO",
-     "tailMO",
-     "tailTO"
+     "a6",
+     "r0",
+     "r3",
+     "r4",
+     "r5",
+     "r6",
+     "bmp_c",
+     "bmp_i",
+     "bmp_m",
+     "bmp_o",
+     "d_rt",
+     "ex_bl",
+     "ex_l",
+     "ex_tc",
+     "ex_tl",
+     "f_tc",
+     "gr_bi",
+     "gr_bm",
+     "gr_bo",
+     "gr_ti",
+     "gr_to",
+     "hc_a",
+     "hc_b",
+     "i_bf",
+     "i_br",
+     "i_tf",
+     "i_tr",
+     "s_f",
+     "s_r2",
+     "t_lti",
+     "t_lto",
+     "tail_bo",
+     "tail_mo",
+     "tail_to"
     ]
    },
    {
@@ -4124,44 +4124,44 @@
     "regions": {
      "door": {
       "edges": 7990,
-      "p95Deg": 2.071,
+      "p95_deg": 2.071,
       "pass": true
      },
      "quarter": {
       "edges": 5915,
-      "p95Deg": 4.103,
+      "p95_deg": 4.103,
       "pass": false
      },
      "tail": {
       "edges": 28149,
-      "p95Deg": 3.761,
+      "p95_deg": 3.761,
       "pass": true
      }
     },
     "moved": [
-     "A6",
-     "R0",
-     "R1",
-     "R2",
-     "R3",
-     "R4",
-     "R5",
-     "R6",
-     "dRB",
-     "dRT",
-     "hcA",
-     "hcB",
-     "iBF",
-     "iBR",
-     "iTF",
-     "iTR",
-     "sF",
-     "sR",
-     "sR2",
-     "tailBO",
-     "tailLO",
-     "tailMO",
-     "tailTO"
+     "a6",
+     "r0",
+     "r1",
+     "r2",
+     "r3",
+     "r4",
+     "r5",
+     "r6",
+     "d_rb",
+     "d_rt",
+     "hc_a",
+     "hc_b",
+     "i_bf",
+     "i_br",
+     "i_tf",
+     "i_tr",
+     "s_f",
+     "s_r",
+     "s_r2",
+     "tail_bo",
+     "tail_lo",
+     "tail_mo",
+     "tail_to"
     ]
    },
    {
@@ -4170,44 +4170,44 @@
     "regions": {
      "door": {
       "edges": 7996,
-      "p95Deg": 2.22,
+      "p95_deg": 2.22,
       "pass": true
      },
      "quarter": {
       "edges": 5861,
-      "p95Deg": 3.923,
+      "p95_deg": 3.923,
       "pass": true
      },
      "tail": {
       "edges": 28122,
-      "p95Deg": 3.759,
+      "p95_deg": 3.759,
       "pass": true
      }
     },
     "moved": [
-     "A6",
-     "R0",
-     "R1",
-     "R2",
-     "R3",
-     "R4",
-     "R5",
-     "R6",
-     "dRB",
-     "dRT",
-     "hcA",
-     "hcB",
-     "iBF",
-     "iBR",
-     "iTF",
-     "iTR",
-     "sF",
-     "sR",
-     "sR2",
-     "tailBO",
-     "tailLO",
-     "tailMO",
-     "tailTO"
+     "a6",
+     "r0",
+     "r1",
+     "r2",
+     "r3",
+     "r4",
+     "r5",
+     "r6",
+     "d_rb",
+     "d_rt",
+     "hc_a",
+     "hc_b",
+     "i_bf",
+     "i_br",
+     "i_tf",
+     "i_tr",
+     "s_f",
+     "s_r",
+     "s_r2",
+     "tail_bo",
+     "tail_lo",
+     "tail_mo",
+     "tail_to"
     ]
    },
    {
@@ -4216,38 +4216,38 @@
     "regions": {
      "door": {
       "edges": 7967,
-      "p95Deg": 2.347,
+      "p95_deg": 2.347,
       "pass": true
      },
      "quarter": {
       "edges": 5907,
-      "p95Deg": 3.821,
+      "p95_deg": 3.821,
       "pass": true
      },
      "tail": {
       "edges": 28108,
-      "p95Deg": 3.763,
+      "p95_deg": 3.763,
       "pass": true
      }
     },
     "moved": [
-     "A6",
-     "R0",
-     "R1",
-     "R4",
-     "R5",
-     "R6",
-     "dRB",
-     "dRT",
-     "hcA",
-     "hcB",
-     "iBF",
-     "iBR",
-     "sF",
-     "sR",
-     "sR2",
-     "tailBO",
-     "tailLO"
+     "a6",
+     "r0",
+     "r1",
+     "r4",
+     "r5",
+     "r6",
+     "d_rb",
+     "d_rt",
+     "hc_a",
+     "hc_b",
+     "i_bf",
+     "i_br",
+     "s_f",
+     "s_r",
+     "s_r2",
+     "tail_bo",
+     "tail_lo"
     ]
    }
   ]

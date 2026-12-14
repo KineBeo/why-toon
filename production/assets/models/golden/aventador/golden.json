@@ -1,9 +1,9 @@
 {
  "name": "aventador",
  "role": "golden of photo-to-model: the shape every hero is measured against (detail floor 0.55 in checks/detail.params.json was measured on it)",
- "glbSha256": "2b2785f9074700c0e5dbb8b5f698215f3e7a2f5364e8306bf2edbf0ebcdd3e38",
- "builtWith": "sh build/blender.sh build/build.py - -- --object golden/aventador/object.json --glb <out.glb> (pinned Blender, build/blender.json); two builds gave this sha",
- "sourceRun": "e2e-out/b15/g9-zfix2.txt in the film that made it (14/12): replay x2 sha PASS, held-out IoU B 0.9649 D 0.9618, zebra p95 door 2.347 quarter 3.821 tail 3.763, 366204 tris, size within 0.30 %, detail B 0.5726 D 0.5554, 4 of 4 mutants killed",
+ "glb_sha256": "2b2785f9074700c0e5dbb8b5f698215f3e7a2f5364e8306bf2edbf0ebcdd3e38",
+ "built_with": "sh build/blender.sh build/build.py - -- --object golden/aventador/object.json --glb <out.glb> (pinned Blender, build/blender.json); two builds gave this sha",
+ "source_run": "e2e-out/b15/g9-zfix2.txt in the film that made it (14/12): replay x2 sha PASS, held-out IoU B 0.9649 D 0.9618, zebra p95 door 2.347 quarter 3.821 tail 3.763, 366204 tris, size within 0.30 %, detail B 0.5726 D 0.5554, 4 of 4 mutants killed",
  "photos": "not in this repo (public); the film keeps them with views.json, cams.json, lines.json, masks",
- "cageSrc": "models/fit/zebra_fit.py (commit 880d42e; removed from core 13/12 as an authoring tool the chain does not run) on ../aventador/cage.json, 5 rounds, step 5 mm, max move 2 cm"
+ "cage_src": "models/fit/zebra_fit.py (commit 880d42e; removed from core 13/12 as an authoring tool the chain does not run) on ../aventador/cage.json, 5 rounds, step 5 mm, max move 2 cm"
 }
