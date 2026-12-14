@@ -85,7 +85,8 @@ function idMask(cam, boxes) { // boxes: [{b, k}] -> Map k -> cells owned
 // ---- voice-over words (lower case, punctuation off, simple plural stripping)
 const singular = (w) => (w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
 const voText = ' ' + (vo.lines || []).map((l) => (l.words || []).map((w) => w.w).join(' ')).join(' ').toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/).map(singular).join(' ') + ' ';
-const voTerms = Object.fromEntries((out.vo_terms || []).map((e) => [e.previs_id, e.terms])); // [{previs_id, terms}]: the object's own name or true synonyms only
+const voTerms = Object.fromEntries((out.vo_terms || []).map((e) => [e.previs_id, e.terms])); // [{previs_id, terms, source}]: the object's own name or true synonyms only
+const voSource = Object.fromEntries((out.vo_terms || []).filter((e) => e.source).map((e) => [e.previs_id, e.source])); // who confirmed a synonym
 const voNorm = (t) => ' ' + t.toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').trim().split(/\s+/).map(singular).join(' ') + ' ';
 const nameOf = (id) => Object.fromEntries((out.names || []).map((e) => [e.previs_id, e.name]))[id] || id; // [{previs_id, name}]: English asset names
 const namedInVo = (id) => [...new Set([...(voTerms[id] || []), nameOf(id).replace(/-\d+$/, '').replace(/-/g, ' ')])].filter((t) => voText.includes(voNorm(t)));
@@ -106,7 +107,7 @@ for (const o of objects) {
   const tier = o.kind === 'character' ? 'out_of_lane' : named.length || secsAbove >= secs ? 'hero' : near ? 'secondary' : 'background';
   const why = o.kind === 'character' ? 'character: built by Character Creator (locked), not this lane' : named.length ? `named in VO: ${named.join(', ')}` : secsAbove >= secs ? `visible >= ${areaPct}% for ${secsAbove.toFixed(1)} s` : near ? `within ${nearM} m of the camera` : 'far, small or brief';
   const name = nameOf(o.id);
-  rows.push({ id: name, ...(name !== o.id ? { previs_id: o.id } : {}), kind: o.kind, tier, why, vo_word: named[0] || null, max_screen_area_pct: +maxArea.toFixed(2), seconds_over_area: +secsAbove.toFixed(1), seconds_on_screen: +(s.length * dt).toFixed(1), min_camera_distance_m: Number.isFinite(minDist) ? +minDist.toFixed(1) : null, near_band: near, named_in_vo: named.length > 0, shots: [...new Set(s.map((x) => x.shot))].sort((a, b) => +a.slice(1) - +b.slice(1)) });
+  rows.push({ id: name, ...(name !== o.id ? { previs_id: o.id } : {}), kind: o.kind, tier, why, vo_word: named[0] || null, ...(named.length && voSource[o.id] && (voTerms[o.id] || []).includes(named[0]) ? { vo_source: voSource[o.id] } : {}), max_screen_area_pct: +maxArea.toFixed(2), seconds_over_area: +secsAbove.toFixed(1), seconds_on_screen: +(s.length * dt).toFixed(1), min_camera_distance_m: Number.isFinite(minDist) ? +minDist.toFixed(1) : null, near_band: near, named_in_vo: named.length > 0, shots: [...new Set(s.map((x) => x.shot))].sort((a, b) => +a.slice(1) - +b.slice(1)) });
 }
 // hero count for a grid of thresholds (named objects excluded), so the owner sees where the natural break is
 const scanArea = [2, 3, 4, 5, 6, 8, 10, 15, 25], scanSecs = [1, 2, 3, 5, 8, 10];
