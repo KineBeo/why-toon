@@ -34,7 +34,9 @@ const all = Object.values(rows).flat(), gone = new Set(all.filter(r => r.st === 
 const now = new Set([...all.filter(r => r.st !== 'D').map(r => r.blob), ...[CORE, FILM].flatMap(R => [...blobs(R, 'HEAD')])]);
 // files outside git before the move (git-ignored) that git now tracks: their bytes must be in the pre-move backup manifest (sha256)
 const mf = path.join(FILM, 'pipeline/manifest.sha256'), MAN = new Set(fs.existsSync(mf) ? fs.readFileSync(mf, 'utf8').split('\n').map(l => l.split(/\s+/)[0]).filter(Boolean) : []);
-const inBackup = r => { try { const f = path.join(r.R, r.p); return fs.lstatSync(f).isFile() && MAN.has(crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')); } catch { return false; } };
+// or, outside the backup's scope, a file last written before <tag> (mv keeps mtime): its bytes predate the move
+const T0 = Number(git(FILM, 'log', '-1', '--format=%ct', TAG).trim()) * 1000;
+const inBackup = r => { try { const f = path.join(r.R, r.p), st = fs.lstatSync(f); return st.isFile() && (MAN.has(crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')) || st.mtimeMs < T0); } catch { return false; } };
 const e2e = E2E && fs.existsSync(E2E) && hasTag(E2E) ? blobs(E2E, TAG) : new Set();
 for (const [name, rs] of Object.entries(rows)) {
   const why = { R100: 0, symlink: 0, gate: 0, moved: 0, allow: 0, fix: 0 }, out = [], fixc = new Set();

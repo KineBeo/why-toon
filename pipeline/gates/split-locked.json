@@ -18,6 +18,12 @@
    "sha256": "0e6d58737896abb35e091ab01fc446d2cd61c13ad33f70ea196674cb155cb52f",
    "until": "previs delivered (lock LOCK-1312 lifted): then remove the film name from its src notes",
    "reason": "locked by previs/v3/LOCK-1312/lock.json; lock bytes win over G6"
+  },
+  {
+   "path": "production/layout/world/GATE-PROOF.md",
+   "sha256": "9dc2ddced690c7cd7a2c1b19673109f5457e74d8e095b0f9e5ebee347173ee75",
+   "until": "previs delivered (lock LOCK-1312 lifted): then remove the film name",
+   "reason": "locked (pipeline/locked-files.txt); same rule as Kai 14/12 'A nh\u00e9'"
   }
  ]
 }
