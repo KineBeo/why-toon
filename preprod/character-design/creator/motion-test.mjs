@@ -1,5 +1,5 @@
 // AC-6 G10 SLICE-2 MOTION (secondary motion). Run from the library root:
-//   node films/why-more-road-worse-traffic/why-toon/characters/creator/motion-test.mjs [--clip run,idle] [--roles ruler,farmer,merchant] [--view side] [--frames dir] [--mutant] [--out file.json]
+//   node <film>/why-toon/characters/creator/motion-test.mjs [--clip run,idle] [--roles ruler,farmer,merchant] [--view side] [--frames dir] [--mutant] [--out file.json]
 // Every role whose parts carry params.secondary is dressed and played on two clips at 480x854, 30 fps, in clip mode (the camera follows):
 //   idle: acting/idle.json (stands, breathes, looks around);
 //   run:  a generated run (stands 0.8 s, runs about 3 m/s to 3.8 s, stops, stands to the end), in creator/out-motion/acting/run.json.
@@ -12,6 +12,7 @@
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 import * as M from './model.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..'), FILM = path.resolve(CHAR, '../..');
+const DESIGN = JSON.parse(fs.readFileSync(path.join(FILM, 'topic.json'), 'utf8')).design_dir; // the film's design folder, from its topic.json
 const LIB = (() => { let d = CHAR; while (!fs.existsSync(path.join(d, 'core/render/still.mjs'))) d = path.dirname(d); return d; })();
 const { index } = await import('./serve.mjs');
 const { openDemo, closeServer } = await import(path.join(LIB, 'core/render/page.mjs'));
@@ -23,7 +24,7 @@ const CLIPS = opt('--clip', 'run,idle').split(','), MUTANT = has('--mutant'), VI
 const I = index();
 const hasSecondary = set => Object.values(set).some(s => s?.part && Object.values(I.parts).some(p => p.id === s.part && p.params?.secondary));
 const roles = M.roleList(I.roles).filter(r => (opt('--roles') ? opt('--roles').split(',').includes(r.id) : hasSecondary(r.set)) && (!MUTANT || r.id === 'ruler'));
-const OUTF = opt('--out', path.join(FILM, `visual-dev/characters/ac6/motion-${MUTANT ? 'mutant' : 'run'}.json`)); fs.mkdirSync(path.dirname(OUTF), { recursive: true });
+const OUTF = opt('--out', path.join(FILM, DESIGN, `characters/ac6/motion-${MUTANT ? 'mutant' : 'run'}.json`)); fs.mkdirSync(path.dirname(OUTF), { recursive: true });
 const OUTD = 'creator/out-motion'; for (const d of ['casts', 'shots', 'acting']) fs.mkdirSync(path.join(CHAR, OUTD, d), { recursive: true });
 
 // ---- the run acting: position travels along +z; feet, hands, hop and lean cycle every step ----

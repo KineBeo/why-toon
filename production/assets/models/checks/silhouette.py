@@ -14,7 +14,7 @@ a = dict(zip(sys.argv[1::2], sys.argv[2::2]))
 ph = a['--photos']; rd = a['--renders']
 VW = json.load(open(f'{ph}/views.json'))
 TH = {t['id']: t for t in json.load(open(a['--oracle']))['thresholds']}
-EP = VW.get('edgeParams', {'creaseDeg': 12, 'stepPx': 2, 'src': 'films/why-toon-characters/P3-blender/fit/measure.json (round 3 B2)'})
+EP = VW.get('edgeParams', {'creaseDeg': 12, 'stepPx': 2, 'src': '$OUT_DIR/P3-blender/fit/measure.json (round 3 B2)'})
 L = json.load(open(f'{ph}/lines.json'))['photos'] if os.path.exists(f'{ph}/lines.json') else {}
 which = a.get('--views', 'heldout')
 views = {k: v for k, v in VW['views'].items() if which == 'all' or v.get('heldout')}

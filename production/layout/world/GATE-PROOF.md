@@ -1,19 +1,19 @@
 # Gate proof: the v2 orchard passes, v1 and test10 fail on their own mistakes
 
-Measured 08/12/2026 on this Mac, 480×854. Re-run all of it with `sh my-styles/why-toon/world/tools/gate-proof.sh` (about 4 min, run it in the background). Raw results: `films/why-toon-test/harvest/gate/<name>/result.json`; frames and masks beside them.
+Measured 08/12/2026 on this Mac, 480×854. Re-run all of it with `sh my-styles/why-toon/world/tools/gate-proof.sh` (about 4 min, run it in the background). Raw results: `<test films>/harvest/gate/<name>/result.json`; frames and masks beside them.
 
 ## Result
 
 | Build | How it was measured | Checks passed | Gate |
 |---|---|---|---|
 | **v2 orchard, rebuilt through the engine** (`places/orchard`) | `tools/gate.mjs orchard` | **22 / 22** | **PASS** |
-| v1 (`films/why-toon-test/world10`) | its delivered `out/new.mp4` + its page's STATS + its main.js (`tools/legacy.mjs`) | 6 / 22 | FAIL |
+| v1 (`<test films>/world10`) | its delivered `out/new.mp4` + its page's STATS + its main.js (`tools/legacy.mjs`) | 6 / 22 | FAIL |
 | test10 set (`world10/old`: test10's set flown on the same path) | its delivered `out/old.mp4` + STATS + main.js | 7 / 22 | FAIL |
 | v2 orchard with the ink set to `#000000` (scratch copy of the engine) | `tools/gate.mjs` on the copy | 20 / 22 | FAIL (ink only) |
 
 v1 and test10 cannot be rebuilt through the engine at all, which is the first line of defence: the engine has no ink colour to set (v1's red-brown), no AO switch (test10's AO off), no way for a place to add a light (v1's hero spotlight: `tools/lint.mjs`), and the kit only arrives counted (`env.kit`). So they are measured from what they delivered. Both fly the same camera path (`world10/path.js`), so probe 1.5 / 5 / 6.5 / 9.5 s are the same moments in all three films.
 
-![v1 · test10 set · engine orchard at 1.5 / 5 / 6.5 / 9.5 s](../../../films/why-toon-test/harvest/key4-v1-test10-engine.jpg)
+![v1 · test10 set · engine orchard at 1.5 / 5 / 6.5 / 9.5 s](../../../<test films>/harvest/key4-v1-test10-engine.jpg)
 
 ## Each past mistake, and the check that caught it
 

@@ -3,7 +3,7 @@
  "creaseDeg": {
   "value": 12,
   "unit": "deg",
-  "source": "same crease rule as models/checks/silhouette.py (films/why-toon-characters/P3-blender/fit/measure.json round 3); a photo folder's edgeParams win"
+  "source": "same crease rule as models/checks/silhouette.py ($OUT_DIR/P3-blender/fit/measure.json round 3); a photo folder's edgeParams win"
  },
  "stepPx": {
   "value": 2,
@@ -38,6 +38,6 @@
  "floor": {
   "value": 0.55,
   "unit": "F1",
-  "source": "the Aventador golden (topics/why-more-road-worse-traffic/objects/aventador-zfix, glb sha 2b2785f9) measured by this check with these params on its photo folder e2e-out/b10/photos/aventador, 13/12 B15b: held-out views B 0.5726, D 0.5554 (fit views H 0.2504, L 0.3735, Q 0.621, S 0.5602, T 0.5838); floor = its worst held-out view rounded down to 2 places: a held-out model must show at least the Aventador golden's detail"
+  "source": "the Aventador golden (topics/<film>/objects/aventador-zfix, glb sha 2b2785f9) measured by this check with these params on its photo folder e2e-out/b10/photos/aventador, 13/12 B15b: held-out views B 0.5726, D 0.5554 (fit views H 0.2504, L 0.3735, Q 0.621, S 0.5602, T 0.5838); floor = its worst held-out view rounded down to 2 places: a held-out model must show at least the Aventador golden's detail"
  }
 }

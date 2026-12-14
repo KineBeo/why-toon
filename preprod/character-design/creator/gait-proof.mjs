@@ -1,11 +1,12 @@
 // AC-6 G12 SLICE-4 GAIT proof. Run from the library root (after creator/motion-test.mjs has written creator/out-motion/acting/run.json):
-//   node films/why-more-road-worse-traffic/why-toon/characters/creator/gait-proof.mjs [--roles soldier,farmer,worker] [--fps 30]
+//   node <film>/why-toon/characters/creator/gait-proof.mjs [--roles soldier,farmer,worker] [--fps 30]
 // The same clip (stand, run along +z, stop, stand) for each role, gait off (top row, ?gait=0) and on (bottom row, the role's gait),
-// side view, each tile rendered at 480x854 and laid out 3 x 2 at half size. Writes visual-dev/characters/ac6/4d-gait-ba.mp4 and
+// side view, each tile rendered at 480x854 and laid out 3 x 2 at half size. Writes <film design>/characters/ac6/4d-gait-ba.mp4 and
 // 4d-gait-ba.jpg (a strip of 4 moments: idle, mid-run, stop, idle after).
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import { execFileSync } from 'child_process';
 import * as M from './model.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..'), FILM = path.resolve(CHAR, '../..');
+const DESIGN = JSON.parse(fs.readFileSync(path.join(FILM, 'topic.json'), 'utf8')).design_dir; // the film's design folder, from its topic.json
 const LIB = (() => { let d = CHAR; while (!fs.existsSync(path.join(d, 'core/render/still.mjs'))) d = path.dirname(d); return d; })();
 const { index } = await import('./serve.mjs');
 const { openDemo, closeServer } = await import(path.join(LIB, 'core/render/page.mjs'));
@@ -14,7 +15,7 @@ const rj = f => JSON.parse(fs.readFileSync(path.join(CHAR, f), 'utf8'));
 const ROLES = opt('--roles', 'soldier,farmer,worker').split(','), FPS = +opt('--fps', 30), RUN = 'creator/out-motion/acting/run.json';
 if (!fs.existsSync(path.join(CHAR, RUN))) throw new Error(`${RUN} is missing: run creator/motion-test.mjs --clip run first`);
 const DUR = rj(RUN).dur, STRIP_T = [0.4, 2.6, 3.9, 5.2];
-const OUTD = 'creator/out-gait', FR = path.join(CHAR, OUTD, 'proof-frames'), OUT = path.join(FILM, 'visual-dev/characters/ac6');
+const OUTD = 'creator/out-gait', FR = path.join(CHAR, OUTD, 'proof-frames'), OUT = path.join(FILM, DESIGN, 'characters/ac6');
 fs.rmSync(FR, { recursive: true, force: true }); for (const d of ['casts', 'shots']) fs.mkdirSync(path.join(CHAR, OUTD, d), { recursive: true }); fs.mkdirSync(FR, { recursive: true });
 const I = index(), base = rj('shots/idle-engineer.json'), combos = [];
 for (const rid of ROLES) {

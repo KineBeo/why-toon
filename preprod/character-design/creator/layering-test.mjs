@@ -1,5 +1,5 @@
 // AC-6 G9 SLICE-1 HIDE (layering). Run from the library root:
-//   node films/why-more-road-worse-traffic/why-toon/characters/creator/layering-test.mjs [--views q,front] [--roles a,b] [--headwear a,b] [--hair a,b] [--out file.json] [--mutant] [--table path]
+//   node <film>/why-toon/characters/creator/layering-test.mjs [--views q,front] [--roles a,b] [--headwear a,b] [--hair a,b] [--out file.json] [--mutant] [--table path]
 // Every role x every headwear part x every hair part is dressed (hair coloured hair-ginger so the page can find its meshes; eyewear and
 // facial hair taken off) and rendered at 480x854 in the sheet view. Per view the page renders the normal frame (saved with --frames),
 // then two key frames in flat colours: hair in green with the hat on (hair pixels the viewer sees), and the hat in magenta with the hair
@@ -9,10 +9,11 @@
 // Mask x facial hair: a cast holds one facialhair slot (style/schemas/cast.schema.json), so a mask and a moustache cannot be worn together;
 // the row checks that structurally and reports it.
 // --mutant: copies style/layering.json with the hat-over-hair rule removed, serves that copy (CHAR.layeringFile query) and must find pokes.
-// Results stream to --out (default visual-dev/characters/ac6/layering-<tag>.json) after every combo.
+// Results stream to --out (default <film design>/characters/ac6/layering-<tag>.json) after every combo.
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 import * as M from './model.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..'), FILM = path.resolve(CHAR, '../..');
+const DESIGN = JSON.parse(fs.readFileSync(path.join(FILM, 'topic.json'), 'utf8')).design_dir; // the film's design folder, from its topic.json
 const LIB = (() => { let d = CHAR; while (!fs.existsSync(path.join(d, 'core/render/still.mjs'))) d = path.dirname(d); return d; })();
 const { index } = await import('./serve.mjs');
 const { openDemo, closeServer } = await import(path.join(LIB, 'core/render/page.mjs'));
@@ -25,7 +26,7 @@ const partsOf = kind => Object.keys(I.parts).filter(k => k.startsWith(`${kind}/`
 const roles = M.roleList(I.roles).filter(r => list('--roles', null)?.includes(r.id) ?? true);
 const HEADWEAR = list('--headwear', partsOf('headwear')), HAIRS = list('--hair', partsOf('hair')), VIEWS = list('--views', ['q', 'front']);
 const MUTANT = has('--mutant'), TAG = MUTANT ? 'mutant' : opt('--tag', 'run');
-const OUTF = opt('--out', path.join(FILM, `visual-dev/characters/ac6/layering-${TAG}.json`)); fs.mkdirSync(path.dirname(OUTF), { recursive: true });
+const OUTF = opt('--out', path.join(FILM, DESIGN, `characters/ac6/layering-${TAG}.json`)); fs.mkdirSync(path.dirname(OUTF), { recursive: true });
 
 // ---- the table the run uses (the mutant serves a copy without the hat-over-hair rule) ----
 let tableFile = opt('--table', 'style/layering.json');

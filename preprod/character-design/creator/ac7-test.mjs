@@ -1,18 +1,19 @@
 // AC-7 tests. Run from the library root:
-//   node films/why-more-road-worse-traffic/why-toon/characters/creator/ac7-test.mjs <cmd> [--angles 24] [--roles a,b] [--frames dir] [--out file.json]
+//   node <film>/why-toon/characters/creator/ac7-test.mjs <cmd> [--angles 24] [--roles a,b] [--frames dir] [--out file.json]
 //   hatgap   (G4)  background between hat and head, 24 yaw angles + eye-level side + 4 run frames
 //   darkband (G15) hat or liner pixels below the forehead line on the head disc, every angle where the face looks at the camera (|yaw| <= 60 deg)
 //   attach   (G16) subject pixels in pieces not joined to the main body (a floating pouch, legs cut from the torso), 24 angles, idle + walk frames; a stick arm piece is skipped
 //   strap    (G17) chin-strap pixels on the face (the strap's tube meshes keyed magenta; the face = the 0.92 r head disc, face-on whole, in profile the half on the eyes' side), front + side, idle + walk
 //   hatscale (G18) widest hat row / head width, front view; bar 1.5
 //   trust    (G19) the 4 pixel rows print cast + part hashes, the hash follows a part edit, a planted fault reads > 0
-//   heroes   (G11) render the 5 hero overlays; --baseline writes visual-dev/characters/ac7/v3-heroes-baseline/, --diff compares, 0 px to pass
+//   heroes   (G11) render the 5 hero overlays; --baseline writes <film design>/characters/ac7/v3-heroes-baseline/, --diff compares, 0 px to pass
 // Every pixel row prints `cast <sha1-8> parts <sha1-8>`: the sha1 of the cast file it rendered and of every part file that cast names, read at run time.
 // Why hatgap once read 2930 px twice: the row printed no hash, so a run on an unchanged cast (the edit was not in any file the cast names) could not be told
 // from a run on the edited one. Now each row prints both hashes; `trust` proves a part edit moves the parts hash.
 import fs from 'fs'; import path from 'path'; import crypto from 'crypto'; import { fileURLToPath } from 'url';
 import * as M from './model.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..'), FILM = path.resolve(CHAR, '../..');
+const DESIGN = JSON.parse(fs.readFileSync(path.join(FILM, 'topic.json'), 'utf8')).design_dir; // the film's design folder, from its topic.json
 const LIB = (() => { let d = CHAR; while (!fs.existsSync(path.join(d, 'core/render/still.mjs'))) d = path.dirname(d); return d; })();
 const { index } = await import('./serve.mjs');
 const { openDemo, closeServer } = await import(path.join(LIB, 'core/render/page.mjs'));
@@ -189,7 +190,7 @@ async function faceZone(u, hd) {
 }
 const line = (ok, s) => console.log(`${ok ? 'PASS' : 'FAIL'}  ${s}`);
 const hashes = h => `cast ${h.cast} parts ${h.parts}`;
-const OUTJ = path.join(FILM, `visual-dev/characters/ac7/v3-${cmd}.json`); fs.mkdirSync(path.dirname(OUTJ), { recursive: true });
+const OUTJ = path.join(FILM, DESIGN, `characters/ac7/v3-${cmd}.json`); fs.mkdirSync(path.dirname(OUTJ), { recursive: true });
 const res = { cmd, angles: N, rows: [] }, t0 = Date.now(), el = () => `[${((Date.now() - t0) / 1000).toFixed(0)} s]`;
 
 // ---- generic per-subject sweep for the 4 pixel rows
@@ -246,7 +247,7 @@ if (cmd === 'strap') {
   const bad = res.rows.filter(r => r.worst.px > 0); line(!bad.length, `G17 strap: ${res.rows.length} subjects with a strap x ${views.length} views, ${bad.length} with strap on the face, total ${res.rows.reduce((a, r) => a + r.worst.px, 0)} px`); await done(bad.length ? 1 : 0);
 }
 if (cmd === 'heroes') {
-  const BASE = path.join(FILM, 'visual-dev/characters/ac7/v3-heroes-baseline'), mk = has('--baseline'); fs.mkdirSync(BASE, { recursive: true });
+  const BASE = path.join(FILM, DESIGN, 'characters/ac7/v3-heroes-baseline'), mk = has('--baseline'); fs.mkdirSync(BASE, { recursive: true });
   if (!mk && !has('--diff')) { console.error('heroes: --baseline or --diff'); await done(2); }
   const views = [...ring(8), { name: 'eye-side', az: Math.PI / 2, lift: 0 }, { name: 'walk-1.2', t: 1.2, clip: 'walk' }, { name: 'walk-2.6', t: 2.6, clip: 'walk' }];
   let total = 0;

@@ -9,7 +9,7 @@ Every rule below has a check in `creator/cast-color-check.mjs`. A number marked 
 - Background figures use lower saturation than the main characters, so the main characters stand out even when they are small ([Lottiefiles, colour theory for motion design](https://lottiefiles.com/blog/tips-and-tutorials/color-theory-for-motion-design); [itch.io, colour theory in character design](https://itch.io/blog/970807/color-theory-in-character-design)).
 - Value (light against dark) is read right after the silhouette, before hue. When face, hair and hands share one value, colour alone does not separate them. Test it in grayscale ([Character readability in TF2 and Overwatch](https://medium.com/@xavierck/character-readability-in-team-fortress-2-and-overwatch-68c41d454465); [80.lv, silhouette and contrast](https://80.lv/articles/studying-character-art-silhouette-and-contrast)).
 - Use a limited palette split about 60-30-10: one main colour, one second colour, one small accent ([Adobe, character design](https://www.adobe.com/uk/products/firefly/discover/character-design.html)).
-- Why Toon STYLE.md section 3: each place has 3 to 5 colours plus one or two strong accents. Median saturation is about 0.45, "rich, never neon". The film's colour script (`visual-dev/data/color-script.json`) is cool blue-grey (#3e5a7a, #5d6b74, #6f8fa6), with one hot red accent (#c23b2a).
+- Why Toon STYLE.md section 3: each place has 3 to 5 colours plus one or two strong accents. Median saturation is about 0.45, "rich, never neon". The film's colour script (`<film design>/data/color-script.json`) is cool blue-grey (#3e5a7a, #5d6b74, #6f8fa6), with one hot red accent (#c23b2a).
 
 ## Rules
 

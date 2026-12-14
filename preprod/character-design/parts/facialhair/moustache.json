@@ -7,7 +7,7 @@
   "color": "hair-brown"
  },
  "params": {},
- "sizesSrc": "film-local wardrobe (visual-dev round 2): a moustache of two tapered tube lobes on the face shell above the mouth; head-relative; range half to double of the value, outside it the lobes stop reading as a moustache Added details (visual-dev round 4, Kai: no stripes, no knit ribs): design value, visual-dev round 4; range half to double of the design value, zero values 0 to a design maximum; every new size is 0 (off) in the shared part and on in the -detail part of the same family. Moustache details: split tufts (tuftCount, tuftGap, tuftShare) and tips that curl up (tipCurl, tipStart).",
+ "sizesSrc": "film-local wardrobe (film design round 2): a moustache of two tapered tube lobes on the face shell above the mouth; head-relative; range half to double of the value, outside it the lobes stop reading as a moustache Added details (film design round 4, Kai: no stripes, no knit ribs): design value, film design round 4; range half to double of the design value, zero values 0 to a design maximum; every new size is 0 (off) in the shared part and on in the -detail part of the same family. Moustache details: split tufts (tuftCount, tuftGap, tuftShare) and tips that curl up (tipCurl, tipStart).",
  "sizes": {
   "centreY": {
    "value": -0.2,

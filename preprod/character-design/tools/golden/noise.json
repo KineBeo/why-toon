@@ -1,5 +1,5 @@
 {
- "about": "noise of rendering films/why-toon-test/char-ak twice (run a vs run b), 480x854 jpeg stills",
+ "about": "noise of rendering <test films>/char-ak twice (run a vs run b), 480x854 jpeg stills",
  "worst_mean": 0.35,
  "worst_big_pixels": 0,
  "stills": {

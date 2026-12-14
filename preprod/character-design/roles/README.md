@@ -14,5 +14,5 @@ One file per role: `roles/<id>.json`. The creator lists every file here (ROLES r
 | `set` | a cast without `id` and `name`: `archetype`, `body`, and one `{part, slots?, sizes?}` per slot (face, hair, shirt, pants, limbs, hands, feet required; headwear and outerwear required by G2) |
 
 Picking a role loads `M.roleCast(role)` (creator/model.js): `{id: "role-<id>", name, ...set}`.
-Tests: `node films/why-more-road-worse-traffic/why-toon/characters/creator/seed-test.mjs sets | coverage --strict headwear,outerwear | facets | silhouette --iou | silhouette --blind | sheet | --mutants`.
+Tests: `node <film>/why-toon/characters/creator/seed-test.mjs sets | coverage --strict headwear,outerwear | facets | silhouette --iou | silhouette --blind | sheet | --mutants`.
 The tests write the role casts to `casts/roles/` and their shots to `shots/ac6/` (regenerated each run).

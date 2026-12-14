@@ -1,5 +1,5 @@
 {
- "about": "every gate metric measured on films/why-toon-test/char-ak (frozen; its own rig.js, player.js, toon.js, ak.js) with the gate spec files overlaid (cast/, props/, shots/, camera.json, intent in the acting file)",
+ "about": "every gate metric measured on <test films>/char-ak (frozen; its own rig.js, player.js, toon.js, ak.js) with the gate spec files overlaid (cast/, props/, shots/, camera.json, intent in the acting file)",
  "metrics": {
   "die-bitch": [
    {

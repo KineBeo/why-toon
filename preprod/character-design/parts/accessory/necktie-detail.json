@@ -9,7 +9,7 @@
   "clip": "brass"
  },
  "params": {},
- "sizesSrc": "film-local wardrobe (visual-dev round 2): a proper necktie: a flat extruded blade that widens from the knot to a pointed tip, a rounded knot, and two shirt-collar flaps; the neckerchief ring and cone read as a scarf; torso-relative; range half to double of the value, outside it the tie stops reading as a tie Added details (visual-dev round 4, Kai: no stripes, no knit ribs): design value, visual-dev round 4; range half to double of the design value, zero values 0 to a design maximum; every new size is 0 (off) in the shared part and on in the -detail part of the same family. Necktie details: a tie clip (clipY, clipWidth, clipHeight, clipDepth, slot clip). No stripes.",
+ "sizesSrc": "film-local wardrobe (film design round 2): a proper necktie: a flat extruded blade that widens from the knot to a pointed tip, a rounded knot, and two shirt-collar flaps; the neckerchief ring and cone read as a scarf; torso-relative; range half to double of the value, outside it the tie stops reading as a tie Added details (film design round 4, Kai: no stripes, no knit ribs): design value, film design round 4; range half to double of the design value, zero values 0 to a design maximum; every new size is 0 (off) in the shared part and on in the -detail part of the same family. Necktie details: a tie clip (clipY, clipWidth, clipHeight, clipDepth, slot clip). No stripes.",
  "sizes": {
   "knotY": {
    "value": 0.97,

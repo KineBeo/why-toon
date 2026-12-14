@@ -81,7 +81,7 @@
    "horizon": "#e6eef0",
    "haze": "#cfdbe0",
    "kelvin": 6000,
-   "src": "estimate: a clear-sky palette picked for this place (blue overhead, pale at the horizon, haze tinted by the surroundings); no photo sample, see visual-dev/places/r2/README.md"
+   "src": "estimate: a clear-sky palette picked for this place (blue overhead, pale at the horizon, haze tinted by the surroundings); no photo sample, see <film design>/places/r2/README.md"
   }
  },
  "palette": {

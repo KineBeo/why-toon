@@ -1,18 +1,19 @@
 // AC-6 seed tests (G1 G2 G3 G5 G6 G7, step 1). Run from the library root:
-//   node films/why-more-road-worse-traffic/why-toon/characters/creator/seed-test.mjs <cmd>
+//   node <film>/why-toon/characters/creator/seed-test.mjs <cmd>
 //   sets | parts [--sockets head_top,back,hand_R,hand_L] [--no-render] | coverage [--strict headwear,outerwear] | facets | silhouette --iou | silhouette --blind [--runs 3] | sheet | --mutants
 // Role sets live in roles/<id>.json (one part per slot under `set`). `sets` and the silhouette rows write the role casts to
 // casts/roles/<id>.json and their shots to shots/ac6/ (new files only, no approved cast is touched).
 // Silhouettes use the 3/4 sheet view (view=q, the turnaround view where peaks, brims and held props read); --view front to compare.
-// Images: visual-dev/characters/ac6/ (silhouettes.png, silhouettes-blind.png, roles-colour.png), numbers: visual-dev/characters/ac6/*.json.
+// Images: <film design>/characters/ac6/ (silhouettes.png, silhouettes-blind.png, roles-colour.png), numbers: <film design>/characters/ac6/*.json.
 import fs from 'fs'; import path from 'path'; import os from 'os'; import { fileURLToPath } from 'url'; import { execFileSync, execFile } from 'child_process';
 import * as M from './model.js';
 import { rolesCheck } from './roles-check.mjs';
 import { COSTUME_KINDS } from '../engine/costume.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..'), FILM = path.resolve(CHAR, '../..');
+const DESIGN = JSON.parse(fs.readFileSync(path.join(FILM, 'topic.json'), 'utf8')).design_dir; // the film's design folder, from its topic.json
 const LIB = (() => { let d = CHAR; while (!fs.existsSync(path.join(d, 'core/render/still.mjs'))) d = path.dirname(d); return d; })();
 const PY = fs.existsSync(path.join(LIB, '.venv/bin/python')) ? path.join(LIB, '.venv/bin/python') : 'python3';
-const OUT = path.join(FILM, 'visual-dev/characters/ac6'); fs.mkdirSync(OUT, { recursive: true });
+const OUT = path.join(FILM, DESIGN, 'characters/ac6'); fs.mkdirSync(OUT, { recursive: true });
 const rj = f => JSON.parse(fs.readFileSync(path.join(CHAR, f), 'utf8'));
 const STYLE = Object.fromEntries(['body', 'face', 'look', 'palette', 'clearance'].map(n => [n, rj(`style/${n}.json`)]));
 const { index } = await import('./serve.mjs');

@@ -2,7 +2,7 @@
 //   GET  /creator-api/index   every part file, every role set (roles/*.json, AC-6), every hero overlay (roles/overlays/*.json, G4) (read from disk on each call, so a new part file shows with no code change) and every cast
 //   POST /creator-api/export  writes casts/creator/<base>-rNN.json, a new file each round; an approved cast is never overwritten;
 //                             the preview layers (expression, hide rules, acting, held prop) go to creator/views/<base>-rNN.json
-// Run from anywhere: node films/why-more-road-worse-traffic/why-toon/characters/creator/serve.mjs [--port 5178]
+// Run from anywhere: node <film>/why-toon/characters/creator/serve.mjs [--port 5178]
 import http from 'http'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..');
 const LIB = (() => { let d = CHAR; while (!fs.existsSync(path.join(d, 'core/render/serve.mjs'))) d = path.dirname(d); return d; })();

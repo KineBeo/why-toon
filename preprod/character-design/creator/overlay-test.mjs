@@ -1,5 +1,5 @@
 // AC-6 G4 OVERLAY-SAME. Run from the library root:
-//   node films/why-more-road-worse-traffic/why-toon/characters/creator/overlay-test.mjs [--diff] [--view front]
+//   node <film>/why-toon/characters/creator/overlay-test.mjs [--diff] [--view front]
 // Each roles/overlays/<hero>.json is a base role + the slots the hero replaces. Resolving it (creator/model.js overlayCast) must give
 // casts/<hero>.json as the same JSON with the same key order (byte-for-byte where the file was written by JSON.stringify(c, null, 1)). --diff also renders the hero's idle shot from the approved cast and from the resolved cast
 // (written to casts/overlays/<hero>.json, shot shots/ac6/overlay-<hero>.json) and counts differing pixels: the bar is 0.

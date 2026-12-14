@@ -1,5 +1,5 @@
 {
- "_about": "The gate's bar. Each number sits next to where it was measured. v2 = the approved orchard (films/why-toon-test/world10-v2), v1 = world10, test10 set = world10/old (test10's set flown on the same path). Re-measure with tools/gate-proof.sh.",
+ "_about": "The gate's bar. Each number sits next to where it was measured. v2 = the approved orchard (<test films>/world10-v2), v1 = world10, test10 set = world10/old (test10's set flown on the same path). Re-measure with tools/gate-proof.sh.",
  "luma_floor": {
   "phase": [
    "establish",

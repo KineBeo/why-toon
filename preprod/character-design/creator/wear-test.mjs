@@ -1,16 +1,17 @@
 // AC-6 G11 SLICE-3 WEAR. Run from the library root:
-//   node films/why-more-road-worse-traffic/why-toon/characters/creator/wear-test.mjs --baseline          (once, before the wear code: saves the before frames)
-//   node films/why-more-road-worse-traffic/why-toon/characters/creator/wear-test.mjs --states clean,dust,torn [--mutant]
+//   node <film>/why-toon/characters/creator/wear-test.mjs --baseline          (once, before the wear code: saves the before frames)
+//   node <film>/why-toon/characters/creator/wear-test.mjs --states clean,dust,torn [--mutant]
 // Every approved cast (CASTS) is rendered in the front sheet view at 480x854, once as it is (no wear field) and once per state.
 // clean and no-wear must equal the before frame (0 px). dust and torn must differ, and only inside the worn clothing: a key frame paints
 // the meshes that carry a wear decal (material.userData.wear) flat green; a changed pixel outside that mask (dilated 3 px: the post pass blurs an edge by a pixel or two) counts as
 // "outside" (the face included), bar 0.
 // --mutant serves a copy of style/wear.json whose clean state carries the dust decals (main.js ?wear=) and must be caught.
-// Proof: the worker and farmer roles in clean | dust | torn, 3/4 view, to visual-dev/characters/ac6/4c-wear-ba.jpg.
-// Results stream to visual-dev/characters/ac6/wear-<tag>.json.
+// Proof: the worker and farmer roles in clean | dust | torn, 3/4 view, to <film design>/characters/ac6/4c-wear-ba.jpg.
+// Results stream to <film design>/characters/ac6/wear-<tag>.json.
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 import * as M from './model.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..'), FILM = path.resolve(CHAR, '../..');
+const DESIGN = JSON.parse(fs.readFileSync(path.join(FILM, 'topic.json'), 'utf8')).design_dir; // the film's design folder, from its topic.json
 const LIB = (() => { let d = CHAR; while (!fs.existsSync(path.join(d, 'core/render/still.mjs'))) d = path.dirname(d); return d; })();
 const { index } = await import('./serve.mjs');
 const { openDemo, closeServer } = await import(path.join(LIB, 'core/render/page.mjs'));
@@ -22,7 +23,7 @@ const STATES = opt('--states', 'clean,dust,torn').split(','), BASELINE = has('--
 const TAG = BASELINE ? 'baseline' : MUTANT ? 'mutant' : 'run';
 const OUTD = 'creator/out-wear', BEFORE = path.join(CHAR, OUTD, 'before');
 for (const d of ['casts', 'shots', 'before']) fs.mkdirSync(path.join(CHAR, OUTD, d), { recursive: true });
-const OUTF = path.join(FILM, `visual-dev/characters/ac6/wear-${TAG}.json`), PROOF = path.join(FILM, 'visual-dev/characters/ac6/4c-wear-ba.jpg');
+const OUTF = path.join(FILM, DESIGN, `characters/ac6/wear-${TAG}.json`), PROOF = path.join(FILM, DESIGN, 'characters/ac6/4c-wear-ba.jpg');
 fs.mkdirSync(path.dirname(OUTF), { recursive: true });
 
 let wearFile = 'style/wear.json';

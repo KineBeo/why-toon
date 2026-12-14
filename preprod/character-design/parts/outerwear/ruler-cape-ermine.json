@@ -691,7 +691,7 @@
    }
   ]
  },
- "sizesSrc": "AC-7 step 1.1 (Kai 11/12, reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png): design values for the role identity at 480 px; tuned by eye on the front view",
+ "sizesSrc": "AC-7 step 1.1 (Kai 11/12, reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png): design values for the role identity at 480 px; tuned by eye on the front view",
  "sizes": {
   "neckY": {
    "value": 0.99,

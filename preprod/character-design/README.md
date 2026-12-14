@@ -24,4 +24,4 @@ Work in this folder (or a copy inside the film's project folder). Never edit `en
 | 5. Look at it | `node core/render/still.mjs my-styles/why-toon/characters 2.1 4.6 --q shot=<id> --size 480x854 --out <dir>`, next to `tools/golden/shot/` | it reads as the same painted style as the approved film |
 | 6. Browser layers and film | `node my-styles/why-toon/characters/tools/gate.mjs <shot> --layers L0,L1,L2,L3,L4 --keep-going`, then `sh my-styles/why-toon/characters/tools/render.sh <shot>` in the background | `PASS` on every row; `$OUT_DIR/<shot>.mp4` exists. Layer L5 (stills against `tools/golden/`) guards the two approved shots, `die-bitch` and `die-bitch-swap`; a new shot has no golden yet |
 
-Generated outputs (clips, mp4, contact sheets, census) are not part of the core: they go to `$OUT_DIR`, set once in `tools/paths.json` (default `films/why-toon-characters/` at the library root, which git ignores; env `OUT_DIR` overrides).
+Generated outputs (clips, mp4, contact sheets, census) are not part of the core: they go to `$OUT_DIR`, set once in `tools/paths.json` (default `$OUT_DIR/` at the library root, which git ignores; env `OUT_DIR` overrides).

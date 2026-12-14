@@ -9,7 +9,7 @@
   "band": "hardhat-band"
  },
  "params": {},
- "sizesSrc": "film-local wardrobe (visual-dev round 5): a road-worker hard hat built with the flatCap builder: a tall round dome (crownExponent 2 is a circle), a short front peak, a thin band, no seams, no nape cover; head-relative; range half to double of the value; design values from the storyboard L07 sketch, not measured Round 11 (Kai 10/12 \"duyệt anh kỹ sư r8 -> làm y hệt cho 3 nhân vật còn lại\"): film-local design value, visual-dev r11; range kept from the parent part. Hard hat detail: three moulded crown ridges (seamCount 3), deeper band, wider brim, after 1960s thermoplastic site helmets. AC-4 fix A (Kai 10/12 \"ok AC A\"): crown sits at capY, the brow rule moves only the peak; capY 0.68 puts the front rim above the brow line (0.623 vs 0.614), head top 0.36 to 0.48 head radii inside the crown.",
+ "sizesSrc": "film-local wardrobe (film design round 5): a road-worker hard hat built with the flatCap builder: a tall round dome (crownExponent 2 is a circle), a short front peak, a thin band, no seams, no nape cover; head-relative; range half to double of the value; design values from the storyboard L07 sketch, not measured Round 11 (Kai 10/12 \"duyệt anh kỹ sư r8 -> làm y hệt cho 3 nhân vật còn lại\"): film-local design value, film design r11; range kept from the parent part. Hard hat detail: three moulded crown ridges (seamCount 3), deeper band, wider brim, after 1960s thermoplastic site helmets. AC-4 fix A (Kai 10/12 \"ok AC A\"): crown sits at capY, the brow rule moves only the peak; capY 0.68 puts the front rim above the brow line (0.623 vs 0.614), head top 0.36 to 0.48 head radii inside the crown.",
  "sizes": {
   "capY": {
    "value": 0.68,

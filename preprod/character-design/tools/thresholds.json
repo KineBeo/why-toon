@@ -1,5 +1,5 @@
 {
- "_about": "The character gate's bar. Each rule carries a src (where the number was measured) and guards (the style parameter or file the bar protects). Style rules themselves live in style/*.json. Dutch = films/why-toon-test/char-ak (Kai 8.5/10), measured by node tools/lib/measure.mjs on its 300 frames at 30 fps.",
+ "_about": "The character gate's bar. Each rule carries a src (where the number was measured) and guards (the style parameter or file the bar protects). Style rules themselves live in style/*.json. Dutch = <test films>/char-ak (Kai 8.5/10), measured by node tools/lib/measure.mjs on its 300 frames at 30 fps.",
  "contact": {
   "maxGap": 0.01,
   "src": "Dutch grip and guard gap 9e-16 m (the hand is placed on the socket by construction); 1 cm is the largest gap that still reads as holding at 480x854 (hand radius 3.1 cm). The past fault 'hand off the grip' was 5 cm",
@@ -215,7 +215,7 @@
  },
  "sleeveCover": {
   "minFullness": 1,
-  "src": "a cloth tube the radius of the arm (ratio 1) sits inside the arm tube and does not draw; any ratio above 1 shows over the arm. The taxi driver jacket measured 1.35 (visual-dev round 4)",
+  "src": "a cloth tube the radius of the arm (ratio 1) sits inside the arm tube and does not draw; any ratio above 1 shows over the arm. The taxi driver jacket measured 1.35 (film design round 4)",
   "guards": "parts/outerwear/*.json sizes.sleeveFullness (applies whenever sizes.sleeveLength is above 0)"
  },
  "actorOverlap": {
@@ -225,12 +225,12 @@
  },
  "pocketTool": {
   "minVisible": 0.02,
-  "src": "a tool in a chest pocket must stand this far above the pocket mouth (m at the reference body, times height / referenceHeight) to read: the engineer is 1.95 m tall and 560 px high at 480x854, so 2 cm is 5.7 px at 480 wide and 4.3 px at the 360 px phone width, the least that still reads as a stick and not as a speck. The engineer slide rule measured 0.08 m (23 px at 480 wide), the pencil 0.094 m (visual-dev round 6)",
+  "src": "a tool in a chest pocket must stand this far above the pocket mouth (m at the reference body, times height / referenceHeight) to read: the engineer is 1.95 m tall and 560 px high at 480x854, so 2 cm is 5.7 px at 480 wide and 4.3 px at the 360 px phone width, the least that still reads as a stick and not as a speck. The engineer slide rule measured 0.08 m (23 px at 480 wide), the pencil 0.094 m (film design round 6)",
   "guards": "parts/outerwear/suit-jacket-detail.json sizes.ruleLength, ruleSink, pencilLength, pencilTip, pencilSink (applies whenever sizes.ruleLength is above 0)"
  },
  "capNape": {
   "minDrop": 0,
-  "src": "the nape cover hangs from the cap base down over the back of the head; a drop of 0 or less ends it at the band and the grey hair shows under the lifted cap in the side view (taxi driver ivy cap, visual-dev round 4). The taxi driver cap measured napeDrop 0.55 head radii. maxCoverDeg 180: a cap that cuts the hair declares coverDeg (degrees from the crown pole) below it; 180 means no cut (round 4 fix: grey hair showed under the lifted cap at the back and sides)",
+  "src": "the nape cover hangs from the cap base down over the back of the head; a drop of 0 or less ends it at the band and the grey hair shows under the lifted cap in the side view (taxi driver ivy cap, film design round 4). The taxi driver cap measured napeDrop 0.55 head radii. maxCoverDeg 180: a cap that cuts the hair declares coverDeg (degrees from the crown pole) below it; 180 means no cut (round 4 fix: grey hair showed under the lifted cap at the back and sides)",
   "guards": "parts/headwear/*.json sizes.napeDrop (applies whenever sizes.napeWidth is above 0)",
   "maxCoverDeg": 180
  },
@@ -287,7 +287,7 @@
    0.36,
    0.42
   ],
-  "src": "the taxi's own rows (tools/lib/taxicheck.mjs), measured on the built meshes: size tolerance 2 % is propScale's own bar (the cited W115 sizes come to the mm, a mesh with bevels and a lathe tyre lands within 1 %); travel 5 mm and angle 1.5 deg are what a hinge or slide of the cited number reaches after mesh rounding; door swing at least 0.5 m (the 72 degree door's rear edge moves out about 1.0 m); window hide 1 cm; spin tolerance 0.05 rad (3 deg) on a 0.5 m probe; headroom at least 2 cm between the seated head top and the roof lining (a driver of 1.65 m in a 1.441 m saloon with a 4 cm roof); hip joint 2 to 14 cm above the cushion top (hip joint to seat contact of a sitting body); sockets within 3 cm like the 3.1 cm hand radius; silhouette: the hood and boot at least 0.3 m below the roof (W115: hood 0.9, roof 1.44, boot 0.97), a sign at least 0.08 m above the roof (cited sign height 0.13 m), a length to height ratio 2.6 to 3.6 (W115 with sign 4.68 / 1.59 = 2.9); scale: roof 1.441 m is 0.87 of the 1.65 m driver, the fitted roof 1.52 m is 0.92 (range 0.8 to 0.95), wheel diameter 0.643 m is 0.39 of the driver (range 0.36 to 0.42); overhang: front 0.86 m and rear 1.07 m (the 1.93 m of length minus wheelbase split as the brief of the visual-dev round gives), built mesh within 10 %; solid clearance: a seated body (torso, thighs; arm with the window down) at least 1 cm clear of the prop's collision solids, like interpenetration.maxDepth read the other way; 1 s of the stock driving acting at 30 fps, 17 samples per capsule like solids.samples; cabin: the roof, windscreen and rear glass solids lie within 3 cm of the built meshes (the glass quads are inset 3 cm from the cabin corners, the roof slab has a 1 cm edge round) (a collision shape that is not the picture is a lie); head and hat clearance to the cabin solids at least 0 m over every frame of every seated acting (the fit itself keeps the declared head room, 3 cm); clips are read up to 10 s",
+  "src": "the taxi's own rows (tools/lib/taxicheck.mjs), measured on the built meshes: size tolerance 2 % is propScale's own bar (the cited W115 sizes come to the mm, a mesh with bevels and a lathe tyre lands within 1 %); travel 5 mm and angle 1.5 deg are what a hinge or slide of the cited number reaches after mesh rounding; door swing at least 0.5 m (the 72 degree door's rear edge moves out about 1.0 m); window hide 1 cm; spin tolerance 0.05 rad (3 deg) on a 0.5 m probe; headroom at least 2 cm between the seated head top and the roof lining (a driver of 1.65 m in a 1.441 m saloon with a 4 cm roof); hip joint 2 to 14 cm above the cushion top (hip joint to seat contact of a sitting body); sockets within 3 cm like the 3.1 cm hand radius; silhouette: the hood and boot at least 0.3 m below the roof (W115: hood 0.9, roof 1.44, boot 0.97), a sign at least 0.08 m above the roof (cited sign height 0.13 m), a length to height ratio 2.6 to 3.6 (W115 with sign 4.68 / 1.59 = 2.9); scale: roof 1.441 m is 0.87 of the 1.65 m driver, the fitted roof 1.52 m is 0.92 (range 0.8 to 0.95), wheel diameter 0.643 m is 0.39 of the driver (range 0.36 to 0.42); overhang: front 0.86 m and rear 1.07 m (the 1.93 m of length minus wheelbase split as the brief of the film design round gives), built mesh within 10 %; solid clearance: a seated body (torso, thighs; arm with the window down) at least 1 cm clear of the prop's collision solids, like interpenetration.maxDepth read the other way; 1 s of the stock driving acting at 30 fps, 17 samples per capsule like solids.samples; cabin: the roof, windscreen and rear glass solids lie within 3 cm of the built meshes (the glass quads are inset 3 cm from the cabin corners, the roof slab has a 1 cm edge round) (a collision shape that is not the picture is a lie); head and hat clearance to the cabin solids at least 0 m over every frame of every seated acting (the fit itself keeps the declared head room, 3 cm); clips are read up to 10 s",
   "guards": "props/taxi.json (design, sockets, vehicle), props/taxi.js, engine/vehicle.js pivots and lamps",
   "overhangTol": 0.1,
   "solidClearM": 0.01,

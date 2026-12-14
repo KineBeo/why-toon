@@ -94,7 +94,7 @@
    "horizon": "#e2ecf0",
    "haze": "#c8d6de",
    "kelvin": 5800,
-   "src": "estimate: a clear-sky palette picked for this place (the sky seen through the window); no photo sample, see visual-dev/places/r2/README.md"
+   "src": "estimate: a clear-sky palette picked for this place (the sky seen through the window); no photo sample, see <film design>/places/r2/README.md"
   }
  },
  "palette": {

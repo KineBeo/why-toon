@@ -109,7 +109,7 @@
    "pxPerM": 63
   },
   "unit": "px per m",
-  "src": "S7: widest drive-drift frame (t 0.5 s, the car's 4.78 m spans about 300 px of 480: films/why-toon-characters/P3/old/shot-0.5.jpg)"
+  "src": "S7: widest drive-drift frame (t 0.5 s, the car's 4.78 m spans about 300 px of 480: $OUT_DIR/P3/old/shot-0.5.jpg)"
  },
  "detailMinPx": {
   "value": 3,
@@ -198,7 +198,7 @@
  "dutchShadowShift": {
   "value": -2.3,
   "unit": "deg of hue, shadow minus lit",
-  "src": "C2: Dutch red headband, die-bitch frame at 2 s (films/why-toon-characters/die-bitch.mp4), lit vs shadow 30 % of value: lit 8.1 deg, shadow 5.8 deg (films/why-toon-characters/P3-fix/tools/hue.py, P3-fix/c2)"
+  "src": "C2: Dutch red headband, die-bitch frame at 2 s ($OUT_DIR/die-bitch.mp4), lit vs shadow 30 % of value: lit 8.1 deg, shadow 5.8 deg ($OUT_DIR/P3-fix/tools/hue.py, P3-fix/c2)"
  },
  "shadowShiftTol": {
   "value": 10,

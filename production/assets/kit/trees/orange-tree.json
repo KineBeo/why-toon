@@ -1,6 +1,6 @@
 {
  "about": "The orange tree of the why-toon world, one source for the orchard (places/orchard/place.js) and the choppable prop (characters/props/orange-tree.js). All lengths are sculpt units: 1 unit = 1 m in the orchard; the prop scales the sculpt to its height. Colours are linear-ish 0-1 RGB vertex paint.",
- "src": "authored for the approved orchard v2 (films/why-toon-test/world10-v2), sized to places/orchard/REF.md rows 'Tree height (mature, hedged)', 'Canopy width' and 'Skirt (canopy bottom above ground)'",
+ "src": "authored for the approved orchard v2 (<test films>/world10-v2), sized to places/orchard/REF.md rows 'Tree height (mature, hedged)', 'Canopy width' and 'Skirt (canopy bottom above ground)'",
  "measured": false,
  "topM": {
   "value": 3.7,

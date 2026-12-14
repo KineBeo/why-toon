@@ -1,7 +1,7 @@
 // AC-6 G12 SLICE-4 GAIT. Run from the library root:
-//   node films/why-more-road-worse-traffic/why-toon/characters/creator/gait-test.mjs --baseline --all-clips   (once, before the gait code: saves the before frames)
+//   node <film>/why-toon/characters/creator/gait-test.mjs --baseline --all-clips   (once, before the gait code: saves the before frames)
 //   ... --baseline --keys-only --all-clips   (re-reads the pose keys only, keeping the before frames; valid once gait off is 0 px)
-//   node films/why-more-road-worse-traffic/why-toon/characters/creator/gait-test.mjs --all-clips [--mutant]
+//   node <film>/why-toon/characters/creator/gait-test.mjs --all-clips [--mutant]
 // --all-clips: every film shot in shots/ that plays an acting clip (camera files skipped), so every acting clip the film uses, its
 // extras' clips included. FRAMES frames per shot, clip mode (the shot's own camera), 480x854.
 //   off: the shot as it is (no gait field) and the shot with gait styles on its cast but ?gait=0: both must equal the before frame (0 px).
@@ -9,9 +9,10 @@
 //        root x, z and yaw within ROOT_TOL of before (gait never moves the path; a seated clip, whose root re-centres to keep the hips on
 //        the seat, is held to its hip midpoint instead), each hand within HAND_TOL of the rig height of where it was.
 // --mutant serves a player.js whose gait-off branch still leans the hips (a planted bug, restored after) and must be caught.
-// Results stream to visual-dev/characters/ac6/gait-<tag>.json. Test casts and shots live in creator/out-gait, outside casts/ and shots/.
+// Results stream to <film design>/characters/ac6/gait-<tag>.json. Test casts and shots live in creator/out-gait, outside casts/ and shots/.
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..'), FILM = path.resolve(CHAR, '../..');
+const DESIGN = JSON.parse(fs.readFileSync(path.join(FILM, 'topic.json'), 'utf8')).design_dir; // the film's design folder, from its topic.json
 const LIB = (() => { let d = CHAR; while (!fs.existsSync(path.join(d, 'core/render/still.mjs'))) d = path.dirname(d); return d; })();
 const { openDemo, closeServer } = await import(path.join(LIB, 'core/render/page.mjs'));
 const args = process.argv.slice(2), has = k => args.includes(k);
@@ -21,7 +22,7 @@ const FRAMES = 6, HAND_TOL = 0.08, ROOT_TOL = 0.001, BASELINE = has('--baseline'
 const TAG = BASELINE ? 'baseline' : MUTANT ? 'mutant' : 'run';
 const OUTD = 'creator/out-gait', BEFORE = path.join(CHAR, OUTD, 'before');
 for (const d of ['casts', 'shots', 'before']) fs.mkdirSync(path.join(CHAR, OUTD, d), { recursive: true });
-const OUTF = path.join(FILM, `visual-dev/characters/ac6/gait-${TAG}.json`); fs.mkdirSync(path.dirname(OUTF), { recursive: true });
+const OUTF = path.join(FILM, DESIGN, `characters/ac6/gait-${TAG}.json`); fs.mkdirSync(path.dirname(OUTF), { recursive: true });
 const STYLES = fs.existsSync(path.join(CHAR, 'style/gait.json')) ? Object.keys(rj('style/gait.json').styles) : [];
 
 const shots = fs.readdirSync(path.join(CHAR, 'shots')).filter(f => f.endsWith('.json') && !f.startsWith('camera')).map(f => f.replace(/\.json$/, '')).filter(id => rj(`shots/${id}.json`).acting).sort();

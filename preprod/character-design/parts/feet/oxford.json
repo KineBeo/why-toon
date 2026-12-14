@@ -8,7 +8,7 @@
   "sole": "sole-black"
  },
  "params": {},
- "sizesSrc": "approved boots of char-ak/look/build.js (0.045/0.05/0.085 ellipsoid, 0.018 sole, 0.01 ankle sink at the 1.65 m reference body); each value was a fixed metre there and now scales with the body; range half to double: outside it the boot stops reading as a boot at 480x854 Oxford variant (visual-dev round 9, Kai: shoes need more detail): a dress shoe from the same builder, design values from side-by-side renders r9: lower and longer upper (bootHalfHeight 0.042, bootHalfLength 0.098), narrower (bootHalfWidth 0.04), thicker leather sole (soleHeight 0.024) run further forward (soleLength 0.205, soleZ/bootZ 0.036); all inside the boots range.",
+ "sizesSrc": "approved boots of char-ak/look/build.js (0.045/0.05/0.085 ellipsoid, 0.018 sole, 0.01 ankle sink at the 1.65 m reference body); each value was a fixed metre there and now scales with the body; range half to double: outside it the boot stops reading as a boot at 480x854 Oxford variant (film design round 9, Kai: shoes need more detail): a dress shoe from the same builder, design values from side-by-side renders r9: lower and longer upper (bootHalfHeight 0.042, bootHalfLength 0.098), narrower (bootHalfWidth 0.04), thicker leather sole (soleHeight 0.024) run further forward (soleLength 0.205, soleZ/bootZ 0.036); all inside the boots range.",
  "sizes": {
   "bootHalfWidth": {
    "value": 0.04,

@@ -67,7 +67,7 @@
    1,
    64
   ],
-  "src": "the three film casts of visual-dev round 2 (casts/engineer.json, taxidriver.json, braess.json); a cast with a hat, glasses or hair over the brow line is added here"
+  "src": "the three film casts of film design round 2 (casts/engineer.json, taxidriver.json, braess.json); a cast with a hat, glasses or hair over the brow line is added here"
  },
  "mutants": {
   "value": [
@@ -105,7 +105,7 @@
    1,
    16
   ],
-  "src": "visual-dev/taste/r2/expressions-blind.jpg: round glasses at brow height on the engineer and the cap brim on the brows of the taxi driver were the two collisions the blind test found"
+  "src": "<film design>/taste/r2/expressions-blind.jpg: round glasses at brow height on the engineer and the cap brim on the brows of the taxi driver were the two collisions the blind test found"
  },
  "stillPx": {
   "value": [
@@ -117,7 +117,7 @@
    135,
    960
   ],
-  "src": "visual-dev/characters/r2/raw/shoot.mjs faces mode: 270x480, the size of the round 2 expression contact sheet cells"
+  "src": "<film design>/characters/r2/raw/shoot.mjs faces mode: 270x480, the size of the round 2 expression contact sheet cells"
  },
  "browInkLevels": {
   "value": 80,
@@ -197,7 +197,7 @@
    1,
    8
   ],
-  "src": "visual-dev/characters/r2/sf-doubt-2.jpg: skin-pale on the day bridge read grey-white"
+  "src": "<film design>/characters/r2/sf-doubt-2.jpg: skin-pale on the day bridge read grey-white"
  },
  "coverLumaRatio": {
   "value": 0.6,
@@ -206,7 +206,7 @@
    0.2,
    0.9
   ],
-  "src": "measured on the taxi driver (visual-dev r3): the cap's soft shadow on the forehead darkens skin to 0.74 of its bare luma, the cap brim is 0.38-0.47 and hair and frames under 0.2; a shadow on a brow is not a covered brow"
+  "src": "measured on the taxi driver (film design r3): the cap's soft shadow on the forehead darkens skin to 0.74 of its bare luma, the cap brim is 0.38-0.47 and hair and frames under 0.2; a shadow on a brow is not a covered brow"
  },
  "skinStillPx": {
   "value": [
@@ -240,7 +240,7 @@
    }
   ],
   "unit": "planted faults the seat row must FAIL",
-  "src": "review/ac/AC-4-cap-seat.md G4; r11 holderY 1.007 from visual-dev/characters/r12/cap/measure.json",
+  "src": "review/ac/AC-4-cap-seat.md G4; r11 holderY 1.007 from <film design>/characters/r12/cap/measure.json",
   "range": [
    1,
    8

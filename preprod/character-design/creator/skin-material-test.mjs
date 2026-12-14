@@ -1,13 +1,14 @@
 // AC-6 G13 DECAL-MATERIAL. Run from the library root:
-//   node films/why-more-road-worse-traffic/why-toon/characters/creator/skin-material-test.mjs [--mutant]
+//   node <film>/why-toon/characters/creator/skin-material-test.mjs [--mutant]
 // The five approved casts (front, 480x854) with no skin/material field must equal the wear test's before frames (creator/out-wear/before): 0 px.
 // The same casts with skin marks may differ only on the head (0 px off the head circle). With hands metal and feet leather they may differ
 // only inside the tagged meshes (key-frame mask, dilated 3 px: 0 px outside).
 // --mutant plants a mole into every no-field cast (a default leaking into casts that never asked for one) and must be caught.
-// Proof: casual with scar, mole, wrinkles, tattoo; soldier helmet cloth | metal; mechanic gloves cloth | leather (3/4) to visual-dev/characters/ac6/5-skin-material-ba.jpg.
+// Proof: casual with scar, mole, wrinkles, tattoo; soldier helmet cloth | metal; mechanic gloves cloth | leather (3/4) to <film design>/characters/ac6/5-skin-material-ba.jpg.
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 import * as M from './model.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..'), FILM = path.resolve(CHAR, '../..');
+const DESIGN = JSON.parse(fs.readFileSync(path.join(FILM, 'topic.json'), 'utf8')).design_dir; // the film's design folder, from its topic.json
 const LIB = (() => { let d = CHAR; while (!fs.existsSync(path.join(d, 'core/render/still.mjs'))) d = path.dirname(d); return d; })();
 const { index } = await import('./serve.mjs');
 const { openDemo, closeServer } = await import(path.join(LIB, 'core/render/page.mjs'));
@@ -18,7 +19,7 @@ const CASTS = ['engineer', 'taxidriver', 'worker-a', 'worker-b', 'braess'], MUTA
 const TAG = MUTANT ? 'mutant' : 'run';
 const OUTD = 'creator/out-skin', BEFORE = path.join(CHAR, 'creator/out-wear/before');
 for (const d of ['casts', 'shots']) fs.mkdirSync(path.join(CHAR, OUTD, d), { recursive: true });
-const OUTF = path.join(FILM, `visual-dev/characters/ac6/skin-material-${TAG}.json`), PROOF_JPG = path.join(FILM, 'visual-dev/characters/ac6/5-skin-material-ba.jpg');
+const OUTF = path.join(FILM, DESIGN, `characters/ac6/skin-material-${TAG}.json`), PROOF_JPG = path.join(FILM, DESIGN, 'characters/ac6/5-skin-material-ba.jpg');
 fs.mkdirSync(path.dirname(OUTF), { recursive: true });
 
 async function grab(page, beforeUrl, skinMask) {

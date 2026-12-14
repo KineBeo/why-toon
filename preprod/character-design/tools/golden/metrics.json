@@ -1,5 +1,5 @@
 {
- "about": "v2 baseline: every gate metric measured on films/why-toon-test/char-staging after the 6 gate fixes, approved by Kai 08/12/2026. v1 (char-ak) is in golden-v1-char-ak/.",
+ "about": "v2 baseline: every gate metric measured on <test films>/char-staging after the 6 gate fixes, approved by Kai 08/12/2026. v1 (char-ak) is in golden-v1-char-ak/.",
  "metrics": {
   "die-bitch": [
    {

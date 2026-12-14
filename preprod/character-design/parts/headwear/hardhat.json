@@ -9,7 +9,7 @@
   "band": "hardhat-band"
  },
  "params": {},
- "sizesSrc": "film-local wardrobe (visual-dev round 5): a road-worker hard hat built with the flatCap builder: a tall round dome (crownExponent 2 is a circle), a short front peak, a thin band, no seams, no nape cover; head-relative; range half to double of the value; design values from the storyboard L07 sketch, not measured",
+ "sizesSrc": "film-local wardrobe (film design round 5): a road-worker hard hat built with the flatCap builder: a tall round dome (crownExponent 2 is a circle), a short front peak, a thin band, no seams, no nape cover; head-relative; range half to double of the value; design values from the storyboard L07 sketch, not measured",
  "sizes": {
   "capY": {
    "value": 0.5,

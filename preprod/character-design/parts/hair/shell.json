@@ -7,7 +7,7 @@
   "color": "hair-brown"
  },
  "params": {},
- "sizesSrc": "Moved out of engine/build.js hairGeo (visual-dev round 4): the approved shell hair of the gunman film, every number was hard-coded there; the default values reproduce that shell exactly (golden stills die-bitch and die-bitch-swap); range half to double of the value (zero values and signed values: a design maximum), outside it the hair stops reading as a short shell cap",
+ "sizesSrc": "Moved out of engine/build.js hairGeo (film design round 4): the approved shell hair of the gunman film, every number was hard-coded there; the default values reproduce that shell exactly (golden stills die-bitch and die-bitch-swap); range half to double of the value (zero values and signed values: a design maximum), outside it the hair stops reading as a short shell cap",
  "sizes": {
   "frontDeg": {
    "value": 40,
