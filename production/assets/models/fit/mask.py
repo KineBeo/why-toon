@@ -8,7 +8,10 @@ seeds-<stem>.json, in photo pixels:
    "bg": [[[x, y], ...], ...],        optional polylines surely not on the object: a car behind, a hedge line
    "bg_areas": [[[x, y], ...], ...],  optional filled polygons surely not on the object: the road shadow under the body and
                                       between the wheels (dark like the tyres, so a line is not enough), white wall behind white paint
-   "ignore": [[[x, y], ...], ...]}    optional polygons scored by no check: a sign the model lacks, a person in front
+   "ignore": [[[x, y], ...], ...],    optional polygons scored by no check: a sign the model lacks, a person in front
+   "outline": [[x, y], ...],          optional hand trace of the object's outline: a trimap, the trace shrunk by "band" px
+   "band": 8}                         is sure object, the trace grown by "band" px is the edge of sure background; GrabCut
+                                      decides only the band (white paint on a white studio, floor shadows under the sill)
 Method: GrabCut (Rother et al. 2004, "GrabCut: interactive foreground extraction using iterated graph cuts", SIGGRAPH).
 --method grabcut (default) uses OpenCV's cv2.grabCut and stops with the install line when OpenCV is missing;
 graphcut is the same loop in numpy and scipy (5-component colour GMMs per side, 8-neighbour contrast edges, min cut by
@@ -47,6 +50,9 @@ x0, y0, x1, y1 = [v * k for v in S['rect']]
 inrect = np.zeros((h, w), bool); inrect[max(0, int(y0)):int(np.ceil(y1)), max(0, int(x0)):int(np.ceil(x1))] = True
 fg = (draw(S.get('fg', []), False, (w, h), k, 3) | draw(S.get('fg_areas', []), True, (w, h), k)) & inrect
 bg = draw(S.get('bg', []), False, (w, h), k, 3) | draw(S.get('bg_areas', []), True, (w, h), k) | ~inrect
+if S.get('outline'):
+    ol = draw([S['outline']], True, (w, h), k); bd = max(1, int(round(S.get('band', 8) * k)))
+    fg |= ndimage.binary_erosion(ol, iterations=bd); bg |= ~ndimage.binary_dilation(ol, iterations=bd)
 fg &= ~bg
 method = a.get('--method', 'grabcut'); iters = int(a.get('--iters', 4))
 if method == 'grabcut':

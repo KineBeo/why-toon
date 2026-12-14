@@ -12,7 +12,8 @@ Input <build>/landmarks.json (photo pixels, origin top left, the photo named by 
 A name ending in _m is the mirror point (x -> -x) of the same landmark: one more ray on the same 3D point,
 but a landmark and its mirror on the same photo still count as one photo.
 
-check:    every landmark is seen on 2 or more photos (a mirror pick counts as one photo). Prints MODEL.landmarks ... PASS|FAIL (AC G1).
+check:    every landmark is seen on 2 or more fit photos (held-out photos never shape a point; a mirror pick on the same
+          photo counts as one photo). Prints MODEL.landmarks ... PASS|FAIL (AC G1).
           --preview writes one numbered picture per view (default $TMPDIR/landmarks).
 coverage: every region whose points are seen on fewer than 2 photos, with the camera angle that would show it (AC G10).
 """
@@ -72,7 +73,7 @@ def main():
     mode = sys.argv[1]; a = dict(zip(sys.argv[2::2], sys.argv[3::2])); b = a['--build']
     L, V = load(b)
     fixed = set(L.get('fixed3d', {}))
-    S = seen(L)
+    S = seen(L, {k for k in L['views'] if not V[k].get('heldout')})   # only fit photos triangulate: held-out picks place held-out cameras
     if mode == 'check':
         one = sorted(n for n, s in S.items() if len(s) < 2 and n not in fixed)
         for n in one:
