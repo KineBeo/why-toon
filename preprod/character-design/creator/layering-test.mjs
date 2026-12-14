@@ -12,7 +12,7 @@
 // Results stream to --out (default <film design>/characters/ac6/layering-<tag>.json) after every combo.
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 import * as M from './model.js';
-const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..'), FILM = path.resolve(CHAR, '../..');
+const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..'), FILM = path.resolve(process.env.LEMO_FILM || path.resolve(CHAR, '../..')); // the film root: same.mjs sets LEMO_FILM (the Creator moved under preprod/character-design, two levels no longer reach the film)
 const DESIGN = JSON.parse(fs.readFileSync(path.join(FILM, 'topic.json'), 'utf8')).design_dir; // the film's design folder, from its topic.json
 const LIB = (() => { let d = CHAR; while (!fs.existsSync(path.join(d, 'core/render/still.mjs'))) d = path.dirname(d); return d; })();
 const { index } = await import('./serve.mjs');
