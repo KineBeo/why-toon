@@ -1,1 +1,1 @@
-export { build } from './aventador-blender.js';
+../../../../production/assets/characters/props/aventador-blender-rig.js

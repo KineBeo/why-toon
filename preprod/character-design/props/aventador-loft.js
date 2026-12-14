@@ -1,1 +1,1 @@
-export * from './aventador.js';
+../../../../production/assets/characters/props/aventador-loft.js

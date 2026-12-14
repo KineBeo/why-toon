@@ -1,6 +1,1 @@
-{
- "extends": "aventador",
- "id": "aventador-s110",
- "name": "Lamborghini Aventador LP700-4 at 1.1x",
- "scale": {"value": 1.1, "unit": "ratio", "src": "R4 size variant: every length of the design times 1.1"}
-}
+../../../../production/assets/characters/props/aventador-s110.json
