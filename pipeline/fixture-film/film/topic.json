@@ -1,0 +1,5 @@
+{
+ "runner_dir": "preprod/previs/v001/runner",
+ "beatsheet": "preprod/previs/v001/beats.json",
+ "captions": "post/captions/captions.json"
+}

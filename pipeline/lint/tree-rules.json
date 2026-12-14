@@ -1,0 +1,18 @@
+{
+  "why": "AC-13 {STAGES} {BRANCHES} {WRONG_STAGE} {AGENTS_AT}, read by tree-lint.mjs --film (G4). Source: review/tree-swarm/target-tree-v1.md, Kai 14/12.",
+  "stages": {
+    "preprod": ["script", "voice", "storyboard", "animatic", "previs", "character-design", "environment-design", "prop-design", "style-guide", "tools"],
+    "production": ["art-direction", "assets", "look", "layout", "animation", "fx", "render", "qc", "tools"],
+    "post": ["sound", "captions", "deliver", "tools"]
+  },
+  "top_dirs": ["pipeline", "_legacy"],
+  "top_files": ["AGENTS.md", "LEGACY.md", "README.md", "topic.json", ".gitignore", "STYLE.md", "style.json", "CHANGES.md"],
+  "stage_files": ["AGENTS.md", "README.md", "params.json", "plan.md"],
+  "wrong_stage": {
+    "preprod": ["lod", "mesh", "rig", "glb", "blend", "mix", "caption", "mux"],
+    "production": ["storyboard", "script", "take"]
+  },
+  "agents_file": "agent|^claude\\.md$|^gemini\\.md$",
+  "min_dirs": 20,
+  "code_ext": ["mjs", "js", "cjs", "py", "sh"]
+}

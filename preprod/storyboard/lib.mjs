@@ -2,7 +2,7 @@
 // No browser here: every derived number comes from board.json + the cast/acting files, so a mutant of board.json is checked without a render.
 import fs from 'fs'; import path from 'path'; import { fileURLToPath, pathToFileURL } from 'url';
 export const HERE = path.dirname(fileURLToPath(import.meta.url));
-export const WHY = path.resolve(HERE, '..');
+export const WHY = path.resolve(HERE, '..', '..');   // the core root: AC-12 moved this folder from why-toon/storyboard to why-toon/preprod/storyboard
 export const CHARS = path.join(WHY, 'characters');
 const rj = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 export const readJson = rj;
