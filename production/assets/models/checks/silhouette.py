@@ -4,7 +4,8 @@ usage: python models/checks/silhouette.py --renders <dir with <view>-mask.png, <
 The renders come from build.py --cams <photos>/cams.json --modes mask,normal. Edge pixels of the render = silhouette border plus pixels
 where the camera-space normal turns by more than crease_deg within step_px (params in the photo folder's views.json or the defaults below,
 which are the round-3 values of P3-blender/fit/measure.json). Line distance = mean distance of a traced photo line to the nearest render
-edge pixel, at 1000 px photo width. A view is a sample; a check with fewer samples than expected fails."""
+edge pixel, at 1000 px photo width. A view is a sample; a check with fewer samples than expected fails.
+A view without traced crease lines (no lines.json, or none for its photo) gets crease_max_px=None and FAILs: the crease check is never off."""
 import sys, json, os
 import numpy as np
 from PIL import Image, ImageDraw
@@ -63,7 +64,8 @@ for k, v in sorted(views.items()):
         d = dt[np.clip(p[:, 1].round().astype(int), 0, size[1] - 1), np.clip(p[:, 0].round().astype(int), 0, size[0] - 1)] * sc
         r['lines'][nm] = round(float(d.mean()), 2)
     r['edge_worst_px'] = max(r['lines'].values()) if r['lines'] else None
-    r['pass'] = iou >= TH['IOU']['value'] and all(x <= TH['EDGE']['value'] for x in r['lines'].values())
+    # B2: a view with no traced crease line (lines.json missing, or no line for this photo) has no crease value: FAIL, never a pass
+    r['pass'] = iou >= TH['IOU']['value'] and bool(r['lines']) and all(x <= TH['EDGE']['value'] for x in r['lines'].values())
     gate = a.get('--gate', 'all') == 'all' or r['heldout']
     r['gated'] = gate
     ok = ok and (r['pass'] or not gate)

@@ -1,6 +1,9 @@
 """Patch cage from triangulated landmarks and curves (step 6 of the hero path; the cage format of templates/README.md).
 
-usage: python fit/patches.py --build <build dir> [--topology patches.json] [--out cage.json]
+usage: python fit/patches.py --build <build dir> [--topology patches.json] [--out cage.json] [--partial 1]
+
+--partial 1: a patch whose landmark or curve is missing (refused, or seen on too few photos in a photo-count run) is left out
+instead of stopping the run; the count left out is printed (checks/photo_curve.sh uses it).
 
 Input <build>/patches.json: the topology only, never a coordinate:
   {"about", "levels", "params", "parts": {name: {...}},
@@ -26,8 +29,17 @@ def main():
     CV = json.load(open(f'{b}/curves3d.json'))['curves'] if os.path.exists(f'{b}/curves3d.json') else {}
     knots, prov = {}, {}
 
+    partial = a.get('--partial') == '1'
+
+    class Missing(Exception):
+        pass
+
+    def stop(msg):
+        if partial: raise Missing(msg)
+        sys.exit(msg)
+
     def lm(n):
-        if n not in P: sys.exit(f'MODEL.patches landmark {n} not in points3d.json FAIL')
+        if n not in P: stop(f'MODEL.patches landmark {n} not in points3d.json FAIL')
         knots[n] = P[n]['value']; prov[n] = {'from': 'landmark', 'name': n}
         return n
 
@@ -46,7 +58,7 @@ def main():
             kind, name, i, j = m.groups()
             if kind == 'lm': ks = [lm(name)]
             else:
-                if name not in CV: sys.exit(f'MODEL.patches curve {name} not in curves3d.json (refused or not solved) FAIL')
+                if name not in CV: stop(f'MODEL.patches curve {name} not in curves3d.json (refused or not solved) FAIL')
                 n = len(CV[name]['points']) - 1
                 i, j = (0, n) if i is None else (int(i), int(j))
                 if max(i, j) > n: sys.exit(f'MODEL.patches {t}: curve has points 0..{n} FAIL')
@@ -56,10 +68,14 @@ def main():
                 if not out or out[-1] != k: out.append(k)
         return out
 
-    patches = []
+    patches = []; left = []
     for p in T['patches']:
         q = {k: v for k, v in p.items() if k != 'sides'}
-        q['sides'] = [side(s) for s in p['sides']]
+        kn, pv = dict(knots), dict(prov)
+        try:
+            q['sides'] = [side(s) for s in p['sides']]
+        except Missing as e:
+            left.append(p['name']); knots.clear(); knots.update(kn); prov.clear(); prov.update(pv); continue
         for s0, s1 in zip(q['sides'], q['sides'][1:] + q['sides'][:1]):
             if s0[-1] != s1[0]:
                 sys.exit(f"MODEL.patches patch {p['name']}: a side ends at {s0[-1]} but the next starts at {s1[0]} FAIL")
@@ -73,7 +89,8 @@ def main():
                     'curves': {'unit': 'm', 'src': 'fit/curves.py curves3d.json (triangulated traces)', 'value': {k: v for k, v in knots.items() if prov[k]['from'] == 'curve'}}},
          'patches': patches, 'prims': [], 'provenance': prov}
     out = a.get('--out', f'{b}/cage.json'); json.dump(C, open(out, 'w'), indent=1)
-    print(f"MODEL.patches patches={len(patches)} knots={len(knots)} landmarks={sum(1 for v in prov.values() if v['from'] == 'landmark')} curve_points={sum(1 for v in prov.values() if v['from'] == 'curve')} -> {out} PASS")
+    if left: print(f'MODEL.patches left out {len(left)} patches (missing landmark or curve): {left[:8]}')
+    print(f"MODEL.patches patches={len(patches)} left_out={len(left)} knots={len(knots)} landmarks={sum(1 for v in prov.values() if v['from'] == 'landmark')} curve_points={sum(1 for v in prov.values() if v['from'] == 'curve')} -> {out} PASS")
 
 
 if __name__ == '__main__':
