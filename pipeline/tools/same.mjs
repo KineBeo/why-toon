@@ -62,6 +62,31 @@ function topicPaths() {
   return rows;
 }
 const backup = files => files.filter(f => fs.existsSync(f)).map(f => ({ f, b: fs.readFileSync(f) }));
+// Git guard: a rerun must leave core and film as it found them. Snapshot `git status` of both repos, and after the tool
+// hash every path it changed or created (behaviour, by path relative to its repo), then put tracked files back and remove created ones.
+const REPOS = [...new Set([CORE, FILM].map(r => (sh('git', ['-C', r, 'rev-parse', '--show-toplevel']).stdout || '').trim()).filter(Boolean))];
+const skipPath = r => /(^|\/)__pycache__\//.test(r) || /(^|\/)pipeline\/records\//.test(r);
+function gitStatus(repo) {   // rel path -> bytes (null = absent), for every dirty or untracked path
+  const z = (sh('git', ['-C', repo, 'status', '--porcelain=v1', '-z', '--untracked-files=all']).stdout || '').split('\0'), m = new Map();
+  for (let i = 0; i < z.length; i++) { const e = z[i]; if (!e) continue; const x = e.slice(0, 2), r = e.slice(3); if (/R|C/.test(x)) i++;
+    if (skipPath(r)) continue; const f = path.join(repo, r); m.set(r, fs.existsSync(f) && fs.lstatSync(f).isFile() ? fs.readFileSync(f) : null); }
+  return m;
+}
+const gitSnap = () => REPOS.map(repo => ({ repo, pre: gitStatus(repo) }));
+function gitRestore(snaps, outFile) {
+  const rows = [];
+  for (const { repo, pre } of snaps) { const post = gitStatus(repo);
+    for (const [r, b] of post) { const a = pre.has(r) ? pre.get(r) : undefined; if (a !== undefined && (a === b || (a && b && a.equals(b)))) continue;
+      rows.push(`${b ? crypto.createHash('sha256').update(b).digest('hex') : 'DELETED'.padEnd(64)}  ${r}`);
+      const f = path.join(repo, r);
+      if (a !== undefined) { if (a) fs.writeFileSync(f, a); else fs.rmSync(f, { force: true }); continue; }
+      const tracked = sh('git', ['-C', repo, 'cat-file', '-e', 'HEAD:' + r]).status === 0;
+      if (tracked) sh('git', ['-C', repo, 'checkout', 'HEAD', '--', r]); else fs.rmSync(f, { force: true }); }
+    const left = [...gitStatus(repo)].filter(([r, b]) => !pre.has(r) || !((pre.get(r) === b) || (pre.get(r) && b && pre.get(r).equals(b))));
+    if (left.length) console.log(`  WARN git not restored in ${repo}: ${left.slice(0, 5).map(x => x[0]).join(', ')}`); }
+  if (outFile) fs.writeFileSync(outFile, rows.sort((x, y) => x.slice(66) < y.slice(66) ? -1 : 1).join('\n') + (rows.length ? '\n' : ''));
+  return rows.length;
+}
 const restore = saved => { for (const { f, b } of saved) if (!fs.existsSync(f) || !fs.readFileSync(f).equals(b)) fs.writeFileSync(f, b); };
 
 function record(tag) {
@@ -85,20 +110,23 @@ function record(tag) {
 }
 function rerun(T) {
   const R = path.join(T, 'rerun'); fs.rmSync(R, { recursive: true, force: true }); fs.mkdirSync(R, { recursive: true });
-  const run = (name, cmd, args, cwd, env) => { const r = sh(cmd, args, { cwd, env: { ...process.env, ...env } });
-    fs.writeFileSync(path.join(R, name + '.txt'), norm((r.stdout || '') + (r.stderr || '')) + `\nexit ${r.status}\n`); console.log(`  rerun ${name}: exit ${r.status}`); return r.status; };
+  // guard: false when the caller guards a whole group of tools (one snapshot around the group, tools see each other's outputs as before)
+  const run = (name, cmd, args, cwd, env, guard = true) => { const snap = guard && gitSnap(), r = sh(cmd, args, { cwd, env: { ...process.env, ...env, PYTHONDONTWRITEBYTECODE: '1' } });
+    fs.writeFileSync(path.join(R, name + '.txt'), norm((r.stdout || '') + (r.stderr || '')) + `\nexit ${r.status}\n`);
+    const n = snap ? gitRestore(snap, path.join(R, name + '-outputs.sha256')) : 0; console.log(`  rerun ${name}: exit ${r.status}${snap ? `, ${n} repo files changed (hashed, restored)` : ''}`); return r.status; };
   const rr = CFG.rerun || {};
   if (rr.lock_check) run('lock-check', 'node', [P(rr.lock_check), '--film=' + FILM], FILM);
-  if (rr.storyboard) { const sb = rr.storyboard, outDir = P(sb.film_out), saved = backup(walkFiles(outDir)), before = new Set(walkFiles(outDir));
-    run('storyboard-board', 'node', [path.join(P(sb.dir), 'board.mjs'), FILM], P(sb.dir)); run('storyboard-check', 'node', [path.join(P(sb.dir), 'check.mjs'), FILM], P(sb.dir));
+  if (rr.storyboard) { const sb = rr.storyboard, outDir = P(sb.film_out), saved = backup(walkFiles(outDir)), before = new Set(walkFiles(outDir)), snap = gitSnap();
+    run('storyboard-board', 'node', [path.join(P(sb.dir), 'board.mjs'), FILM], P(sb.dir), {}, false); run('storyboard-check', 'node', [path.join(P(sb.dir), 'check.mjs'), FILM], P(sb.dir), {}, false);
     fs.writeFileSync(path.join(R, 'storyboard.sha256'), walkFiles(outDir).map(f => `${sha(f)}  ${path.relative(outDir, f)}`).join('\n') + '\n');
-    restore(saved); const fresh = walkFiles(outDir).filter(f => !before.has(f)); fs.writeFileSync(path.join(R, 'storyboard-new-files.txt'), fresh.map(f => path.relative(FILM, f)).join('\n')); }
+    gitRestore(snap, path.join(R, 'storyboard-outputs.sha256')); restore(saved); const fresh = walkFiles(outDir).filter(f => !before.has(f)); fs.writeFileSync(path.join(R, 'storyboard-new-files.txt'), fresh.map(f => path.relative(FILM, f)).join('\n')); }
   if (rr.post) run('post', 'node', [P(rr.post.run_post), '--stage', 'final', '--video', P(rr.post.video), '--film', FILM, '--topic', P(CFG.topic), '--out', path.join(R, 'post')], FILM);
   if (rr.creator) {   // Creator tests rewrite their own outputs in the core: hash what they produce (that is the behaviour), then put the core back
-    const cd = P(rr.creator.dir), pre = new Set(walkFiles(cd)), saved = backup([...pre]);
-    for (const t of rr.creator.tests || []) run('creator-' + t.replace(/\.mjs$/, ''), 'node', [t], cd);
+    const cd = P(rr.creator.dir), pre = new Set(walkFiles(cd)), saved = backup([...pre]), snap = gitSnap();
+    for (const t of rr.creator.tests || []) run('creator-' + t.replace(/\.mjs$/, ''), 'node', [t], cd, {}, false);
     const now = walkFiles(cd), changed = now.filter(f => !pre.has(f) || !saved.find(s => s.f === f).b.equals(fs.readFileSync(f)));
     fs.writeFileSync(path.join(R, 'creator-outputs.sha256'), changed.map(f => [path.relative(cd, f), sha(f)]).sort((x, y) => x[0] < y[0] ? -1 : 1).map(([r, h]) => `${h}  ${r}`).join('\n') + '\n');
+    gitRestore(snap, path.join(R, 'creator-repo-outputs.sha256'));   // every repo file the group touched (film casts through shims too), by path relative to its repo
     restore(saved); for (const f of now) if (!pre.has(f)) fs.rmSync(f, { force: true }); }
   for (const g of rr.gate_proof || []) { const saved = backup([P(g.proof)]); run('gate-proof-' + g.name, 'sh', [P(g.script)], FILM); restore(saved);
     const lines = fs.readFileSync(path.join(R, 'gate-proof-' + g.name + '.txt'), 'utf8').split('\n').filter(l => /RESULT|PASS|FAIL|exit/.test(l));
@@ -137,6 +165,10 @@ function compare(a, b) {
     const la_ = walkFiles(RA).map(f => path.relative(RA, f)).filter(r => !r.startsWith('post/')), lb_ = new Set(walkFiles(RB).map(f => path.relative(RB, f)));
     for (const r of la_) { if (!lb_.has(r)) { say(false, `(b) RERUN ${r} missing in B`); continue; }
       const x = fs.readFileSync(path.join(RA, r), 'utf8'), y = fs.readFileSync(path.join(RB, r), 'utf8');
+      if (/-outputs\.sha256$/.test(r)) {   // content-addressed: a moved output still matches by sha; both ways, same counts
+        const cnt = t => t.split('\n').filter(Boolean).reduce((m, l) => (m[l.slice(0, 64)] = (m[l.slice(0, 64)] || 0) + 1, m), {}), ca = cnt(x), cb = cnt(y);
+        const off = [...new Set([...Object.keys(ca), ...Object.keys(cb)])].filter(h => ca[h] !== cb[h]);
+        say(!off.length, `(b) RERUN ${r}: ${Object.values(ca).reduce((a, b) => a + b, 0)} outputs in A, ${Object.values(cb).reduce((a, b) => a + b, 0)} in B, ${off.length} sha256 differ (by content)`); continue; }
       const n = x === y ? 0 : x.split('\n').filter((l, i) => l !== y.split('\n')[i]).length + Math.abs(x.split('\n').length - y.split('\n').length); say(n === 0, `(b) RERUN ${r}: ${n} lines differ`); }
     if (fs.existsSync(path.join(RA, 'post')) || fs.existsSync(path.join(RB, 'post'))) { const ha = hashPost(path.join(RA, 'post')), hb = hashPost(path.join(RB, 'post'));
       const diff = ha.filter(l => !hb.includes(l)).concat(hb.filter(l => !ha.includes(l)).map(l => '+' + l)); say(!diff.length, `(b) RERUN post: ${ha.length} outputs in A, ${hb.length} in B, ${diff.length} differ${diff.length ? ': ' + diff.slice(0, 4).map(l => l.replace(/^\+?\S+\s+/, '')).join(', ') : ''}`); }
