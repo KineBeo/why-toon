@@ -1,0 +1,80 @@
+{
+ "id": "engineer-r01",
+ "name": "Engineer (Stuttgart traffic engineer, lead)",
+ "archetype": "adult",
+ "body": {
+  "height": 1.75361,
+  "girth": 0.820487,
+  "headSize": 0.966007,
+  "armScale": 1.12272
+ },
+ "hair": {
+  "part": "wavy"
+ },
+ "face": {
+  "part": "rick"
+ },
+ "shirt": {
+  "part": "check-overalls",
+  "slots": {
+   "base": "vest-olive",
+   "lines": "glint-white",
+   "overalls": "hair-white",
+   "straps": "sweater-trim"
+  }
+ },
+ "pants": {
+  "part": "fatigues"
+ },
+ "belt": {
+  "part": "buckle",
+  "slots": {
+   "color": "hardhat-yellow",
+   "buckle": "tie-dark"
+  }
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "shirt-work-beige"
+  }
+ },
+ "hands": {
+  "part": "worker-gloves",
+  "slots": {
+   "fingerless": "check-red"
+  }
+ },
+ "feet": {
+  "part": "boots",
+  "slots": {
+   "sole": "vest-strap"
+  }
+ },
+ "headwear": {
+  "part": "bandana",
+  "slots": {
+   "color": "glint-white",
+   "dots": "sleeve-ink"
+  }
+ },
+ "outerwear": {
+  "part": "driver-jacket",
+  "slots": {
+   "color": "kerchief-red",
+   "trim": "tie-dark",
+   "collar": "sliderule-ivory"
+  }
+ },
+ "eyewear": {
+  "part": "horn-glasses-detail",
+  "slots": {
+   "color": "zip-dark",
+   "lens": "hair-brown",
+   "pad": "overall-blue"
+  }
+ },
+ "facialhair": {
+  "part": "moustache-detail"
+ }
+}

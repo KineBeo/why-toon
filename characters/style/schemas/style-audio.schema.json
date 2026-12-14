@@ -1,0 +1,87 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "lufs": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "value",
+    "unit",
+    "range",
+    "src"
+   ],
+   "properties": {
+    "value": {},
+    "mul": {
+     "type": "number"
+    },
+    "unit": {
+     "type": "string",
+     "pattern": "^.{1,}$"
+    },
+    "range": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 2
+      }
+     ]
+    },
+    "src": {
+     "type": "string",
+     "pattern": "^.{12,}$"
+    },
+    "measured": {
+     "type": "boolean"
+    }
+   }
+  },
+  "truePeakMaxDb": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "value",
+    "unit",
+    "range",
+    "src"
+   ],
+   "properties": {
+    "value": {},
+    "mul": {
+     "type": "number"
+    },
+    "unit": {
+     "type": "string",
+     "pattern": "^.{1,}$"
+    },
+    "range": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 2
+      }
+     ]
+    },
+    "src": {
+     "type": "string",
+     "pattern": "^.{12,}$"
+    },
+    "measured": {
+     "type": "boolean"
+    }
+   }
+  },
+  "about": {
+   "type": "string"
+  }
+ }
+}

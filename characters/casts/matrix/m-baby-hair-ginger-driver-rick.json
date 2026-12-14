@@ -1,0 +1,39 @@
+{
+ "id": "m-baby-hair-ginger-driver-rick",
+ "name": "baby, hair-ginger, driver, rick",
+ "archetype": "baby",
+ "body": {},
+ "face": {
+  "part": "rick"
+ },
+ "hair": {
+  "part": "receding",
+  "slots": {
+   "color": "hair-ginger"
+  }
+ },
+ "limbs": {
+  "part": "sleeve"
+ },
+ "pants": {
+  "part": "plain"
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots"
+ },
+ "shirt": {
+  "part": "solid"
+ },
+ "headwear": {
+  "part": "ivy-cap"
+ },
+ "facialhair": {
+  "part": "moustache"
+ },
+ "outerwear": {
+  "part": "driver-jacket"
+ }
+}

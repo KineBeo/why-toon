@@ -1,0 +1,15 @@
+{
+ "take": "none",
+ "offset": 0,
+ "marks": {
+  "chopA": 1.4,
+  "chopB": 2.8,
+  "chopC": 4.2,
+  "chopD": 5.6,
+  "creak": 6.1,
+  "fall": 6.3,
+  "land": 8.259,
+  "wipe": 9
+ },
+ "words": []
+}

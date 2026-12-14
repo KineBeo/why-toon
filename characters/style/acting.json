@@ -1,0 +1,348 @@
+{
+ "about": "Motion rules that every performance gets for free: breathing, recoil, blink, tail swing, easing overshoot.",
+ "breathe": {
+  "periodS": {
+   "value": 2.6,
+   "unit": "s",
+   "range": [
+    2,
+    6
+   ],
+   "src": "char-ak/acting/player.js; adult breathing at rest about 12 breaths per minute is 5 s, the toon rate is faster"
+  },
+  "headPitchRad": {
+   "value": 0.015,
+   "unit": "rad",
+   "range": [
+    0.005,
+    0.05
+   ],
+   "src": "char-ak/acting/player.js; range 0.005 to 0.05 rad: an angle under 0.005 rad moves a head-radius point (36 px at 480x854) by 0.2 px, so it is invisible; above 0.05 rad (2.9 deg) it reads as a hit, not a recoil or breath; design limit, not measured",
+   "measured": false
+  },
+  "crouchFrac": {
+   "value": 0.004,
+   "unit": "fraction of hip height",
+   "range": [
+    0.001,
+    0.02
+   ],
+   "src": "char-ak/acting/player.js; range 0.001 to 0.02: below 0.001 of the height the body does not visibly move, above 0.02 it bobs instead of breathing; design limit, not measured",
+   "measured": false
+  },
+  "chestLeanRad": {
+   "value": 0.01,
+   "unit": "rad",
+   "range": [
+    0.005,
+    0.05
+   ],
+   "src": "char-ak/acting/player.js; range 0.005 to 0.05 rad: an angle under 0.005 rad moves a head-radius point (36 px at 480x854) by 0.2 px, so it is invisible; above 0.05 rad (2.9 deg) it reads as a hit, not a recoil or breath; design limit, not measured",
+   "measured": false
+  },
+  "bodySquashFrac": {
+   "value": 0.006,
+   "unit": "fraction",
+   "range": [
+    0.001,
+    0.02
+   ],
+   "src": "char-ak/acting/player.js; range 0.001 to 0.02: below 0.001 the chest does not visibly swell, above 0.02 the volume change reads as a pump; design limit, not measured",
+   "measured": false
+  }
+ },
+ "recoil": {
+  "windowS": {
+   "value": 0.4,
+   "unit": "s",
+   "range": [
+    0.2,
+    0.8
+   ],
+   "src": "char-ak/acting/player.js: a round is felt for 0.4 s; range 0.2 to 0.8 s: a round is felt for at least 6 frames at 30 fps; beyond 0.8 s kicks of a burst never separate; design limit, not measured",
+   "measured": false
+  },
+  "decayS": {
+   "value": 0.045,
+   "unit": "s",
+   "range": [
+    0.02,
+    0.15
+   ],
+   "src": "char-ak/acting/player.js exponential decay; range 0.02 to 0.15 s: under 1 frame (0.033 s) at 30 fps the decay is invisible, above 0.15 s consecutive rounds blur into one push; design limit, not measured",
+   "measured": false
+  },
+  "attackS": {
+   "value": 0.008,
+   "unit": "s",
+   "range": [
+    0.004,
+    0.033
+   ],
+   "src": "char-ak/acting/player.js attack ramp; range 0.004 to 0.033 s: the ramp is at most one frame at 30 fps, otherwise the kick lags the muzzle flash; design limit, not measured",
+   "measured": false
+  },
+  "attackFloor": {
+   "value": 0.3,
+   "unit": "fraction",
+   "range": [
+    0,
+    1
+   ],
+   "src": "char-ak/acting/player.js attack ramp floor; range a share of the kick that is present at the first frame, bounded 0 to 1 by definition",
+   "measured": false
+  },
+  "headPitchRad": {
+   "value": 0.08,
+   "unit": "rad",
+   "range": [
+    0.005,
+    0.2
+   ],
+   "src": "char-ak/acting/player.js; range 0.005 to 0.2 rad: an angle under 0.005 rad moves a head-radius point (36 px at 480x854) by 0.2 px, so it is invisible; above 0.2 rad (11.5 deg) it reads as a hit, not a recoil or breath; design limit, not measured",
+   "measured": false
+  },
+  "headRollRad": {
+   "value": 0.03,
+   "unit": "rad",
+   "range": [
+    0.005,
+    0.1
+   ],
+   "src": "char-ak/acting/player.js; range 0.005 to 0.1 rad: an angle under 0.005 rad moves a head-radius point (36 px at 480x854) by 0.2 px, so it is invisible; above 0.1 rad (5.7 deg) it reads as a hit, not a recoil or breath; design limit, not measured",
+   "measured": false
+  },
+  "positionM": {
+   "value": 0.02,
+   "unit": "m",
+   "range": [
+    0.005,
+    0.03
+   ],
+   "src": "char-ak/acting/player.js; range 0.005 to 0.03 m: the foot-skating bar (thresholds footSkate, 0.015 m) is 1.5 times the drift of the approved 0.02 m, so 0.03 m would fail it; below 0.005 m the root does not visibly move",
+   "measured": false
+  },
+  "yawRad": {
+   "value": 0.02,
+   "unit": "rad",
+   "range": [
+    0.005,
+    0.1
+   ],
+   "src": "char-ak/acting/player.js; range 0.005 to 0.1 rad: an angle under 0.005 rad moves a head-radius point (36 px at 480x854) by 0.2 px, so it is invisible; above 0.1 rad (5.7 deg) it reads as a hit, not a recoil or breath; design limit, not measured",
+   "measured": false
+  },
+  "crouchFrac": {
+   "value": 0.012,
+   "unit": "fraction of hip height",
+   "range": [
+    0.002,
+    0.03
+   ],
+   "src": "char-ak/acting/player.js; range 0.002 to 0.03: below 0.002 of the height the body does not visibly dip, above 0.03 it buckles; design limit, not measured",
+   "measured": false
+  },
+  "leanRad": {
+   "value": 0.06,
+   "unit": "rad",
+   "range": [
+    0.005,
+    0.2
+   ],
+   "src": "char-ak/acting/player.js; range 0.005 to 0.2 rad: an angle under 0.005 rad moves a head-radius point (36 px at 480x854) by 0.2 px, so it is invisible; above 0.2 rad (11.5 deg) it reads as a hit, not a recoil or breath; design limit, not measured",
+   "measured": false
+  },
+  "rollRad": {
+   "value": 0.02,
+   "unit": "rad",
+   "range": [
+    0.005,
+    0.1
+   ],
+   "src": "char-ak/acting/player.js; range 0.005 to 0.1 rad: an angle under 0.005 rad moves a head-radius point (36 px at 480x854) by 0.2 px, so it is invisible; above 0.1 rad (5.7 deg) it reads as a hit, not a recoil or breath; design limit, not measured",
+   "measured": false
+  },
+  "chestLeanRad": {
+   "value": 0.03,
+   "unit": "rad",
+   "range": [
+    0.005,
+    0.2
+   ],
+   "src": "char-ak/acting/player.js; range 0.005 to 0.2 rad: an angle under 0.005 rad moves a head-radius point (36 px at 480x854) by 0.2 px, so it is invisible; above 0.2 rad (11.5 deg) it reads as a hit, not a recoil or breath; design limit, not measured",
+   "measured": false
+  },
+  "squashFrac": {
+   "value": 0.05,
+   "unit": "fraction",
+   "range": [
+    0.01,
+    0.1
+   ],
+   "src": "char-ak/acting/player.js; range 0.01 to 0.1: below 0.01 the head does not visibly squash, above 0.1 it reads as cartoon stretch (volume stays 1, L2 volume bar); design limit, not measured",
+   "measured": false
+  },
+  "handPullArm": {
+   "value": 0.1,
+   "unit": "arm lengths",
+   "range": [
+    0.02,
+    0.3
+   ],
+   "src": "char-ak/acting/player.js; range 0.02 to 0.3: share of the arm length the support hand is pulled back: above 0.3 it leaves the guard point (L2 contact bar 1 cm); design limit, not measured",
+   "measured": false
+  },
+  "aimPitchRad": {
+   "value": 0.14,
+   "unit": "rad",
+   "range": [
+    0.005,
+    0.3
+   ],
+   "src": "char-ak/acting/player.js; range 0.005 to 0.3 rad: an angle under 0.005 rad moves a head-radius point (36 px at 480x854) by 0.2 px, so it is invisible; above 0.3 rad (17.2 deg) it reads as a hit, not a recoil or breath; design limit, not measured",
+   "measured": false
+  },
+  "aimYawRad": {
+   "value": 0.02,
+   "unit": "rad",
+   "range": [
+    0.005,
+    0.1
+   ],
+   "src": "char-ak/acting/player.js; range 0.005 to 0.1 rad: an angle under 0.005 rad moves a head-radius point (36 px at 480x854) by 0.2 px, so it is invisible; above 0.1 rad (5.7 deg) it reads as a hit, not a recoil or breath; design limit, not measured",
+   "measured": false
+  }
+ },
+ "hopFootShare": {
+  "value": 0.7,
+  "unit": "fraction of hop",
+  "range": [
+   0.3,
+   1
+  ],
+  "src": "char-ak/acting/player.js: feet rise 70 % of the hop; range 0.3 to 1: share of the hop height the feet rise, bounded to 1 (feet cannot rise above the body); design limit, not measured",
+  "measured": false
+ },
+ "armBend": {
+  "R": {
+   "value": [
+    1,
+    -0.7,
+    -0.3
+   ],
+   "unit": "body-local [side, up, forward]",
+   "range": null,
+   "src": "char-ak/acting/player.js"
+  },
+  "L": {
+   "value": [
+    0.5,
+    -0.8,
+    -0.4
+   ],
+   "unit": "body-local [side, up, forward]",
+   "range": null,
+   "src": "char-ak/acting/player.js"
+  }
+ },
+ "blink": {
+  "durationS": {
+   "value": 0.1,
+   "unit": "s",
+   "range": [
+    0.06,
+    0.2
+   ],
+   "src": "a blink lasts 0.1 s (about 3 frames at 30 fps)"
+  },
+  "noBlinkFacePattern": {
+   "value": "^(F0[12]|R14|T0)",
+   "unit": "regular expression on the face code",
+   "range": null,
+   "src": "char-ak/acting/player.js: faces whose eyes are already closed or covered"
+  }
+ },
+ "tail": {
+  "swingAmp": {
+   "value": 0.12,
+   "unit": "rad",
+   "range": [
+    0.005,
+    0.4
+   ],
+   "src": "char-ak/acting/player.js; range 0.005 to 0.4 rad: an angle under 0.005 rad moves a head-radius point (36 px at 480x854) by 0.2 px, so it is invisible; above 0.4 rad (22.9 deg) it reads as a hit, not a recoil or breath; design limit, not measured",
+   "measured": false
+  },
+  "swingPeriodS": {
+   "value": 1.7,
+   "unit": "s",
+   "range": [
+    0.8,
+    4
+   ],
+   "src": "char-ak/acting/player.js; range 0.8 to 4 s: a tail sway slower than 4 s reads as a drift, faster than 0.8 s as a shiver; design limit, not measured",
+   "measured": false
+  },
+  "kickRad": {
+   "value": 0.3,
+   "unit": "rad",
+   "range": [
+    0.005,
+    0.8
+   ],
+   "src": "char-ak/acting/player.js; range 0.005 to 0.8 rad: an angle under 0.005 rad moves a head-radius point (36 px at 480x854) by 0.2 px, so it is invisible; above 0.8 rad (45.8 deg) it reads as a hit, not a recoil or breath; design limit, not measured",
+   "measured": false
+  },
+  "leanShare": {
+   "value": 0.25,
+   "unit": "fraction",
+   "range": [
+    0,
+    1
+   ],
+   "src": "char-ak/acting/player.js; range a share of the body lean passed to the tail, bounded 0 to 1 by definition",
+   "measured": false
+  },
+  "sideAmp": {
+   "value": 0.08,
+   "unit": "rad",
+   "range": [
+    0.005,
+    0.3
+   ],
+   "src": "char-ak/acting/player.js; range 0.005 to 0.3 rad: an angle under 0.005 rad moves a head-radius point (36 px at 480x854) by 0.2 px, so it is invisible; above 0.3 rad (17.2 deg) it reads as a hit, not a recoil or breath; design limit, not measured",
+   "measured": false
+  },
+  "sidePeriodS": {
+   "value": 2.3,
+   "unit": "s",
+   "range": [
+    0.8,
+    5
+   ],
+   "src": "char-ak/acting/player.js; range 0.8 to 5 s: same sway band, offset from swingPeriodS so the two never lock; design limit, not measured",
+   "measured": false
+  },
+  "sideKickRad": {
+   "value": 0.1,
+   "unit": "rad",
+   "range": [
+    0.005,
+    0.4
+   ],
+   "src": "char-ak/acting/player.js; range 0.005 to 0.4 rad: an angle under 0.005 rad moves a head-radius point (36 px at 480x854) by 0.2 px, so it is invisible; above 0.4 rad (22.9 deg) it reads as a hit, not a recoil or breath; design limit, not measured",
+   "measured": false
+  }
+ },
+ "vehicle": {
+  "maxLongitudinalG": {
+   "value": 1.2,
+   "unit": "g",
+   "range": [
+    0.5,
+    2.0
+   ],
+   "src": "cartoon ceiling for a driven car's launch and braking: a road car on street tyres pulls about 1.0-1.2 g at most (tyre friction coefficient about 1.0 on dry asphalt, Gillespie, Fundamentals of Vehicle Dynamics, 1992, ch. 2); Why Toon keeps it at 1.2 g so a launch reads fast but stays a car, not a cannon; the push comes from squash and camera, not from impossible acceleration"
+  }
+ }
+}

@@ -1,0 +1,287 @@
+{
+ "name": "closed-section",
+ "about": "A section of the new Stuttgart road in 1969 closed with a line of red and white barriers: the new asphalt behind it is empty, the old streets beside it keep moving.",
+ "duration": 10,
+ "ref": "REF.md",
+ "era": {
+  "when": "1969, Stuttgart, West Germany, daytime",
+  "materials": "fresh asphalt, painted red and white timber barrier boards, amber warning lamps, concrete kerbs, grass verges, rendered old town houses, painted steel cars"
+ },
+ "sizes": {
+  "barrier": {
+   "cm": 100,
+   "ref": "Barrier top edge height"
+  },
+  "barLen": {
+   "cm": 200,
+   "ref": "Barrier length"
+  },
+  "lane": {
+   "cm": 350,
+   "ref": "Traffic lane width"
+  },
+  "oldStreet": {
+   "cm": 700,
+   "ref": "Old street carriageway width"
+  },
+  "kerb": {
+   "cm": 15,
+   "ref": "Kerb height"
+  },
+  "lamp": {
+   "cm": 800,
+   "ref": "Street lamp height"
+  },
+  "merc": {
+   "cm": 468,
+   "ref": "Mercedes-Benz /8 (W115) length"
+  },
+  "beetle": {
+   "cm": 407,
+   "ref": "VW Beetle 1300 length"
+  }
+ },
+ "timeOfDay": {
+  "from": "day",
+  "to": "day",
+  "dawn": [
+   0,
+   0.2
+  ],
+  "sun": [
+   0,
+   0.3
+  ],
+  "disc": [
+   0.1,
+   0.4
+  ],
+  "sunDir": [
+   0.35,
+   0.7,
+   0.6
+  ],
+  "exposure": [
+   [
+    0,
+    1.0
+   ],
+   [
+    10,
+    1.0
+   ]
+  ],
+  "keyLight": {
+   "direction": "from upper right behind the lens, elevation 44 deg",
+   "kelvin": 6200,
+   "note": "engine day preset (engine/light.js PRESETS.day), key colour from timeOfDay.sky.kelvin; same in every shot of this place"
+  },
+  "sky": {
+   "zenith": "#3377dd",
+   "horizon": "#e9eef2",
+   "haze": "#cdd9e2",
+   "kelvin": 6200,
+   "src": "estimate: a clear-sky palette picked for this place (blue overhead, pale at the horizon, haze tinted by the surroundings); no photo sample, see visual-dev/places/r2/README.md"
+  }
+ },
+ "palette": {
+  "colors": [
+   "#e02a1a",
+   "#f4f1ea",
+   "#4f5a62",
+   "#9bb07a"
+  ],
+  "accents": [
+   "#ffb938"
+  ],
+  "subjects": [
+   {
+    "name": "red barrier stripes",
+    "hex": "#e02a1a"
+   }
+  ]
+ },
+ "bands": {
+  "fore": [
+   "hero barrier",
+   "kerb",
+   "road closed sign",
+   "sand heap"
+  ],
+  "mid": [
+   "barrier row",
+   "moving car",
+   "lane marking",
+   "old town house",
+   "lamp post"
+  ],
+  "back": [
+   "distant tower block",
+   "poplar tree",
+   "wooded hill"
+  ]
+ },
+ "hero": {
+  "name": "the middle red and white barrier of the line that closes the new road",
+  "kind": "hero barrier",
+  "pos": [
+   0,
+   0.6,
+   -14
+  ],
+  "sizeCm": 100,
+  "sizeRef": "Barrier top edge height"
+ },
+ "story": [
+  {
+   "item": "barrier row",
+   "tells": "the whole new road is shut at one line"
+  },
+  {
+   "item": "moving car",
+   "tells": "the old streets beside it are still moving"
+  },
+  {
+   "item": "sand heap",
+   "tells": "the works at the closure are still going on"
+  }
+ ],
+ "camera": {
+  "keys": [
+   [
+    0,
+    [
+     13,
+     11,
+     26
+    ],
+    [
+     -1,
+     0,
+     -20
+    ],
+    46
+   ],
+   [
+    3,
+    [
+     9,
+     4.8,
+     14
+    ],
+    [
+     -1,
+     0.5,
+     -16
+    ],
+    44
+   ],
+   [
+    4.4,
+    [
+     6.5,
+     2.2,
+     6
+    ],
+    [
+     0,
+     0.8,
+     -14
+    ],
+    42
+   ],
+   [
+    6,
+    [
+     4.2,
+     1.9,
+     0
+    ],
+    [
+     0,
+     0.8,
+     -14
+    ],
+    41
+   ],
+   [
+    7.5,
+    [
+     2.6,
+     2.1,
+     -5
+    ],
+    [
+     0,
+     0.8,
+     -14
+    ],
+    40
+   ],
+   [
+    8.9,
+    [
+     2.4,
+     1.9,
+     -9
+    ],
+    "hero",
+    40
+   ],
+   [
+    10.0,
+    "hero-end",
+    "hero",
+    40
+   ]
+  ],
+  "end": {
+   "dir": [
+    0.4,
+    0.28,
+    0.87
+   ],
+   "dist": 4.2
+  },
+  "phases": {
+   "establish": [
+    0,
+    3
+   ],
+   "flight": [
+    3,
+    7.5
+   ],
+   "push": [
+    7.5,
+    10
+   ]
+  },
+  "dof": [
+   7.6,
+   9.4
+  ],
+  "shadowClose": [
+   8,
+   9.4
+  ],
+  "focusMax": 18
+ },
+ "practicals": [],
+ "backdrop": {
+  "hills": [
+   [
+    -90,
+    -260,
+    70,
+    10
+   ],
+   [
+    90,
+    -260,
+    70,
+    9
+   ]
+  ]
+ }
+}

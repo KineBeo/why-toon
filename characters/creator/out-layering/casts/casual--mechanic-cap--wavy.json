@@ -1,0 +1,56 @@
+{
+ "id": "layering-casual--mechanic-cap--wavy",
+ "name": "Casual (role, modern)",
+ "archetype": "adult",
+ "body": {
+  "height": 1.78,
+  "girth": 1,
+  "headSize": 1,
+  "armScale": 1.1
+ },
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-day"
+  }
+ },
+ "hair": {
+  "part": "wavy",
+  "slots": {
+   "color": "hair-ginger"
+  }
+ },
+ "shirt": {
+  "part": "solid"
+ },
+ "pants": {
+  "part": "denim"
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "tee-blue",
+   "legs": "denim"
+  }
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots",
+  "slots": {
+   "color": "boot-tan",
+   "sole": "sole-dark"
+  }
+ },
+ "headwear": {
+  "part": "mechanic-cap"
+ },
+ "outerwear": {
+  "part": "vneck-sweater",
+  "slots": {
+   "color": "tee-blue",
+   "trim": "trouser-grey"
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "id": "m-baby-hair-brown-knit-rick",
+ "name": "baby, hair-brown, knit, rick",
+ "archetype": "baby",
+ "body": {},
+ "face": {
+  "part": "rick"
+ },
+ "hair": {
+  "part": "wavy",
+  "slots": {
+   "color": "hair-brown"
+  }
+ },
+ "limbs": {
+  "part": "sleeve"
+ },
+ "pants": {
+  "part": "plain"
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots"
+ },
+ "shirt": {
+  "part": "solid"
+ },
+ "outerwear": {
+  "part": "vneck-sweater"
+ }
+}

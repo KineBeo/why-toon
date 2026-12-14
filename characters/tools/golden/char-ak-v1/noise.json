@@ -1,0 +1,63 @@
+{
+ "about": "noise of rendering films/why-toon-test/char-ak twice (run a vs run b), 480x854 jpeg stills",
+ "worst_mean": 0.35,
+ "worst_big_pixels": 0,
+ "stills": {
+  "shot/t_0.5.jpg": {
+   "mean": 0.3337,
+   "big_pixels": 0
+  },
+  "shot/t_2.1.jpg": {
+   "mean": 0.288,
+   "big_pixels": 0
+  },
+  "shot/t_3.2.jpg": {
+   "mean": 0.2089,
+   "big_pixels": 0
+  },
+  "shot/t_3.33.jpg": {
+   "mean": 0.2265,
+   "big_pixels": 0
+  },
+  "shot/t_4.1.jpg": {
+   "mean": 0.1736,
+   "big_pixels": 0
+  },
+  "shot/t_4.6.jpg": {
+   "mean": 0.2262,
+   "big_pixels": 0
+  },
+  "shot/t_5.0.jpg": {
+   "mean": 0.3486,
+   "big_pixels": 0
+  },
+  "shot/t_6.0.jpg": {
+   "mean": 0.3327,
+   "big_pixels": 0
+  },
+  "shot/t_7.2.jpg": {
+   "mean": 0.2251,
+   "big_pixels": 0
+  },
+  "shot/t_8.5.jpg": {
+   "mean": 0.187,
+   "big_pixels": 0
+  },
+  "shot/t_9.4.jpg": {
+   "mean": 0.1646,
+   "big_pixels": 0
+  },
+  "swap/t_0.5.jpg": {
+   "mean": 0.2849,
+   "big_pixels": 0
+  },
+  "swap/t_1.5.jpg": {
+   "mean": 0.35,
+   "big_pixels": 0
+  },
+  "swap/t_2.5.jpg": {
+   "mean": 0.3306,
+   "big_pixels": 0
+  }
+ }
+}

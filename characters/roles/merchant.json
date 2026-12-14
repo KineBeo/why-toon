@@ -1,0 +1,80 @@
+{
+ "id": "merchant",
+ "name": "Merchant or office worker",
+ "label": "thương nhân",
+ "order": 7,
+ "era": "modern",
+ "setting": "office",
+ "silhouette": "navy suit + red tie + briefcase",
+ "silhouetteTest": true,
+ "gait": "stately",
+ "set": {
+  "archetype": "adult",
+  "body": {
+   "height": 1.95,
+   "girth": 0.88,
+   "headSize": 0.95,
+   "armScale": 1.1
+  },
+  "face": {
+   "part": "rick",
+   "slots": {
+    "skin": "skin-day"
+   }
+  },
+  "hair": {
+   "part": "side-part-groomed",
+   "slots": {
+    "color": "hair-brown"
+   }
+  },
+  "shirt": {
+   "part": "solid",
+   "slots": {
+    "base": "shirt-white"
+   }
+  },
+  "pants": {
+   "part": "plain",
+   "slots": {
+    "color": "trouser-navy"
+   }
+  },
+  "limbs": {
+   "part": "sleeve",
+   "slots": {
+    "color": "trouser-navy",
+    "legs": "trouser-navy"
+   }
+  },
+  "hands": {
+   "part": "bare"
+  },
+  "feet": {
+   "part": "oxford",
+   "slots": {
+    "color": "leather-black",
+    "sole": "sole-black"
+   }
+  },
+  "accessory": {
+   "part": "necktie",
+   "slots": {
+    "color": "kerchief-red"
+   }
+  },
+  "outerwear": {
+   "part": "merchant-suit"
+  },
+  "eyewear": {
+   "part": "round-glasses-detail"
+  }
+ },
+ "held": [
+  {
+   "prop": "props/briefcase.json",
+   "hand": "R",
+   "grip": "grip"
+  }
+ ]
+}

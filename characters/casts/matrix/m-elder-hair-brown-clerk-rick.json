@@ -1,0 +1,36 @@
+{
+ "id": "m-elder-hair-brown-clerk-rick",
+ "name": "elder, hair-brown, clerk, rick",
+ "archetype": "elder",
+ "body": {},
+ "face": {
+  "part": "rick"
+ },
+ "hair": {
+  "part": "side-part",
+  "slots": {
+   "color": "hair-brown"
+  }
+ },
+ "limbs": {
+  "part": "sleeve"
+ },
+ "pants": {
+  "part": "plain"
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots"
+ },
+ "shirt": {
+  "part": "solid"
+ },
+ "accessory": {
+  "part": "necktie"
+ },
+ "eyewear": {
+  "part": "round-glasses"
+ }
+}

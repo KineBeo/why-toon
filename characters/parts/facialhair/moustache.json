@@ -1,0 +1,120 @@
+{
+ "id": "moustache",
+ "kind": "facialhair",
+ "builder": "moustache",
+ "socket": "head",
+ "slots": {
+  "color": "hair-brown"
+ },
+ "params": {},
+ "sizesSrc": "film-local wardrobe (visual-dev round 2): a moustache of two tapered tube lobes on the face shell above the mouth; head-relative; range half to double of the value, outside it the lobes stop reading as a moustache Added details (visual-dev round 4, Kai: no stripes, no knit ribs): design value, visual-dev round 4; range half to double of the design value, zero values 0 to a design maximum; every new size is 0 (off) in the shared part and on in the -detail part of the same family. Moustache details: split tufts (tuftCount, tuftGap, tuftShare) and tips that curl up (tipCurl, tipStart).",
+ "sizes": {
+  "centreY": {
+   "value": -0.2,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, moustache centre line; between the nose and the mouth at -0.36 (style/face.json mouthHeight 0.18 of the diameter)",
+   "range": [
+    -0.3,
+    -0.1
+   ]
+  },
+  "halfWidth": {
+   "value": 0.42,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, half width, middle to tip",
+   "range": [
+    0.21,
+    0.84
+   ]
+  },
+  "droop": {
+   "value": 0.1,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, how far the tips drop below the middle",
+   "range": [
+    0.0,
+    0.3
+   ]
+  },
+  "lift": {
+   "value": 0.04,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, bulge of the upper edge",
+   "range": [
+    0.0,
+    0.12
+   ]
+  },
+  "thickness": {
+   "value": 0.075,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, lobe thickness at the middle",
+   "range": [
+    0.0375,
+    0.15
+   ]
+  },
+  "taper": {
+   "value": 0.6,
+   "unit": "ratio, how much each lobe thins toward its tip",
+   "range": [
+    0.0,
+    0.9
+   ]
+  },
+  "standoff": {
+   "value": 0.03,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, lobes in front of the face shell",
+   "range": [
+    0.01,
+    0.08
+   ]
+  },
+  "tuftCount": {
+   "value": 0,
+   "unit": "count, tufts each lobe splits into (0 or 1: one lobe)",
+   "range": [
+    0,
+    5
+   ]
+  },
+  "tuftGap": {
+   "value": 0,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, how far the outer tufts fan apart at the tip",
+   "range": [
+    0,
+    0.12
+   ]
+  },
+  "tuftShare": {
+   "value": 1,
+   "unit": "ratio of the lobe thickness each tuft keeps when the lobe is split",
+   "range": [
+    0.3,
+    1
+   ]
+  },
+  "tipCurl": {
+   "value": 0,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, how far the tip curls up (0 none)",
+   "range": [
+    0,
+    0.2
+   ]
+  },
+  "tipStart": {
+   "value": 0.6,
+   "unit": "ratio of the lobe length where the curl begins",
+   "range": [
+    0.3,
+    0.95
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "modern",
+   "1960s"
+  ],
+  "setting": [
+   "city",
+   "field",
+   "office"
+  ]
+ }
+}

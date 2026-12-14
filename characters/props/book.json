@@ -1,0 +1,46 @@
+{
+ "id": "book",
+ "name": "book",
+ "about": "A thick hardback book, brown cloth cover with a gold band on the spine and cream page edges. Frame: origin at the grip on the spine, +z down the book. No maker or brand is drawn.",
+ "realSize": {
+  "axis": "z",
+  "length": 0.324
+ },
+ "dims": {
+  "length": {
+   "m": 0.324,
+   "src": "AC-7 step 1.1: common size of the real object, read so it reads at 480x854 in one hand"
+  }
+ },
+ "sockets": {
+  "grip": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "top": [
+   0.0,
+   0.0,
+   -0.0135
+  ],
+  "bottom": [
+   0.0,
+   0.0,
+   0.3105
+  ]
+ },
+ "gripPoints": [
+  "grip"
+ ],
+ "collision": [
+  {
+   "from": "top",
+   "to": "bottom",
+   "radius": 0.121
+  }
+ ],
+ "allowedArchetypes": [
+  "adult",
+  "elder"
+ ]
+}

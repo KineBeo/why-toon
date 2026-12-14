@@ -1,0 +1,55 @@
+{
+ "cast": "creator/out-gait/casts/sb-pose-L02--upright.json",
+ "acting": "acting/sb-L02.json",
+ "voice": "voice/sb-L02.json",
+ "clip": {
+  "t0": 0,
+  "duration": 7.15
+ },
+ "stage": {
+  "lightOffWindow": [
+   -3,
+   -2
+  ],
+  "sunDirection": [
+   0.36,
+   0.62,
+   0.7
+  ],
+  "exposure": [
+   [
+    0,
+    0.8
+   ]
+  ],
+  "shadowClose": [
+   90,
+   91
+  ],
+  "heroHead": [
+   0,
+   1.4,
+   0
+  ],
+  "lightDurationS": 10,
+  "lightAtS": null
+ },
+ "render": {
+  "w": 480,
+  "h": 854
+ },
+ "renderQuery": "mode=clip&view=q",
+ "actors": [
+  {
+   "id": "engineer",
+   "cast": "casts/engineer.json",
+   "acting": "acting/sf-doubt-engineer.json",
+   "prop": "props/clipboard.json",
+   "mark": [
+    1.7,
+    0.1
+   ],
+   "facing": -1.45
+  }
+ ]
+}

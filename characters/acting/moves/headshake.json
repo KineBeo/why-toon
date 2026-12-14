@@ -1,0 +1,311 @@
+{
+ "about": "Move headshake (Lắc đầu), authored. Small lean back, then two wide head turns that settle; eyes stay open.",
+ "units": {
+  "time": "seconds",
+  "position": "metres on the ground (x, z)",
+  "yaw, lean, roll, twist, chestLean, head, aim": "radians",
+  "handR, handL": "arm-relative offset from the shoulder, in arm lengths [side, up, forward]",
+  "stance": "[spread in hip widths, stagger as a fraction of the style step, hop in metres]"
+ },
+ "dur": 1.8,
+ "position": [
+  0.15,
+  3.4
+ ],
+ "tracks": {
+  "yaw": [
+   [
+    0,
+    0
+   ],
+   [
+    1.8,
+    0,
+    "eio"
+   ]
+  ],
+  "crouch": [
+   [
+    0,
+    0
+   ],
+   [
+    1.8,
+    0,
+    "eio"
+   ]
+  ],
+  "lean": [
+   [
+    0,
+    0
+   ],
+   [
+    1.8,
+    0,
+    "eio"
+   ]
+  ],
+  "roll": [
+   [
+    0,
+    0
+   ],
+   [
+    1.8,
+    0,
+    "eio"
+   ]
+  ],
+  "twist": [
+   [
+    0,
+    0
+   ],
+   [
+    1.8,
+    0,
+    "eio"
+   ]
+  ],
+  "chestLean": [
+   [
+    0,
+    0
+   ],
+   [
+    0.2,
+    -0.04,
+    "eio"
+   ],
+   [
+    1.5,
+    0,
+    "eio"
+   ],
+   [
+    1.8,
+    0,
+    "eio"
+   ]
+  ],
+  "head": [
+   [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    0.2,
+    [
+     0.05,
+     -0.05,
+     0.02
+    ],
+    "eio"
+   ],
+   [
+    0.42,
+    [
+     0.4,
+     0.02,
+     -0.05
+    ],
+    "snap"
+   ],
+   [
+    0.7,
+    [
+     -0.4,
+     0.02,
+     0.05
+    ],
+    "snap"
+   ],
+   [
+    0.95,
+    [
+     0.28,
+     0.02,
+     -0.04
+    ],
+    "snap"
+   ],
+   [
+    1.2,
+    [
+     -0.2,
+     0,
+     0.03
+    ],
+    "eio"
+   ],
+   [
+    1.5,
+    [
+     0,
+     0,
+     0
+    ],
+    "eo"
+   ],
+   [
+    1.8,
+    [
+     0,
+     0,
+     0
+    ],
+    "eio"
+   ]
+  ],
+  "squash": [
+   [
+    0,
+    1
+   ],
+   [
+    1.8,
+    1,
+    "eio"
+   ]
+  ],
+  "bodySquash": [
+   [
+    0,
+    1
+   ],
+   [
+    1.8,
+    1,
+    "eio"
+   ]
+  ],
+  "stance": [
+   [
+    0,
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   [
+    1.8,
+    [
+     1,
+     0,
+     0
+    ],
+    "eio"
+   ]
+  ],
+  "handR": [
+   [
+    0,
+    [
+     -0.12,
+     -0.92,
+     0.05
+    ]
+   ],
+   [
+    1.8,
+    [
+     -0.12,
+     -0.92,
+     0.05
+    ],
+    "eio"
+   ]
+  ],
+  "aim": [
+   [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    1.8,
+    [
+     0,
+     0,
+     0
+    ],
+    "eio"
+   ]
+  ],
+  "handL": [
+   [
+    0,
+    [
+     0.12,
+     -0.92,
+     0.05
+    ]
+   ],
+   [
+    1.8,
+    [
+     0.12,
+     -0.92,
+     0.05
+    ],
+    "eio"
+   ]
+  ],
+  "face": [
+   [
+    0,
+    "R02"
+   ],
+   [
+    0.3,
+    "R11"
+   ],
+   [
+    1.5,
+    "R02"
+   ],
+   [
+    1.8,
+    "R02",
+    "eio"
+   ]
+  ],
+  "blinks": [
+   1.5
+  ]
+ },
+ "events": [],
+ "intent": {
+  "contacts": [],
+  "plants": [
+   {
+    "foot": "R",
+    "from": 0,
+    "to": 1.8
+   },
+   {
+    "foot": "L",
+    "from": 0,
+    "to": 1.8
+   }
+  ],
+  "snapEvents": [],
+  "sync": [],
+  "sounds": []
+ },
+ "allowedArchetypes": [
+  "adult",
+  "child",
+  "baby",
+  "elder"
+ ]
+}

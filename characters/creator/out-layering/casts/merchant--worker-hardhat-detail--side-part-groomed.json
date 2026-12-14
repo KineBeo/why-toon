@@ -1,0 +1,64 @@
+{
+ "id": "layering-merchant--worker-hardhat-detail--side-part-groomed",
+ "name": "Merchant or office worker (role, modern)",
+ "archetype": "adult",
+ "body": {
+  "height": 1.95,
+  "girth": 0.88,
+  "headSize": 0.95,
+  "armScale": 1.1
+ },
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-day"
+  }
+ },
+ "hair": {
+  "part": "side-part-groomed",
+  "slots": {
+   "color": "hair-ginger"
+  }
+ },
+ "shirt": {
+  "part": "solid",
+  "slots": {
+   "base": "shirt-white"
+  }
+ },
+ "pants": {
+  "part": "plain",
+  "slots": {
+   "color": "trouser-navy"
+  }
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "trouser-navy",
+   "legs": "trouser-navy"
+  }
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "oxford",
+  "slots": {
+   "color": "shoe-oxblood",
+   "sole": "sole-black"
+  }
+ },
+ "accessory": {
+  "part": "necktie",
+  "slots": {
+   "color": "tie-burgundy"
+  }
+ },
+ "headwear": {
+  "part": "worker-hardhat-detail"
+ },
+ "outerwear": {
+  "part": "merchant-suit"
+ }
+}

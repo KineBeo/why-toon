@@ -1,0 +1,153 @@
+{
+ "id": "bandana-mask",
+ "kind": "facialhair",
+ "builder": "bandana",
+ "socket": "head_top",
+ "slots": {
+  "color": "bandana-red"
+ },
+ "params": {
+  "tails": 2
+ },
+ "sizesSrc": "AC-6 G8 new part on the existing bandana builder lowered over nose and mouth, knotted behind with two tails; polar ranges keep it under the eyes",
+ "sizes": {
+  "bandRadius": {
+   "value": 1.07,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0.535,
+    2.14
+   ]
+  },
+  "bandThickness": {
+   "value": 0.04,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0.02,
+    0.08
+   ]
+  },
+  "bandPolarFrontDeg": {
+   "value": 120,
+   "unit": "degrees",
+   "range": [
+    95,
+    140
+   ]
+  },
+  "bandPolarBackRiseDeg": {
+   "value": -20,
+   "unit": "degrees",
+   "range": [
+    -60,
+    0
+   ]
+  },
+  "bandHalfFrontDeg": {
+   "value": 21,
+   "unit": "degrees",
+   "range": [
+    10,
+    40
+   ]
+  },
+  "bandHalfBackRiseDeg": {
+   "value": -10,
+   "unit": "degrees",
+   "range": [
+    -40,
+    0
+   ]
+  },
+  "knotPolarDeg": {
+   "value": 73,
+   "unit": "degrees",
+   "range": [
+    36.5,
+    146
+   ]
+  },
+  "knotDistance": {
+   "value": 1.13,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0.565,
+    2.26
+   ]
+  },
+  "knotRadius": {
+   "value": 0.09,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0.045,
+    0.18
+   ]
+  },
+  "knotScaleX": {
+   "value": 1.3,
+   "unit": "ratio",
+   "range": [
+    0.65,
+    2.6
+   ]
+  },
+  "knotScaleY": {
+   "value": 0.9,
+   "unit": "ratio",
+   "range": [
+    0.45,
+    1.8
+   ]
+  },
+  "knotScaleZ": {
+   "value": 0.8,
+   "unit": "ratio",
+   "range": [
+    0.4,
+    1.6
+   ]
+  },
+  "tailRadius": {
+   "value": 0.05,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0.025,
+    0.1
+   ]
+  },
+  "tailFlatten": {
+   "value": 0.45,
+   "unit": "ratio",
+   "range": [
+    0.225,
+    0.9
+   ]
+  },
+  "tailRestPitchRad": {
+   "value": 0.25,
+   "unit": "radians",
+   "range": [
+    0.125,
+    0.5
+   ]
+  },
+  "tailRestSplayRad": {
+   "value": 0.12,
+   "unit": "radians",
+   "range": [
+    0.06,
+    0.24
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "modern",
+   "1960s"
+  ],
+  "setting": [
+   "field",
+   "city"
+  ]
+ }
+}

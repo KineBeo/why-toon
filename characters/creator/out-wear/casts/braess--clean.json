@@ -1,0 +1,85 @@
+{
+ "id": "braess",
+ "name": "Dietrich Braess (mathematician, about 30 in 1968)",
+ "archetype": "adult",
+ "body": {
+  "height": 1.86,
+  "girth": 0.9,
+  "headSize": 0.86,
+  "armScale": 1.08
+ },
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-day"
+  }
+ },
+ "hair": {
+  "part": "side-part-groomed",
+  "slots": {
+   "color": "hair-brown"
+  }
+ },
+ "shirt": {
+  "part": "solid",
+  "slots": {
+   "base": "shirt-white"
+  }
+ },
+ "pants": {
+  "part": "plain",
+  "slots": {
+   "color": "trouser-navy"
+  }
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "shirt-white",
+   "legs": "trouser-navy"
+  }
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots",
+  "slots": {
+   "color": "boot-brown",
+   "sole": "sole-black"
+  }
+ },
+ "outerwear": {
+  "part": "sweater-vest",
+  "slots": {
+   "color": "trouser-charcoal",
+   "trim": "trouser-charcoal"
+  }
+ },
+ "proportions": {
+  "hipHeight": 0.46,
+  "torso": 0.27,
+  "headRadius": 0.125,
+  "bodyRadius": 0.078,
+  "arm": 0.34,
+  "shoulderHalfWidth": 0.088
+ },
+ "accessory": {
+  "part": "braess-vest-tie"
+ },
+ "eyewear": {
+  "part": "horn-glasses-detail",
+  "sizes": {
+   "ringRadius": 0.17,
+   "ringTube": 0.034,
+   "eyeYTrim": -0.045
+  }
+ },
+ "facialhair": {
+  "part": "moustache-detail"
+ },
+ "wear": {
+  "state": "clean",
+  "amount": 1
+ }
+}

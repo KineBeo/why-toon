@@ -1,0 +1,116 @@
+{
+ "id": "taxidriver",
+ "name": "Taxi driver (the doubter)",
+ "archetype": "adult",
+ "body": {
+  "height": 1.65,
+  "girth": 1.08,
+  "headSize": 1,
+  "armScale": 1.15
+ },
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-day"
+  }
+ },
+ "hair": {
+  "part": "shell",
+  "slots": {
+   "color": "cap-band"
+  }
+ },
+ "shirt": {
+  "part": "solid",
+  "slots": {
+   "base": "cardigan-cream"
+  }
+ },
+ "pants": {
+  "part": "plain",
+  "slots": {
+   "color": "trouser-brown"
+  }
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "sleeve-ink",
+   "legs": "trouser-brown"
+  }
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots",
+  "slots": {
+   "color": "boot-brown",
+   "sole": "sole-black"
+  }
+ },
+ "headwear": {
+  "part": "driver-cap"
+ },
+ "facialhair": {
+  "part": "driver-moustache",
+  "slots": {
+   "color": "hair-black"
+  }
+ },
+ "outerwear": {
+  "part": "driver-jacket-detail"
+ },
+ "proportions": {
+  "hipHeight": 0.44,
+  "torso": 0.27,
+  "headRadius": 0.165,
+  "bodyRadius": 0.1,
+  "shoulderHalfWidth": 0.096
+ },
+ "eyewear": {
+  "part": "driver-glasses"
+ },
+ "accessory": {
+  "part": "necktie-detail",
+  "slots": {
+   "color": "tie-dark",
+   "collar": "shirt-white",
+   "clip": "brass"
+  }
+ },
+ "skin": [
+  {
+   "kind": "scar",
+   "at": [
+    0.3,
+    0.62
+   ],
+   "size": 1
+  },
+  {
+   "kind": "mole",
+   "at": [
+    0.66,
+    0.38
+   ],
+   "size": 1
+  },
+  {
+   "kind": "wrinkles",
+   "at": [
+    0.5,
+    0.86
+   ],
+   "size": 1
+  },
+  {
+   "kind": "tattoo",
+   "at": [
+    0.16,
+    0.36
+   ],
+   "size": 1
+  }
+ ]
+}

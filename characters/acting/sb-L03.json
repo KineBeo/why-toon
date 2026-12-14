@@ -1,0 +1,212 @@
+{
+ "about": "Beat L03 (storyboard sketch): the engineer stands at the rail, clipboard held by the left hand at his chest, head turned to the traffic and following the cars; the right hand ticks a pencil mark on the sheet on the word \"counting\". CALM (R02). The clipboard sockets tallyHover and tallyHand are the right hand positions above the sheet and with the pencil tip on it.",
+ "units": {
+  "time": "seconds",
+  "position": "metres on the ground (x, z)",
+  "yaw, lean, roll, twist, chestLean, head, aim, aimL": "radians",
+  "handR, handL": "arm-relative offset from the shoulder, in arm lengths [side, up, forward] in the chest frame; or a socket name; or an object {height, side, forward}: a point at height (fraction of body height) above the ground, side and forward in arm lengths in the body's yaw frame",
+  "footR, footL": "a socket name, or an object {height, side, forward}: height as a fraction of body height, side and forward in leg lengths from the hip joint, in the body's yaw frame",
+  "hipHeight": "height of the hip joints above the ground, in leg lengths (replaces crouch when present)",
+  "stance": "[spread in hip widths, stagger as a fraction of the style step, hop in metres]"
+ },
+ "dur": 4.28,
+ "position": [
+  0,
+  0
+ ],
+ "tracks": {
+  "yaw": [
+   [
+    0,
+    0
+   ]
+  ],
+  "crouch": [
+   [
+    0,
+    0
+   ]
+  ],
+  "lean": [
+   [
+    0,
+    0
+   ]
+  ],
+  "roll": [
+   [
+    0,
+    0
+   ]
+  ],
+  "twist": [
+   [
+    0,
+    0
+   ]
+  ],
+  "chestLean": [
+   [
+    0,
+    0
+   ]
+  ],
+  "head": [
+   [
+    0,
+    [
+     0.8,
+     0.04,
+     0.0
+    ]
+   ],
+   [
+    "counting-1.5",
+    [
+     0.8,
+     0.04,
+     0.0
+    ]
+   ],
+   [
+    "counting+0.5",
+    [
+     -0.5,
+     0.04,
+     0.0
+    ],
+    "eio"
+   ]
+  ],
+  "squash": [
+   [
+    0,
+    1
+   ]
+  ],
+  "bodySquash": [
+   [
+    0,
+    1
+   ]
+  ],
+  "stance": [
+   [
+    0,
+    [
+     1,
+     0,
+     0
+    ]
+   ]
+  ],
+  "handR": [
+   [
+    0,
+    "tallyHover"
+   ],
+   [
+    "counting-0.4",
+    "tallyHover"
+   ],
+   [
+    "counting",
+    "tallyHand",
+    "ei"
+   ],
+   [
+    "counting+0.1",
+    "tallyHand"
+   ],
+   [
+    "counting+0.3",
+    "tallyHover",
+    "eo"
+   ]
+  ],
+  "aim": [
+   [
+    0,
+    [
+     3.0,
+     -0.7,
+     0
+    ]
+   ]
+  ],
+  "handL": [
+   [
+    0,
+    [
+     0.12,
+     -0.3,
+     0.5
+    ]
+   ]
+  ],
+  "face": [
+   [
+    0,
+    "R02"
+   ]
+  ],
+  "blinks": [
+   1.2,
+   3.0
+  ],
+  "aimL": [
+   [
+    0,
+    [
+     -0.35,
+     0.1,
+     0
+    ]
+   ]
+  ]
+ },
+ "events": [],
+ "intent": {
+  "contacts": [
+   {
+    "id": "clip-L",
+    "hand": "L",
+    "point": "gripLead",
+    "from": 0,
+    "to": 4.28
+   }
+  ],
+  "plants": [
+   {
+    "foot": "R",
+    "from": 0,
+    "to": 4.28
+   },
+   {
+    "foot": "L",
+    "from": 0,
+    "to": 4.28
+   }
+  ],
+  "snapEvents": [],
+  "sync": [],
+  "sounds": [],
+  "touches": [
+   {
+    "id": "tick",
+    "tool": "pencil.tip",
+    "target": "tally",
+    "from": "counting",
+    "to": "counting+0.1"
+   }
+  ]
+ },
+ "allowedArchetypes": [
+  "adult",
+  "child",
+  "baby",
+  "elder"
+ ],
+ "propHand": "L",
+ "propGrip": "gripLead"
+}

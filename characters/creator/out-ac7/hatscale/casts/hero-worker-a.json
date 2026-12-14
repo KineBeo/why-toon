@@ -1,0 +1,69 @@
+{
+ "id": "ac7-hero-worker-a",
+ "name": "Road worker A (hard hat, blue work trousers)",
+ "archetype": "adult",
+ "body": {
+  "height": 1.78,
+  "girth": 1,
+  "headSize": 1,
+  "armScale": 1.1
+ },
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-day"
+  }
+ },
+ "hair": {
+  "part": "shell",
+  "slots": {
+   "color": "hair-ginger"
+  }
+ },
+ "shirt": {
+  "part": "check-overalls",
+  "slots": {
+   "base": "shirt-work-beige",
+   "lines": "shirt-work-beige",
+   "overalls": "overall-blue",
+   "straps": "overall-blue",
+   "buttons": "button-gold"
+  }
+ },
+ "pants": {
+  "part": "plain",
+  "slots": {
+   "color": "overall-blue"
+  }
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "shirt-work-beige",
+   "legs": "overall-blue"
+  }
+ },
+ "hands": {
+  "part": "worker-gloves"
+ },
+ "feet": {
+  "part": "boots",
+  "slots": {
+   "color": "boot-brown",
+   "sole": "sole-black"
+  }
+ },
+ "headwear": {
+  "part": "worker-hardhat-detail"
+ },
+ "outerwear": {
+  "part": "worker-blaumann-jacket"
+ },
+ "accessory": {
+  "part": "neckerchief",
+  "params": {
+   "secondary": null
+  }
+ },
+ "gait": "heavy"
+}

@@ -1,0 +1,53 @@
+{
+ "about": "A driver in a seated car: grin, blip the throttle, launch, throw the car into a drift with an excited yell while the hands turn the wheel and the head turns into the slide, catch it, smug grin. Body-normalized like die-bitch: angles in radians, hands and feet on prop points. The car's path lives in the shot (propMotion); the hip joints ride the prop's 'seat' socket (mount).",
+ "units": {
+  "time": "seconds, or a mark from voice/drive-drift.json (rev, launch, flick, catch, cruise) with an optional +/- offset",
+  "mount": "the prop socket the body's hip-joint midpoint rides (its frame carries the seat recline)",
+  "yaw, lean, roll, twist, chestLean, head, aim": "radians, relative to the mount; head [yaw (+ to the body's left), pitch (+down), roll]",
+  "handR, handL, footR, footL": "a prop socket name (gripR, gripL on the steering wheel; pedalGas, footrest)",
+  "face": "a face code from faces/manifest.json; {cycle:[...], every:s} swaps through codes"
+ },
+ "mount": "seat",
+ "position": [0, 0],
+ "tracks": {
+  "yaw": [[0, 0]],
+  "crouch": [[0, 0]],
+  "lean": [[0, 0], ["launch", 0], ["launch+0.3", -0.1, "eo"], ["launch+1.6", -0.03, "eio"], ["flick", 0], ["catch", 0], ["catch+0.3", 0.08, "eio"], ["catch+1.0", 0, "eio"]],
+  "roll": [[0, 0], ["flick", 0], ["flick+0.4", 0.12, "eio"], ["catch-0.4", 0.1], ["catch+0.6", -0.05, "eio"], ["cruise", 0, "eio"]],
+  "twist": [[0, 0], ["flick", 0], ["flick+0.5", 0.12, "eio"], ["catch", 0.1], ["catch+0.6", 0, "eio"]],
+  "chestLean": [[0, 0], ["rev-0.1", 0], ["rev+0.12", 0.06, "eio"], ["rev+0.4", 0, "eio"]],
+  "head": [[0, [0.35, 0.05, 0]], ["rev-0.2", [0.35, 0.05, 0]], ["rev+0.2", [0.5, 0.1, 0.06], "eio"], ["launch-0.3", [0.3, 0.02, 0], "eio"], ["launch+0.4", [0.25, -0.08, 0], "eio"], ["flick-0.2", [0.2, 0, 0]], ["flick+0.4", [0.55, -0.05, -0.1], "eio"], ["catch-0.4", [0.5, -0.04, -0.08]], ["catch+0.5", [0.4, 0.04, 0.08], "eio"], ["cruise+0.4", [0.55, 0.06, 0.1], "eio"], [10, [0.55, 0.06, 0.1]]],
+  "squash": [[0, 1], ["rev", 1], ["rev+0.1", 0.94, "eio"], ["rev+0.35", 1, "eio"], ["flick", 1], ["flick+0.15", 1.06, "eio"], ["flick+0.5", 1, "eio"]],
+  "bodySquash": [[0, 1]],
+  "stance": [[0, [1, 0, 0]]],
+  "handR": [[0, "gripR"]],
+  "aim": [[0, [0, 0, 0]]],
+  "handL": [[0, "gripL"]],
+  "footR": [[0, "pedalGas"]],
+  "footL": [[0, "footrest"]],
+  "face": [[0, "R04"], ["rev", "R19"], ["rev+0.6", "R04"], ["launch", "R18"], ["flick", {"cycle": ["R14", "R05"], "every": 0.2}], ["catch", "R05"], ["catch+0.4", "R06"]],
+  "blinks": [1.2, 3.4, 8.6]
+ },
+ "events": [
+  {"t": "rev", "type": "rev", "note": "throttle blip at idle"},
+  {"t": "launch", "type": "launch", "note": "clutch dropped, rear tyres chirp"},
+  {"t": "flick", "type": "flick", "note": "the car is thrown sideways, tyres start to screech"},
+  {"t": "catch", "type": "catch", "note": "the slide is caught, tyres bite"}
+ ],
+ "intent": {
+  "contacts": [
+   {"id": "right hand on the wheel", "hand": "R", "point": "gripR", "from": 0, "to": 10},
+   {"id": "left hand on the wheel", "hand": "L", "point": "gripL", "from": 0, "to": 10}
+  ],
+  "plants": [],
+  "snapEvents": [],
+  "sync": [
+   {"event": "rev", "mark": "rev", "offset": 0},
+   {"event": "launch", "mark": "launch", "offset": 0},
+   {"event": "flick", "mark": "flick", "offset": 0},
+   {"event": "catch", "mark": "catch", "offset": 0}
+  ],
+  "sounds": ["rev", "launch", "flick", "catch"]
+ },
+ "allowedArchetypes": ["adult", "child", "baby", "elder", "test-big-head"]
+}

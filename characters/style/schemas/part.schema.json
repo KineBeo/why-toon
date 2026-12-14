@@ -1,0 +1,147 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "builder",
+    "socket",
+    "slots",
+    "params"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "hair",
+        "face",
+        "shirt",
+        "pants",
+        "belt",
+        "limbs",
+        "hands",
+        "feet",
+        "headwear",
+        "outerwear",
+        "accessory",
+        "eyewear",
+        "facialhair"
+      ]
+    },
+    "builder": {
+      "type": "string"
+    },
+    "socket": {
+      "type": "string"
+    },
+    "slots": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^=?[a-z][a-z0-9-]*$"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            }
+          }
+        ]
+      }
+    },
+    "params": {
+      "type": "object"
+    },
+    "allowedArchetypes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      }
+    },
+    "sizes": {
+      "description": "Dimensions of the piece in body-relative units: every leaf names its unit (metres at the reference body times height / referenceHeight, head radii, a fraction of body radius, torso height, hand radius or the torso texture) so the piece scales with the resolved body. The range is a design limit, stated in sizesSrc.",
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value",
+              "unit",
+              "range"
+            ],
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string",
+                "pattern": "^.{3,}$"
+              },
+              "range": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "sizesSrc": {
+      "type": "string",
+      "pattern": "^.{40,}$"
+    },
+    "facets": {
+      "description": "AC-6 facets: the eras and settings the part fits; a setting variant is a palette swap in settingSlots, never a new shape",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "era",
+        "setting"
+      ],
+      "properties": {
+        "era": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          }
+        },
+        "setting": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          }
+        }
+      }
+    },
+    "settingSlots": {
+      "description": "AC-6 palette swaps per setting: setting -> slot name -> palette colour; only slots, so a variant never changes the shape",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "pattern": "^=?[a-z][a-z0-9-]*$"
+        }
+      }
+    }
+  }
+}

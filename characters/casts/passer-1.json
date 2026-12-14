@@ -1,0 +1,70 @@
+{
+ "id": "passer-1",
+ "name": "Jürgen, office commuter: navy short jacket, cream shirt, grey trousers, oxblood shoes, brown satchel, no hat",
+ "archetype": "adult",
+ "body": {},
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-day"
+  }
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "navy-deep",
+   "legs": "steel-grey"
+  }
+ },
+ "hands": {
+  "part": "bare",
+  "slots": {
+   "color": "skin-day"
+  }
+ },
+ "hair": {
+  "part": "wavy",
+  "slots": {
+   "color": "hair-brown"
+  }
+ },
+ "shirt": {
+  "part": "solid",
+  "slots": {
+   "base": "shirt-white"
+  }
+ },
+ "pants": {
+  "part": "plain",
+  "slots": {
+   "color": "steel-grey"
+  }
+ },
+ "feet": {
+  "part": "oxford",
+  "slots": {
+   "color": "shoe-oxblood",
+   "sole": "sole-dark"
+  }
+ },
+ "outerwear": {
+  "part": "driver-jacket",
+  "slots": {
+   "color": "navy-deep",
+   "trim": "trouser-charcoal",
+   "collar": "trouser-charcoal",
+   "lapel": "trouser-charcoal",
+   "button": "zip-dark",
+   "seam": "trouser-charcoal",
+   "shirtCollar": "shirt-white"
+  }
+ },
+ "accessory": {
+  "part": "satchel",
+  "slots": {
+   "color": "case-brown",
+   "strap": "leather-black",
+   "pouchColor": "case-brown"
+  }
+ }
+}

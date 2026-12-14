@@ -1,0 +1,103 @@
+{
+ "id": "necklace-chain",
+ "kind": "accessory",
+ "builder": "neckerchief",
+ "socket": "back",
+ "slots": {
+  "color": "brass"
+ },
+ "params": {},
+ "sizesSrc": "AC-6 G8 new part on the existing neckerchief builder: a thin brass ring at the collar with a small pendant; hangs from the chest joint that carries the back socket; range half to double, outside it the chain reads as a collar",
+ "sizes": {
+  "ringRadius": {
+   "value": 0.64,
+   "unit": "fraction of body radius",
+   "range": [
+    0.28,
+    1.12
+   ]
+  },
+  "ringTube": {
+   "value": 0.05,
+   "unit": "fraction of body radius",
+   "range": [
+    0.0175,
+    0.07
+   ]
+  },
+  "ringY": {
+   "value": 0.9,
+   "unit": "fraction of torso height",
+   "range": [
+    0.465,
+    1.86
+   ]
+  },
+  "ringSquashY": {
+   "value": 0.9,
+   "unit": "ratio",
+   "range": [
+    0.45,
+    1.8
+   ]
+  },
+  "tipRadius": {
+   "value": 0.2,
+   "unit": "fraction of body radius",
+   "range": [
+    0.06,
+    0.24
+   ]
+  },
+  "tipHeight": {
+   "value": 0.26,
+   "unit": "fraction of body radius",
+   "range": [
+    0.08,
+    0.32
+   ]
+  },
+  "tipTiltRad": {
+   "value": 0.2,
+   "unit": "radians",
+   "range": [
+    0.1,
+    0.4
+   ]
+  },
+  "tipY": {
+   "value": 0.72,
+   "unit": "fraction of torso height",
+   "range": [
+    0.39,
+    1.56
+   ]
+  },
+  "tipZ": {
+   "value": 0.95,
+   "unit": "fraction of body radius",
+   "range": [
+    0.43,
+    1.72
+   ]
+  },
+  "tipFlatten": {
+   "value": 0.4,
+   "unit": "ratio",
+   "range": [
+    0.2,
+    0.8
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "modern",
+   "1960s"
+  ],
+  "setting": [
+   "field",
+   "city"
+  ]
+ }
+}

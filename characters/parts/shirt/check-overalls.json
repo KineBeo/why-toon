@@ -1,0 +1,246 @@
+{
+ "id": "check-overalls",
+ "kind": "shirt",
+ "builder": "shirt",
+ "socket": "torso",
+ "slots": {
+  "base": "check-red",
+  "lines": "check-cream",
+  "overalls": "denim",
+  "straps": "denim-strap",
+  "buttons": "button-gold"
+ },
+ "params": {
+  "pattern": "check",
+  "stitchColor": "rgba(230,220,200,0.6)"
+ },
+ "sizesSrc": "Hollis check shirt and overalls of char-ak/look/farmhand.js; fractions of the 1024 texture (px / 1024); range half to double: outside it the check and the bib stop reading as overalls at 480x854",
+ "sizes": {
+  "hemV": {
+   "value": 0.66,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.33,
+    1.32
+   ]
+  },
+  "waistV": {
+   "value": 0.7,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.35,
+    1.4
+   ]
+  },
+  "plaidAlpha": {
+   "value": 0.55,
+   "unit": "alpha 0-1",
+   "range": [
+    0.275,
+    1
+   ]
+  },
+  "plaidSpacing": {
+   "value": 0.046875,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.0234375,
+    0.09375
+   ]
+  },
+  "plaidLine": {
+   "value": 0.009765625,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.0048828125,
+    0.01953125
+   ]
+  },
+  "bibLeft": {
+   "value": 0.36,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.18,
+    0.72
+   ]
+  },
+  "bibTop": {
+   "value": 0.34,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.17,
+    0.68
+   ]
+  },
+  "bibWidth": {
+   "value": 0.28,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.14,
+    0.56
+   ]
+  },
+  "legTop": {
+   "value": 0.6,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.3,
+    1.2
+   ]
+  },
+  "strapWidth": {
+   "value": 0.04296875,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.021484375,
+    0.0859375
+   ]
+  },
+  "strapFrontLeftX": {
+   "value": 0.38,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.19,
+    0.76
+   ]
+  },
+  "strapFrontRightEdge": {
+   "value": 0.62,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.31,
+    1.24
+   ]
+  },
+  "strapFrontHeight": {
+   "value": 0.36,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.18,
+    0.72
+   ]
+  },
+  "strapBackLeftX": {
+   "value": 0.12,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.06,
+    0.24
+   ]
+  },
+  "strapBackRightEdge": {
+   "value": 0.88,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.44,
+    1.76
+   ]
+  },
+  "strapBackHeight": {
+   "value": 0.6,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.3,
+    1.2
+   ]
+  },
+  "strapSideX": {
+   "value": 0.88,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.44,
+    1.76
+   ]
+  },
+  "buttonY": {
+   "value": 0.35,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.175,
+    0.7
+   ]
+  },
+  "buttonInset": {
+   "value": 0.021484375,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.0107421875,
+    0.04296875
+   ]
+  },
+  "buttonRadius": {
+   "value": 0.01171875,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.005859375,
+    0.0234375
+   ]
+  },
+  "pocketX": {
+   "value": 0.42,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.21,
+    0.84
+   ]
+  },
+  "pocketY": {
+   "value": 0.42,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.21,
+    0.84
+   ]
+  },
+  "pocketWidth": {
+   "value": 0.16,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.08,
+    0.32
+   ]
+  },
+  "pocketHeight": {
+   "value": 0.12,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.06,
+    0.24
+   ]
+  },
+  "stitchOn": {
+   "value": 0.0078125,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.00390625,
+    0.015625
+   ]
+  },
+  "stitchOff": {
+   "value": 0.0068359375,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.0034179688,
+    0.013671875
+   ]
+  },
+  "stitchWidth": {
+   "value": 0.0029296875,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.0014648438,
+    0.005859375
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "modern",
+   "1960s"
+  ],
+  "setting": [
+   "field",
+   "city"
+  ]
+ }
+}

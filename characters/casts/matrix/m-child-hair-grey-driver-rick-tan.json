@@ -1,0 +1,39 @@
+{
+ "id": "m-child-hair-grey-driver-rick-tan",
+ "name": "child, hair-grey, driver, rick-tan",
+ "archetype": "child",
+ "body": {},
+ "face": {
+  "part": "rick-tan"
+ },
+ "hair": {
+  "part": "receding",
+  "slots": {
+   "color": "hair-grey"
+  }
+ },
+ "limbs": {
+  "part": "sleeve"
+ },
+ "pants": {
+  "part": "plain"
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots"
+ },
+ "shirt": {
+  "part": "solid"
+ },
+ "headwear": {
+  "part": "ivy-cap"
+ },
+ "facialhair": {
+  "part": "moustache"
+ },
+ "outerwear": {
+  "part": "driver-jacket"
+ }
+}

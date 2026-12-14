@@ -1,0 +1,56 @@
+{
+ "id": "gait-farmer",
+ "name": "Farmer (role, modern)",
+ "archetype": "adult",
+ "body": {
+  "height": 1.66,
+  "girth": 0.95,
+  "headSize": 1,
+  "armScale": 1.1
+ },
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-day"
+  }
+ },
+ "hair": {
+  "part": "shell",
+  "slots": {
+   "color": "hair-black"
+  }
+ },
+ "shirt": {
+  "part": "check-overalls"
+ },
+ "pants": {
+  "part": "denim"
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "check-red",
+   "legs": "denim"
+  }
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots",
+  "slots": {
+   "color": "boot-tan",
+   "sole": "sole-dark"
+  }
+ },
+ "accessory": {
+  "part": "neckerchief"
+ },
+ "headwear": {
+  "part": "conical-hat"
+ },
+ "outerwear": {
+  "part": "farmer-bib"
+ },
+ "gait": "stoop"
+}

@@ -1,0 +1,46 @@
+{
+ "id": "wrench",
+ "name": "wrench",
+ "about": "A combination spanner: a flat steel bar with an open jaw at the far end and a ring at the grip end. Frame: +z along the bar from the grip (origin) to the jaw. No maker or brand is drawn.",
+ "realSize": {
+  "axis": "z",
+  "length": 0.51
+ },
+ "dims": {
+  "length": {
+   "m": 0.51,
+   "src": "AC-7 step 1.1: common size of the real object, read so it reads at 480x854 in one hand"
+  }
+ },
+ "sockets": {
+  "grip": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "jaw": [
+   0.0,
+   0.0,
+   0.442
+  ],
+  "ring": [
+   0.0,
+   0.0,
+   -0.085
+  ]
+ },
+ "gripPoints": [
+  "grip"
+ ],
+ "collision": [
+  {
+   "from": "ring",
+   "to": "jaw",
+   "radius": 0.051
+  }
+ ],
+ "allowedArchetypes": [
+  "adult",
+  "elder"
+ ]
+}

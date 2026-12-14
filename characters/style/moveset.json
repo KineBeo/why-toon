@@ -1,0 +1,309 @@
+{
+ "about": "Danh sách động tác cơ bản theo vai (AC-7 G9). 12 chung + 3 riêng mỗi vai = 36. Mỗi clip dùng chung mọi thân người, như idle.json. source: have = có sẵn, extract = tách từ clip phim, new = làm mới.",
+ "approved": {
+  "by": "Kai",
+  "quote": "ok list",
+  "date": "2026-12-11"
+ },
+ "acting_rules": [
+  "pose-to-pose: tư thế chính trước, giữ đủ lâu để đọc",
+  "lấy đà trước động tác lớn",
+  "phóng đại hơn đời thật, tay không bẻ cong (trần G5)"
+ ],
+ "shared": [
+  {
+   "id": "idle",
+   "label": "Đứng chờ",
+   "source": "have",
+   "from": "acting/idle.json",
+   "clip": "acting/moves/idle.json"
+  },
+  {
+   "id": "walk",
+   "label": "Đi",
+   "source": "have",
+   "from": "engine locomotion (sửa tay theo G5)",
+   "clip": "acting/moves/walk.json"
+  },
+  {
+   "id": "run",
+   "label": "Chạy",
+   "source": "have",
+   "from": "engine locomotion (sửa tay theo G5)",
+   "clip": "acting/moves/run.json"
+  },
+  {
+   "id": "talk",
+   "label": "Nói, giải thích",
+   "source": "extract",
+   "from": "acting/sb-L09.json",
+   "clip": "acting/moves/talk.json"
+  },
+  {
+   "id": "point",
+   "label": "Chỉ tay",
+   "source": "extract",
+   "from": "acting/sb-L07-engineer.json",
+   "clip": "acting/moves/point.json"
+  },
+  {
+   "id": "nod",
+   "label": "Gật đầu",
+   "source": "new",
+   "from": null,
+   "clip": "acting/moves/nod.json"
+  },
+  {
+   "id": "headshake",
+   "label": "Lắc đầu",
+   "source": "new",
+   "from": null,
+   "clip": "acting/moves/headshake.json"
+  },
+  {
+   "id": "shrug",
+   "label": "Nhún vai",
+   "source": "new",
+   "from": null,
+   "clip": "acting/moves/shrug.json"
+  },
+  {
+   "id": "startle",
+   "label": "Giật mình",
+   "source": "extract",
+   "from": "acting/die-bitch.json",
+   "clip": "acting/moves/startle.json"
+  },
+  {
+   "id": "laugh",
+   "label": "Cười",
+   "source": "new",
+   "from": null,
+   "clip": "acting/moves/laugh.json"
+  },
+  {
+   "id": "think",
+   "label": "Suy nghĩ, tay chống cằm",
+   "source": "new",
+   "from": null,
+   "clip": "acting/moves/think.json"
+  },
+  {
+   "id": "sit",
+   "label": "Ngồi",
+   "source": "extract",
+   "from": "acting/sb-L11.json",
+   "clip": "acting/moves/sit.json"
+  }
+ ],
+ "roles": {
+  "soldier": {
+   "gait": "upright",
+   "moves": [
+    {
+     "id": "salute",
+     "label": "Chào tay",
+     "source": "new",
+     "from": null,
+     "clip": "acting/moves/salute.json"
+    },
+    {
+     "id": "attention",
+     "label": "Đứng nghiêm",
+     "source": "new",
+     "from": null,
+     "clip": "acting/moves/attention.json"
+    },
+    {
+     "id": "aim",
+     "label": "Giơ súng ngắm",
+     "source": "extract",
+     "from": "acting/die-bitch.json",
+     "clip": "acting/moves/aim.json"
+    }
+   ]
+  },
+  "farmer": {
+   "gait": "stoop",
+   "moves": [
+    {
+     "id": "hoe",
+     "label": "Cuốc đất",
+     "source": "extract",
+     "from": "acting/axe-chop.json",
+     "clip": "acting/moves/hoe.json"
+    },
+    {
+     "id": "wipe-sweat",
+     "label": "Lau mồ hôi",
+     "source": "new",
+     "from": null,
+     "clip": "acting/moves/wipe-sweat.json"
+    },
+    {
+     "id": "plant-rice",
+     "label": "Cúi cấy lúa",
+     "source": "new",
+     "from": null,
+     "clip": "acting/moves/plant-rice.json"
+    }
+   ]
+  },
+  "worker": {
+   "gait": "heavy",
+   "moves": [
+    {
+     "id": "push-barrier",
+     "label": "Đẩy rào chắn",
+     "source": "extract",
+     "from": "acting/sb-L07.json",
+     "clip": "acting/moves/push-barrier.json"
+    },
+    {
+     "id": "shoulder-carry",
+     "label": "Vác đồ lên vai",
+     "source": "new",
+     "from": null,
+     "clip": "acting/moves/shoulder-carry.json"
+    },
+    {
+     "id": "thumbs-up",
+     "label": "Giơ ngón cái",
+     "source": "new",
+     "from": null,
+     "clip": "acting/moves/thumbs-up.json"
+    }
+   ]
+  },
+  "mechanic": {
+   "gait": "plain",
+   "moves": [
+    {
+     "id": "wrench",
+     "label": "Vặn cờ lê",
+     "source": "new",
+     "from": null,
+     "clip": "acting/moves/wrench.json"
+    },
+    {
+     "id": "drive",
+     "label": "Lái xe",
+     "source": "have",
+     "from": "acting/drive-drift.json",
+     "clip": "acting/moves/drive.json"
+    },
+    {
+     "id": "lean-out",
+     "label": "Thò đầu ra cửa xe",
+     "source": "extract",
+     "from": "acting/sb-L02.json",
+     "clip": "acting/moves/lean-out.json"
+    }
+   ]
+  },
+  "engineer": {
+   "gait": "upright",
+   "moves": [
+    {
+     "id": "clipboard",
+     "label": "Xem bảng kẹp",
+     "source": "extract",
+     "from": "acting/sb-L02-engineer.json",
+     "clip": "acting/moves/clipboard.json"
+    },
+    {
+     "id": "unroll-plans",
+     "label": "Mở cuộn bản vẽ",
+     "source": "new",
+     "from": null,
+     "clip": "acting/moves/unroll-plans.json"
+    },
+    {
+     "id": "point-map",
+     "label": "Chỉ lên bản đồ",
+     "source": "extract",
+     "from": "acting/sb-L01.json",
+     "clip": "acting/moves/point-map.json"
+    }
+   ]
+  },
+  "scholar": {
+   "gait": "head-forward",
+   "moves": [
+    {
+     "id": "push-glasses",
+     "label": "Đẩy gọng kính",
+     "source": "new",
+     "from": null,
+     "clip": "acting/moves/push-glasses.json"
+    },
+    {
+     "id": "tap-pen",
+     "label": "Gõ bút trên bàn",
+     "source": "extract",
+     "from": "acting/sb-L10.json",
+     "clip": "acting/moves/tap-pen.json"
+    },
+    {
+     "id": "lecture",
+     "label": "Giơ ngón tay giảng bài",
+     "source": "new",
+     "from": null,
+     "clip": "acting/moves/lecture.json"
+    }
+   ]
+  },
+  "merchant": {
+   "gait": "plain",
+   "moves": [
+    {
+     "id": "check-watch",
+     "label": "Xem đồng hồ",
+     "source": "new",
+     "from": null,
+     "clip": "acting/moves/check-watch.json"
+    },
+    {
+     "id": "handshake",
+     "label": "Bắt tay",
+     "source": "new",
+     "from": null,
+     "clip": "acting/moves/handshake.json"
+    },
+    {
+     "id": "phone-call",
+     "label": "Nghe điện thoại",
+     "source": "new",
+     "from": null,
+     "clip": "acting/moves/phone-call.json"
+    }
+   ]
+  },
+  "ruler": {
+   "gait": "proud",
+   "moves": [
+    {
+     "id": "command",
+     "label": "Giơ gậy ra lệnh",
+     "source": "new",
+     "from": null,
+     "clip": "acting/moves/command.json"
+    },
+    {
+     "id": "royal-wave",
+     "label": "Vẫy tay kiểu vua",
+     "source": "new",
+     "from": null,
+     "clip": "acting/moves/royal-wave.json"
+    },
+    {
+     "id": "throne-sit",
+     "label": "Ngồi ngai",
+     "source": "new",
+     "from": null,
+     "clip": "acting/moves/throne-sit.json"
+    }
+   ]
+  }
+ }
+}

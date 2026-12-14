@@ -1,0 +1,398 @@
+{
+  "id": "long-coat",
+  "kind": "outerwear",
+  "builder": "garment",
+  "socket": "torso",
+  "slots": {
+    "color": "trouser-charcoal",
+    "trim": "trouser-charcoal",
+    "collar": "trouser-charcoal",
+    "lapel": "trouser-charcoal",
+    "button": "button-gold",
+    "seam": "=trim",
+    "shirtCollar": "shirt-work-beige"
+  },
+  "params": {
+    "pockets": 2
+  },
+  "sizesSrc": "AC-6 slice 4.0 long coat (Kai 10/12 \"ok gộp\"): the worker coverall sizes with the hem below the hips (bottomY, skirtFromY, skirtFlare: engine/wardrobe.js garment skirt); design values, tuning later in the Creator",
+  "sizes": {
+    "bottomY": {
+      "value": -1.3,
+      "unit": "fraction of torso height (below 0 the coat hangs past the hips)",
+      "range": [
+        -2,
+        1
+      ]
+    },
+    "topY": {
+      "value": 0.99,
+      "unit": "fraction of torso height, shoulder line",
+      "range": [
+        0.5,
+        1
+      ]
+    },
+    "fullness": {
+      "value": 1.42,
+      "unit": "ratio of torso radius; bulk of the garment",
+      "range": [
+        0.71,
+        2.84
+      ]
+    },
+    "outset": {
+      "value": 0.01,
+      "unit": "m at the reference body; times height / referenceHeight",
+      "range": [
+        0,
+        0.03
+      ]
+    },
+    "neckDepth": {
+      "value": 0.28,
+      "unit": "fraction of torso height, how far the neck cut drops at the front",
+      "range": [
+        0,
+        0.5
+      ]
+    },
+    "neckHalfWidth": {
+      "value": 0.5,
+      "unit": "fraction of body radius, half width of the neck cut at the shoulder line",
+      "range": [
+        0.25,
+        1
+      ]
+    },
+    "neckExponent": {
+      "value": 1,
+      "unit": "ratio, 1 is a V, 2 or more a rounder U",
+      "range": [
+        1,
+        3
+      ]
+    },
+    "hemRibHeight": {
+      "value": 0.06,
+      "unit": "fraction of torso height, rib band at the hem (0 none)",
+      "range": [
+        0,
+        0.2
+      ]
+    },
+    "ribOutset": {
+      "value": 0.008,
+      "unit": "m at the reference body; times height / referenceHeight",
+      "range": [
+        0.001,
+        0.02
+      ]
+    },
+    "neckTrimTube": {
+      "value": 0.007,
+      "unit": "m at the reference body; times height / referenceHeight, neck trim thickness (0 none)",
+      "range": [
+        0,
+        0.02
+      ]
+    },
+    "zipTube": {
+      "value": 0.004,
+      "unit": "m at the reference body; times height / referenceHeight",
+      "range": [
+        0.001,
+        0.01
+      ]
+    },
+    "collarTube": {
+      "value": 0,
+      "unit": "m at the reference body; times height / referenceHeight, collar ring thickness (0 none)",
+      "range": [
+        0,
+        0.04
+      ]
+    },
+    "collarRadius": {
+      "value": 0.46,
+      "unit": "fraction of body radius",
+      "range": [
+        0.3,
+        0.9
+      ]
+    },
+    "collarLift": {
+      "value": 0,
+      "unit": "m at the reference body; times height / referenceHeight",
+      "range": [
+        -0.03,
+        0.05
+      ]
+    },
+    "pocketY": {
+      "value": 0.05,
+      "unit": "fraction of torso height",
+      "range": [
+        0.2,
+        0.6
+      ]
+    },
+    "pocketX": {
+      "value": 0.5,
+      "unit": "fraction of body radius",
+      "range": [
+        0.3,
+        0.8
+      ]
+    },
+    "pocketWidth": {
+      "value": 0.07,
+      "unit": "m at the reference body; times height / referenceHeight",
+      "range": [
+        0.03,
+        0.12
+      ]
+    },
+    "pocketHeight": {
+      "value": 0.06,
+      "unit": "m at the reference body; times height / referenceHeight",
+      "range": [
+        0.03,
+        0.1
+      ]
+    },
+    "pocketDepth": {
+      "value": 0.02,
+      "unit": "m at the reference body; times height / referenceHeight",
+      "range": [
+        0.01,
+        0.04
+      ]
+    },
+    "pocketRound": {
+      "value": 0.008,
+      "unit": "m at the reference body; times height / referenceHeight",
+      "range": [
+        0.002,
+        0.02
+      ]
+    },
+    "pocketOutset": {
+      "value": 0.012,
+      "unit": "m at the reference body; times height / referenceHeight",
+      "range": [
+        0.004,
+        0.03
+      ]
+    },
+    "pocketTurn": {
+      "value": 0.8,
+      "unit": "ratio",
+      "range": [
+        0.4,
+        1.2
+      ]
+    },
+    "lapelWidth": {
+      "value": 0.34,
+      "unit": "fraction of body radius, width of the folded-back lapel panel (0 none)",
+      "range": [
+        0,
+        0.6
+      ]
+    },
+    "lapelLength": {
+      "value": 1,
+      "unit": "fraction of the neck cut depth, how far down the V edge the lapel runs",
+      "range": [
+        0,
+        1
+      ]
+    },
+    "lapelOutset": {
+      "value": 0.008,
+      "unit": "m at the reference body; times height / referenceHeight, lapel lift off the shell",
+      "range": [
+        0,
+        0.02
+      ]
+    },
+    "buttonCount": {
+      "value": 4,
+      "unit": "count, buttons on the front centre line (0 none)",
+      "range": [
+        0,
+        6
+      ]
+    },
+    "buttonRadius": {
+      "value": 0.009,
+      "unit": "m at the reference body; times height / referenceHeight",
+      "range": [
+        0,
+        0.02
+      ]
+    },
+    "buttonTopY": {
+      "value": 0.7,
+      "unit": "fraction of torso height, top button",
+      "range": [
+        0,
+        1
+      ]
+    },
+    "buttonBottomY": {
+      "value": 0.05,
+      "unit": "fraction of torso height, bottom button",
+      "range": [
+        0,
+        1
+      ]
+    },
+    "flapHeight": {
+      "value": 0.03,
+      "unit": "m at the reference body; times height / referenceHeight, pocket flap height (0 none)",
+      "range": [
+        0,
+        0.05
+      ]
+    },
+    "flapOverhang": {
+      "value": 0.006,
+      "unit": "m at the reference body; times height / referenceHeight, how far the flap passes the pocket at the top and both sides",
+      "range": [
+        0,
+        0.02
+      ]
+    },
+    "sleeveLength": {
+      "value": 1,
+      "unit": "fraction of arm length, sleeve from the shoulder down (0 none)",
+      "range": [
+        0,
+        2
+      ]
+    },
+    "sleeveFullness": {
+      "value": 2.2,
+      "unit": "ratio of arm radius; must exceed 1 whenever sleeveLength is above 0 (gate L2 sleeve row)",
+      "range": [
+        0,
+        4.4
+      ]
+    },
+    "cuffHeight": {
+      "value": 0.1,
+      "unit": "fraction of sleeve length, trim cuff band at the sleeve end",
+      "range": [
+        0,
+        0.3
+      ]
+    },
+    "seamTube": {
+      "value": 0.003,
+      "unit": "m at the reference body; times height / referenceHeight, shoulder seam thickness (0 none)",
+      "range": [
+        0,
+        0.008
+      ]
+    },
+    "foldCount": {
+      "value": 3,
+      "unit": "count, waist ripples above the hem rib (0 none)",
+      "range": [
+        0,
+        6
+      ]
+    },
+    "foldDepth": {
+      "value": 0,
+      "unit": "fraction of shell radius, how deep a ripple is pressed in (0 none)",
+      "range": [
+        0,
+        0.1
+      ]
+    },
+    "foldY": {
+      "value": 0.33,
+      "unit": "fraction of torso height, centre of the lowest ripple",
+      "range": [
+        0,
+        1
+      ]
+    },
+    "foldWidth": {
+      "value": 0.04,
+      "unit": "fraction of torso height, width of one ripple",
+      "range": [
+        0,
+        0.1
+      ]
+    },
+    "foldSpacing": {
+      "value": 0.05,
+      "unit": "fraction of torso height, centre to centre distance between ripples; each ripple acts only inside its own width",
+      "range": [
+        0,
+        0.15
+      ]
+    },
+    "shirtCollar": {
+      "value": 0,
+      "unit": "fraction of the neck cut half width, reach of the shirt collar flap inside the V (0 none)",
+      "range": [
+        0,
+        1
+      ]
+    },
+    "shirtCollarDrop": {
+      "value": 0.35,
+      "unit": "fraction of the neck cut depth, how far the collar tip drops into the V",
+      "range": [
+        0,
+        1
+      ]
+    },
+    "shirtCollarRise": {
+      "value": 0,
+      "unit": "fraction of torso height, collar above the shoulder line",
+      "range": [
+        0,
+        0.05
+      ]
+    },
+    "skirtFromY": {
+      "value": 0.18,
+      "unit": "fraction of torso height: below it the coat hangs from the hip radius instead of following the torso egg",
+      "range": [
+        -0.2,
+        0.5
+      ]
+    },
+    "skirtFlare": {
+      "value": 0.22,
+      "unit": "radius growth per torso height below skirtFromY",
+      "range": [
+        0,
+        1
+      ]
+    }
+  },
+  "facets": {
+    "era": [
+      "modern",
+      "1960s"
+    ],
+    "setting": [
+      "city",
+      "palace"
+    ]
+  },
+  "settingSlots": {
+    "city": {
+      "color": "fatigue-khaki",
+      "collar": "camo-dark",
+      "lapel": "camo-dark"
+    }
+  }
+}

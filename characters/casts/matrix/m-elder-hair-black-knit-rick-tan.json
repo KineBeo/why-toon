@@ -1,0 +1,33 @@
+{
+ "id": "m-elder-hair-black-knit-rick-tan",
+ "name": "elder, hair-black, knit, rick-tan",
+ "archetype": "elder",
+ "body": {},
+ "face": {
+  "part": "rick-tan"
+ },
+ "hair": {
+  "part": "wavy",
+  "slots": {
+   "color": "hair-black"
+  }
+ },
+ "limbs": {
+  "part": "sleeve"
+ },
+ "pants": {
+  "part": "plain"
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots"
+ },
+ "shirt": {
+  "part": "solid"
+ },
+ "outerwear": {
+  "part": "vneck-sweater"
+ }
+}

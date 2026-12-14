@@ -1,0 +1,40 @@
+{
+ "id": "worker-gloves",
+ "kind": "hands",
+ "builder": "hands",
+ "socket": "hands",
+ "slots": {
+  "color": "glove-leather",
+  "fingerless": "glove-cuff"
+ },
+ "params": {},
+ "sizesSrc": "approved fingerless wrap of char-ak/look/gunman.js; hand-relative; range half to double: outside it the wrap no longer reads as a wrap Round 11 (Kai 10/12 \"duyệt anh kỹ sư r8 -> làm y hệt cho 3 nhân vật còn lại\"): film-local design value, visual-dev r11; range kept from the parent part. Work gloves: full hand in tan leather, the wrap band reads as a gauntlet cuff.",
+ "sizes": {
+  "bandRadius": {
+   "value": 0.9,
+   "unit": "fraction of hand radius",
+   "range": [
+    0.41,
+    1.64
+   ]
+  },
+  "bandTube": {
+   "value": 0.26,
+   "unit": "fraction of hand radius",
+   "range": [
+    0.11,
+    0.44
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "modern",
+   "1960s"
+  ],
+  "setting": [
+   "city",
+   "field"
+  ]
+ }
+}

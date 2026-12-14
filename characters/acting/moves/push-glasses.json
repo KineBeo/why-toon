@@ -1,0 +1,326 @@
+{
+ "about": "Move push-glasses (Đẩy gọng kính), authored. Index finger to the bridge, one push up with a tiny nod, a smug beat, hand away.",
+ "units": {
+  "time": "seconds",
+  "position": "metres on the ground (x, z)",
+  "yaw, lean, roll, twist, chestLean, head, aim": "radians",
+  "handR, handL": "arm-relative offset from the shoulder, in arm lengths [side, up, forward]",
+  "stance": "[spread in hip widths, stagger as a fraction of the style step, hop in metres]"
+ },
+ "dur": 2.4,
+ "position": [
+  0.15,
+  3.4
+ ],
+ "tracks": {
+  "yaw": [
+   [
+    0,
+    0
+   ],
+   [
+    2.4,
+    0,
+    "eio"
+   ]
+  ],
+  "crouch": [
+   [
+    0,
+    0
+   ],
+   [
+    2.4,
+    0,
+    "eio"
+   ]
+  ],
+  "lean": [
+   [
+    0,
+    0
+   ],
+   [
+    2.4,
+    0,
+    "eio"
+   ]
+  ],
+  "roll": [
+   [
+    0,
+    0
+   ],
+   [
+    2.4,
+    0,
+    "eio"
+   ]
+  ],
+  "twist": [
+   [
+    0,
+    0
+   ],
+   [
+    2.4,
+    0,
+    "eio"
+   ]
+  ],
+  "chestLean": [
+   [
+    0,
+    0
+   ],
+   [
+    2.4,
+    0,
+    "eio"
+   ]
+  ],
+  "head": [
+   [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    0.7,
+    [
+     0,
+     0.06,
+     0
+    ],
+    "eio"
+   ],
+   [
+    0.95,
+    [
+     0,
+     -0.05,
+     0
+    ],
+    "snap"
+   ],
+   [
+    1.6,
+    [
+     0.05,
+     -0.05,
+     0.03
+    ]
+   ],
+   [
+    2.2,
+    [
+     0,
+     0,
+     0
+    ],
+    "eio"
+   ],
+   [
+    2.4,
+    [
+     0,
+     0,
+     0
+    ],
+    "eio"
+   ]
+  ],
+  "squash": [
+   [
+    0,
+    1
+   ],
+   [
+    2.4,
+    1,
+    "eio"
+   ]
+  ],
+  "bodySquash": [
+   [
+    0,
+    1
+   ],
+   [
+    2.4,
+    1,
+    "eio"
+   ]
+  ],
+  "stance": [
+   [
+    0,
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   [
+    2.4,
+    [
+     1,
+     0,
+     0
+    ],
+    "eio"
+   ]
+  ],
+  "handR": [
+   [
+    0,
+    [
+     -0.12,
+     -0.92,
+     0.05
+    ]
+   ],
+   [
+    0.3,
+    [
+     -0.1,
+     -0.3,
+     0.3
+    ],
+    "eio"
+   ],
+   [
+    0.7,
+    [
+     -0.05,
+     0.02,
+     0.45
+    ],
+    "eo"
+   ],
+   [
+    0.95,
+    [
+     -0.05,
+     0.06,
+     0.45
+    ],
+    "snap"
+   ],
+   [
+    1.6,
+    [
+     -0.05,
+     0.06,
+     0.45
+    ]
+   ],
+   [
+    2.1,
+    [
+     -0.12,
+     -0.92,
+     0.05
+    ],
+    "eio"
+   ],
+   [
+    2.4,
+    [
+     -0.12,
+     -0.92,
+     0.05
+    ],
+    "eio"
+   ]
+  ],
+  "aim": [
+   [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    2.4,
+    [
+     0,
+     0,
+     0
+    ],
+    "eio"
+   ]
+  ],
+  "handL": [
+   [
+    0,
+    [
+     0.12,
+     -0.92,
+     0.05
+    ]
+   ],
+   [
+    2.4,
+    [
+     0.12,
+     -0.92,
+     0.05
+    ],
+    "eio"
+   ]
+  ],
+  "face": [
+   [
+    0,
+    "R02"
+   ],
+   [
+    0.7,
+    "R25"
+   ],
+   [
+    2.1,
+    "R02"
+   ],
+   [
+    2.4,
+    "R02",
+    "eio"
+   ]
+  ],
+  "blinks": [
+   1.2
+  ]
+ },
+ "events": [],
+ "intent": {
+  "contacts": [],
+  "plants": [
+   {
+    "foot": "R",
+    "from": 0,
+    "to": 2.4
+   },
+   {
+    "foot": "L",
+    "from": 0,
+    "to": 2.4
+   }
+  ],
+  "snapEvents": [],
+  "sync": [],
+  "sounds": []
+ },
+ "allowedArchetypes": [
+  "adult",
+  "child",
+  "baby",
+  "elder"
+ ]
+}

@@ -1,0 +1,347 @@
+{
+ "id": "farmer-tunic-g14",
+ "kind": "outerwear",
+ "builder": "kit",
+ "socket": "torso",
+ "slots": {
+  "color": "farmer-brown",
+  "seam": "boot-tan",
+  "tie": "hatband-brown",
+  "hem": "farmer-dark",
+  "stitch": "straw",
+  "patch": "check-cream",
+  "patchB": "check-red",
+  "sash": "hatband-brown",
+  "pouch": "pouch-olive",
+  "toggle": "polka-cream",
+  "rope": "straw"
+ },
+ "params": {
+  "items": [
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "band",
+    "size": [
+     -0.12,
+     0.32,
+     0.012
+    ],
+    "grow": 1.1,
+    "c": "color"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0,
+     0.72,
+     0
+    ],
+    "surf": 0.005,
+    "size": [
+     0.06,
+     0.42,
+     0.03,
+     0.01
+    ],
+    "c": "seam"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "tube",
+    "path": [
+     [
+      -0.28,
+      1.0,
+      0.6
+     ],
+     [
+      0,
+      0.9,
+      0.82
+     ],
+     [
+      0.28,
+      1.0,
+      0.6
+     ]
+    ],
+    "size": [
+     0.04
+    ],
+    "c": "seam"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "tube",
+    "path": [
+     [
+      0.03,
+      0.9,
+      0.85
+     ],
+     [
+      0.1,
+      0.78,
+      0.9
+     ],
+     [
+      0.06,
+      0.7,
+      0.9
+     ]
+    ],
+    "size": [
+     0.025
+    ],
+    "c": "tie"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "tube",
+    "path": [
+     [
+      -0.03,
+      0.9,
+      0.85
+     ],
+     [
+      -0.12,
+      0.8,
+      0.9
+     ],
+     [
+      -0.1,
+      0.72,
+      0.9
+     ]
+    ],
+    "size": [
+     0.025
+    ],
+    "c": "tie"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     -0.42,
+     0.3,
+     0
+    ],
+    "surf": 0.02,
+    "size": [
+     0.32,
+     0.28,
+     0.04,
+     0.02
+    ],
+    "c": "seam"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "tube",
+    "path": [
+     [
+      -0.9,
+      0.18,
+      0.3
+     ],
+     [
+      0,
+      0.13,
+      1.12
+     ],
+     [
+      0.9,
+      0.18,
+      0.3
+     ]
+    ],
+    "size": [
+     0.04
+    ],
+    "c": "tie"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "band",
+    "size": [
+     -0.12,
+     -0.04,
+     0.016
+    ],
+    "grow": 1.12,
+    "c": "hem"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "band",
+    "size": [
+     0.03,
+     0.07,
+     0.018
+    ],
+    "grow": 1.115,
+    "c": "stitch"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0.42,
+     0.62,
+     0
+    ],
+    "surf": 0.07,
+    "size": [
+     0.22,
+     0.2,
+     0.03,
+     0.01
+    ],
+    "c": "patch",
+    "mirror": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0.42,
+     0.62,
+     0
+    ],
+    "surf": 0.085,
+    "size": [
+     0.1,
+     0.1,
+     0.04,
+     0.01
+    ],
+    "c": "patchB",
+    "mirror": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "band",
+    "size": [
+     0.12,
+     0.24,
+     0.02
+    ],
+    "grow": 1.13,
+    "c": "sash"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     -0.55,
+     0.17,
+     0
+    ],
+    "surf": 0.09,
+    "size": [
+     0.2,
+     0.22,
+     0.05,
+     0.02
+    ],
+    "c": "pouch",
+    "mirror": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0,
+     0.78,
+     0
+    ],
+    "surf": 0.1,
+    "size": [
+     0.03
+    ],
+    "c": "toggle"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0,
+     0.62,
+     0
+    ],
+    "surf": 0.1,
+    "size": [
+     0.03
+    ],
+    "c": "toggle"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0,
+     0.46,
+     0
+    ],
+    "surf": 0.1,
+    "size": [
+     0.03
+    ],
+    "c": "toggle"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "tube",
+    "path": [
+     [
+      0.55,
+      0.22,
+      0.78
+     ],
+     [
+      0.72,
+      0.1,
+      0.7
+     ],
+     [
+      0.7,
+      0.02,
+      0.7
+     ]
+    ],
+    "size": [
+     0.03
+    ],
+    "c": "rope"
+   }
+  ]
+ },
+ "facets": {
+  "era": [
+   "modern"
+  ],
+  "setting": [
+   "field"
+  ]
+ }
+}

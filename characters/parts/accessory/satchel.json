@@ -1,0 +1,235 @@
+{
+ "id": "satchel",
+ "kind": "accessory",
+ "builder": "chestRig",
+ "socket": "back",
+ "slots": {
+  "color": "boot-tan",
+  "strap": "leather-black",
+  "pouchColor": "boot-tan"
+ },
+ "params": {
+  "pouches": 0
+ },
+ "sizesSrc": "AC-6 G8 new part on the existing chestRig builder: a low flat leather bag across the lower back with shoulder straps; range half to double",
+ "sizes": {
+  "bottomY": {
+   "value": 0.3,
+   "unit": "fraction of torso height",
+   "range": [
+    0.15,
+    0.6
+   ]
+  },
+  "topY": {
+   "value": 0.6,
+   "unit": "fraction of torso height",
+   "range": [
+    0.3,
+    1.2
+   ]
+  },
+  "vestScale": {
+   "value": 1.08,
+   "unit": "ratio",
+   "range": [
+    0.54,
+    2.16
+   ]
+  },
+  "vestOutset": {
+   "value": 0.07,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.035,
+    0.14
+   ]
+  },
+  "vestArcStartRad": {
+   "value": 2.25,
+   "unit": "radians",
+   "range": [
+    -6.3,
+    6.3
+   ]
+  },
+  "vestArcSpanRad": {
+   "value": 1.8,
+   "unit": "radians",
+   "range": [
+    0.7,
+    2.8
+   ]
+  },
+  "strapX": {
+   "value": 0.42,
+   "unit": "fraction of body radius",
+   "range": [
+    0.21,
+    0.84
+   ]
+  },
+  "strapApexX": {
+   "value": 0.78,
+   "unit": "fraction of body radius",
+   "range": [
+    0.25,
+    1.0
+   ]
+  },
+  "strapZ": {
+   "value": 0.72,
+   "unit": "fraction of body radius",
+   "range": [
+    0.36,
+    1.44
+   ]
+  },
+  "strapDrop": {
+   "value": 0.01,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.005,
+    0.02
+   ]
+  },
+  "strapApexY": {
+   "value": 1.0,
+   "unit": "fraction of torso height",
+   "range": [
+    0.5,
+    2.0
+   ]
+  },
+  "strapTube": {
+   "value": 0.012,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.006,
+    0.024
+   ]
+  },
+  "pouchSpacing": {
+   "value": 0.064,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.032,
+    0.128
+   ]
+  },
+  "pouchWidth": {
+   "value": 0.058,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.029,
+    0.116
+   ]
+  },
+  "pouchHeight": {
+   "value": 0.1,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.05,
+    0.2
+   ]
+  },
+  "pouchDepth": {
+   "value": 0.04,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.02,
+    0.08
+   ]
+  },
+  "pouchRound": {
+   "value": 0.012,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.006,
+    0.024
+   ]
+  },
+  "pouchRowY": {
+   "value": 0.56,
+   "unit": "fraction of torso height",
+   "range": [
+    0.28,
+    1.12
+   ]
+  },
+  "pouchOutset": {
+   "value": 0.012,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.006,
+    0.024
+   ]
+  },
+  "pouchTurn": {
+   "value": 0.8,
+   "unit": "ratio",
+   "range": [
+    0.4,
+    1.6
+   ]
+  },
+  "flapWidth": {
+   "value": 0.062,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.031,
+    0.124
+   ]
+  },
+  "flapHeight": {
+   "value": 0.03,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.015,
+    0.06
+   ]
+  },
+  "flapDepth": {
+   "value": 0.046,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.023,
+    0.092
+   ]
+  },
+  "flapRound": {
+   "value": 0.01,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.005,
+    0.02
+   ]
+  },
+  "flapY": {
+   "value": 0.045,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.0225,
+    0.09
+   ]
+  },
+  "flapZ": {
+   "value": 0.002,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.001,
+    0.004
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "modern",
+   "1960s"
+  ],
+  "setting": [
+   "field",
+   "city"
+  ]
+ }
+}

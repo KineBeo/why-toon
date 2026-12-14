@@ -1,0 +1,1009 @@
+{
+ "about": "Outline and shading rules of the Why Toon look.",
+ "ink": {
+  "color": {
+   "value": 2758438,
+   "unit": "RGB integer",
+   "range": null,
+   "src": "char-ak/toon.js INK; STYLE.md section 2 ink colour; a colour has no range"
+  },
+  "keyDirection": {
+   "value": [
+    0.5,
+    0.6,
+    0.6
+   ],
+   "unit": "vector, normalised on use",
+   "range": null,
+   "src": "char-ak/toon.js KEY default; main.js overwrites it with the sun"
+  },
+  "litEdge": {
+   "value": [
+    -0.15,
+    0.45
+   ],
+   "unit": "dot(normal, key) range of the smoothstep",
+   "range": [
+    [
+     -1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "src": "char-re/FINDINGS.md fault 9: smoothstep(-0.15, 0.45) gives outline shadow:lit 1.5-2.3x"
+  }
+ },
+ "ramps": {
+  "head": {
+   "value": [
+    [
+     0.8,
+     0.8,
+     0.88
+    ],
+    [
+     0.84,
+     0.84,
+     0.91
+    ],
+    [
+     0.93,
+     0.93,
+     0.96
+    ],
+    [
+     1,
+     0.99,
+     0.98
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ],
+   "unit": "RGB stops 0-1, dark to light",
+   "range": null,
+   "src": "char-re/FINDINGS.md Head: shade side only 8-15 % darker"
+  },
+  "cloth": {
+   "value": [
+    [
+     0.42,
+     0.44,
+     0.66
+    ],
+    [
+     0.48,
+     0.5,
+     0.7
+    ],
+    [
+     0.78,
+     0.78,
+     0.88
+    ],
+    [
+     1,
+     0.98,
+     0.94
+    ],
+    [
+     1.04,
+     1,
+     0.95
+    ]
+   ],
+   "unit": "RGB stops 0-1, dark to light",
+   "range": null,
+   "src": "char-re/FINDINGS.md fault 4: toon ramp not below 100-155 of 255"
+  },
+  "leather": {
+   "value": [
+    [
+     0.36,
+     0.3,
+     0.34
+    ],
+    [
+     0.5,
+     0.42,
+     0.44
+    ],
+    [
+     0.82,
+     0.76,
+     0.74
+    ],
+    [
+     1,
+     0.96,
+     0.9
+    ],
+    [
+     1.12,
+     1.06,
+     0.98
+    ]
+   ],
+   "unit": "RGB stops 0-1, dark to light",
+   "range": null,
+   "src": "AC-6 G13 DECAL-MATERIAL: leather, warm deep shade and a soft sheen on the lit side"
+  },
+  "metal": {
+   "value": [
+    [
+     0.3,
+     0.33,
+     0.42
+    ],
+    [
+     0.62,
+     0.65,
+     0.74
+    ],
+    [
+     0.62,
+     0.65,
+     0.74
+    ],
+    [
+     1.0,
+     1.0,
+     1.02
+    ],
+    [
+     1.6,
+     1.6,
+     1.6
+    ]
+   ],
+   "unit": "RGB stops 0-1, dark to light",
+   "range": null,
+   "src": "AC-6 G13 DECAL-MATERIAL: metal, hard dark band, flat mid, bright specular top stop"
+  }
+ },
+ "ao": {
+  "shot": {
+   "value": 0.55,
+   "unit": "strength 0-1",
+   "range": [
+    0,
+    1
+   ],
+   "src": "char-ak/shot/main.js AO_STRENGTH"
+  },
+  "studio": {
+   "value": 0,
+   "unit": "strength 0-1",
+   "range": [
+    0,
+    1
+   ],
+   "src": "model sheets are drawn without ambient occlusion"
+  },
+  "noao": {
+   "value": 0,
+   "unit": "strength 0-1",
+   "range": [
+    0,
+    1
+   ],
+   "src": "noao query switches it off"
+  }
+ },
+ "studio": {
+  "floorOpacity": {
+   "value": 0.28,
+   "unit": "alpha",
+   "range": [
+    0,
+    1
+   ],
+   "src": "char-ak/shot/main.js studio shadow catcher"
+  },
+  "floorColor": {
+   "value": "#3a3050",
+   "unit": "hex colour",
+   "range": null,
+   "src": "char-ak/shot/main.js studio shadow catcher"
+  },
+  "backdrop": {
+   "value": {
+    "widthPx": 4,
+    "heightPx": 256,
+    "top": "#dfe6ec",
+    "bottom": "#efe9df"
+   },
+   "unit": "canvas gradient",
+   "range": null,
+   "src": "char-ak/shot/main.js studio backdrop"
+  },
+  "backdropZ": {
+   "value": -90,
+   "unit": "m",
+   "range": [
+    -180,
+    0
+   ],
+   "src": "char-ak/shot/main.js: place meshes behind this depth are hidden in the studio"
+  },
+  "defaultAtS": {
+   "value": 0.4,
+   "unit": "s",
+   "range": [
+    0,
+    10
+   ],
+   "src": "char-ak/shot/main.js: pose time of a model sheet"
+  }
+ },
+ "subtitle": {
+  "topShare": {
+   "value": 0.69,
+   "unit": "fraction of frame height",
+   "range": [
+    0.6,
+    0.8
+   ],
+   "src": "STYLE.md section 4: subtitle top edge at 69 % of the frame height"
+  },
+  "leadS": {
+   "value": 0.017,
+   "unit": "s",
+   "range": [
+    0,
+    0.1
+   ],
+   "src": "char-ak/shot/main.js: the word appears half a frame before its voice mark"
+  },
+  "holdS": {
+   "value": 0.35,
+   "unit": "s",
+   "range": [
+    0,
+    1
+   ],
+   "src": "char-ak/shot/main.js: the last word holds 0.35 s after the voice ends"
+  }
+ },
+ "outline": {
+  "head": {
+   "thinMeshUnits": {
+    "value": 0.042,
+    "unit": "mesh units (outline thickness on the thin side)",
+    "range": [
+     0.021,
+     0.084
+    ],
+    "src": "char-ak/look/build.js and gunman.js (approved golden) head outline 0.042/0.125; the head carries the heaviest line (STYLE.md section 2: line weight falls from head to small props); range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+    "measured": false
+   },
+   "thickMeshUnits": {
+    "value": 0.125,
+    "unit": "mesh units (outline thickness on the thick side)",
+    "range": [
+     0.0625,
+     0.25
+    ],
+    "src": "char-ak/look/build.js and gunman.js (approved golden) head outline 0.042/0.125; the head carries the heaviest line (STYLE.md section 2: line weight falls from head to small props); range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+    "measured": false
+   }
+  },
+  "hair": {
+   "thinMeshUnits": {
+    "value": 0.03,
+    "unit": "mesh units (outline thickness on the thin side)",
+    "range": [
+     0.015,
+     0.06
+    ],
+    "src": "char-ak/look/build.js and gunman.js (approved golden) hair outline 0.03/0.09; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+    "measured": false
+   },
+   "thickMeshUnits": {
+    "value": 0.09,
+    "unit": "mesh units (outline thickness on the thick side)",
+    "range": [
+     0.045,
+     0.18
+    ],
+    "src": "char-ak/look/build.js and gunman.js (approved golden) hair outline 0.03/0.09; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+    "measured": false
+   }
+  },
+  "torso": {
+   "thinMeshUnits": {
+    "value": 0.004,
+    "unit": "mesh units (outline thickness on the thin side)",
+    "range": [
+     0.002,
+     0.008
+    ],
+    "src": "char-ak/look/build.js and gunman.js (approved golden) torso outline 0.004/0.012; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+    "measured": false
+   },
+   "thickMeshUnits": {
+    "value": 0.012,
+    "unit": "mesh units (outline thickness on the thick side)",
+    "range": [
+     0.006,
+     0.024
+    ],
+    "src": "char-ak/look/build.js and gunman.js (approved golden) torso outline 0.004/0.012; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+    "measured": false
+   }
+  },
+  "boots": {
+   "thinMeshUnits": {
+    "value": 0.08,
+    "unit": "mesh units (outline thickness on the thin side)",
+    "range": [
+     0.04,
+     0.16
+    ],
+    "src": "char-ak/look/build.js and gunman.js (approved golden) boot outline 0.08/0.22 (thicker because the boot is small); range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+    "measured": false
+   },
+   "thickMeshUnits": {
+    "value": 0.22,
+    "unit": "mesh units (outline thickness on the thick side)",
+    "range": [
+     0.11,
+     0.44
+    ],
+    "src": "char-ak/look/build.js and gunman.js (approved golden) boot outline 0.08/0.22 (thicker because the boot is small); range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+    "measured": false
+   }
+  },
+  "hands": {
+   "thinMeshUnits": {
+    "value": 0.004,
+    "unit": "mesh units (outline thickness on the thin side)",
+    "range": [
+     0.002,
+     0.008
+    ],
+    "src": "char-ak/look/build.js and gunman.js (approved golden) hand outline 0.004/0.009; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+    "measured": false
+   },
+   "thickMeshUnits": {
+    "value": 0.009,
+    "unit": "mesh units (outline thickness on the thick side)",
+    "range": [
+     0.0045,
+     0.018
+    ],
+    "src": "char-ak/look/build.js and gunman.js (approved golden) hand outline 0.004/0.009; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+    "measured": false
+   }
+  },
+  "bandana": {
+   "band": {
+    "thinMeshUnits": {
+     "value": 0.02,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.01,
+      0.04
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) bandana band outline 0.02/0.06; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.06,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.03,
+      0.12
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) bandana band outline 0.02/0.06; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   },
+   "knot": {
+    "thinMeshUnits": {
+     "value": 0.015,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.0075,
+      0.03
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) bandana knot outline 0.015/0.045; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.045,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.0225,
+      0.09
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) bandana knot outline 0.015/0.045; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   },
+   "tail": {
+    "thinMeshUnits": {
+     "value": 0.012,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.006,
+      0.024
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) bandana tail outline 0.012/0.035; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.035,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.0175,
+      0.07
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) bandana tail outline 0.012/0.035; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   }
+  },
+  "strawHat": {
+   "crown": {
+    "thinMeshUnits": {
+     "value": 0.02,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.01,
+      0.04
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) hat crown outline 0.02/0.06; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.06,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.03,
+      0.12
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) hat crown outline 0.02/0.06; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   },
+   "brim": {
+    "thinMeshUnits": {
+     "value": 0.015,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.0075,
+      0.03
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) hat brim outline 0.015/0.045; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.045,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.0225,
+      0.09
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) hat brim outline 0.015/0.045; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   },
+   "band": {
+    "thinMeshUnits": {
+     "value": 0.01,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.005,
+      0.02
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) hat band outline 0.01/0.02; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.02,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.01,
+      0.04
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) hat band outline 0.01/0.02; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   }
+  },
+  "neckerchief": {
+   "ring": {
+    "thinMeshUnits": {
+     "value": 0.003,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.0015,
+      0.006
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) neckerchief ring outline 0.003/0.008; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.008,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.004,
+      0.016
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) neckerchief ring outline 0.003/0.008; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   },
+   "tip": {
+    "thinMeshUnits": {
+     "value": 0.003,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.0015,
+      0.006
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) neckerchief tip outline 0.003/0.008; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.008,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.004,
+      0.016
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) neckerchief tip outline 0.003/0.008; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   }
+  },
+  "chestRig": {
+   "vest": {
+    "thinMeshUnits": {
+     "value": 0.003,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.0015,
+      0.006
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) chest rig vest outline 0.003/0.009; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.009,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.0045,
+      0.018
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) chest rig vest outline 0.003/0.009; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   },
+   "strap": {
+    "thinMeshUnits": {
+     "value": 0.002,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.001,
+      0.004
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) chest rig strap outline 0.002/0.006; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.006,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.003,
+      0.012
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) chest rig strap outline 0.002/0.006; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   },
+   "pouch": {
+    "thinMeshUnits": {
+     "value": 0.002,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.001,
+      0.004
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) chest rig pouch outline 0.002/0.007; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.007,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.0035,
+      0.014
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) chest rig pouch outline 0.002/0.007; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   },
+   "flap": {
+    "thinMeshUnits": {
+     "value": 0.002,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.001,
+      0.004
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) chest rig flap outline 0.002/0.006; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.006,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.003,
+      0.012
+     ],
+     "src": "char-ak/look/build.js and gunman.js (approved golden) chest rig flap outline 0.002/0.006; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   }
+  },
+  "flatCap": {
+   "crown": {
+    "thinMeshUnits": {
+     "value": 0.02,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.01,
+      0.04
+     ],
+     "src": "film-local wardrobe (flat cap crown): same weight as the strawHat crown outline of the approved gunman film (char-ak/look/build.js); range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.06,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.03,
+      0.12
+     ],
+     "src": "film-local wardrobe (flat cap crown): same weight as the strawHat crown outline of the approved gunman film (char-ak/look/build.js); range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   },
+   "peak": {
+    "thinMeshUnits": {
+     "value": 0.015,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.0075,
+      0.03
+     ],
+     "src": "film-local wardrobe (flat cap peak): same weight as the strawHat brim outline of the approved gunman film (char-ak/look/build.js); range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.045,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.0225,
+      0.09
+     ],
+     "src": "film-local wardrobe (flat cap peak): same weight as the strawHat brim outline of the approved gunman film (char-ak/look/build.js); range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   }
+  },
+  "garment": {
+   "body": {
+    "thinMeshUnits": {
+     "value": 0.003,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.0015,
+      0.006
+     ],
+     "src": "film-local wardrobe (knit or jacket body): same weight as the chestRig vest outline of the approved gunman film (char-ak/look/build.js); range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.009,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.0045,
+      0.018
+     ],
+     "src": "film-local wardrobe (knit or jacket body): same weight as the chestRig vest outline of the approved gunman film (char-ak/look/build.js); range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   },
+   "trim": {
+    "thinMeshUnits": {
+     "value": 0.002,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.001,
+      0.004
+     ],
+     "src": "film-local wardrobe (rib, neck trim, zip, collar, pockets): same weight as the chestRig strap outline of the approved gunman film (char-ak/look/build.js); range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.006,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.003,
+      0.012
+     ],
+     "src": "film-local wardrobe (rib, neck trim, zip, collar, pockets): same weight as the chestRig strap outline of the approved gunman film (char-ak/look/build.js); range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   }
+  },
+  "necktie": {
+   "knot": {
+    "thinMeshUnits": {
+     "value": 0.003,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.0015,
+      0.006
+     ],
+     "src": "film-local wardrobe (tie knot and shirt collar): same weight as the neckerchief ring outline of the approved gunman film (char-ak/look/build.js); range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.008,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.004,
+      0.016
+     ],
+     "src": "film-local wardrobe (tie knot and shirt collar): same weight as the neckerchief ring outline of the approved gunman film (char-ak/look/build.js); range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   },
+   "blade": {
+    "thinMeshUnits": {
+     "value": 0.003,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.0015,
+      0.006
+     ],
+     "src": "film-local wardrobe (tie blade): same weight as the neckerchief tip outline of the approved gunman film (char-ak/look/build.js); range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.008,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.004,
+      0.016
+     ],
+     "src": "film-local wardrobe (tie blade): same weight as the neckerchief tip outline of the approved gunman film (char-ak/look/build.js); range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   }
+  },
+  "glasses": {
+   "rim": {
+    "thinMeshUnits": {
+     "value": 0.002,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.001,
+      0.004
+     ],
+     "src": "film-local wardrobe (lens rims): same weight as the chestRig strap outline of the approved gunman film (char-ak/look/build.js); range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.006,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.003,
+      0.012
+     ],
+     "src": "film-local wardrobe (lens rims): same weight as the chestRig strap outline of the approved gunman film (char-ak/look/build.js); range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   },
+   "arm": {
+    "thinMeshUnits": {
+     "value": 0.002,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.001,
+      0.004
+     ],
+     "src": "film-local wardrobe (arms and bridge): same weight as the chestRig strap outline of the approved gunman film (char-ak/look/build.js); range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.006,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.003,
+      0.012
+     ],
+     "src": "film-local wardrobe (arms and bridge): same weight as the chestRig strap outline of the approved gunman film (char-ak/look/build.js); range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   }
+  },
+  "moustache": {
+   "lobe": {
+    "thinMeshUnits": {
+     "value": 0.002,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.001,
+      0.004
+     ],
+     "src": "film-local wardrobe (moustache lobes): same weight as the chestRig strap outline of the approved gunman film (char-ak/look/build.js); range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.006,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.003,
+      0.012
+     ],
+     "src": "film-local wardrobe (moustache lobes): same weight as the chestRig strap outline of the approved gunman film (char-ak/look/build.js); range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   }
+  },
+  "suit": {
+   "welt": {
+    "thinMeshUnits": {
+     "value": 0.002,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.001,
+      0.004
+     ],
+     "src": "film-local wardrobe (visual-dev round 6, engineer jacket chest welt): same weight as the garment trim outline of this file; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.006,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.003,
+      0.012
+     ],
+     "src": "film-local wardrobe (visual-dev round 6, engineer jacket chest welt): same weight as the garment trim outline of this file; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   },
+   "rule": {
+    "thinMeshUnits": {
+     "value": 0.0015,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.00075,
+      0.003
+     ],
+     "src": "film-local wardrobe (visual-dev round 6, slide rule): a thin object, so a step lighter than the welt; it must stay under the rule width at 480x854; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.004,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.002,
+      0.008
+     ],
+     "src": "film-local wardrobe (visual-dev round 6, slide rule): a thin object, so a step lighter than the welt; it must stay under the rule width at 480x854; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   },
+   "pencil": {
+    "thinMeshUnits": {
+     "value": 0.0015,
+     "unit": "mesh units (outline thickness on the thin side)",
+     "range": [
+      0.00075,
+      0.003
+     ],
+     "src": "film-local wardrobe (visual-dev round 6, pencil): same weight as the slide rule; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    },
+    "thickMeshUnits": {
+     "value": 0.004,
+     "unit": "mesh units (outline thickness on the thick side)",
+     "range": [
+      0.002,
+      0.008
+     ],
+     "src": "film-local wardrobe (visual-dev round 6, pencil): same weight as the slide rule; range half to double is a perceptual limit, not measured: below half the line is under one pixel at 480x854, above double it closes the thin forms",
+     "measured": false
+    }
+   }
+  }
+ },
+ "shape": {
+  "head": {
+   "eggScaleY": {
+    "value": 0.985,
+    "unit": "ratio of head radius",
+    "range": [
+     0.93,
+     1.0
+    ],
+    "src": "char-ak/look/build.js and gunman.js (approved golden) egg.scale.set(1, 0.985, 0.97); design limit, not measured: below 0.93 the head reads as an oval, above 1.0 it is wider than tall and no longer the Rick egg",
+    "measured": false
+   },
+   "eggScaleZ": {
+    "value": 0.97,
+    "unit": "ratio of head radius",
+    "range": [
+     0.9,
+     1.0
+    ],
+    "src": "char-ak/look/build.js and gunman.js (approved golden) egg.scale.set(1, 0.985, 0.97); design limit, not measured: below 0.9 the face decal shell flattens against the skull, above 1.0 the head is deeper than wide",
+    "measured": false
+   },
+   "faceShellRadius": {
+    "value": 1.004,
+    "unit": "ratio of head radius",
+    "range": [
+     1.001,
+     1.02
+    ],
+    "src": "char-ak/look/build.js and gunman.js (approved golden) face decal sphere radius 1.004; below 1.001 the decal z-fights with the skin, above 1.02 it floats off the head in side view",
+    "measured": false
+   }
+  },
+  "torso": {
+   "profileBase": {
+    "value": 1.04,
+    "unit": "ratio of body radius at the hips",
+    "range": [
+     0.9,
+     1.2
+    ],
+    "src": "char-ak/look/build.js and gunman.js (approved golden) torso lathe radius 1.04 - 0.16u; design limit, not measured: the torso narrows from hips to chest, below 0.9 the hips pinch, above 1.2 the body reads as a barrel",
+    "measured": false
+   },
+   "profileTaper": {
+    "value": 0.16,
+    "unit": "ratio of body radius lost from hips to chest",
+    "range": [
+     0.05,
+     0.3
+    ],
+    "src": "char-ak/look/build.js and gunman.js (approved golden) torso lathe radius 1.04 - 0.16u; design limit, not measured: below 0.05 the torso is a tube, above 0.3 the shoulders vanish",
+    "measured": false
+   },
+   "profileExponent": {
+    "value": 2.6,
+    "unit": "superellipse exponent of the lathe profile",
+    "range": [
+     2,
+     4
+    ],
+    "src": "char-ak/look/build.js and gunman.js (approved golden) torso lathe profile pow(1 - s^2.6, 1/2.6); exponent 2 is an ellipse (pointed ends), above 4 the ends turn flat like a can",
+    "measured": false
+   },
+   "skirtBelowM": {
+    "value": 0.04,
+    "unit": "m at the reference body; times height / referenceHeight",
+    "range": [
+     0.02,
+     0.08
+    ],
+    "src": "char-ak/look/build.js and gunman.js (approved golden) torso lathe starts 0.04 below the hips so the shirt covers the trouser top; below 0.02 the hip joint shows, above 0.08 the shirt hangs past the crotch",
+    "measured": false
+   }
+  }
+ }
+}

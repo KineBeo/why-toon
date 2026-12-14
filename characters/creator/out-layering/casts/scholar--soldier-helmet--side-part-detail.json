@@ -1,0 +1,61 @@
+{
+ "id": "layering-scholar--soldier-helmet--side-part-detail",
+ "name": "Scholar (role, modern)",
+ "archetype": "adult",
+ "body": {
+  "height": 1.66,
+  "girth": 0.85,
+  "headSize": 1,
+  "armScale": 1.1
+ },
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-day"
+  }
+ },
+ "hair": {
+  "part": "side-part-detail",
+  "slots": {
+   "color": "hair-ginger"
+  }
+ },
+ "shirt": {
+  "part": "solid",
+  "slots": {
+   "base": "shirt-white"
+  }
+ },
+ "pants": {
+  "part": "plain",
+  "slots": {
+   "color": "trouser-brown"
+  }
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "shirt-white",
+   "legs": "trouser-brown"
+  }
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "oxford",
+  "slots": {
+   "color": "boot-brown",
+   "sole": "sole-black"
+  }
+ },
+ "accessory": {
+  "part": "braess-knit-tie"
+ },
+ "headwear": {
+  "part": "soldier-helmet"
+ },
+ "outerwear": {
+  "part": "sweater-vest"
+ }
+}

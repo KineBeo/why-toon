@@ -1,0 +1,58 @@
+{
+ "id": "layering-worker--worker-hardhat-detail--shell",
+ "name": "Worker (role, modern)",
+ "archetype": "adult",
+ "body": {
+  "height": 1.68,
+  "girth": 1.08,
+  "headSize": 1,
+  "armScale": 1.1
+ },
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-day"
+  }
+ },
+ "hair": {
+  "part": "shell",
+  "slots": {
+   "color": "hair-ginger"
+  }
+ },
+ "shirt": {
+  "part": "solid",
+  "slots": {
+   "base": "shirt-work-beige"
+  }
+ },
+ "pants": {
+  "part": "plain",
+  "slots": {
+   "color": "blaumann-blue"
+  }
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "blaumann-blue",
+   "legs": "blaumann-blue"
+  }
+ },
+ "hands": {
+  "part": "worker-gloves"
+ },
+ "feet": {
+  "part": "boots",
+  "slots": {
+   "color": "boot-brown",
+   "sole": "sole-black"
+  }
+ },
+ "headwear": {
+  "part": "worker-hardhat-detail"
+ },
+ "outerwear": {
+  "part": "worker-coverall"
+ }
+}

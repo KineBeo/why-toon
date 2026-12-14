@@ -1,0 +1,790 @@
+{
+ "id": "driver-jacket-detail",
+ "kind": "outerwear",
+ "builder": "suit",
+ "socket": "torso",
+ "slots": {
+  "color": "cardigan-cream",
+  "trim": "jacket-trim",
+  "collar": "jacket-trim",
+  "lapel": "=trim",
+  "button": "zip-dark",
+  "seam": "=trim",
+  "shirtCollar": "shirt-white",
+  "welt": "jacket-trim",
+  "rule": "leather-black",
+  "cursor": "cap-band",
+  "pencil": "pencil-red",
+  "tip": "straw",
+  "tick": "leather-black",
+  "ferrule": "brass",
+  "pen": "cursor-black",
+  "penMetal": "brass"
+ },
+ "params": {
+  "pockets": 2
+ },
+ "sizesSrc": "film-local wardrobe (visual-dev round 2): one garment builder for knitwear and jackets: a shell round the torso over the torso profile with an optional V or round neck cut, a rib band at the hem, trim on the neck edge, and optionally a zip (the driver jacket uses buttons instead), a collar ring and pockets; torso-relative; range half to double of the value (zero values: 0 to a design maximum), outside it the piece stops reading as the garment Added pieces (lapels, buttons, pocket flaps, sleeves, shoulder seam, waist folds): design value, visual-dev round 4, taxi driver jacket; range half to double, zero values 0 to a design maximum; every new size is 0 (off) in the sweaters. Round 4 fix: ripples are windowed to their own width and spaced by foldSpacing; neckDepth 0.28 so the V opens enough for the lapels to read. buttonTopY 0.62 so the top button sits below the deeper V. Shirt collar sizes (shirtCollar, shirtCollarDrop, shirtCollarRise): design value, visual-dev round 4; 0 (off) here. Round 11 (driver to engineer r8 level, Kai 10/12): design value, visual-dev r11, chosen by eye on the 480 px turnaround; range unchanged. Builder suit (the engineer jacket builder) so a chest welt pocket carries the driver kit: a black leather order pad (the rule box, 7 x 2.8 cm, no ticks, cap-band strap as the cursor), a short pencil 9 cm and a black ballpoint; waist folds stay off (0.03 read as stripes in r11); buttons 11 mm. Pocket sizes copied from suit-jacket-detail with their ranges.",
+ "sizes": {
+  "bottomY": {
+   "value": 0.2,
+   "unit": "fraction of torso height, hem height",
+   "range": [
+    0.1,
+    0.4
+   ]
+  },
+  "topY": {
+   "value": 0.99,
+   "unit": "fraction of torso height, shoulder line",
+   "range": [
+    0.5,
+    1.0
+   ]
+  },
+  "fullness": {
+   "value": 1.14,
+   "unit": "ratio of torso radius; bulk of the garment",
+   "range": [
+    1.0,
+    1.3
+   ]
+  },
+  "outset": {
+   "value": 0.01,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.0,
+    0.03
+   ]
+  },
+  "neckDepth": {
+   "value": 0.28,
+   "unit": "fraction of torso height, how far the neck cut drops at the front",
+   "range": [
+    0.0,
+    0.5
+   ]
+  },
+  "neckHalfWidth": {
+   "value": 0.5,
+   "unit": "fraction of body radius, half width of the neck cut at the shoulder line",
+   "range": [
+    0.25,
+    1.0
+   ]
+  },
+  "neckExponent": {
+   "value": 1.0,
+   "unit": "ratio, 1 is a V, 2 or more a rounder U",
+   "range": [
+    1,
+    3
+   ]
+  },
+  "hemRibHeight": {
+   "value": 0.09,
+   "unit": "fraction of torso height, rib band at the hem (0 none)",
+   "range": [
+    0.0,
+    0.2
+   ]
+  },
+  "ribOutset": {
+   "value": 0.004,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.001,
+    0.02
+   ]
+  },
+  "neckTrimTube": {
+   "value": 0.007,
+   "unit": "m at the reference body; times height / referenceHeight, neck trim thickness (0 none)",
+   "range": [
+    0.0,
+    0.02
+   ]
+  },
+  "zipTube": {
+   "value": 0.004,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.001,
+    0.01
+   ]
+  },
+  "collarTube": {
+   "value": 0.02,
+   "unit": "m at the reference body; times height / referenceHeight, collar ring thickness (0 none)",
+   "range": [
+    0.0,
+    0.04
+   ]
+  },
+  "collarRadius": {
+   "value": 0.46,
+   "unit": "fraction of body radius",
+   "range": [
+    0.3,
+    0.9
+   ]
+  },
+  "collarLift": {
+   "value": 0.0,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    -0.03,
+    0.05
+   ]
+  },
+  "pocketY": {
+   "value": 0.4,
+   "unit": "fraction of torso height",
+   "range": [
+    0.2,
+    0.6
+   ]
+  },
+  "pocketX": {
+   "value": 0.5,
+   "unit": "fraction of body radius",
+   "range": [
+    0.3,
+    0.8
+   ]
+  },
+  "pocketWidth": {
+   "value": 0.07,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.03,
+    0.12
+   ]
+  },
+  "pocketHeight": {
+   "value": 0.06,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.03,
+    0.1
+   ]
+  },
+  "pocketDepth": {
+   "value": 0.02,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.01,
+    0.04
+   ]
+  },
+  "pocketRound": {
+   "value": 0.008,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.002,
+    0.02
+   ]
+  },
+  "pocketOutset": {
+   "value": 0.012,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.004,
+    0.03
+   ]
+  },
+  "pocketTurn": {
+   "value": 0.8,
+   "unit": "ratio",
+   "range": [
+    0.4,
+    1.2
+   ]
+  },
+  "lapelWidth": {
+   "value": 0.3,
+   "unit": "fraction of body radius, width of the folded-back lapel panel (0 none)",
+   "range": [
+    0,
+    0.6
+   ]
+  },
+  "lapelLength": {
+   "value": 1.0,
+   "unit": "fraction of the neck cut depth, how far down the V edge the lapel runs",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "lapelOutset": {
+   "value": 0.008,
+   "unit": "m at the reference body; times height / referenceHeight, lapel lift off the shell",
+   "range": [
+    0,
+    0.02
+   ]
+  },
+  "buttonCount": {
+   "value": 3,
+   "unit": "count, buttons on the front centre line (0 none)",
+   "range": [
+    0,
+    6
+   ]
+  },
+  "buttonRadius": {
+   "value": 0.011,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0,
+    0.02
+   ]
+  },
+  "buttonTopY": {
+   "value": 0.62,
+   "unit": "fraction of torso height, top button",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "buttonBottomY": {
+   "value": 0.32,
+   "unit": "fraction of torso height, bottom button",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "flapHeight": {
+   "value": 0.03,
+   "unit": "m at the reference body; times height / referenceHeight, pocket flap height (0 none)",
+   "range": [
+    0,
+    0.05
+   ]
+  },
+  "flapOverhang": {
+   "value": 0.006,
+   "unit": "m at the reference body; times height / referenceHeight, how far the flap passes the pocket at the top and both sides",
+   "range": [
+    0,
+    0.02
+   ]
+  },
+  "sleeveLength": {
+   "value": 0.9,
+   "unit": "fraction of arm length, sleeve from the shoulder down (0 none)",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "sleeveFullness": {
+   "value": 1.35,
+   "unit": "ratio of arm radius; must exceed 1 whenever sleeveLength is above 0 (gate L2 sleeve row)",
+   "range": [
+    0,
+    2
+   ]
+  },
+  "cuffHeight": {
+   "value": 0.1,
+   "unit": "fraction of sleeve length, trim cuff band at the sleeve end",
+   "range": [
+    0,
+    0.3
+   ]
+  },
+  "seamTube": {
+   "value": 0.003,
+   "unit": "m at the reference body; times height / referenceHeight, shoulder seam thickness (0 none)",
+   "range": [
+    0,
+    0.008
+   ]
+  },
+  "foldCount": {
+   "value": 3,
+   "unit": "count, waist ripples above the hem rib (0 none)",
+   "range": [
+    0,
+    6
+   ]
+  },
+  "foldDepth": {
+   "value": 0,
+   "unit": "fraction of shell radius, how deep a ripple is pressed in (0 none)",
+   "range": [
+    0,
+    0.1
+   ]
+  },
+  "foldY": {
+   "value": 0.33,
+   "unit": "fraction of torso height, centre of the lowest ripple",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "foldWidth": {
+   "value": 0.04,
+   "unit": "fraction of torso height, width of one ripple",
+   "range": [
+    0,
+    0.1
+   ]
+  },
+  "foldSpacing": {
+   "value": 0.05,
+   "unit": "fraction of torso height, centre to centre distance between ripples; each ripple acts only inside its own width",
+   "range": [
+    0,
+    0.15
+   ]
+  },
+  "shirtCollar": {
+   "value": 0,
+   "unit": "fraction of the neck cut half width, reach of the shirt collar flap inside the V (0 none)",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "shirtCollarDrop": {
+   "value": 0.35,
+   "unit": "fraction of the neck cut depth, how far the collar tip drops into the V",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "shirtCollarRise": {
+   "value": 0.0,
+   "unit": "fraction of torso height, collar above the shoulder line",
+   "range": [
+    0,
+    0.05
+   ]
+  },
+  "breastSide": {
+   "value": 1,
+   "unit": "side of the chest, +1 wearer's left, -1 wearer's right",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  "breastX": {
+   "value": 0.58,
+   "unit": "fraction of body radius, pocket centre from the middle line",
+   "range": [
+    0.25,
+    0.8
+   ]
+  },
+  "breastY": {
+   "value": 0.66,
+   "unit": "fraction of torso height, pocket mouth",
+   "range": [
+    0.5,
+    0.95
+   ]
+  },
+  "breastTurn": {
+   "value": 0.8,
+   "unit": "ratio, how far the pocket turns with the chest curve",
+   "range": [
+    0.4,
+    1.2
+   ]
+  },
+  "weltOutset": {
+   "value": 0.012,
+   "unit": "m at the reference body; times height / referenceHeight, welt lift off the jacket shell",
+   "range": [
+    0.004,
+    0.03
+   ]
+  },
+  "weltWidth": {
+   "value": 0.085,
+   "unit": "m at the reference body; times height / referenceHeight, welt width",
+   "range": [
+    0.025,
+    0.1
+   ]
+  },
+  "weltHeight": {
+   "value": 0.02,
+   "unit": "m at the reference body; times height / referenceHeight, welt height",
+   "range": [
+    0.006,
+    0.024
+   ]
+  },
+  "weltDepth": {
+   "value": 0.012,
+   "unit": "m at the reference body; times height / referenceHeight, welt depth",
+   "range": [
+    0.006,
+    0.024
+   ]
+  },
+  "weltRound": {
+   "value": 0.005,
+   "unit": "m at the reference body; times height / referenceHeight, welt corner radius (under half the smallest welt side)",
+   "range": [
+    0.001,
+    0.006
+   ]
+  },
+  "ruleDx": {
+   "value": -0.008,
+   "unit": "m at the reference body; times height / referenceHeight, slide rule offset from the pocket centre, along the chest",
+   "range": [
+    -0.02,
+    0.02
+   ]
+  },
+  "ruleWidth": {
+   "value": 0.028,
+   "unit": "m at the reference body; times height / referenceHeight, slide rule width",
+   "range": [
+    0.007,
+    0.028
+   ]
+  },
+  "ruleLength": {
+   "value": 0.07,
+   "unit": "m at the reference body; times height / referenceHeight, slide rule length, bottom to top",
+   "range": [
+    0.04,
+    0.17
+   ]
+  },
+  "ruleDepth": {
+   "value": 0.006,
+   "unit": "m at the reference body; times height / referenceHeight, slide rule thickness",
+   "range": [
+    0.003,
+    0.012
+   ]
+  },
+  "ruleRound": {
+   "value": 0.002,
+   "unit": "m at the reference body; times height / referenceHeight, slide rule corner radius (under half the thickness)",
+   "range": [
+    0.0005,
+    0.003
+   ]
+  },
+  "ruleSink": {
+   "value": 0.035,
+   "unit": "m at the reference body; times height / referenceHeight, how far the rule end sits below the pocket mouth",
+   "range": [
+    0.01,
+    0.06
+   ]
+  },
+  "ruleLeanRad": {
+   "value": 0.05,
+   "unit": "rad, slide rule lean away from the chest middle (negative leans toward it)",
+   "range": [
+    -0.3,
+    0.3
+   ]
+  },
+  "ruleBehind": {
+   "value": 0.003,
+   "unit": "m at the reference body; times height / referenceHeight, slide rule depth behind the welt front face (0 flush)",
+   "range": [
+    0,
+    0.01
+   ]
+  },
+  "cursorWidthRatio": {
+   "value": 1.1,
+   "unit": "ratio, cursor width over the rule width",
+   "range": [
+    1,
+    2
+   ]
+  },
+  "cursorDepthRatio": {
+   "value": 1.7,
+   "unit": "ratio, cursor thickness over the rule thickness",
+   "range": [
+    1,
+    2.5
+   ]
+  },
+  "cursorHeight": {
+   "value": 0.018,
+   "unit": "m at the reference body; times height / referenceHeight, cursor height along the rule",
+   "range": [
+    0.006,
+    0.024
+   ]
+  },
+  "cursorRound": {
+   "value": 0.002,
+   "unit": "m at the reference body; times height / referenceHeight, cursor corner radius (under half the cursor thickness)",
+   "range": [
+    0.0005,
+    0.004
+   ]
+  },
+  "cursorY": {
+   "value": 0.55,
+   "unit": "fraction of rule length from the bottom, cursor centre",
+   "range": [
+    0.4,
+    0.95
+   ]
+  },
+  "pencilDx": {
+   "value": 0.028,
+   "unit": "m at the reference body; times height / referenceHeight, pencil offset from the pocket centre, along the chest",
+   "range": [
+    -0.03,
+    0.03
+   ]
+  },
+  "pencilLeanRad": {
+   "value": -0.12,
+   "unit": "rad, pencil lean (negative leans toward the chest middle)",
+   "range": [
+    -0.3,
+    0.3
+   ]
+  },
+  "pencilRadius": {
+   "value": 0.007,
+   "unit": "m at the reference body; times height / referenceHeight, pencil radius",
+   "range": [
+    0.003,
+    0.011
+   ]
+  },
+  "pencilLength": {
+   "value": 0.09,
+   "unit": "m at the reference body; times height / referenceHeight, pencil length without the tip",
+   "range": [
+    0.04,
+    0.18
+   ]
+  },
+  "pencilTip": {
+   "value": 0.02,
+   "unit": "m at the reference body; times height / referenceHeight, sharpened tip length",
+   "range": [
+    0.006,
+    0.028
+   ]
+  },
+  "pencilSink": {
+   "value": 0.03,
+   "unit": "m at the reference body; times height / referenceHeight, how far the pencil end sits below the pocket mouth",
+   "range": [
+    0.01,
+    0.06
+   ]
+  },
+  "pencilBehind": {
+   "value": 0.004,
+   "unit": "m at the reference body; times height / referenceHeight, pencil depth behind the welt front face",
+   "range": [
+    0,
+    0.01
+   ]
+  },
+  "tickCount": {
+   "value": 0,
+   "unit": "count of scale ticks printed on the slide-rule face",
+   "range": [
+    0,
+    16
+   ]
+  },
+  "tickStart": {
+   "value": 0.12,
+   "unit": "fraction of rule length, first tick from the bottom",
+   "range": [
+    0.0,
+    0.5
+   ]
+  },
+  "tickGap": {
+   "value": 0.07,
+   "unit": "fraction of rule length between ticks",
+   "range": [
+    0.03,
+    0.14
+   ]
+  },
+  "tickHeight": {
+   "value": 0.002,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.0006,
+    0.0024
+   ]
+  },
+  "tickDepth": {
+   "value": 0.0012,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.0004,
+    0.0016
+   ]
+  },
+  "tickLongRatio": {
+   "value": 0.6,
+   "unit": "fraction of rule width, long tick",
+   "range": [
+    0.3,
+    0.9
+   ]
+  },
+  "tickShortRatio": {
+   "value": 0.35,
+   "unit": "fraction of rule width, short tick",
+   "range": [
+    0.15,
+    0.6
+   ]
+  },
+  "ferruleY": {
+   "value": 0.82,
+   "unit": "fraction of pencil length, brass band height",
+   "range": [
+    0.5,
+    0.95
+   ]
+  },
+  "ferruleHeight": {
+   "value": 0.008,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.004,
+    0.016
+   ]
+  },
+  "ferruleScale": {
+   "value": 1.12,
+   "unit": "ratio of pencil radius",
+   "range": [
+    1.0,
+    1.3
+   ]
+  },
+  "penDx": {
+   "value": -0.03,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    -0.03,
+    0.0
+   ]
+  },
+  "penLeanRad": {
+   "value": 0.05,
+   "unit": "radians, design maximum",
+   "range": [
+    -0.2,
+    0.2
+   ]
+  },
+  "penRadius": {
+   "value": 0.0085,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.004,
+    0.009
+   ]
+  },
+  "penLength": {
+   "value": 0.13,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.05,
+    0.14
+   ]
+  },
+  "penSink": {
+   "value": 0.035,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.015,
+    0.06
+   ]
+  },
+  "penBehind": {
+   "value": 0.006,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.0,
+    0.012
+   ]
+  },
+  "penBandScale": {
+   "value": 1.1,
+   "unit": "ratio of pen radius",
+   "range": [
+    1.0,
+    1.3
+   ]
+  },
+  "penBandHeight": {
+   "value": 0.004,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.002,
+    0.008
+   ]
+  },
+  "penBandFromTop": {
+   "value": 0.03,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.015,
+    0.06
+   ]
+  },
+  "penClipWidth": {
+   "value": 0.004,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.0015,
+    0.006
+   ]
+  },
+  "penClipLength": {
+   "value": 0.03,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.015,
+    0.06
+   ]
+  },
+  "penClipDepth": {
+   "value": 0.0015,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.0008,
+    0.003
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "1960s"
+  ],
+  "setting": [
+   "city"
+  ]
+ }
+}

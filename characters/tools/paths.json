@@ -1,0 +1,4 @@
+{
+ "env": "OUT_DIR",
+ "outDir": { "value": "films/why-toon-characters", "unit": "path from the library root", "src": "Kai 09/12, plan P1 '3. ok': renders leave the core; films/ is git-ignored at the library root" }
+}

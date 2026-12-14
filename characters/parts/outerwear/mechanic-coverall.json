@@ -1,0 +1,168 @@
+{
+ "id": "mechanic-coverall",
+ "kind": "outerwear",
+ "builder": "kit",
+ "socket": "torso",
+ "slots": {
+  "color": "navy-deep",
+  "trim": "blaumann-trim",
+  "zip": "steel-grey",
+  "tool": "pencil-red"
+ },
+ "params": {
+  "items": [
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "band",
+    "size": [
+     -0.1,
+     0.97,
+     0.01
+    ],
+    "grow": 1.06,
+    "c": "color"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0,
+     0.6,
+     0
+    ],
+    "surf": 0.04,
+    "size": [
+     0.05,
+     0.75,
+     0.03,
+     0.01
+    ],
+    "c": "zip"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "band",
+    "size": [
+     0.27,
+     0.33,
+     0.02
+    ],
+    "grow": 1.08,
+    "c": "trim"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "tube",
+    "path": [
+     [
+      -0.5,
+      1.0,
+      0.5
+     ],
+     [
+      -0.3,
+      0.92,
+      0.82
+     ],
+     [
+      0,
+      0.78,
+      0.95
+     ]
+    ],
+    "size": [
+     0.05
+    ],
+    "c": "trim",
+    "mirror": true
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0.4,
+     0.66,
+     0
+    ],
+    "surf": 0.04,
+    "size": [
+     0.3,
+     0.28,
+     0.05,
+     0.03
+    ],
+    "c": "color",
+    "mirror": true
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0.4,
+     0.78,
+     0
+    ],
+    "surf": 0.07,
+    "size": [
+     0.32,
+     0.08,
+     0.06,
+     0.02
+    ],
+    "c": "trim",
+    "mirror": true
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0.6,
+     0.12,
+     0
+    ],
+    "surf": 0.04,
+    "size": [
+     0.3,
+     0.3,
+     0.05,
+     0.03
+    ],
+    "c": "trim",
+    "mirror": true
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0.5,
+     0.62,
+     0
+    ],
+    "surf": 0.1,
+    "size": [
+     0.06,
+     0.22,
+     0.03,
+     0.015
+    ],
+    "c": "tool"
+   }
+  ]
+ },
+ "facets": {
+  "era": [
+   "modern"
+  ],
+  "setting": [
+   "city"
+  ]
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "cast": "casts/engineer.json",
+ "acting": "acting/sb-L08.json",
+ "voice": "voice/sb-L08.json",
+ "clip": {
+  "t0": 0,
+  "duration": 4.57
+ },
+ "stage": {
+  "lightOffWindow": [
+   -3,
+   -2
+  ],
+  "sunDirection": [
+   0.36,
+   0.62,
+   0.7
+  ],
+  "exposure": [
+   [
+    0,
+    0.8
+   ]
+  ],
+  "shadowClose": [
+   90,
+   91
+  ],
+  "heroHead": [
+   0,
+   1.4,
+   0
+  ],
+  "lightDurationS": 10,
+  "lightAtS": null
+ },
+ "render": {
+  "w": 480,
+  "h": 854
+ },
+ "renderQuery": "mode=clip&view=q",
+ "prop": "props/clipboard.json",
+ "actors": [
+  {
+   "id": "driver",
+   "cast": "casts/taxidriver.json",
+   "acting": "acting/sb-L08-driver.json",
+   "mark": [
+    -1.5,
+    0.3
+   ]
+  }
+ ]
+}

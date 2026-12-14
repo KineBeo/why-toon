@@ -1,0 +1,292 @@
+{
+ "name": "neckar-bridge",
+ "about": "A stone arch bridge over the Neckar in Stuttgart, 1969: two lanes of slow cars in a queue and a cream Mercedes taxi crossing, one flight from above the bridge down to the taxi.",
+ "duration": 10,
+ "ref": "REF.md",
+ "era": {
+  "when": "1969, Stuttgart, West Germany, daytime",
+  "materials": "dressed sandstone blocks, cast-iron lamp masts, asphalt, painted steel car bodies with chrome, river water"
+ },
+ "sizes": {
+  "lane": {
+   "cm": 350,
+   "ref": "Traffic lane width"
+  },
+  "footway": {
+   "cm": 250,
+   "ref": "Bridge footway width"
+  },
+  "parapet": {
+   "cm": 110,
+   "ref": "Stone parapet height"
+  },
+  "span": {
+   "cm": 2400,
+   "ref": "Arch span"
+  },
+  "deck": {
+   "cm": 900,
+   "ref": "Deck height above the water"
+  },
+  "kerb": {
+   "cm": 15,
+   "ref": "Kerb height"
+  },
+  "lamp": {
+   "cm": 850,
+   "ref": "Street lamp height"
+  },
+  "merc": {
+   "cm": 468,
+   "ref": "Mercedes-Benz /8 (W115) length"
+  },
+  "beetle": {
+   "cm": 407,
+   "ref": "VW Beetle 1300 length"
+  }
+ },
+ "timeOfDay": {
+  "from": "day",
+  "to": "day",
+  "dawn": [
+   0,
+   0.2
+  ],
+  "sun": [
+   0,
+   0.3
+  ],
+  "disc": [
+   0.1,
+   0.4
+  ],
+  "sunDir": [
+   -0.45,
+   0.62,
+   0.64
+  ],
+  "exposure": [
+   [
+    0,
+    1.0
+   ],
+   [
+    10,
+    1.0
+   ]
+  ],
+  "keyLight": {
+   "direction": "from upper left behind the lens, elevation 38 deg",
+   "kelvin": 5800,
+   "note": "engine day preset (engine/light.js PRESETS.day), key colour from timeOfDay.sky.kelvin; same in every shot of this place"
+  },
+  "sky": {
+   "zenith": "#3a7fd0",
+   "horizon": "#dfe9ee",
+   "haze": "#c3d4de",
+   "kelvin": 5800,
+   "src": "estimate: a clear-sky palette picked for this place (blue overhead, pale at the horizon, haze tinted by the surroundings); no photo sample, see visual-dev/places/r2/README.md"
+  }
+ },
+ "palette": {
+  "colors": [
+   "#c9c3b4",
+   "#5d6b74",
+   "#e8dcc0",
+   "#2f4a5c"
+  ],
+  "accents": [
+   "#e8a21c",
+   "#b5412f"
+  ],
+  "subjects": [
+   {
+    "name": "amber taxi sign and stripe",
+    "hex": "#e8a21c"
+   }
+  ]
+ },
+ "bands": {
+  "fore": [
+   "hero cream taxi",
+   "stone parapet",
+   "kerb",
+   "litter bin"
+  ],
+  "mid": [
+   "queued sedan",
+   "lamp post",
+   "lane marking",
+   "bridge arch"
+  ],
+  "back": [
+   "hillside housing",
+   "church tower",
+   "poplar tree",
+   "far bank wall"
+  ]
+ },
+ "hero": {
+  "name": "a cream Mercedes /8 taxi with an amber roof sign, oncoming on the bridge",
+  "kind": "hero cream taxi",
+  "pos": [
+   -1.75,
+   0.75,
+   -14
+  ],
+  "sizeCm": 468,
+  "sizeRef": "Mercedes-Benz /8 (W115) length"
+ },
+ "story": [
+  {
+   "item": "queued sedan",
+   "tells": "both lanes are full and creeping: the bridge is jammed"
+  },
+  {
+   "item": "hero cream taxi",
+   "tells": "a cream taxi crossing, the cab the script follows"
+  },
+  {
+   "item": "lane marking",
+   "tells": "fresh centre line, the road is new enough to carry this traffic"
+  }
+ ],
+ "camera": {
+  "keys": [
+   [
+    0,
+    [
+     1,
+     10,
+     32
+    ],
+    [
+     0,
+     0,
+     -60
+    ],
+    46
+   ],
+   [
+    3,
+    [
+     0.5,
+     5,
+     22
+    ],
+    [
+     0,
+     1,
+     -50
+    ],
+    44
+   ],
+   [
+    4.4,
+    [
+     -0.2,
+     2.6,
+     13
+    ],
+    [
+     -0.5,
+     1,
+     -40
+    ],
+    42
+   ],
+   [
+    6,
+    [
+     0.1,
+     2.0,
+     3
+    ],
+    [
+     -1,
+     1,
+     -30
+    ],
+    41
+   ],
+   [
+    7.5,
+    [
+     0.5,
+     2.0,
+     -1
+    ],
+    [
+     -1.5,
+     0.8,
+     -14
+    ],
+    40
+   ],
+   [
+    8.9,
+    [
+     1.2,
+     2.4,
+     -7
+    ],
+    "hero",
+    40
+   ],
+   [
+    10.0,
+    "hero-end",
+    "hero",
+    40
+   ]
+  ],
+  "end": {
+   "dir": [
+    0.5,
+    0.3,
+    0.8
+   ],
+   "dist": 6.5
+  },
+  "phases": {
+   "establish": [
+    0,
+    3
+   ],
+   "flight": [
+    3,
+    7.5
+   ],
+   "push": [
+    7.5,
+    10
+   ]
+  },
+  "dof": [
+   7.6,
+   9.4
+  ],
+  "shadowClose": [
+   8,
+   9.4
+  ],
+  "focusMax": 18
+ },
+ "practicals": [],
+ "backdrop": {
+  "hills": [
+   [
+    -90,
+    -260,
+    70,
+    10
+   ],
+   [
+    90,
+    -260,
+    70,
+    9
+   ]
+  ]
+ }
+}

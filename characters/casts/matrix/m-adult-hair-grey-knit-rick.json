@@ -1,0 +1,33 @@
+{
+ "id": "m-adult-hair-grey-knit-rick",
+ "name": "adult, hair-grey, knit, rick",
+ "archetype": "adult",
+ "body": {},
+ "face": {
+  "part": "rick"
+ },
+ "hair": {
+  "part": "wavy",
+  "slots": {
+   "color": "hair-grey"
+  }
+ },
+ "limbs": {
+  "part": "sleeve"
+ },
+ "pants": {
+  "part": "plain"
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots"
+ },
+ "shirt": {
+  "part": "solid"
+ },
+ "outerwear": {
+  "part": "vneck-sweater"
+ }
+}

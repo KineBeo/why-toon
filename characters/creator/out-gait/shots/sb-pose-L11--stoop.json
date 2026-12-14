@@ -1,0 +1,55 @@
+{
+ "cast": "creator/out-gait/casts/sb-pose-L11--stoop.json",
+ "acting": "acting/sb-L11.json",
+ "voice": "voice/sb-L11.json",
+ "clip": {
+  "t0": 0,
+  "duration": 3.14
+ },
+ "stage": {
+  "lightOffWindow": [
+   -3,
+   -2
+  ],
+  "sunDirection": [
+   0.36,
+   0.62,
+   0.7
+  ],
+  "exposure": [
+   [
+    0,
+    0.8
+   ]
+  ],
+  "shadowClose": [
+   90,
+   91
+  ],
+  "heroHead": [
+   0,
+   1.4,
+   0
+  ],
+  "lightDurationS": 10,
+  "lightAtS": null
+ },
+ "render": {
+  "w": 480,
+  "h": 854
+ },
+ "renderQuery": "mode=clip&view=q",
+ "prop": "props/coffee-cup.json",
+ "actors": [
+  {
+   "id": "driver",
+   "cast": "casts/taxidriver.json",
+   "acting": "acting/sb-L11-driver.json",
+   "prop": "props/coffee-cup.json",
+   "mark": [
+    0.95,
+    0
+   ]
+  }
+ ]
+}

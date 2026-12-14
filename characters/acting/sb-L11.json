@@ -1,0 +1,222 @@
+{
+ "about": "Beat L11 (storyboard sketch): the engineer sits on the bench, knees bent, feet on the ground, a paper cup in his left hand (the hand nearest the other man), the right hand resting on his knee; SMUG (R06); the head turns from the other man to the water on the word \"river\".",
+ "units": {
+  "time": "seconds",
+  "position": "metres on the ground (x, z)",
+  "yaw, lean, roll, twist, chestLean, head, aim, aimL": "radians",
+  "handR, handL": "arm-relative offset from the shoulder, in arm lengths [side, up, forward] in the chest frame; or a socket name; or an object {height, side, forward}: a point at height (fraction of body height) above the ground, side and forward in arm lengths in the body's yaw frame",
+  "footR, footL": "a socket name, or an object {height, side, forward}: height as a fraction of body height, side and forward in leg lengths from the hip joint, in the body's yaw frame",
+  "hipHeight": "height of the hip joints above the ground, in leg lengths (replaces crouch when present)",
+  "stance": "[spread in hip widths, stagger as a fraction of the style step, hop in metres]"
+ },
+ "dur": 3.14,
+ "position": [
+  0,
+  0
+ ],
+ "tracks": {
+  "yaw": [
+   [
+    0,
+    0
+   ]
+  ],
+  "crouch": [
+   [
+    0,
+    0
+   ]
+  ],
+  "lean": [
+   [
+    0,
+    0
+   ]
+  ],
+  "roll": [
+   [
+    0,
+    0
+   ]
+  ],
+  "twist": [
+   [
+    0,
+    0
+   ]
+  ],
+  "chestLean": [
+   [
+    0,
+    0.04
+   ]
+  ],
+  "head": [
+   [
+    0,
+    [
+     0.5,
+     0.02,
+     0.0
+    ]
+   ],
+   [
+    "river-0.5",
+    [
+     0.5,
+     0.02,
+     0.0
+    ]
+   ],
+   [
+    "river",
+    [
+     0,
+     0.0,
+     0.0
+    ],
+    "eio"
+   ]
+  ],
+  "squash": [
+   [
+    0,
+    1
+   ]
+  ],
+  "bodySquash": [
+   [
+    0,
+    1
+   ]
+  ],
+  "stance": [
+   [
+    0,
+    [
+     1,
+     0,
+     0
+    ]
+   ]
+  ],
+  "handR": [
+   [
+    0,
+    {
+     "height": 0.34,
+     "side": -0.05,
+     "forward": 0.65
+    }
+   ]
+  ],
+  "aim": [
+   [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  "handL": [
+   [
+    0,
+    [
+     0.25,
+     -0.35,
+     0.6
+    ]
+   ]
+  ],
+  "face": [
+   [
+    0,
+    "R25"
+   ]
+  ],
+  "blinks": [
+   0.7,
+   2.2
+  ],
+  "hipHeight": [
+   [
+    0,
+    0.64
+   ]
+  ],
+  "footR": [
+   [
+    0,
+    {
+     "height": 0,
+     "side": -0.07,
+     "forward": 0.5
+    }
+   ]
+  ],
+  "footL": [
+   [
+    0,
+    {
+     "height": 0,
+     "side": 0.07,
+     "forward": 0.5
+    }
+   ]
+  ]
+ },
+ "events": [],
+ "intent": {
+  "contacts": [
+   {
+    "id": "cup-L",
+    "hand": "L",
+    "point": "gripL",
+    "from": 0,
+    "to": 3.14
+   }
+  ],
+  "plants": [
+   {
+    "foot": "R",
+    "from": 0,
+    "to": 3.14
+   },
+   {
+    "foot": "L",
+    "from": 0,
+    "to": 3.14
+   }
+  ],
+  "snapEvents": [],
+  "sync": [],
+  "sounds": [],
+  "seats": [
+   {
+    "id": "bench",
+    "from": 0,
+    "to": 3.14,
+    "height": 0.64
+   }
+  ],
+  "surfaces": [
+   {
+    "id": "knee-R",
+    "hand": "R",
+    "from": 0,
+    "to": 3.14,
+    "height": 0.34
+   }
+  ]
+ },
+ "allowedArchetypes": [
+  "adult",
+  "child",
+  "baby",
+  "elder"
+ ],
+ "propHand": "L",
+ "propGrip": "gripL"
+}

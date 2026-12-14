@@ -1,0 +1,10 @@
+{
+ "_doc": "AC-6 G13 DECAL-MATERIAL skin decals. A cast may carry skin: [{kind, at: [x, y], size}]; no field = the head as approved (0 px). at is in the face decal frame (0..1 across the face shell, x left to right, y bottom to top, 0.5 0.5 = the face centre), size scales the kind (default 1). Each kind is drawn into the head's skin texture (canvasPx, sphere uv) under the face decals. draw: dot (a filled disc, sizePx radius), scar (a slanted line of sizePx half-length with stitches crossing it), lines (lines bowed curves of sizePx half-width, gapPx apart: wrinkles), star (a points-pointed star, sizePx outer radius, inner ratio: a small tattoo).",
+ "draw": { "canvasPx": [1024, 512] },
+ "kinds": {
+  "mole": { "draw": "dot", "color": "#5a3a2a", "alpha": 0.95, "sizePx": 5 },
+  "scar": { "draw": "scar", "color": "#a8544a", "alpha": 0.9, "sizePx": 26, "linePx": 4, "slope": 0.55, "stitches": 4, "stitchPx": 8, "stitchLinePx": 2.5 },
+  "wrinkles": { "draw": "lines", "color": "#8a5a44", "alpha": 0.55, "sizePx": 34, "linePx": 2.5, "lines": 3, "gapPx": 9, "bowPx": 6 },
+  "tattoo": { "draw": "star", "color": "#2c4a7a", "alpha": 0.9, "sizePx": 16, "points": 5, "inner": 0.45 }
+ }
+}

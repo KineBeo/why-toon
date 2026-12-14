@@ -1,0 +1,210 @@
+{
+ "about": "Beat L07 (storyboard v2): the engineer stands at the closure line with the clipboard in his left hand; on the word \"closes\" the right arm points at the barrier row, DETERMINED (R18).",
+ "units": {
+  "time": "seconds",
+  "position": "metres on the ground (x, z)",
+  "yaw, lean, roll, twist, chestLean, head, aim, aimL": "radians",
+  "handR, handL": "arm-relative offset from the shoulder, in arm lengths [side, up, forward] in the chest frame; or a socket name; or an object {height, side, forward}: a point at height (fraction of body height) above the ground, side and forward in arm lengths in the body's yaw frame",
+  "footR, footL": "a socket name, or an object {height, side, forward}: height as a fraction of body height, side and forward in leg lengths from the hip joint, in the body's yaw frame",
+  "hipHeight": "height of the hip joints above the ground, in leg lengths (replaces crouch when present)",
+  "stance": "[spread in hip widths, stagger as a fraction of the style step, hop in metres]"
+ },
+ "dur": 4.57,
+ "position": [
+  0,
+  0
+ ],
+ "tracks": {
+  "yaw": [
+   [
+    0,
+    0
+   ]
+  ],
+  "crouch": [
+   [
+    0,
+    0
+   ]
+  ],
+  "lean": [
+   [
+    0,
+    0
+   ]
+  ],
+  "roll": [
+   [
+    0,
+    0
+   ]
+  ],
+  "twist": [
+   [
+    0,
+    0
+   ]
+  ],
+  "chestLean": [
+   [
+    0,
+    0
+   ]
+  ],
+  "head": [
+   [
+    0,
+    [
+     0.1,
+     -0.28,
+     0.03
+    ]
+   ],
+   [
+    "closes-0.4",
+    [
+     0.1,
+     -0.28,
+     0.03
+    ]
+   ],
+   [
+    "closes",
+    [
+     0.12,
+     -0.15,
+     0.1
+    ],
+    "eio"
+   ]
+  ],
+  "squash": [
+   [
+    0,
+    1
+   ]
+  ],
+  "bodySquash": [
+   [
+    0,
+    1
+   ]
+  ],
+  "stance": [
+   [
+    0,
+    [
+     1,
+     0,
+     0
+    ]
+   ]
+  ],
+  "handR": [
+   [
+    0,
+    [
+     0.05,
+     -0.35,
+     0.35
+    ]
+   ],
+   [
+    "closes-0.9",
+    [
+     0.05,
+     -0.35,
+     0.35
+    ]
+   ],
+   [
+    "closes",
+    [
+     0.4,
+     0.15,
+     0.75
+    ],
+    "eio"
+   ]
+  ],
+  "aim": [
+   [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  "handL": [
+   [
+    0,
+    [
+     0.15,
+     -0.75,
+     0.35
+    ]
+   ]
+  ],
+  "face": [
+   [
+    0,
+    "R03"
+   ],
+   [
+    "closes-0.3",
+    "R18"
+   ]
+  ],
+  "blinks": [
+   1.5,
+   3.2
+  ],
+  "aimL": [
+   [
+    0,
+    [
+     -0.35,
+     0.1,
+     0
+    ]
+   ]
+  ]
+ },
+ "events": [],
+ "intent": {
+  "contacts": [
+   {
+    "id": "clip-L",
+    "hand": "L",
+    "point": "gripLead",
+    "from": 0,
+    "to": 4.57
+   }
+  ],
+  "plants": [
+   {
+    "foot": "R",
+    "from": 0,
+    "to": 4.57
+   },
+   {
+    "foot": "L",
+    "from": 0,
+    "to": 4.57
+   }
+  ],
+  "snapEvents": [],
+  "sync": [],
+  "sounds": []
+ },
+ "allowedArchetypes": [
+  "adult",
+  "child",
+  "baby",
+  "elder"
+ ],
+ "propHand": "L",
+ "propGrip": "gripLead"
+}

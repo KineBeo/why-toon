@@ -1,0 +1,39 @@
+{
+ "id": "m-child-hair-ginger-soldier-rick-tan",
+ "name": "child, hair-ginger, soldier, rick-tan",
+ "archetype": "child",
+ "body": {},
+ "face": {
+  "part": "rick-tan"
+ },
+ "hair": {
+  "part": "shell",
+  "slots": {
+   "color": "hair-ginger"
+  }
+ },
+ "limbs": {
+  "part": "sleeve"
+ },
+ "shirt": {
+  "part": "camo"
+ },
+ "pants": {
+  "part": "fatigues"
+ },
+ "belt": {
+  "part": "buckle"
+ },
+ "hands": {
+  "part": "fingerless"
+ },
+ "feet": {
+  "part": "boots"
+ },
+ "headwear": {
+  "part": "bandana"
+ },
+ "outerwear": {
+  "part": "chest-rig"
+ }
+}

@@ -1,0 +1,379 @@
+{
+  "name": "city",
+  "about": "A Flatbush shopping street in Brooklyn at dawn on 5 October 1955, the morning after the Dodgers won their first World Series: confetti and ticker tape in the gutters, a bedsheet banner on a fire escape, bottles on the curb, and the dawn bundle of the Daily News — WHO'S A BUM! — dropped at the shut newsstand. One flight, no cuts: wide establishing shot over the street at night → down the street into the first sun at its end → push-in to the newspaper bundle with a Brooklyn pennant tucked under its twine.",
+  "duration": 10,
+  "ref": "REF.md",
+  "era": {
+    "when": "5 October 1955, dawn (about 6:40–7:05 EDT), Flatbush, Brooklyn: the morning after Game 7",
+    "materials": "red and brown common brick with limestone sills and lintels, galvanised sheet-metal cornices, cast-iron fire escapes and lamp posts, striped canvas awnings, painted wood fascia signs, plate-glass shop windows, cedar water tanks with steel hoops, concrete sidewalk flags, granite curbs, asphalt, 1955 steel sedans with chrome, newsprint and twine, wool felt pennant, galvanised steel garbage cans, brown glass bottles"
+  },
+  "sizes": {
+    "roadway": {
+      "cm": 1050,
+      "ref": "Roadway (curb to curb)"
+    },
+    "sidewalk": {
+      "cm": 457,
+      "ref": "Sidewalk width"
+    },
+    "lot": {
+      "cm": 762,
+      "ref": "Lot frontage"
+    },
+    "storey": {
+      "cm": 320,
+      "ref": "Storey height (walk-up)"
+    },
+    "shopStorey": {
+      "cm": 400,
+      "ref": "Ground-floor shop storey"
+    },
+    "curb": {
+      "cm": 18,
+      "ref": "Curb height"
+    },
+    "car": {
+      "cm": 497,
+      "ref": "1955 Chevrolet sedan length"
+    },
+    "waterTank": {
+      "cm": 335,
+      "ref": "Rooftop water tank"
+    },
+    "lampPost": {
+      "cm": 490,
+      "ref": "Cast-iron lamp post"
+    },
+    "hydrant": {
+      "cm": 76,
+      "ref": "Fire hydrant"
+    },
+    "paper": {
+      "cm": 38,
+      "ref": "Tabloid newspaper (folded)"
+    },
+    "pennant": {
+      "cm": 76,
+      "ref": "Felt pennant"
+    },
+    "can": {
+      "cm": 66,
+      "ref": "Garbage can (galvanised, 20 gal)"
+    },
+    "bottle": {
+      "cm": 24,
+      "ref": "Beer bottle (12 oz)"
+    },
+    "newsstand": {
+      "cm": 240,
+      "ref": "Newsstand (sidewalk kiosk)"
+    }
+  },
+  "timeOfDay": {
+    "from": "night",
+    "to": "sun",
+    "dawn": [
+      2.2,
+      6.2
+    ],
+    "sun": [
+      4.3,
+      7.6
+    ],
+    "disc": [
+      4.8,
+      5.8
+    ],
+    "sunDir": [
+      0.18,
+      0.15,
+      -0.97
+    ],
+    "exposure": [
+      [
+        0,
+        1.3
+      ],
+      [
+        3.6,
+        1.3
+      ],
+      [
+        6.4,
+        0.84
+      ],
+      [
+        7.8,
+        0.8
+      ],
+      [
+        9.2,
+        0.8
+      ]
+    ]
+  },
+  "palette": {
+    "colors": [
+      "#1a2866",
+      "#8a4636",
+      "#6e6a78",
+      "#c9b9a2",
+      "#dc9a70"
+    ],
+    "accents": [
+      "#1f5fb4",
+      "#d8402c"
+    ],
+    "subjects": [
+      {
+        "name": "Dodger-blue pennant felt",
+        "hex": "#1f5fb4"
+      }
+    ]
+  },
+  "bands": {
+    "fore": [
+      "hero newspaper bundle",
+      "confetti",
+      "ticker tape",
+      "loose newspaper",
+      "beer bottle",
+      "garbage can",
+      "fire hydrant",
+      "newsstand",
+      "curb"
+    ],
+    "mid": [
+      "walk-up building",
+      "fire escape",
+      "shop awning",
+      "shop sign",
+      "parked sedan",
+      "lamp post",
+      "bedsheet banner"
+    ],
+    "back": [
+      "walk-up building",
+      "water tank",
+      "bank tower"
+    ]
+  },
+  "hero": {
+    "name": "the dawn bundle of the Daily News, WHO'S A BUM!, tied with twine, a Brooklyn pennant tucked under the twine",
+    "kind": "hero newspaper bundle",
+    "pos": [
+      -6.3,
+      0.31,
+      -12.5
+    ],
+    "sizeCm": 38,
+    "sizeRef": "Tabloid newspaper (folded)"
+  },
+  "story": [
+    {
+      "item": "hero newspaper bundle",
+      "tells": "the morning paper confirms it: WHO'S A BUM! — Brooklyn won"
+    },
+    {
+      "item": "confetti",
+      "tells": "the whole street partied last night; nobody has swept yet"
+    },
+    {
+      "item": "bedsheet banner",
+      "tells": "a family painted DODGERS WORLD CHAMPS on a sheet and hung it from the fire escape"
+    },
+    {
+      "item": "beer bottle",
+      "tells": "the empties stand where the party sat on the curb"
+    },
+    {
+      "item": "garbage can",
+      "tells": "knocked over in the celebration, its trash spilled into the gutter"
+    },
+    {
+      "item": "ticker tape",
+      "tells": "tape thrown from the windows still hangs from the fire escapes and lamp posts"
+    }
+  ],
+  "camera": {
+    "keys": [
+      [
+        0.0,
+        [
+          1.4,
+          9.0,
+          24.0
+        ],
+        [
+          0.0,
+          2.5,
+          -40
+        ],
+        46
+      ],
+      [
+        3.0,
+        [
+          0.8,
+          4.6,
+          16.5
+        ],
+        [
+          0.0,
+          2.0,
+          -40
+        ],
+        44
+      ],
+      [
+        4.4,
+        [
+          0.2,
+          1.95,
+          9.5
+        ],
+        [
+          -0.2,
+          1.6,
+          -40
+        ],
+        42
+      ],
+      [
+        6.0,
+        [
+          -0.6,
+          1.75,
+          0.5
+        ],
+        [
+          -1.4,
+          1.3,
+          -40
+        ],
+        41
+      ],
+      [
+        7.5,
+        [
+          -2.6,
+          1.45,
+          -6.6
+        ],
+        [
+          -5.4,
+          0.5,
+          -14.0
+        ],
+        40
+      ],
+      [
+        8.9,
+        [
+          -4.7,
+          0.85,
+          -10.8
+        ],
+        "hero",
+        40
+      ],
+      [
+        10.0,
+        "hero-end",
+        "hero",
+        40
+      ]
+    ],
+    "end": {
+      "dir": [
+        0.5,
+        0.78,
+        0.38
+      ],
+      "dist": 1.0
+    },
+    "phases": {
+      "establish": [
+        0,
+        3
+      ],
+      "flight": [
+        3,
+        7.5
+      ],
+      "push": [
+        7.5,
+        10
+      ]
+    },
+    "dof": [
+      7.6,
+      9.4
+    ],
+    "shadowClose": [
+      8.0,
+      9.4
+    ],
+    "focusMax": 18
+  },
+  "practicals": [
+    {
+      "name": "lamp post by the newsstand",
+      "pos": [
+        -4.95,
+        4.55,
+        -8.0
+      ],
+      "target": [
+        -5.6,
+        0,
+        -9.5
+      ],
+      "color": "#ffbe6a",
+      "intensity": 45,
+      "angle": 0.95,
+      "penumbra": 0.6,
+      "fade": [
+        5.5,
+        8.0
+      ]
+    },
+    {
+      "name": "lamp post across the street",
+      "pos": [
+        4.95,
+        4.55,
+        6.0
+      ],
+      "target": [
+        3.6,
+        0,
+        4.0
+      ],
+      "color": "#ffbe6a",
+      "intensity": 45,
+      "angle": 0.95,
+      "penumbra": 0.6,
+      "fade": [
+        5.0,
+        7.5
+      ]
+    }
+  ],
+  "backdrop": {
+    "hills": [
+      [
+        -90,
+        -260,
+        70,
+        10
+      ],
+      [
+        90,
+        -260,
+        70,
+        9
+      ]
+    ]
+  }
+}

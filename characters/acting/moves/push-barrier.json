@@ -1,0 +1,247 @@
+{
+ "about": "Move push-barrier (Đẩy rào chắn), extracted from acting/sb-L07.json, 0 to 3.14 s. Hands on the rail at hip height, one hard push forward, the body drops and leans in. Holds the push pose; the shot supplies the rail (surfaces).",
+ "units": {
+  "time": "seconds",
+  "position": "metres on the ground (x, z)",
+  "yaw, lean, roll, twist, chestLean, head, aim": "radians",
+  "handR, handL": "arm-relative offset from the shoulder, in arm lengths [side, up, forward]",
+  "stance": "[spread in hip widths, stagger as a fraction of the style step, hop in metres]"
+ },
+ "dur": 3.14,
+ "position": [
+  0,
+  0
+ ],
+ "tracks": {
+  "yaw": [
+   [
+    0,
+    0
+   ]
+  ],
+  "crouch": [
+   [
+    0,
+    0
+   ]
+  ],
+  "lean": [
+   [
+    0,
+    0.45
+   ],
+   [
+    1.17,
+    0.45,
+    null
+   ],
+   [
+    1.57,
+    0.5700000000000001,
+    "eio"
+   ]
+  ],
+  "roll": [
+   [
+    0,
+    0
+   ]
+  ],
+  "twist": [
+   [
+    0,
+    0
+   ]
+  ],
+  "chestLean": [
+   [
+    0,
+    0.1
+   ]
+  ],
+  "head": [
+   [
+    0,
+    [
+     0,
+     -0.3,
+     0
+    ]
+   ]
+  ],
+  "squash": [
+   [
+    0,
+    1
+   ]
+  ],
+  "bodySquash": [
+   [
+    0,
+    1
+   ]
+  ],
+  "stance": [
+   [
+    0,
+    [
+     1,
+     0,
+     0
+    ]
+   ]
+  ],
+  "handR": [
+   [
+    0,
+    {
+     "height": 0.53,
+     "side": -0.22,
+     "forward": 0.75
+    }
+   ],
+   [
+    1.17,
+    {
+     "height": 0.53,
+     "side": -0.22,
+     "forward": 0.75
+    },
+    null
+   ],
+   [
+    1.57,
+    {
+     "height": 0.53,
+     "side": -0.22,
+     "forward": 0.9
+    },
+    "eo"
+   ]
+  ],
+  "aim": [
+   [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  "handL": [
+   [
+    0,
+    {
+     "height": 0.53,
+     "side": 0.22,
+     "forward": 0.75
+    }
+   ],
+   [
+    1.17,
+    {
+     "height": 0.53,
+     "side": 0.22,
+     "forward": 0.75
+    },
+    null
+   ],
+   [
+    1.57,
+    {
+     "height": 0.53,
+     "side": 0.22,
+     "forward": 0.9
+    },
+    "eo"
+   ]
+  ],
+  "face": [
+   [
+    0,
+    "R02"
+   ]
+  ],
+  "blinks": [
+   0.6
+  ],
+  "hipHeight": [
+   [
+    0,
+    0.88
+   ],
+   [
+    1.17,
+    0.88,
+    null
+   ],
+   [
+    1.57,
+    0.84,
+    "eio"
+   ]
+  ],
+  "footR": [
+   [
+    0,
+    {
+     "height": 0,
+     "side": -0.08,
+     "forward": -0.4
+    }
+   ]
+  ],
+  "footL": [
+   [
+    0,
+    {
+     "height": 0,
+     "side": 0.08,
+     "forward": 0.38
+    }
+   ]
+  ]
+ },
+ "events": [],
+ "intent": {
+  "contacts": [],
+  "plants": [
+   {
+    "foot": "R",
+    "from": 0,
+    "to": 3.14
+   },
+   {
+    "foot": "L",
+    "from": 0,
+    "to": 3.14
+   }
+  ],
+  "snapEvents": [],
+  "sync": [],
+  "sounds": [],
+  "surfaces": [
+   {
+    "id": "rail-R",
+    "hand": "R",
+    "from": 0,
+    "to": 3.14,
+    "height": 0.53
+   },
+   {
+    "id": "rail-L",
+    "hand": "L",
+    "from": 0,
+    "to": 3.14,
+    "height": 0.53
+   }
+  ]
+ },
+ "allowedArchetypes": [
+  "adult",
+  "child",
+  "baby",
+  "elder"
+ ]
+}

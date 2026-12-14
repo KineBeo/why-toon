@@ -1,0 +1,1277 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "style/expressions.json",
+ "description": "Rows are checked by faces/src/check_expressions.py. A part is chosen by its kind (oneOf, one branch per kind); every number carries its unit and range here. perSide values override params for that side.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "rows"
+ ],
+ "properties": {
+  "about": {
+   "type": "string"
+  },
+  "rows": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "code",
+     "key",
+     "name",
+     "eyes",
+     "brows",
+     "mouth",
+     "extras"
+    ],
+    "properties": {
+     "code": {
+      "type": "string",
+      "pattern": "^[A-Z][0-9]{2}$"
+     },
+     "key": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 2
+     },
+     "talk": {
+      "type": "boolean",
+      "description": "a talking mouth shape (the manifest marks it talk)"
+     },
+     "eyes": {
+      "$ref": "#/definitions/eye"
+     },
+     "brows": {
+      "$ref": "#/definitions/brow"
+     },
+     "mouth": {
+      "$ref": "#/definitions/mouth"
+     },
+     "extras": {
+      "type": "array",
+      "items": {
+       "$ref": "#/definitions/extra"
+      }
+     }
+    }
+   }
+  }
+ },
+ "definitions": {
+  "eye_lidded": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "drop": {
+     "type": "number",
+     "minimum": -10,
+     "maximum": 30,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): lid lower"
+    },
+    "tilt": {
+     "type": "number",
+     "minimum": -30,
+     "maximum": 30,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): inner end of the lid lower (negative = outer end lower)"
+    },
+    "gx": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): pupil shift right"
+    },
+    "gy": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): pupil shift down"
+    },
+    "low": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): lower lid cut, from the pupil bottom"
+    }
+   }
+  },
+  "eye_plain": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "gx": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): pupil shift right"
+    },
+    "gy": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): pupil shift down"
+    },
+    "s": {
+     "type": "number",
+     "minimum": 0.5,
+     "maximum": 1.5,
+     "unit": "multiplier of the pupil: size"
+    }
+   }
+  },
+  "eye_ring": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "gx": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): pupil shift right"
+    },
+    "gy": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): pupil shift down"
+    },
+    "pup": {
+     "type": "number",
+     "minimum": 5,
+     "maximum": 30,
+     "unit": "px, times the face shape eyeSize: pupil radius"
+    },
+    "r": {
+     "type": "number",
+     "minimum": 30,
+     "maximum": 80,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): ring radius"
+    },
+    "dy": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): eye shift down"
+    }
+   }
+  },
+  "eye_arc": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "dy": {
+     "type": "number",
+     "minimum": -20,
+     "maximum": 30,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): shift down"
+    }
+   }
+  },
+  "eye_shut": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "dy": {
+     "type": "number",
+     "minimum": -20,
+     "maximum": 30,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): shift down"
+    }
+   }
+  },
+  "eye_squeeze": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {}
+  },
+  "eye_slit": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "tilt": {
+     "type": "number",
+     "minimum": -30,
+     "maximum": 30,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): inner end lower"
+    },
+    "dy": {
+     "type": "number",
+     "minimum": -20,
+     "maximum": 30,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): shift down"
+    },
+    "w": {
+     "type": "number",
+     "minimum": 40,
+     "maximum": 140,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): width"
+    }
+   }
+  },
+  "eye_cry": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {}
+  },
+  "eye": {
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "lidded"
+      },
+      "params": {
+       "$ref": "#/definitions/eye_lidded"
+      },
+      "perSide": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "left": {
+         "$ref": "#/definitions/eye_lidded"
+        },
+        "right": {
+         "$ref": "#/definitions/eye_lidded"
+        }
+       }
+      },
+      "blink": {
+       "type": "string",
+       "enum": [
+        "keep"
+       ],
+       "description": "blink: keep = the eye is already closed (arc, cry, squeeze), draw it unchanged; omitted = the shut eye"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "plain"
+      },
+      "params": {
+       "$ref": "#/definitions/eye_plain"
+      },
+      "perSide": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "left": {
+         "$ref": "#/definitions/eye_plain"
+        },
+        "right": {
+         "$ref": "#/definitions/eye_plain"
+        }
+       }
+      },
+      "blink": {
+       "type": "string",
+       "enum": [
+        "keep"
+       ],
+       "description": "blink: keep = the eye is already closed (arc, cry, squeeze), draw it unchanged; omitted = the shut eye"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "ring"
+      },
+      "params": {
+       "$ref": "#/definitions/eye_ring"
+      },
+      "perSide": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "left": {
+         "$ref": "#/definitions/eye_ring"
+        },
+        "right": {
+         "$ref": "#/definitions/eye_ring"
+        }
+       }
+      },
+      "blink": {
+       "type": "string",
+       "enum": [
+        "keep"
+       ],
+       "description": "blink: keep = the eye is already closed (arc, cry, squeeze), draw it unchanged; omitted = the shut eye"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "arc"
+      },
+      "params": {
+       "$ref": "#/definitions/eye_arc"
+      },
+      "perSide": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "left": {
+         "$ref": "#/definitions/eye_arc"
+        },
+        "right": {
+         "$ref": "#/definitions/eye_arc"
+        }
+       }
+      },
+      "blink": {
+       "type": "string",
+       "enum": [
+        "keep"
+       ],
+       "description": "blink: keep = the eye is already closed (arc, cry, squeeze), draw it unchanged; omitted = the shut eye"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "shut"
+      },
+      "params": {
+       "$ref": "#/definitions/eye_shut"
+      },
+      "perSide": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "left": {
+         "$ref": "#/definitions/eye_shut"
+        },
+        "right": {
+         "$ref": "#/definitions/eye_shut"
+        }
+       }
+      },
+      "blink": {
+       "type": "string",
+       "enum": [
+        "keep"
+       ],
+       "description": "blink: keep = the eye is already closed (arc, cry, squeeze), draw it unchanged; omitted = the shut eye"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "squeeze"
+      },
+      "params": {
+       "$ref": "#/definitions/eye_squeeze"
+      },
+      "perSide": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "left": {
+         "$ref": "#/definitions/eye_squeeze"
+        },
+        "right": {
+         "$ref": "#/definitions/eye_squeeze"
+        }
+       }
+      },
+      "blink": {
+       "type": "string",
+       "enum": [
+        "keep"
+       ],
+       "description": "blink: keep = the eye is already closed (arc, cry, squeeze), draw it unchanged; omitted = the shut eye"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "slit"
+      },
+      "params": {
+       "$ref": "#/definitions/eye_slit"
+      },
+      "perSide": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "left": {
+         "$ref": "#/definitions/eye_slit"
+        },
+        "right": {
+         "$ref": "#/definitions/eye_slit"
+        }
+       }
+      },
+      "blink": {
+       "type": "string",
+       "enum": [
+        "keep"
+       ],
+       "description": "blink: keep = the eye is already closed (arc, cry, squeeze), draw it unchanged; omitted = the shut eye"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "cry"
+      },
+      "params": {
+       "$ref": "#/definitions/eye_cry"
+      },
+      "perSide": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "left": {
+         "$ref": "#/definitions/eye_cry"
+        },
+        "right": {
+         "$ref": "#/definitions/eye_cry"
+        }
+       }
+      },
+      "blink": {
+       "type": "string",
+       "enum": [
+        "keep"
+       ],
+       "description": "blink: keep = the eye is already closed (arc, cry, squeeze), draw it unchanged; omitted = the shut eye"
+      }
+     }
+    }
+   ]
+  },
+  "brow_brow": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "dy": {
+     "type": "number",
+     "minimum": -60,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): raise (negative = up)"
+    },
+    "inner": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): inner end lower (V when > 0, worried when < 0)"
+    },
+    "arch": {
+     "type": "number",
+     "minimum": -10,
+     "maximum": 20,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): middle raised"
+    },
+    "length": {
+     "type": "number",
+     "minimum": 40,
+     "maximum": 140,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): length"
+    },
+    "dx": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): shift right"
+    }
+   }
+  },
+  "brow": {
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "brow"
+      },
+      "params": {
+       "$ref": "#/definitions/brow_brow"
+      },
+      "perSide": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "left": {
+         "$ref": "#/definitions/brow_brow"
+        },
+        "right": {
+         "$ref": "#/definitions/brow_brow"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "mouth_dash": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "w": {
+     "type": "number",
+     "minimum": 20,
+     "maximum": 140,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): width"
+    },
+    "t": {
+     "type": "number",
+     "minimum": 6,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): thickness"
+    },
+    "dx": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): offset"
+    },
+    "dy": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): offset"
+    },
+    "tilt": {
+     "type": "number",
+     "minimum": -30,
+     "maximum": 30,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): right end lower"
+    }
+   }
+  },
+  "mouth_smirk": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "side": {
+     "type": "string",
+     "enum": [
+      "left",
+      "right"
+     ],
+     "description": "the side the mouth rises to"
+    },
+    "dx": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): offset"
+    },
+    "dy": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): offset"
+    },
+    "w": {
+     "type": "number",
+     "minimum": 20,
+     "maximum": 120,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): width"
+    }
+   }
+  },
+  "mouth_smile": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "w": {
+     "type": "number",
+     "minimum": 30,
+     "maximum": 140,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): width"
+    },
+    "h": {
+     "type": "number",
+     "minimum": 4,
+     "maximum": 60,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): depth"
+    },
+    "dx": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): offset"
+    },
+    "dy": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): offset"
+    },
+    "t": {
+     "type": "number",
+     "minimum": 6,
+     "maximum": 30,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): thickness"
+    }
+   }
+  },
+  "mouth_frown": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "w": {
+     "type": "number",
+     "minimum": 30,
+     "maximum": 140,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): width"
+    },
+    "h": {
+     "type": "number",
+     "minimum": 4,
+     "maximum": 60,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): depth"
+    },
+    "dx": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): offset"
+    },
+    "dy": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): offset"
+    },
+    "t": {
+     "type": "number",
+     "minimum": 6,
+     "maximum": 30,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): thickness"
+    }
+   }
+  },
+  "mouth_wavy": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "w": {
+     "type": "number",
+     "minimum": 30,
+     "maximum": 160,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): width"
+    },
+    "dx": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): offset"
+    },
+    "dy": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): offset"
+    },
+    "amp": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 20,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): wave height"
+    }
+   }
+  },
+  "mouth_o": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "rx": {
+     "type": "number",
+     "minimum": 5,
+     "maximum": 60,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): half width"
+    },
+    "ry": {
+     "type": "number",
+     "minimum": 5,
+     "maximum": 70,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): half height"
+    },
+    "dx": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): offset"
+    },
+    "dy": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 60,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): shift down"
+    }
+   }
+  },
+  "mouth_talk": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "w": {
+     "type": "number",
+     "minimum": 60,
+     "maximum": 220,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): width"
+    },
+    "t": {
+     "type": "number",
+     "minimum": 10,
+     "maximum": 80,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): opening"
+    },
+    "dx": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): offset"
+    },
+    "dy": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): offset"
+    }
+   }
+  },
+  "mouth_grin": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "w": {
+     "type": "number",
+     "minimum": 80,
+     "maximum": 240,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): width"
+    },
+    "h": {
+     "type": "number",
+     "minimum": 30,
+     "maximum": 120,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): depth"
+    },
+    "dx": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): offset"
+    },
+    "dy": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): offset"
+    },
+    "lift": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 50,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): corner lift"
+    },
+    "teeth": {
+     "type": "boolean",
+     "description": "draw the teeth stroke"
+    },
+    "tongue": {
+     "type": "boolean",
+     "description": "draw the tongue"
+    }
+   }
+  },
+  "mouth_open": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "w": {
+     "type": "number",
+     "minimum": 60,
+     "maximum": 220,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): width"
+    },
+    "h": {
+     "type": "number",
+     "minimum": 30,
+     "maximum": 160,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): height"
+    },
+    "dx": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): offset"
+    },
+    "dy": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 60,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): shift down"
+    },
+    "top_arch": {
+     "type": "number",
+     "minimum": -20,
+     "maximum": 30,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): top lip arch"
+    },
+    "teeth": {
+     "type": "boolean",
+     "description": "top teeth"
+    },
+    "bottom_teeth": {
+     "type": "boolean",
+     "description": "bottom teeth"
+    },
+    "tongue": {
+     "type": "boolean",
+     "description": "tongue"
+    }
+   }
+  },
+  "mouth_box": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "w": {
+     "type": "number",
+     "minimum": 60,
+     "maximum": 200,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): width"
+    },
+    "h": {
+     "type": "number",
+     "minimum": 20,
+     "maximum": 120,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): height"
+    },
+    "dx": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): offset"
+    },
+    "dy": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): offset"
+    },
+    "tilt": {
+     "type": "number",
+     "minimum": -20,
+     "maximum": 20,
+     "unit": "degrees: rotation"
+    }
+   }
+  },
+  "mouth_tongue": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "dx": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): offset"
+    },
+    "dy": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): offset"
+    }
+   }
+  },
+  "mouth_bilabial": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {}
+  },
+  "mouth": {
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "dash"
+      },
+      "params": {
+       "$ref": "#/definitions/mouth_dash"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "smirk"
+      },
+      "params": {
+       "$ref": "#/definitions/mouth_smirk"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "smile"
+      },
+      "params": {
+       "$ref": "#/definitions/mouth_smile"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "frown"
+      },
+      "params": {
+       "$ref": "#/definitions/mouth_frown"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "wavy"
+      },
+      "params": {
+       "$ref": "#/definitions/mouth_wavy"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "o"
+      },
+      "params": {
+       "$ref": "#/definitions/mouth_o"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "talk"
+      },
+      "params": {
+       "$ref": "#/definitions/mouth_talk"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "grin"
+      },
+      "params": {
+       "$ref": "#/definitions/mouth_grin"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "open"
+      },
+      "params": {
+       "$ref": "#/definitions/mouth_open"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "box"
+      },
+      "params": {
+       "$ref": "#/definitions/mouth_box"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "tongue"
+      },
+      "params": {
+       "$ref": "#/definitions/mouth_tongue"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "bilabial"
+      },
+      "params": {
+       "$ref": "#/definitions/mouth_bilabial"
+      }
+     }
+    }
+   ]
+  },
+  "extra_blush": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "dy": {
+     "type": "number",
+     "minimum": -30,
+     "maximum": 30,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): shift down"
+    }
+   }
+  },
+  "extra_sweat": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "x": {
+     "type": "number",
+     "minimum": 300,
+     "maximum": 480,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): centre x"
+    },
+    "y": {
+     "type": "number",
+     "minimum": 60,
+     "maximum": 300,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): centre y"
+    },
+    "s": {
+     "type": "number",
+     "minimum": 0.5,
+     "maximum": 1.5,
+     "unit": "multiplier: size"
+    }
+   }
+  },
+  "extra_tears": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {}
+  },
+  "extra_vein": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "x": {
+     "type": "number",
+     "minimum": 300,
+     "maximum": 480,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): centre x"
+    },
+    "y": {
+     "type": "number",
+     "minimum": 60,
+     "maximum": 300,
+     "unit": "px of the 512 px decal (1 px = head diameter / 512): centre y"
+    }
+   }
+  },
+  "extra": {
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "blush"
+      },
+      "params": {
+       "$ref": "#/definitions/extra_blush"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "sweat"
+      },
+      "params": {
+       "$ref": "#/definitions/extra_sweat"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "tears"
+      },
+      "params": {
+       "$ref": "#/definitions/extra_tears"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "params"
+     ],
+     "properties": {
+      "kind": {
+       "const": "vein"
+      },
+      "params": {
+       "$ref": "#/definitions/extra_vein"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,213 @@
+{
+ "about": "Move throne-sit (Ngồi ngai), authored (seated hold, seat height from acting/sb-L11.json). Seated and upright: back straight, hands on the arm-rests, chin up. Slow look left then right, a small tap of the finger. Seated pose from t 0 like sb-L11; the shot supplies the seat. Not blended to the standing idle.",
+ "units": {
+  "time": "seconds",
+  "position": "metres on the ground (x, z)",
+  "yaw, lean, roll, twist, chestLean, head, aim": "radians",
+  "handR, handL": "arm-relative offset from the shoulder, in arm lengths [side, up, forward]",
+  "stance": "[spread in hip widths, stagger as a fraction of the style step, hop in metres]"
+ },
+ "dur": 4,
+ "position": [
+  0.15,
+  3.4
+ ],
+ "tracks": {
+  "yaw": [
+   [
+    0,
+    0
+   ]
+  ],
+  "crouch": [
+   [
+    0,
+    0
+   ]
+  ],
+  "lean": [
+   [
+    0,
+    0
+   ]
+  ],
+  "roll": [
+   [
+    0,
+    0
+   ]
+  ],
+  "twist": [
+   [
+    0,
+    0
+   ]
+  ],
+  "chestLean": [
+   [
+    0,
+    -0.08
+   ]
+  ],
+  "head": [
+   [
+    0,
+    [
+     0,
+     -0.1,
+     0
+    ]
+   ],
+   [
+    1.2,
+    [
+     0.25,
+     -0.08,
+     0.03
+    ],
+    "eio"
+   ],
+   [
+    2.4,
+    [
+     -0.25,
+     -0.08,
+     -0.03
+    ],
+    "eio"
+   ],
+   [
+    3.4,
+    [
+     0,
+     -0.1,
+     0
+    ],
+    "eio"
+   ],
+   [
+    4,
+    [
+     0,
+     -0.1,
+     0
+    ],
+    "eio"
+   ]
+  ],
+  "squash": [
+   [
+    0,
+    1
+   ]
+  ],
+  "bodySquash": [
+   [
+    0,
+    1
+   ]
+  ],
+  "stance": [
+   [
+    0,
+    [
+     1,
+     0,
+     0
+    ]
+   ]
+  ],
+  "handR": [
+   [
+    0,
+    [
+     -0.3,
+     -0.5,
+     0.4
+    ]
+   ]
+  ],
+  "aim": [
+   [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  "handL": [
+   [
+    0,
+    [
+     0.3,
+     -0.5,
+     0.4
+    ]
+   ]
+  ],
+  "face": [
+   [
+    0,
+    "R23"
+   ],
+   [
+    2.8,
+    "R25"
+   ]
+  ],
+  "blinks": [
+   1.8
+  ]
+ },
+ "events": [],
+ "intent": {
+  "contacts": [],
+  "plants": [
+   {
+    "foot": "R",
+    "from": 0,
+    "to": 4
+   },
+   {
+    "foot": "L",
+    "from": 0,
+    "to": 4
+   }
+  ],
+  "snapEvents": [],
+  "sync": [],
+  "sounds": [],
+  "seats": [
+   {
+    "id": "throne",
+    "from": 0,
+    "to": 4,
+    "height": 0.64
+   }
+  ],
+  "surfaces": [
+   {
+    "id": "arm-R",
+    "hand": "R",
+    "from": 0,
+    "to": 4,
+    "height": 0.5
+   },
+   {
+    "id": "arm-L",
+    "hand": "L",
+    "from": 0,
+    "to": 4,
+    "height": 0.5
+   }
+  ]
+ },
+ "allowedArchetypes": [
+  "adult",
+  "child",
+  "baby",
+  "elder"
+ ]
+}

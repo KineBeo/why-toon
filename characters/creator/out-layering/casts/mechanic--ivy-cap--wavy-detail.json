@@ -1,0 +1,67 @@
+{
+ "id": "layering-mechanic--ivy-cap--wavy-detail",
+ "name": "Mechanic or driver (role, modern)",
+ "archetype": "adult",
+ "body": {
+  "height": 1.65,
+  "girth": 1.08,
+  "headSize": 0.92,
+  "armScale": 1.1
+ },
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-day"
+  }
+ },
+ "hair": {
+  "part": "wavy-detail",
+  "slots": {
+   "color": "hair-ginger"
+  }
+ },
+ "shirt": {
+  "part": "solid",
+  "slots": {
+   "base": "trouser-grey"
+  }
+ },
+ "pants": {
+  "part": "plain",
+  "slots": {
+   "color": "overall-blue"
+  }
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "overall-blue",
+   "legs": "overall-blue"
+  }
+ },
+ "hands": {
+  "part": "worker-gloves",
+  "slots": {
+   "color": "glove-black",
+   "fingerless": "glove-black"
+  }
+ },
+ "feet": {
+  "part": "boots",
+  "slots": {
+   "color": "leather-black",
+   "sole": "sole-black"
+  }
+ },
+ "headwear": {
+  "part": "ivy-cap"
+ },
+ "outerwear": {
+  "part": "driver-jacket",
+  "slots": {
+   "color": "overall-blue",
+   "trim": "blaumann-trim",
+   "collar": "blaumann-trim"
+  }
+ }
+}

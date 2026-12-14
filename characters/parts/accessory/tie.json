@@ -1,0 +1,104 @@
+{
+ "id": "tie",
+ "kind": "accessory",
+ "builder": "neckerchief",
+ "socket": "torso",
+ "slots": {
+  "color": "tie-dark"
+ },
+ "params": {},
+ "sizesSrc": "film-local narrow tie: the neckerchief builder as a small knot ring with a long thin tip hanging down the chest; torso-relative; range half to double",
+ "sizes": {
+  "ringRadius": {
+   "value": 0.58,
+   "unit": "fraction of body radius",
+   "range": [
+    0.275,
+    1.1
+   ]
+  },
+  "ringTube": {
+   "value": 0.09,
+   "unit": "fraction of body radius",
+   "range": [
+    0.06,
+    0.24
+   ]
+  },
+  "ringY": {
+   "value": 0.93,
+   "unit": "fraction of torso height",
+   "range": [
+    0.475,
+    1.9
+   ]
+  },
+  "ringSquashY": {
+   "value": 0.9,
+   "unit": "ratio",
+   "range": [
+    0.45,
+    1.8
+   ]
+  },
+  "tipRadius": {
+   "value": 0.15,
+   "unit": "fraction of body radius",
+   "range": [
+    0.15,
+    0.7
+   ]
+  },
+  "tipHeight": {
+   "value": 1.3,
+   "unit": "fraction of body radius",
+   "range": [
+    0.275,
+    1.5
+   ]
+  },
+  "tipTiltRad": {
+   "value": 0.0,
+   "unit": "radians",
+   "range": [
+    0.0,
+    0.5
+   ]
+  },
+  "tipY": {
+   "value": 0.8,
+   "unit": "fraction of torso height",
+   "range": [
+    0.41,
+    1.64
+   ]
+  },
+  "tipZ": {
+   "value": 0.75,
+   "unit": "fraction of body radius",
+   "range": [
+    0.3,
+    1.2
+   ]
+  },
+  "tipFlatten": {
+   "value": 0.3,
+   "unit": "ratio",
+   "range": [
+    0.2,
+    0.8
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "modern",
+   "1960s"
+  ],
+  "setting": [
+   "city",
+   "field",
+   "office"
+  ]
+ }
+}

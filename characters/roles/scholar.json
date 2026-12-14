@@ -1,0 +1,80 @@
+{
+ "id": "scholar",
+ "name": "Scholar",
+ "label": "h\u1ecdc gi\u1ea3",
+ "order": 6,
+ "era": "modern",
+ "setting": "office",
+ "silhouette": "grey hair + glasses + tweed + book",
+ "silhouetteTest": true,
+ "gait": "head-forward",
+ "set": {
+  "archetype": "adult",
+  "body": {
+   "height": 1.66,
+   "girth": 0.85,
+   "headSize": 1,
+   "armScale": 1.1
+  },
+  "face": {
+   "part": "rick",
+   "slots": {
+    "skin": "skin-day"
+   }
+  },
+  "hair": {
+   "part": "wavy",
+   "slots": {
+    "color": "hair-grey"
+   }
+  },
+  "shirt": {
+   "part": "solid",
+   "slots": {
+    "base": "shirt-white"
+   }
+  },
+  "pants": {
+   "part": "plain",
+   "slots": {
+    "color": "trouser-charcoal"
+   }
+  },
+  "limbs": {
+   "part": "sleeve",
+   "slots": {
+    "color": "tweed-brown",
+    "legs": "trouser-charcoal"
+   }
+  },
+  "hands": {
+   "part": "bare"
+  },
+  "feet": {
+   "part": "oxford",
+   "slots": {
+    "color": "boot-brown",
+    "sole": "sole-black"
+   }
+  },
+  "eyewear": {
+   "part": "round-glasses"
+  },
+  "accessory": {
+   "part": "necktie",
+   "slots": {
+    "color": "tie-dark"
+   }
+  },
+  "outerwear": {
+   "part": "scholar-tweed-g14"
+  }
+ },
+ "held": [
+  {
+   "prop": "props/book.json",
+   "hand": "L",
+   "grip": "grip"
+  }
+ ]
+}

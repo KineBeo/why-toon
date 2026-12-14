@@ -1,0 +1,196 @@
+{
+ "id": "engineer-shirt-detail",
+ "kind": "outerwear",
+ "builder": "kit",
+ "socket": "torso",
+ "slots": {
+  "color": "shirt-lightblue",
+  "seam": "hair-grey",
+  "belt": "boot-brown",
+  "buckle": "steel-grey",
+  "button": "paper-white"
+ },
+ "params": {
+  "items": [
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0,
+     0.6,
+     0
+    ],
+    "surf": 0.01,
+    "size": [
+     0.08,
+     0.62,
+     0.03,
+     0.01
+    ],
+    "c": "seam"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0.25,
+     0.98,
+     0
+    ],
+    "surf": 0.02,
+    "size": [
+     0.32,
+     0.14,
+     0.04,
+     0.02
+    ],
+    "rot": [
+     0,
+     0,
+     0.55
+    ],
+    "c": "color",
+    "mirror": true
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0.4,
+     0.66,
+     0
+    ],
+    "surf": 0.03,
+    "size": [
+     0.27,
+     0.26,
+     0.03,
+     0.02
+    ],
+    "c": "seam",
+    "mirror": true
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0.4,
+     0.77,
+     0
+    ],
+    "surf": 0.05,
+    "size": [
+     0.28,
+     0.05,
+     0.03,
+     0.01
+    ],
+    "c": "color",
+    "mirror": true
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "band",
+    "size": [
+     0.23,
+     0.31,
+     0.012
+    ],
+    "grow": 1.04,
+    "c": "belt"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0,
+     0.27,
+     0
+    ],
+    "surf": 0.05,
+    "size": [
+     0.18,
+     0.12,
+     0.04,
+     0.02
+    ],
+    "c": "buckle"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0,
+     0.42,
+     0
+    ],
+    "surf": 0.03,
+    "size": [
+     0.04
+    ],
+    "c": "button"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0,
+     0.56,
+     0
+    ],
+    "surf": 0.03,
+    "size": [
+     0.04
+    ],
+    "c": "button"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0,
+     0.7,
+     0
+    ],
+    "surf": 0.03,
+    "size": [
+     0.04
+    ],
+    "c": "button"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0,
+     0.84,
+     0
+    ],
+    "surf": 0.03,
+    "size": [
+     0.04
+    ],
+    "c": "button"
+   }
+  ]
+ },
+ "facets": {
+  "era": [
+   "modern"
+  ],
+  "setting": [
+   "city",
+   "field"
+  ]
+ }
+}

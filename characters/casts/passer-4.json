@@ -1,0 +1,70 @@
+{
+ "id": "passer-4",
+ "name": "Mia, school child in a teal winter jacket, cream collar, ginger hair, small red backpack",
+ "archetype": "child",
+ "body": {},
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-day"
+  }
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "cap-grey",
+   "legs": "trouser-navy"
+  }
+ },
+ "hands": {
+  "part": "bare",
+  "slots": {
+   "color": "skin-day"
+  }
+ },
+ "hair": {
+  "part": "shell",
+  "slots": {
+   "color": "hair-ginger"
+  }
+ },
+ "shirt": {
+  "part": "solid",
+  "slots": {
+   "base": "cardigan-cream"
+  }
+ },
+ "pants": {
+  "part": "plain",
+  "slots": {
+   "color": "trouser-navy"
+  }
+ },
+ "feet": {
+  "part": "boots",
+  "slots": {
+   "color": "boot-brown",
+   "sole": "sole-dark"
+  }
+ },
+ "outerwear": {
+  "part": "driver-jacket",
+  "slots": {
+   "color": "cap-grey",
+   "trim": "trouser-navy",
+   "collar": "trouser-navy",
+   "lapel": "trouser-navy",
+   "button": "zip-dark",
+   "seam": "trouser-navy",
+   "shirtCollar": "cardigan-cream"
+  }
+ },
+ "accessory": {
+  "part": "backpack",
+  "slots": {
+   "color": "check-red",
+   "strap": "leather-black",
+   "pouchColor": "check-red"
+  }
+ }
+}

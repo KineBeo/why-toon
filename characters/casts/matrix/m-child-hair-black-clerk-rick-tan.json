@@ -1,0 +1,36 @@
+{
+ "id": "m-child-hair-black-clerk-rick-tan",
+ "name": "child, hair-black, clerk, rick-tan",
+ "archetype": "child",
+ "body": {},
+ "face": {
+  "part": "rick-tan"
+ },
+ "hair": {
+  "part": "side-part",
+  "slots": {
+   "color": "hair-black"
+  }
+ },
+ "limbs": {
+  "part": "sleeve"
+ },
+ "pants": {
+  "part": "plain"
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots"
+ },
+ "shirt": {
+  "part": "solid"
+ },
+ "accessory": {
+  "part": "necktie"
+ },
+ "eyewear": {
+  "part": "round-glasses"
+ }
+}

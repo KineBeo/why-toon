@@ -1,0 +1,36 @@
+{
+ "id": "m-elder-hair-grey-casual-rick-tan",
+ "name": "elder, hair-grey, casual, rick-tan",
+ "archetype": "elder",
+ "body": {},
+ "face": {
+  "part": "rick-tan"
+ },
+ "hair": {
+  "part": "shell",
+  "slots": {
+   "color": "hair-grey"
+  }
+ },
+ "limbs": {
+  "part": "sleeve"
+ },
+ "shirt": {
+  "part": "solid"
+ },
+ "pants": {
+  "part": "plain"
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots"
+ },
+ "headwear": {
+  "part": "bandana",
+  "slots": {
+   "color": "bandana-blue"
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "id": "m-elder-hair-brown-vest-rick-tan",
+ "name": "elder, hair-brown, vest, rick-tan",
+ "archetype": "elder",
+ "body": {},
+ "face": {
+  "part": "rick-tan"
+ },
+ "hair": {
+  "part": "wavy",
+  "slots": {
+   "color": "hair-brown"
+  }
+ },
+ "limbs": {
+  "part": "sleeve"
+ },
+ "pants": {
+  "part": "plain"
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots"
+ },
+ "shirt": {
+  "part": "solid"
+ },
+ "outerwear": {
+  "part": "sweater-vest"
+ }
+}

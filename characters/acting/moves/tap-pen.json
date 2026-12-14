@@ -1,0 +1,301 @@
+{
+ "about": "Move tap-pen (Gõ bút trên bàn), extracted from acting/sb-L10.json, 0 to 4.2 s. Seated at the desk, the pen taps and strokes in three beats (touches). Seated hold; the shot supplies the desk.",
+ "units": {
+  "time": "seconds",
+  "position": "metres on the ground (x, z)",
+  "yaw, lean, roll, twist, chestLean, head, aim": "radians",
+  "handR, handL": "arm-relative offset from the shoulder, in arm lengths [side, up, forward]",
+  "stance": "[spread in hip widths, stagger as a fraction of the style step, hop in metres]"
+ },
+ "dur": 4.2,
+ "position": [
+  0,
+  0
+ ],
+ "tracks": {
+  "yaw": [
+   [
+    0,
+    0
+   ]
+  ],
+  "crouch": [
+   [
+    0,
+    0
+   ]
+  ],
+  "lean": [
+   [
+    0,
+    0
+   ]
+  ],
+  "roll": [
+   [
+    0,
+    0
+   ]
+  ],
+  "twist": [
+   [
+    0,
+    0
+   ]
+  ],
+  "chestLean": [
+   [
+    0,
+    0.1
+   ]
+  ],
+  "head": [
+   [
+    0,
+    [
+     0,
+     0.3,
+     0.08
+    ]
+   ]
+  ],
+  "squash": [
+   [
+    0,
+    1
+   ]
+  ],
+  "bodySquash": [
+   [
+    0,
+    1
+   ]
+  ],
+  "stance": [
+   [
+    0,
+    [
+     1,
+     0,
+     0
+    ]
+   ]
+  ],
+  "handR": [
+   [
+    0,
+    {
+     "height": 0.4552,
+     "side": -0.1,
+     "forward": 0.6
+    }
+   ],
+   [
+    1.22,
+    {
+     "height": 0.5152,
+     "side": -0.1,
+     "forward": 0.6
+    },
+    null
+   ],
+   [
+    1.57,
+    {
+     "height": 0.4552,
+     "side": -0.1,
+     "forward": 0.6
+    },
+    "ei"
+   ],
+   [
+    1.67,
+    {
+     "height": 0.4552,
+     "side": -0.1,
+     "forward": 0.6
+    },
+    null
+   ],
+   [
+    1.92,
+    {
+     "height": 0.5152,
+     "side": -0.1,
+     "forward": 0.6
+    },
+    "eo"
+   ],
+   [
+    2.27,
+    {
+     "height": 0.5152,
+     "side": -0.25,
+     "forward": 0.52
+    },
+    "eio"
+   ],
+   [
+    2.42,
+    {
+     "height": 0.4552,
+     "side": -0.25,
+     "forward": 0.52
+    },
+    "ei"
+   ],
+   [
+    2.77,
+    {
+     "height": 0.4552,
+     "side": 0,
+     "forward": 0.72
+    },
+    "lin"
+   ],
+   [
+    2.92,
+    {
+     "height": 0.5152,
+     "side": 0,
+     "forward": 0.72
+    },
+    "eo"
+   ],
+   [
+    3.27,
+    {
+     "height": 0.5152,
+     "side": 0,
+     "forward": 0.52
+    },
+    "eio"
+   ],
+   [
+    3.42,
+    {
+     "height": 0.4552,
+     "side": 0,
+     "forward": 0.52
+    },
+    "ei"
+   ],
+   [
+    3.77,
+    {
+     "height": 0.4552,
+     "side": -0.25,
+     "forward": 0.72
+    },
+    "lin"
+   ],
+   [
+    3.92,
+    {
+     "height": 0.5152,
+     "side": -0.25,
+     "forward": 0.72
+    },
+    "eo"
+   ]
+  ],
+  "aim": [
+   [
+    0,
+    [
+     0,
+     -0.9,
+     0
+    ]
+   ]
+  ],
+  "handL": [
+   [
+    0,
+    {
+     "height": 0.42,
+     "side": 0.3,
+     "forward": 0.5
+    }
+   ]
+  ],
+  "face": [
+   [
+    0,
+    "R01"
+   ]
+  ],
+  "blinks": [
+   0.5,
+   2.4
+  ],
+  "hipHeight": [
+   [
+    0,
+    0.64
+   ]
+  ],
+  "footR": [
+   [
+    0,
+    {
+     "height": 0,
+     "side": -0.06,
+     "forward": 0.5
+    }
+   ]
+  ],
+  "footL": [
+   [
+    0,
+    {
+     "height": 0,
+     "side": 0.06,
+     "forward": 0.5
+    }
+   ]
+  ]
+ },
+ "events": [],
+ "intent": {
+  "contacts": [],
+  "plants": [
+   {
+    "foot": "R",
+    "from": 0,
+    "to": 4.2
+   },
+   {
+    "foot": "L",
+    "from": 0,
+    "to": 4.2
+   }
+  ],
+  "snapEvents": [],
+  "sync": [],
+  "sounds": [],
+  "seats": [
+   {
+    "id": "desk-chair",
+    "from": 0,
+    "to": 4.2,
+    "height": 0.64
+   }
+  ],
+  "surfaces": [
+   {
+    "id": "desk-L",
+    "hand": "L",
+    "from": 0,
+    "to": 4.2,
+    "height": 0.42
+   }
+  ]
+ },
+ "allowedArchetypes": [
+  "adult",
+  "child",
+  "baby",
+  "elder"
+ ]
+}

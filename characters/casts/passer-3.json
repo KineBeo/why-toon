@@ -1,0 +1,80 @@
+{
+ "id": "passer-3",
+ "name": "Torsten, tall lanky tradesman off duty: charcoal work jacket, beige shirt, flat dark cap, small red neckerchief, black receding hair, tan skin, denim trousers, tan boots",
+ "archetype": "adult",
+ "body": {
+  "height": 1.95,
+  "girth": 0.78,
+  "headSize": 0.86,
+  "armScale": 1.08
+ },
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-day"
+  }
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "trouser-charcoal",
+   "legs": "denim"
+  }
+ },
+ "hands": {
+  "part": "bare",
+  "slots": {
+   "color": "skin-day"
+  }
+ },
+ "hair": {
+  "part": "receding",
+  "slots": {
+   "color": "hair-black"
+  }
+ },
+ "shirt": {
+  "part": "solid",
+  "slots": {
+   "base": "shirt-work-beige"
+  }
+ },
+ "pants": {
+  "part": "denim",
+  "slots": {
+   "color": "denim"
+  }
+ },
+ "feet": {
+  "part": "boots",
+  "slots": {
+   "color": "boot-tan",
+   "sole": "sole-dark"
+  }
+ },
+ "outerwear": {
+  "part": "worker-blaumann-jacket",
+  "slots": {
+   "color": "trouser-charcoal",
+   "trim": "zip-dark",
+   "collar": "zip-dark",
+   "lapel": "zip-dark",
+   "button": "zip-dark",
+   "seam": "zip-dark",
+   "shirtCollar": "shirt-work-beige"
+  }
+ },
+ "headwear": {
+  "part": "flat-cap",
+  "slots": {
+   "color": "farmer-dark",
+   "band": "cap-band"
+  }
+ },
+ "accessory": {
+  "part": "neckerchief",
+  "slots": {
+   "color": "bandana-red"
+  }
+ }
+}

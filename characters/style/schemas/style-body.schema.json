@@ -1,0 +1,3642 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "archetypes"
+ ],
+ "properties": {
+  "about": {
+   "type": "string"
+  },
+  "archetypes": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "src",
+     "measured"
+    ],
+    "properties": {
+     "extends": {
+      "type": "string"
+     },
+     "src": {
+      "type": "string",
+      "pattern": "^.{12,}$"
+     },
+     "measured": {
+      "type": "boolean"
+     },
+     "proportions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "headRadius": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "hipHeight": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "torso": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "bodyRadius": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "arm": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "hipHalfWidth": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "shoulderHalfWidth": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "referenceHeight": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "bodyDepth": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "legLengthFactor": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "shoulderLevel": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "legRadius": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "armRadius": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "handRadius": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "headCenterRatio": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "chestPivot": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "neckPivot": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "backSocketHeight": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "hipTwistShare": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "chestTwistShare": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "hipJointHeight": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "armBendHint": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "R": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "range",
+           "src"
+          ],
+          "properties": {
+           "value": {},
+           "mul": {
+            "type": "number"
+           },
+           "unit": {
+            "type": "string",
+            "pattern": "^.{1,}$"
+           },
+           "range": {
+            "oneOf": [
+             {
+              "type": "null"
+             },
+             {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2
+             }
+            ]
+           },
+           "src": {
+            "type": "string",
+            "pattern": "^.{12,}$"
+           },
+           "measured": {
+            "type": "boolean"
+           }
+          }
+         },
+         "L": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "range",
+           "src"
+          ],
+          "properties": {
+           "value": {},
+           "mul": {
+            "type": "number"
+           },
+           "unit": {
+            "type": "string",
+            "pattern": "^.{1,}$"
+           },
+           "range": {
+            "oneOf": [
+             {
+              "type": "null"
+             },
+             {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2
+             }
+            ]
+           },
+           "src": {
+            "type": "string",
+            "pattern": "^.{12,}$"
+           },
+           "measured": {
+            "type": "boolean"
+           }
+          }
+         }
+        }
+       },
+       "legBendSide": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "stanceSpread": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "stanceFootSpacing": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "stanceFootStagger": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     },
+     "posture": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "backStoop": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "headForward": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "stepLength": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     },
+     "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "neck": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "yaw": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "range",
+           "src"
+          ],
+          "properties": {
+           "value": {},
+           "mul": {
+            "type": "number"
+           },
+           "unit": {
+            "type": "string",
+            "pattern": "^.{1,}$"
+           },
+           "range": {
+            "oneOf": [
+             {
+              "type": "null"
+             },
+             {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2
+             }
+            ]
+           },
+           "src": {
+            "type": "string",
+            "pattern": "^.{12,}$"
+           },
+           "measured": {
+            "type": "boolean"
+           }
+          }
+         },
+         "pitchDown": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "range",
+           "src"
+          ],
+          "properties": {
+           "value": {},
+           "mul": {
+            "type": "number"
+           },
+           "unit": {
+            "type": "string",
+            "pattern": "^.{1,}$"
+           },
+           "range": {
+            "oneOf": [
+             {
+              "type": "null"
+             },
+             {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2
+             }
+            ]
+           },
+           "src": {
+            "type": "string",
+            "pattern": "^.{12,}$"
+           },
+           "measured": {
+            "type": "boolean"
+           }
+          }
+         },
+         "pitchUp": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "range",
+           "src"
+          ],
+          "properties": {
+           "value": {},
+           "mul": {
+            "type": "number"
+           },
+           "unit": {
+            "type": "string",
+            "pattern": "^.{1,}$"
+           },
+           "range": {
+            "oneOf": [
+             {
+              "type": "null"
+             },
+             {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2
+             }
+            ]
+           },
+           "src": {
+            "type": "string",
+            "pattern": "^.{12,}$"
+           },
+           "measured": {
+            "type": "boolean"
+           }
+          }
+         },
+         "roll": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "range",
+           "src"
+          ],
+          "properties": {
+           "value": {},
+           "mul": {
+            "type": "number"
+           },
+           "unit": {
+            "type": "string",
+            "pattern": "^.{1,}$"
+           },
+           "range": {
+            "oneOf": [
+             {
+              "type": "null"
+             },
+             {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2
+             }
+            ]
+           },
+           "src": {
+            "type": "string",
+            "pattern": "^.{12,}$"
+           },
+           "measured": {
+            "type": "boolean"
+           }
+          }
+         }
+        }
+       },
+       "spine": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "forward": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "range",
+           "src"
+          ],
+          "properties": {
+           "value": {},
+           "mul": {
+            "type": "number"
+           },
+           "unit": {
+            "type": "string",
+            "pattern": "^.{1,}$"
+           },
+           "range": {
+            "oneOf": [
+             {
+              "type": "null"
+             },
+             {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2
+             }
+            ]
+           },
+           "src": {
+            "type": "string",
+            "pattern": "^.{12,}$"
+           },
+           "measured": {
+            "type": "boolean"
+           }
+          }
+         },
+         "back": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "range",
+           "src"
+          ],
+          "properties": {
+           "value": {},
+           "mul": {
+            "type": "number"
+           },
+           "unit": {
+            "type": "string",
+            "pattern": "^.{1,}$"
+           },
+           "range": {
+            "oneOf": [
+             {
+              "type": "null"
+             },
+             {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2
+             }
+            ]
+           },
+           "src": {
+            "type": "string",
+            "pattern": "^.{12,}$"
+           },
+           "measured": {
+            "type": "boolean"
+           }
+          }
+         },
+         "side": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "range",
+           "src"
+          ],
+          "properties": {
+           "value": {},
+           "mul": {
+            "type": "number"
+           },
+           "unit": {
+            "type": "string",
+            "pattern": "^.{1,}$"
+           },
+           "range": {
+            "oneOf": [
+             {
+              "type": "null"
+             },
+             {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2
+             }
+            ]
+           },
+           "src": {
+            "type": "string",
+            "pattern": "^.{12,}$"
+           },
+           "measured": {
+            "type": "boolean"
+           }
+          }
+         },
+         "twist": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "range",
+           "src"
+          ],
+          "properties": {
+           "value": {},
+           "mul": {
+            "type": "number"
+           },
+           "unit": {
+            "type": "string",
+            "pattern": "^.{1,}$"
+           },
+           "range": {
+            "oneOf": [
+             {
+              "type": "null"
+             },
+             {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2
+             }
+            ]
+           },
+           "src": {
+            "type": "string",
+            "pattern": "^.{12,}$"
+           },
+           "measured": {
+            "type": "boolean"
+           }
+          }
+         }
+        }
+       },
+       "elbow": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "minInterior": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "range",
+           "src"
+          ],
+          "properties": {
+           "value": {},
+           "mul": {
+            "type": "number"
+           },
+           "unit": {
+            "type": "string",
+            "pattern": "^.{1,}$"
+           },
+           "range": {
+            "oneOf": [
+             {
+              "type": "null"
+             },
+             {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2
+             }
+            ]
+           },
+           "src": {
+            "type": "string",
+            "pattern": "^.{12,}$"
+           },
+           "measured": {
+            "type": "boolean"
+           }
+          }
+         }
+        }
+       },
+       "knee": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "minInterior": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "range",
+           "src"
+          ],
+          "properties": {
+           "value": {},
+           "mul": {
+            "type": "number"
+           },
+           "unit": {
+            "type": "string",
+            "pattern": "^.{1,}$"
+           },
+           "range": {
+            "oneOf": [
+             {
+              "type": "null"
+             },
+             {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2
+             }
+            ]
+           },
+           "src": {
+            "type": "string",
+            "pattern": "^.{12,}$"
+           },
+           "measured": {
+            "type": "boolean"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "scales": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "height": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "girth": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "headSize": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "armScale": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {},
+         "mul": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     },
+     "faceShape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "value",
+       "unit",
+       "range",
+       "src"
+      ],
+      "properties": {
+       "value": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+       },
+       "unit": {
+        "type": "string",
+        "pattern": "^.{1,}$"
+       },
+       "range": {
+        "type": "null"
+       },
+       "src": {
+        "type": "string",
+        "pattern": "^.{12,}$"
+       },
+       "measured": {
+        "type": "boolean"
+       }
+      }
+     },
+     "partSlots": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "unit",
+         "range",
+         "src"
+        ],
+        "properties": {
+         "value": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "type": "null"
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "properties": {
+    "adult": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "src",
+      "measured",
+      "faceShape"
+     ],
+     "properties": {
+      "src": {
+       "type": "string",
+       "pattern": "^.{12,}$"
+      },
+      "measured": {
+       "type": "boolean"
+      },
+      "proportions": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "headRadius": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "hipHeight": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "torso": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "bodyRadius": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "arm": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "hipHalfWidth": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "shoulderHalfWidth": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "referenceHeight": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "bodyDepth": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "legLengthFactor": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "shoulderLevel": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "legRadius": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "armRadius": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "handRadius": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "headCenterRatio": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "chestPivot": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "neckPivot": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "backSocketHeight": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "hipTwistShare": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "chestTwistShare": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "hipJointHeight": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "armBendHint": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "R": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "value",
+            "unit",
+            "range",
+            "src"
+           ],
+           "properties": {
+            "value": {},
+            "mul": {
+             "type": "number"
+            },
+            "unit": {
+             "type": "string",
+             "pattern": "^.{1,}$"
+            },
+            "range": {
+             "oneOf": [
+              {
+               "type": "null"
+              },
+              {
+               "type": "array",
+               "minItems": 2,
+               "maxItems": 2
+              }
+             ]
+            },
+            "src": {
+             "type": "string",
+             "pattern": "^.{12,}$"
+            },
+            "measured": {
+             "type": "boolean"
+            }
+           }
+          },
+          "L": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "value",
+            "unit",
+            "range",
+            "src"
+           ],
+           "properties": {
+            "value": {},
+            "mul": {
+             "type": "number"
+            },
+            "unit": {
+             "type": "string",
+             "pattern": "^.{1,}$"
+            },
+            "range": {
+             "oneOf": [
+              {
+               "type": "null"
+              },
+              {
+               "type": "array",
+               "minItems": 2,
+               "maxItems": 2
+              }
+             ]
+            },
+            "src": {
+             "type": "string",
+             "pattern": "^.{12,}$"
+            },
+            "measured": {
+             "type": "boolean"
+            }
+           }
+          }
+         }
+        },
+        "legBendSide": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "stanceSpread": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "stanceFootSpacing": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "stanceFootStagger": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      },
+      "posture": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "backStoop": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "headForward": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "stepLength": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      },
+      "limits": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "neck": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "yaw": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "value",
+            "unit",
+            "range",
+            "src"
+           ],
+           "properties": {
+            "value": {},
+            "mul": {
+             "type": "number"
+            },
+            "unit": {
+             "type": "string",
+             "pattern": "^.{1,}$"
+            },
+            "range": {
+             "oneOf": [
+              {
+               "type": "null"
+              },
+              {
+               "type": "array",
+               "minItems": 2,
+               "maxItems": 2
+              }
+             ]
+            },
+            "src": {
+             "type": "string",
+             "pattern": "^.{12,}$"
+            },
+            "measured": {
+             "type": "boolean"
+            }
+           }
+          },
+          "pitchDown": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "value",
+            "unit",
+            "range",
+            "src"
+           ],
+           "properties": {
+            "value": {},
+            "mul": {
+             "type": "number"
+            },
+            "unit": {
+             "type": "string",
+             "pattern": "^.{1,}$"
+            },
+            "range": {
+             "oneOf": [
+              {
+               "type": "null"
+              },
+              {
+               "type": "array",
+               "minItems": 2,
+               "maxItems": 2
+              }
+             ]
+            },
+            "src": {
+             "type": "string",
+             "pattern": "^.{12,}$"
+            },
+            "measured": {
+             "type": "boolean"
+            }
+           }
+          },
+          "pitchUp": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "value",
+            "unit",
+            "range",
+            "src"
+           ],
+           "properties": {
+            "value": {},
+            "mul": {
+             "type": "number"
+            },
+            "unit": {
+             "type": "string",
+             "pattern": "^.{1,}$"
+            },
+            "range": {
+             "oneOf": [
+              {
+               "type": "null"
+              },
+              {
+               "type": "array",
+               "minItems": 2,
+               "maxItems": 2
+              }
+             ]
+            },
+            "src": {
+             "type": "string",
+             "pattern": "^.{12,}$"
+            },
+            "measured": {
+             "type": "boolean"
+            }
+           }
+          },
+          "roll": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "value",
+            "unit",
+            "range",
+            "src"
+           ],
+           "properties": {
+            "value": {},
+            "mul": {
+             "type": "number"
+            },
+            "unit": {
+             "type": "string",
+             "pattern": "^.{1,}$"
+            },
+            "range": {
+             "oneOf": [
+              {
+               "type": "null"
+              },
+              {
+               "type": "array",
+               "minItems": 2,
+               "maxItems": 2
+              }
+             ]
+            },
+            "src": {
+             "type": "string",
+             "pattern": "^.{12,}$"
+            },
+            "measured": {
+             "type": "boolean"
+            }
+           }
+          }
+         }
+        },
+        "spine": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "forward": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "value",
+            "unit",
+            "range",
+            "src"
+           ],
+           "properties": {
+            "value": {},
+            "mul": {
+             "type": "number"
+            },
+            "unit": {
+             "type": "string",
+             "pattern": "^.{1,}$"
+            },
+            "range": {
+             "oneOf": [
+              {
+               "type": "null"
+              },
+              {
+               "type": "array",
+               "minItems": 2,
+               "maxItems": 2
+              }
+             ]
+            },
+            "src": {
+             "type": "string",
+             "pattern": "^.{12,}$"
+            },
+            "measured": {
+             "type": "boolean"
+            }
+           }
+          },
+          "back": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "value",
+            "unit",
+            "range",
+            "src"
+           ],
+           "properties": {
+            "value": {},
+            "mul": {
+             "type": "number"
+            },
+            "unit": {
+             "type": "string",
+             "pattern": "^.{1,}$"
+            },
+            "range": {
+             "oneOf": [
+              {
+               "type": "null"
+              },
+              {
+               "type": "array",
+               "minItems": 2,
+               "maxItems": 2
+              }
+             ]
+            },
+            "src": {
+             "type": "string",
+             "pattern": "^.{12,}$"
+            },
+            "measured": {
+             "type": "boolean"
+            }
+           }
+          },
+          "side": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "value",
+            "unit",
+            "range",
+            "src"
+           ],
+           "properties": {
+            "value": {},
+            "mul": {
+             "type": "number"
+            },
+            "unit": {
+             "type": "string",
+             "pattern": "^.{1,}$"
+            },
+            "range": {
+             "oneOf": [
+              {
+               "type": "null"
+              },
+              {
+               "type": "array",
+               "minItems": 2,
+               "maxItems": 2
+              }
+             ]
+            },
+            "src": {
+             "type": "string",
+             "pattern": "^.{12,}$"
+            },
+            "measured": {
+             "type": "boolean"
+            }
+           }
+          },
+          "twist": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "value",
+            "unit",
+            "range",
+            "src"
+           ],
+           "properties": {
+            "value": {},
+            "mul": {
+             "type": "number"
+            },
+            "unit": {
+             "type": "string",
+             "pattern": "^.{1,}$"
+            },
+            "range": {
+             "oneOf": [
+              {
+               "type": "null"
+              },
+              {
+               "type": "array",
+               "minItems": 2,
+               "maxItems": 2
+              }
+             ]
+            },
+            "src": {
+             "type": "string",
+             "pattern": "^.{12,}$"
+            },
+            "measured": {
+             "type": "boolean"
+            }
+           }
+          }
+         }
+        },
+        "elbow": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "minInterior": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "value",
+            "unit",
+            "range",
+            "src"
+           ],
+           "properties": {
+            "value": {},
+            "mul": {
+             "type": "number"
+            },
+            "unit": {
+             "type": "string",
+             "pattern": "^.{1,}$"
+            },
+            "range": {
+             "oneOf": [
+              {
+               "type": "null"
+              },
+              {
+               "type": "array",
+               "minItems": 2,
+               "maxItems": 2
+              }
+             ]
+            },
+            "src": {
+             "type": "string",
+             "pattern": "^.{12,}$"
+            },
+            "measured": {
+             "type": "boolean"
+            }
+           }
+          }
+         }
+        },
+        "knee": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "minInterior": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "value",
+            "unit",
+            "range",
+            "src"
+           ],
+           "properties": {
+            "value": {},
+            "mul": {
+             "type": "number"
+            },
+            "unit": {
+             "type": "string",
+             "pattern": "^.{1,}$"
+            },
+            "range": {
+             "oneOf": [
+              {
+               "type": "null"
+              },
+              {
+               "type": "array",
+               "minItems": 2,
+               "maxItems": 2
+              }
+             ]
+            },
+            "src": {
+             "type": "string",
+             "pattern": "^.{12,}$"
+            },
+            "measured": {
+             "type": "boolean"
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "scales": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "height": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "girth": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "headSize": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "armScale": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {},
+          "mul": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "oneOf": [
+            {
+             "type": "null"
+            },
+            {
+             "type": "array",
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      },
+      "faceShape": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "value",
+        "unit",
+        "range",
+        "src"
+       ],
+       "properties": {
+        "value": {
+         "type": "string",
+         "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "unit": {
+         "type": "string",
+         "pattern": "^.{1,}$"
+        },
+        "range": {
+         "type": "null"
+        },
+        "src": {
+         "type": "string",
+         "pattern": "^.{12,}$"
+        },
+        "measured": {
+         "type": "boolean"
+        }
+       }
+      },
+      "partSlots": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {
+           "type": "string",
+           "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "type": "null"
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "required": [
+    "adult"
+   ]
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "m-child-hair-black-clerk-rick",
+ "name": "child, hair-black, clerk, rick",
+ "archetype": "child",
+ "body": {},
+ "face": {
+  "part": "rick"
+ },
+ "hair": {
+  "part": "side-part",
+  "slots": {
+   "color": "hair-black"
+  }
+ },
+ "limbs": {
+  "part": "sleeve"
+ },
+ "pants": {
+  "part": "plain"
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots"
+ },
+ "shirt": {
+  "part": "solid"
+ },
+ "accessory": {
+  "part": "necktie"
+ },
+ "eyewear": {
+  "part": "round-glasses"
+ }
+}

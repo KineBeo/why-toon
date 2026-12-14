@@ -1,0 +1,326 @@
+{
+ "about": "Every bar and every measured constant of the storyboard tool. Each entry: value, unit, src. A number that is only a proposal says so in src (status: proposal).",
+ "narration": {
+  "wordsPerSecond": {
+   "value": 3.5,
+   "unit": "words/s",
+   "src": "STYLE.md section 7: narrator ~3.5 words a second. Estimate until the voice exists (\u01b0\u1edbc t\u00ednh)."
+  },
+  "pauseS": {
+   "value": 0.16,
+   "unit": "s",
+   "src": "STYLE.md section 7: short natural pauses, median ~160 ms; added between lines."
+  }
+ },
+ "frame": {
+  "bandTopShare": {
+   "value": 0.69,
+   "unit": "share of frame height",
+   "src": "STYLE.md section 4: subtitle top edge at 69 % of the frame height"
+  },
+  "bandBottomShare": {
+   "value": 0.74,
+   "unit": "share of frame height",
+   "src": "STYLE.md section 4: keep faces out of the band, about y 1250-1420 of 1920 (0.65-0.74); drawn from the 69 % top to 74 %"
+  },
+  "thirdTolerance": {
+   "value": 0.08,
+   "unit": "share of frame width",
+   "src": "pre-production-plan.md Composition row: subject centre within 8 % of width from a third line"
+  }
+ },
+ "angle": {
+  "lowMaxEl": {
+   "value": -0.08,
+   "unit": "rad",
+   "src": "proposal (status: proposal): below -4.6 degrees the lens looks up at the subject; STYLE.md section 6 low angle"
+  },
+  "eyeMaxEl": {
+   "value": 0.14,
+   "unit": "rad",
+   "src": "proposal: up to 8 degrees reads as eye level on a standing adult"
+  },
+  "topDownMinEl": {
+   "value": 0.9,
+   "unit": "rad",
+   "src": "proposal: 52 degrees and more reads as looking down on the ground plan (STYLE.md section 6 high top-down view)"
+  },
+  "slightHighMaxEl": {
+   "value": 0.5,
+   "unit": "rad",
+   "src": "proposal: up to 29 degrees is 'slightly high' (STYLE.md section 6: eye level or slightly high by default)"
+  }
+ },
+ "size": {
+  "ecuMin": {
+   "value": 0.45,
+   "unit": "subject diameter / frame height",
+   "src": "proposal, calibrated on sf-hook (head diameter 0.176 of frame height = medium shot)"
+  },
+  "cuMin": {
+   "value": 0.3,
+   "unit": "subject diameter / frame height",
+   "src": "proposal, same calibration"
+  },
+  "mcuMin": {
+   "value": 0.2,
+   "unit": "subject diameter / frame height",
+   "src": "proposal, same calibration"
+  },
+  "msMin": {
+   "value": 0.12,
+   "unit": "subject diameter / frame height",
+   "src": "proposal, same calibration"
+  },
+  "fsMin": {
+   "value": 0.07,
+   "unit": "subject diameter / frame height",
+   "src": "proposal, same calibration"
+  },
+  "wsMin": {
+   "value": 0.035,
+   "unit": "subject diameter / frame height",
+   "src": "proposal, same calibration; below it is an extreme wide shot"
+  }
+ },
+ "geometry": {
+  "headCentreHeightShare": {
+   "value": 0.87,
+   "unit": "share of body height",
+   "src": "measured: sf-hook sets heroHead y 1.7 on the 1.95 m engineer; the model error against the engine is printed by board.mjs"
+  },
+  "headRadiusPerHeadSize": {
+   "value": 0.2535,
+   "unit": "m per headSize",
+   "src": "measured: sf-hook head radius 75 px at 3.6 m, fov 38, 854 px = 0.218 m on headSize 0.86"
+  },
+  "modelErrorMaxPx": {
+   "value": 40,
+   "unit": "px",
+   "src": "proposal: the analytic head projection of board.mjs may differ from the engine's by this much (hand-held sway of the engine camera is not modelled)"
+  },
+  "axisDeadband": {
+   "value": 0.15,
+   "unit": "cos of the angle to the lens axis",
+   "src": "proposal: a subject facing the lens within ~9 degrees has no screen direction"
+  },
+  "flatViewDeg": {
+   "value": 20,
+   "unit": "degrees",
+   "src": "proposal: both people within 20 degrees of facing the lens is a flat two-shot (plan OTS row anti-pattern: two people both looking straight at the lens)"
+  }
+ },
+ "checks": {
+  "minPanelsPerLine": {
+   "value": 1,
+   "unit": "panels",
+   "src": "task spec: every line has at least one panel"
+  },
+  "eyeOrSlightHighMinShare": {
+   "value": 0.7,
+   "unit": "share of panels",
+   "src": "pre-production-plan.md Angles row: at least 70 % eye level (STYLE.md section 6: eye level or slightly high by default)"
+  },
+  "lowMaxShare": {
+   "value": 0.1,
+   "unit": "share of panels",
+   "src": "STYLE.md section 6: low angle about 7 %, rare; bar 10 %"
+  },
+  "topDownMinShare": {
+   "value": 0.04,
+   "unit": "share of panels",
+   "src": "STYLE.md section 6: high top-down view about 11 %; lower bar is a proposal"
+  },
+  "topDownMaxShare": {
+   "value": 0.18,
+   "unit": "share of panels",
+   "src": "STYLE.md section 6: about 11 %; upper bar is a proposal"
+  },
+  "hardCutsMax": {
+   "value": 1,
+   "unit": "cuts per film",
+   "src": "STYLE.md section 6: about one hard cut in the whole film"
+  },
+  "cardViewMaxDeg": {
+   "value": 60,
+   "unit": "degrees",
+   "src": "STYLE.md section 6: a card is never seen beyond 60 degrees of its facing"
+  },
+  "thirdMinShare": {
+   "value": 0.7,
+   "unit": "share of panels",
+   "src": "proposal (status: proposal): the plan names the 8 % tolerance but no share"
+  },
+  "sameFramingMaxRun": {
+   "value": 2,
+   "unit": "panels in a row",
+   "src": "STYLE.md section 9: the same angle in three or more shots in a row is a tic; with size"
+  },
+  "headroomMinShare": {
+   "value": 0.03,
+   "unit": "share of frame height",
+   "src": "proposal (status: proposal): the top of the subject keeps at least 3 % of the frame height above it (plan Composition row: not touching the top edge)"
+  },
+  "staticMinShare": {
+   "value": 0.5,
+   "unit": "share of panels",
+   "src": "pre-production-plan.md Camera movements row: at least 50 % of shots hold still (status: proposal, to be measured on the Rick clips)"
+  },
+  "depthWideAllLayers": {
+   "value": 1.0,
+   "unit": "share of WS/EWS panels",
+   "src": "pre-production-plan.md Composition row: every wide shot has foreground, middle ground and background (PASS/FAIL; the 80 % bar is the taste row)"
+  },
+  "actingOffsetMaxS": {
+   "value": 0.3,
+   "unit": "s",
+   "src": "pre-production-plan.md Action note row: the pose lands within 0.3 s of the emphasis word"
+  },
+  "insertMinShare": {
+   "value": 0.08,
+   "unit": "share of panels",
+   "src": "STYLE.md section 6: an insert of the hero object is about 15 % of the film; the band 8-25 % is a proposal"
+  },
+  "insertMaxShare": {
+   "value": 0.25,
+   "unit": "share of panels",
+   "src": "same row; upper bar a proposal"
+  },
+  "insertMinShotShare": {
+   "value": 0.2,
+   "unit": "subject diameter / frame height",
+   "src": "proposal: an insert fills the frame (MCU or closer on the object); equals size.mcuMin"
+  },
+  "matchThirdDx": {
+   "value": 0.08,
+   "unit": "share of frame width",
+   "src": "proposal: the last panel rhymes with the hook: same third line within 8 % of width (plan Transitions row: match cut with the hook)"
+  },
+  "otsMinPanels": {
+   "value": 1,
+   "unit": "panels",
+   "src": "pre-production-plan.md OTS row: at least one OTS or 3/4 panel for the exchange of the lead and the doubter"
+  },
+  "sizeVarietyMin": {
+   "value": 4,
+   "unit": "size classes",
+   "src": "proposal: a film of 11 lines uses at least four of the seven shot sizes (EWS to ECU)"
+  },
+  "sizeScriptTolerance": {
+   "value": 1,
+   "unit": "size classes",
+   "src": "pre-production-plan.md: the size column of each line; every line has a panel within one size class of the script's size (the script size is a direction, the camera may need a wider or tighter frame to show the object)"
+  },
+  "lightSameInLine": {
+   "value": 1,
+   "unit": "presets per line",
+   "src": "proposal: the light does not change inside one line (both panels of a line use one preset)"
+  },
+  "subjectVisibleMinShare": {
+   "value": 0.45,
+   "unit": "share of the subject's unoccluded pixels",
+   "src": "proposal (status: proposal), pre-production-plan.md Composition row anti-pattern 'l\u1edbp tr\u01b0\u1edbc che m\u1eb7t': the speaker's head keeps at least 45 % of its pixels. Measured in the engine render (hide the people, count the head-disc pixels that change): open-air heads 0.97-1.0, a head behind a taxi windscreen 0.49-0.69, a tree in front 0. The bar sits under the glazed cases and far above the tree cases."
+  },
+  "occluderMaxShare": {
+   "value": 0.3,
+   "unit": "share of the frame",
+   "src": "proposal (status: proposal), same anti-pattern and STYLE.md section 6 'characters big in frame': no single object in front of the subject covers more than 30 % of the frame; measured by hiding it in the engine render"
+  },
+  "otsShoulderMaxShare": {
+   "value": 0.33,
+   "unit": "share of the frame",
+   "src": "proposal (status: proposal): the foreground figure of an over-the-shoulder panel may cover up to a third of the frame (plan OTS row: speaker's face stays visible)"
+  },
+  "insertMinFillShare": {
+   "value": 0.4,
+   "unit": "share of the frame",
+   "src": "proposal (status: proposal), coordinator review of storyboard v2: the object an insert names fills at least 40 % of the frame (STYLE.md section 6 insert 'big'); measured by hiding the object in the engine render"
+  },
+  "otsLimbMaxShare": {
+   "value": 0.001,
+   "unit": "share of the frame",
+   "src": "proposal (status: proposal), coordinator review round 3: the foreground figure of an over-the-shoulder panel shows shoulder and back of head only; the pixels of its thin parts (limbs of the stick figure, found by opening its blob with a 15 x 15 square) stay under 0.1 % of the frame (about 400 px: one hanging arm with its hand is already 0.16 %)"
+  },
+  "otsLimbMinBlobShare": {
+   "value": 0.03,
+   "unit": "share of the frame",
+   "src": "proposal (status: proposal): the limb rule applies to a foreground figure big enough to read as the shoulder of an OTS (3 % of the frame or more); in a wide establishing frame the same figure is a small whole person"
+  },
+  "insertHandMaxShare": {
+   "value": 0.15,
+   "unit": "share of the frame",
+   "src": "proposal (status: proposal), coordinator review round 3: in an insert no hand blob (people pixels with the thin arms opened away, held object excluded) is larger than 15 % of the frame, and none is as big as the inserted object"
+  }
+ },
+ "transitionKinds": {
+  "allowed": [
+   "flight",
+   "push-through",
+   "effect-wipe",
+   "hard-cut",
+   "none"
+  ],
+  "placeChangeAllowed": [
+   "push-through",
+   "effect-wipe",
+   "hard-cut"
+  ],
+  "src": "STYLE.md section 6: a change of place is a push through an object or an effect as the wipe; one hard cut; no dissolves; the plan's dissolve/fade/wipe ban stays, effect-wipe is the style's own wipe",
+  "reversalBeat": "reversal",
+  "reversalSrc": "pre-production-plan.md Transitions row: the turn (c\u00fa l\u1eadt) is the one hard cut; the script marks it with rick_beat 'reversal'"
+ },
+ "motion": {
+  "windowU": {
+   "value": 0.12,
+   "unit": "share of a line",
+   "src": "proposal: the camera is judged over the 12 % of the line before and after the panel's moment"
+  },
+  "dollyMin": {
+   "value": 0.08,
+   "unit": "share of distance",
+   "src": "proposal: a change of distance above 8 % reads as a push or a pull"
+  },
+  "orbitMinRad": {
+   "value": 0.1,
+   "unit": "rad",
+   "src": "proposal: 6 degrees of azimuth reads as a swing"
+  },
+  "tiltMinRad": {
+   "value": 0.1,
+   "unit": "rad",
+   "src": "proposal: 6 degrees of elevation reads as a tilt or a rise"
+  },
+  "trackMin": {
+   "value": 0.1,
+   "unit": "share of distance",
+   "src": "proposal: the target sliding more than 10 % of the distance reads as a pan or a track"
+  }
+ },
+ "moveComponents": {
+  "static": [],
+  "push-in": [
+   "dolly",
+   "track"
+  ],
+  "push-through": [
+   "dolly",
+   "track"
+  ],
+  "flight": [
+   "dolly",
+   "orbit",
+   "tilt",
+   "track"
+  ],
+  "rise": [
+   "tilt",
+   "dolly",
+   "track"
+  ],
+  "pan": [
+   "orbit",
+   "track"
+  ],
+  "src": "proposal: what each declared camera move may contain; a move with a component outside its list is two moves stacked (plan Camera movements row anti-pattern). A flight is one continuous move that may track, swing and tilt together (STYLE.md section 6)"
+ }
+}

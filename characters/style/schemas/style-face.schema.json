@@ -1,0 +1,613 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "shapes"
+ ],
+ "properties": {
+  "about": {
+   "type": "string"
+  },
+  "shapes": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "src",
+     "measured",
+     "params"
+    ],
+    "properties": {
+     "extends": {
+      "type": "string"
+     },
+     "src": {
+      "type": "string",
+      "pattern": "^.{12,}$"
+     },
+     "measured": {
+      "type": "boolean"
+     },
+     "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+       "eyeSpacing": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "src"
+        ],
+        "properties": {
+         "value": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+           "type": "number"
+          }
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "eyeHeight": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "src"
+        ],
+        "properties": {
+         "value": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+           "type": "number"
+          }
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "eyeSize": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "src"
+        ],
+        "properties": {
+         "value": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+           "type": "number"
+          }
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "browThickness": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "src"
+        ],
+        "properties": {
+         "value": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+           "type": "number"
+          }
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "browHeight": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "src"
+        ],
+        "properties": {
+         "value": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+           "type": "number"
+          }
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "browLength": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "src"
+        ],
+        "properties": {
+         "value": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+           "type": "number"
+          }
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "mouthHeight": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "src"
+        ],
+        "properties": {
+         "value": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+           "type": "number"
+          }
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       },
+       "mouthSize": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "src"
+        ],
+        "properties": {
+         "value": {
+          "type": "number"
+         },
+         "unit": {
+          "type": "string",
+          "pattern": "^.{1,}$"
+         },
+         "range": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+           "type": "number"
+          }
+         },
+         "src": {
+          "type": "string",
+          "pattern": "^.{12,}$"
+         },
+         "measured": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "properties": {
+    "adult": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "src",
+      "measured",
+      "params"
+     ],
+     "properties": {
+      "extends": {
+       "type": "string"
+      },
+      "src": {
+       "type": "string",
+       "pattern": "^.{12,}$"
+      },
+      "measured": {
+       "type": "boolean"
+      },
+      "params": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "eyeSpacing",
+        "eyeHeight",
+        "eyeSize",
+        "browThickness",
+        "browHeight",
+        "browLength",
+        "mouthHeight",
+        "mouthSize"
+       ],
+       "properties": {
+        "eyeSpacing": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "type": "array",
+           "minItems": 2,
+           "maxItems": 2,
+           "items": {
+            "type": "number"
+           }
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "eyeHeight": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "type": "array",
+           "minItems": 2,
+           "maxItems": 2,
+           "items": {
+            "type": "number"
+           }
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "eyeSize": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "type": "array",
+           "minItems": 2,
+           "maxItems": 2,
+           "items": {
+            "type": "number"
+           }
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "browThickness": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "type": "array",
+           "minItems": 2,
+           "maxItems": 2,
+           "items": {
+            "type": "number"
+           }
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "browHeight": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "type": "array",
+           "minItems": 2,
+           "maxItems": 2,
+           "items": {
+            "type": "number"
+           }
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "browLength": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "type": "array",
+           "minItems": 2,
+           "maxItems": 2,
+           "items": {
+            "type": "number"
+           }
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "mouthHeight": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "type": "array",
+           "minItems": 2,
+           "maxItems": 2,
+           "items": {
+            "type": "number"
+           }
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        },
+        "mouthSize": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit",
+          "range",
+          "src"
+         ],
+         "properties": {
+          "value": {
+           "type": "number"
+          },
+          "unit": {
+           "type": "string",
+           "pattern": "^.{1,}$"
+          },
+          "range": {
+           "type": "array",
+           "minItems": 2,
+           "maxItems": 2,
+           "items": {
+            "type": "number"
+           }
+          },
+          "src": {
+           "type": "string",
+           "pattern": "^.{12,}$"
+          },
+          "measured": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "required": [
+    "adult"
+   ]
+  }
+ }
+}

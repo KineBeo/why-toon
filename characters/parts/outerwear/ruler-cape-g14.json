@@ -1,0 +1,918 @@
+{
+ "id": "ruler-cape-g14",
+ "kind": "outerwear",
+ "builder": "kit",
+ "socket": "torso",
+ "slots": {
+  "color": "kerchief-red",
+  "trim": "ermine-white",
+  "fur": "ermine-white",
+  "spot": "ermine-black",
+  "gold": "gold-bright",
+  "belt": "case-brown",
+  "button": "gold-bright",
+  "gem": "gem-blue",
+  "gem2": "gem-green",
+  "hem": "gold-bright",
+  "velv": "velvet-red"
+ },
+ "params": {
+  "under": "cape",
+  "secondary": {
+   "stiffness": 60,
+   "damping": 15,
+   "speedGain": 0.12,
+   "bobGain": 0.1,
+   "fullSpeed": 1.5,
+   "range": [
+    -0.08,
+    0.5
+   ],
+   "collisionMargin": 0.6,
+   "about": "the fall turns back about the shoulder line, the hem most; collisionMargin: fraction of the leg radius kept clear",
+   "src": "AC-6 G10 SLICE-2 MOTION, engine/secondary.js makeSwing: a damped spring (stiffness 1/s^2, damping 1/s) on one swing angle, pulled toward speedGain (rad per m/s of forward travel) + bobGain (rad per m/s of vertical bounce, times min(1, speed / fullSpeed m/s)), stopped at range [lo, hi] rad; design values tuned on the run clip of creator/motion-test.mjs, not measured on cloth"
+  },
+  "items": [
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "torus",
+    "at": [
+     0,
+     0.96,
+     -0.08
+    ],
+    "size": [
+     0.95,
+     0.34
+    ],
+    "rot": [
+     1.5707963267948966,
+     0,
+     0
+    ],
+    "scale": [
+     1.25,
+     1.0,
+     0.75
+    ],
+    "c": "fur",
+    "kids": [
+     {
+      "shape": "sphere",
+      "at": [
+       1.2884,
+       0.0552,
+       0.061
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       0.6568,
+       0.9486,
+       -0.2784
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -0.4366,
+       1.2143,
+       0.0562
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       0.4159,
+       1.2194,
+       0.0674
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -0.0082,
+       1.2008,
+       -0.2369
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -0.0776,
+       0.795,
+       -0.3101
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       0.2291,
+       0.905,
+       -0.3446
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       1.145,
+       -0.6015,
+       -0.0331
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       1.1377,
+       0.247,
+       -0.2704
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -0.9757,
+       0.7237,
+       -0.2212
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       0.7872,
+       0.8962,
+       -0.2451
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -0.2941,
+       1.258,
+       -0.0458
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       1.2146,
+       -0.0736,
+       -0.2187
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       0.8746,
+       0.5115,
+       -0.3392
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -1.0717,
+       0.5087,
+       -0.2514
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -0.3259,
+       1.2467,
+       -0.0662
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -1.1326,
+       -0.1568,
+       -0.2857
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -0.5325,
+       1.0586,
+       -0.2526
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -0.0641,
+       1.2714,
+       -0.1213
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       0.2356,
+       1.1784,
+       -0.236
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       0.1166,
+       1.2785,
+       0.0872
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -0.9502,
+       0.8776,
+       0.0327
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -0.9649,
+       -0.2572,
+       -0.3416
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -0.3131,
+       1.2446,
+       0.0886
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -0.8828,
+       0.1449,
+       -0.3405
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       1.1426,
+       0.0042,
+       -0.2862
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       0.9631,
+       -0.1948,
+       -0.3435
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       1.241,
+       -0.2479,
+       -0.1396
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -1.192,
+       0.4967,
+       0.05
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       1.267,
+       0.1781,
+       -0.1024
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -0.5542,
+       0.7086,
+       -0.3413
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -1.2774,
+       -0.0188,
+       0.1085
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       1.1754,
+       0.5101,
+       0.0962
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       0.4799,
+       1.0707,
+       -0.263
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -1.1615,
+       -0.5726,
+       -0.0048
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       1.119,
+       0.1906,
+       -0.2912
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -0.0687,
+       1.0621,
+       -0.3255
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       0.9975,
+       0.3203,
+       -0.3309
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -0.636,
+       0.4842,
+       -0.3104
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -0.2534,
+       1.113,
+       -0.287
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       0.964,
+       -0.4364,
+       -0.3276
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -0.5839,
+       1.0359,
+       -0.2487
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       1.2379,
+       -0.2947,
+       0.1225
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     },
+     {
+      "shape": "sphere",
+      "at": [
+       -1.187,
+       0.4693,
+       0.1118
+      ],
+      "size": [
+       0.045
+      ],
+      "c": "spot"
+     }
+    ]
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0,
+     0.55,
+     0
+    ],
+    "surf": 0.01,
+    "size": [
+     0.22,
+     0.75,
+     0.03,
+     0.02
+    ],
+    "c": "gold"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "band",
+    "size": [
+     0.24,
+     0.33,
+     0.014
+    ],
+    "grow": 1.05,
+    "c": "belt"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0,
+     0.285,
+     0
+    ],
+    "surf": 0.06,
+    "size": [
+     0.22,
+     0.16,
+     0.05,
+     0.03
+    ],
+    "c": "gold"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "band",
+    "size": [
+     -0.12,
+     0.0,
+     0.01
+    ],
+    "grow": 1.1,
+    "c": "gold"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0,
+     0.45,
+     0
+    ],
+    "surf": 0.03,
+    "size": [
+     0.045
+    ],
+    "c": "button"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0,
+     0.6,
+     0
+    ],
+    "surf": 0.03,
+    "size": [
+     0.045
+    ],
+    "c": "button"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0,
+     0.75,
+     0
+    ],
+    "surf": 0.03,
+    "size": [
+     0.045
+    ],
+    "c": "button"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "band",
+    "size": [
+     0.0,
+     0.05,
+     0.016
+    ],
+    "grow": 1.12,
+    "c": "hem"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "band",
+    "size": [
+     0.34,
+     0.37,
+     0.016
+    ],
+    "grow": 1.1,
+    "c": "hem"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0,
+     0.285,
+     0
+    ],
+    "surf": 0.12,
+    "size": [
+     0.1,
+     0.07,
+     0.06,
+     0.02
+    ],
+    "c": "gem"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0,
+     0.84,
+     0
+    ],
+    "surf": 0.1,
+    "size": [
+     0.05
+    ],
+    "c": "gem"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.3,
+     0.74,
+     0
+    ],
+    "surf": 0.1,
+    "size": [
+     0.03
+    ],
+    "c": "gem2",
+    "mirror": true
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.5,
+     0.6,
+     0
+    ],
+    "surf": 0.1,
+    "size": [
+     0.03
+    ],
+    "c": "gem",
+    "mirror": true
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.3,
+     0.46,
+     0
+    ],
+    "surf": 0.1,
+    "size": [
+     0.03
+    ],
+    "c": "gem2",
+    "mirror": true
+   }
+  ]
+ },
+ "sizesSrc": "AC-7 step 1.1 (Kai 11/12, reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png): design values for the role identity at 480 px; tuned by eye on the front view",
+ "sizes": {
+  "neckY": {
+   "value": 0.99,
+   "unit": "fraction of torso height",
+   "range": [
+    0.8,
+    1.2
+   ]
+  },
+  "shoulderY": {
+   "value": 0.8,
+   "unit": "fraction of torso height",
+   "range": [
+    0.6,
+    1
+   ]
+  },
+  "neckRadius": {
+   "value": 0.8,
+   "unit": "fraction of body radius",
+   "range": [
+    0.5,
+    1.2
+   ]
+  },
+  "topSpread": {
+   "value": 1.7,
+   "unit": "fraction of shoulder half-width (rig shoulderX)",
+   "range": [
+    1.1,
+    2.5
+   ]
+  },
+  "hemSpread": {
+   "value": 3.4,
+   "unit": "fraction of shoulder half-width (rig shoulderX)",
+   "range": [
+    1.5,
+    5
+   ]
+  },
+  "hemDrop": {
+   "value": 0.9,
+   "unit": "fraction of hip height below the torso bottom",
+   "range": [
+    0.2,
+    1
+   ]
+  },
+  "yokeShare": {
+   "value": 0.12,
+   "unit": "fraction of the cape length that is the yoke",
+   "range": [
+    0.05,
+    0.3
+   ]
+  },
+  "flareExponent": {
+   "value": 0.85,
+   "unit": "exponent of the widening (1 straight, below 1 a bell)",
+   "range": [
+    0.4,
+    1.5
+   ]
+  },
+  "openRad": {
+   "value": 1.7,
+   "unit": "radians of the front opening",
+   "range": [
+    0,
+    3
+   ]
+  },
+  "depthRatio": {
+   "value": 0.62,
+   "unit": "ratio of depth to width",
+   "range": [
+    0.4,
+    1
+   ]
+  },
+  "backShift": {
+   "value": 0.35,
+   "unit": "fraction of body radius",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "hemDip": {
+   "value": 0.04,
+   "unit": "metres at the reference height: how much lower the back hem hangs",
+   "range": [
+    0,
+    0.15
+   ]
+  },
+  "hemTube": {
+   "value": 0.026,
+   "unit": "metres at the reference height: hem and front-edge trim tube radius (0 for none)",
+   "range": [
+    0,
+    0.03
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "modern"
+  ],
+  "setting": [
+   "palace"
+  ]
+ }
+}

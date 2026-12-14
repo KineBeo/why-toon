@@ -1,0 +1,33 @@
+{
+ "id": "m-adult-hair-ginger-vest-rick",
+ "name": "adult, hair-ginger, vest, rick",
+ "archetype": "adult",
+ "body": {},
+ "face": {
+  "part": "rick"
+ },
+ "hair": {
+  "part": "wavy",
+  "slots": {
+   "color": "hair-ginger"
+  }
+ },
+ "limbs": {
+  "part": "sleeve"
+ },
+ "pants": {
+  "part": "plain"
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots"
+ },
+ "shirt": {
+  "part": "solid"
+ },
+ "outerwear": {
+  "part": "sweater-vest"
+ }
+}

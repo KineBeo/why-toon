@@ -1,0 +1,33 @@
+{
+ "id": "m-adult-hair-black-vest-rick",
+ "name": "adult, hair-black, vest, rick",
+ "archetype": "adult",
+ "body": {},
+ "face": {
+  "part": "rick"
+ },
+ "hair": {
+  "part": "wavy",
+  "slots": {
+   "color": "hair-black"
+  }
+ },
+ "limbs": {
+  "part": "sleeve"
+ },
+ "pants": {
+  "part": "plain"
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots"
+ },
+ "shirt": {
+  "part": "solid"
+ },
+ "outerwear": {
+  "part": "sweater-vest"
+ }
+}

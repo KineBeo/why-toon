@@ -1,0 +1,52 @@
+{
+ "id": "pencil",
+ "name": "pencil",
+ "about": "A writing pencil. Frame: +z along the pencil toward the tip, origin where the fingers hold it (grip). tip is the point of the lead. No maker or brand is drawn.",
+ "realSize": {
+  "axis": "z",
+  "length": 0.17
+ },
+ "dims": {
+  "length": {
+   "m": 0.17,
+   "src": "writing pencil 17.5 cm (ISO 9175 pencil length 175 mm)"
+  },
+  "thickness": {
+   "m": 0.01,
+   "src": "real barrel 7 mm; the schema floor for a prop dimension is 1 cm and a held pencil reads as a 1 cm stick at 480x854 (hand radius 3.1 cm)"
+  }
+ },
+ "sockets": {
+  "grip": [
+   0,
+   0,
+   0
+  ],
+  "tip": [
+   0,
+   0,
+   0.09
+  ],
+  "back": [
+   0,
+   0,
+   -0.08
+  ]
+ },
+ "gripPoints": [
+  "grip"
+ ],
+ "collision": [
+  {
+   "from": "back",
+   "to": "tip",
+   "radius": 0.005
+  }
+ ],
+ "allowedArchetypes": [
+  "adult",
+  "child",
+  "baby",
+  "elder"
+ ]
+}

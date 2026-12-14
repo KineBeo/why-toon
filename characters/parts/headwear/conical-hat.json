@@ -1,0 +1,125 @@
+{
+ "id": "conical-hat",
+ "kind": "headwear",
+ "builder": "strawHat",
+ "socket": "head",
+ "slots": {
+  "color": "straw",
+  "band": "hatband-brown"
+ },
+ "params": {
+  "secondary": {
+   "stiffness": 150,
+   "damping": 10,
+   "speedGain": 0.03,
+   "bobGain": 0.07,
+   "fullSpeed": 1.5,
+   "range": [
+    -0.06,
+    0.08
+   ],
+   "about": "the hat rocks about its pivot on the head, front edge up for a positive angle",
+   "src": "AC-6 G10 SLICE-2 MOTION, engine/secondary.js makeSwing: a damped spring (stiffness 1/s^2, damping 1/s) on one swing angle, pulled toward speedGain (rad per m/s of forward travel) + bobGain (rad per m/s of vertical bounce, times min(1, speed / fullSpeed m/s)), stopped at range [lo, hi] rad; design values tuned on the run clip of creator/motion-test.mjs, not measured on cloth"
+  }
+ },
+ "sizesSrc": "AC-6 seed (Kai 10/12 \"chốt AC6\"): builder default made from an existing part with the same builder; changed values are a design value for the role silhouette at 480 px, range widened to half and double of the new value; tuning happens later in the Creator",
+ "sizes": {
+  "hatY": {
+   "value": 0.66,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0.21,
+    1.32
+   ]
+  },
+  "hatZ": {
+   "value": -0.04,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    -0.08,
+    -0.02
+   ]
+  },
+  "hatTiltRad": {
+   "value": -0.05,
+   "unit": "radians",
+   "range": [
+    -0.24,
+    -0.025
+   ]
+  },
+  "brimTopRadius": {
+   "value": 0.03,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0.015,
+    3.5
+   ]
+  },
+  "brimBottomRadius": {
+   "value": 1.45,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0.925,
+    4.2
+   ],
+   "note": "AC-7 G18 HAT-SCALE (12/12): 2.1 read 2.07 head widths in front view (bar 1.5, AC-7 v3); 1.45 is the design value for the bar; the part is used by the farmer role only"
+  },
+  "brimThickness": {
+   "value": 1.25,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0.025,
+    2.5
+   ]
+  },
+  "brimY": {
+   "value": 0.55,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0.01,
+    1.1
+   ]
+  },
+  "bandTopRadius": {
+   "value": 0.86,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0.43,
+    1.77
+   ]
+  },
+  "bandBottomRadius": {
+   "value": 0.9,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0.45,
+    1.8
+   ]
+  },
+  "bandHeight": {
+   "value": 0.08,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0.04,
+    0.32
+   ]
+  },
+  "bandY": {
+   "value": 0.0,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0,
+    0.22
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "modern"
+  ],
+  "setting": [
+   "field"
+  ]
+ }
+}

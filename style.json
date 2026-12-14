@@ -1,0 +1,15 @@
+{
+ "slug": "why-toon",
+ "en": "Why Toon",
+ "cn": "为什么卡通",
+ "based_on": "paper-popup",
+ "borrows": [
+  "scifi-toon",
+  "precise-mechanism"
+ ],
+ "size": "1080x1920",
+ "library_version": "439b98a",
+ "created": "2026-12-08",
+ "line": "A calm narrator tells one paradox story in under a minute while drawn 2.5D characters act out every sentence at its word in a believable 3D world, then a cutaway shows the real mechanism.",
+ "line_cn": "一位平静的讲述者在一分钟内讲完一个反直觉的故事，2.5D 手绘角色在逼真的 3D 世界里把每一句都在那个词上演出来，最后剖开真正的机关。"
+}

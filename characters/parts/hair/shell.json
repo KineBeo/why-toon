@@ -1,0 +1,192 @@
+{
+ "id": "shell",
+ "kind": "hair",
+ "builder": "shell",
+ "socket": "head",
+ "slots": {
+  "color": "hair-brown"
+ },
+ "params": {},
+ "sizesSrc": "Moved out of engine/build.js hairGeo (visual-dev round 4): the approved shell hair of the gunman film, every number was hard-coded there; the default values reproduce that shell exactly (golden stills die-bitch and die-bitch-swap); range half to double of the value (zero values and signed values: a design maximum), outside it the hair stops reading as a short shell cap",
+ "sizes": {
+  "frontDeg": {
+   "value": 40,
+   "unit": "degrees from the crown pole, hairline at the front",
+   "range": [
+    20,
+    80
+   ]
+  },
+  "backDeg": {
+   "value": 112,
+   "unit": "degrees from the crown pole, hairline at the back",
+   "range": [
+    56,
+    224
+   ]
+  },
+  "backExponent": {
+   "value": 0.9,
+   "unit": "ratio, how fast the hairline drops from front to back",
+   "range": [
+    0.45,
+    1.8
+   ]
+  },
+  "bump1Deg": {
+   "value": 11,
+   "unit": "degrees added to the hairline by the first bump (signed)",
+   "range": [
+    -30,
+    30
+   ]
+  },
+  "bump1PhiRad": {
+   "value": -0.4,
+   "unit": "radians around the head from the front, where the first bump sits",
+   "range": [
+    -1.5,
+    1.5
+   ]
+  },
+  "bump1WidthRad": {
+   "value": 0.2,
+   "unit": "radians, width of the first bump",
+   "range": [
+    0.1,
+    0.6
+   ]
+  },
+  "bump2Deg": {
+   "value": 7,
+   "unit": "degrees added to the hairline by the second bump (signed)",
+   "range": [
+    -30,
+    30
+   ]
+  },
+  "bump2PhiRad": {
+   "value": -0.1,
+   "unit": "radians around the head from the front, where the second bump sits",
+   "range": [
+    -1.5,
+    1.5
+   ]
+  },
+  "bump2WidthRad": {
+   "value": 0.15,
+   "unit": "radians, width of the second bump",
+   "range": [
+    0.075,
+    0.6
+   ]
+  },
+  "bump3Deg": {
+   "value": 4,
+   "unit": "degrees added to the hairline by the third bump (signed)",
+   "range": [
+    -30,
+    30
+   ]
+  },
+  "bump3PhiRad": {
+   "value": 0.2,
+   "unit": "radians around the head from the front, where the third bump sits",
+   "range": [
+    -1.5,
+    1.5
+   ]
+  },
+  "bump3WidthRad": {
+   "value": 0.14,
+   "unit": "radians, width of the third bump",
+   "range": [
+    0.07,
+    0.6
+   ]
+  },
+  "bump4Deg": {
+   "value": -3,
+   "unit": "degrees added to the hairline by the fourth bump (signed)",
+   "range": [
+    -30,
+    30
+   ]
+  },
+  "bump4PhiRad": {
+   "value": 0.55,
+   "unit": "radians around the head from the front, where the fourth bump sits",
+   "range": [
+    -1.5,
+    1.5
+   ]
+  },
+  "bump4WidthRad": {
+   "value": 0.25,
+   "unit": "radians, width of the fourth bump",
+   "range": [
+    0.125,
+    0.6
+   ]
+  },
+  "thicknessHead": {
+   "value": 0.085,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, hair thickness at the crown",
+   "range": [
+    0.0425,
+    0.17
+   ]
+  },
+  "thicknessExponent": {
+   "value": 2.6,
+   "unit": "ratio, how fast the thickness falls to the hairline",
+   "range": [
+    2,
+    4
+   ]
+  },
+  "waveHead": {
+   "value": 0.018,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, height of the waves around the head",
+   "range": [
+    0,
+    0.04
+   ]
+  },
+  "wavesAround": {
+   "value": 5,
+   "unit": "count of waves around the head (radians per radian of angle)",
+   "range": [
+    1,
+    10
+   ]
+  },
+  "wavePhaseRad": {
+   "value": 0.7,
+   "unit": "radians, where the waves start around the head",
+   "range": [
+    -3.2,
+    3.2
+   ]
+  },
+  "surfaceHead": {
+   "value": 0.012,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, gap that keeps the shell off the skull",
+   "range": [
+    0.006,
+    0.03
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "modern",
+   "1960s"
+  ],
+  "setting": [
+   "city",
+   "field",
+   "office"
+  ]
+ }
+}

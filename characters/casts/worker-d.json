@@ -1,0 +1,86 @@
+{
+ "id": "worker-d",
+ "name": "Road worker D (lanky young, white hard hat, hi-vis vest, tan skin)",
+ "archetype": "adult",
+ "body": {
+  "height": 1.88,
+  "girth": 0.86,
+  "headSize": 0.95,
+  "armScale": 1.12
+ },
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-tan"
+  }
+ },
+ "hair": {
+  "part": "receding",
+  "slots": {
+   "color": "hair-black"
+  }
+ },
+ "shirt": {
+  "part": "solid",
+  "slots": {
+   "base": "shirt-lightblue"
+  }
+ },
+ "pants": {
+  "part": "plain",
+  "slots": {
+   "color": "trouser-grey"
+  }
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "shirt-lightblue",
+   "legs": "trouser-grey"
+  }
+ },
+ "hands": {
+  "part": "worker-gloves"
+ },
+ "feet": {
+  "part": "boots",
+  "slots": {
+   "color": "boot-brown",
+   "sole": "sole-black"
+  }
+ },
+ "headwear": {
+  "part": "worker-hardhat-detail",
+  "slots": {
+   "color": "hardhat-white",
+   "peak": "hardhat-white",
+   "band": "hardhat-band"
+  },
+  "params": {
+   "linerFaceOpen": 0.7,
+   "hatChop": true
+  },
+  "sizes": {
+   "capY": 0.4658
+  }
+ },
+ "outerwear": {
+  "part": "worker-hivis-vest"
+ },
+ "belt": {
+  "part": "buckle",
+  "slots": {
+   "color": "leather-black",
+   "buckle": "brass"
+  }
+ },
+ "accessory": {
+  "part": "neckerchief",
+  "slots": {
+   "color": "bandana-blue"
+  },
+  "params": {
+   "secondary": null
+  }
+ }
+}

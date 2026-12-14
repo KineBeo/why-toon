@@ -1,0 +1,688 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "name",
+  "realSize",
+  "sockets",
+  "gripPoints",
+  "allowedArchetypes"
+ ],
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "name": {
+   "type": "string"
+  },
+  "realSize": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "axis",
+    "length"
+   ],
+   "properties": {
+    "axis": {
+     "type": "string",
+     "enum": [
+      "x",
+      "y",
+      "z"
+     ]
+    },
+    "length": {
+     "type": "number",
+     "minimum": 0.02,
+     "maximum": 5
+    }
+   }
+  },
+  "sockets": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "minItems": 3,
+    "maxItems": 3,
+    "prefixItems": [
+     {
+      "type": "number",
+      "minimum": -3,
+      "maximum": 3
+     },
+     {
+      "type": "number",
+      "minimum": -3,
+      "maximum": 3
+     },
+     {
+      "type": "number",
+      "minimum": -3,
+      "maximum": 3
+     }
+    ]
+   }
+  },
+  "gripPoints": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string"
+   }
+  },
+  "derivedSockets": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "from",
+     "offset"
+    ],
+    "properties": {
+     "from": {
+      "type": "string"
+     },
+     "offset": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+       {
+        "type": "number",
+        "minimum": -3,
+        "maximum": 3
+       },
+       {
+        "type": "number",
+        "minimum": -3,
+        "maximum": 3
+       },
+       {
+        "type": "number",
+        "minimum": -3,
+        "maximum": 3
+       }
+      ]
+     }
+    }
+   }
+  },
+  "collision": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "from",
+     "to",
+     "radius"
+    ],
+    "properties": {
+     "from": {
+      "type": "string"
+     },
+     "to": {
+      "type": "string"
+     },
+     "radius": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 1
+     }
+    }
+   }
+  },
+  "allowedArchetypes": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string",
+    "pattern": "^[a-z][a-z0-9-]*$"
+   }
+  },
+  "minBodyHeight": {
+   "type": "number",
+   "minimum": 0.1,
+   "maximum": 3
+  },
+  "about": {
+   "type": "string"
+  },
+  "dims": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "m",
+     "src"
+    ],
+    "properties": {
+     "m": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 10
+     },
+     "src": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "socketParts": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string",
+    "pattern": "^[A-Za-z]+$"
+   }
+  },
+  "socketEuler": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "minItems": 3,
+    "maxItems": 3,
+    "prefixItems": [
+     {
+      "type": "number",
+      "minimum": -3.2,
+      "maximum": 3.2
+     },
+     {
+      "type": "number",
+      "minimum": -3.2,
+      "maximum": 3.2
+     },
+     {
+      "type": "number",
+      "minimum": -3.2,
+      "maximum": 3.2
+     }
+    ]
+   }
+  },
+  "solids": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "at",
+     "half",
+     "round"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "at": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+       {
+        "type": "number",
+        "minimum": -3,
+        "maximum": 3
+       },
+       {
+        "type": "number",
+        "minimum": -3,
+        "maximum": 3
+       },
+       {
+        "type": "number",
+        "minimum": -3,
+        "maximum": 3
+       }
+      ]
+     },
+     "half": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+       {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 3
+       },
+       {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 3
+       },
+       {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 3
+       }
+      ]
+     },
+     "round": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.5
+     },
+     "activeWhen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "pivot",
+       "below"
+      ],
+      "properties": {
+       "pivot": {
+        "type": "string"
+       },
+       "below": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       }
+      }
+     },
+     "forOccupants": {
+      "type": "boolean"
+     },
+     "tiltRad": {
+      "type": "number",
+      "minimum": -3.2,
+      "maximum": 3.2
+     },
+     "rollRad": {
+      "type": "number",
+      "minimum": -3.2,
+      "maximum": 3.2
+     }
+    }
+   }
+  },
+  "seatedReach": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "mount",
+    "hands",
+    "feet"
+   ],
+   "properties": {
+    "mount": {
+     "type": "string"
+    },
+    "hands": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "feet": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "vehicle": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "wheels",
+    "rollPerG",
+    "pitchPerG",
+    "fx"
+   ],
+   "properties": {
+    "wheels": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "at",
+       "radius"
+      ],
+      "properties": {
+       "at": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "prefixItems": [
+         {
+          "type": "number",
+          "minimum": -3,
+          "maximum": 3
+         },
+         {
+          "type": "number",
+          "minimum": -3,
+          "maximum": 3
+         },
+         {
+          "type": "number",
+          "minimum": -3,
+          "maximum": 3
+         }
+        ]
+       },
+       "radius": {
+        "type": "number",
+        "minimum": 0.05,
+        "maximum": 1
+       },
+       "steers": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "steeringWheel": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "at",
+      "tilt",
+      "steeringRatio",
+      "rimRadius"
+     ],
+     "properties": {
+      "at": {
+       "type": "array",
+       "minItems": 3,
+       "maxItems": 3,
+       "prefixItems": [
+        {
+         "type": "number",
+         "minimum": -3,
+         "maximum": 3
+        },
+        {
+         "type": "number",
+         "minimum": -3,
+         "maximum": 3
+        },
+        {
+         "type": "number",
+         "minimum": -3,
+         "maximum": 3
+        }
+       ]
+      },
+      "tilt": {
+       "type": "number",
+       "minimum": -3.2,
+       "maximum": 3.2
+      },
+      "rimRadius": {
+       "type": "number",
+       "minimum": 0.05,
+       "maximum": 0.3
+      },
+      "steeringRatio": {
+       "type": "number",
+       "minimum": 0.5,
+       "maximum": 20
+      }
+     }
+    },
+    "rollPerG": {
+     "type": "number",
+     "minimum": -0.3,
+     "maximum": 0.3
+    },
+    "pitchPerG": {
+     "type": "number",
+     "minimum": -0.3,
+     "maximum": 0.3
+    },
+    "fx": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "wheels",
+      "slipOnRad",
+      "sampleS",
+      "untilS",
+      "puffEveryS",
+      "puffLifeS",
+      "puffSize",
+      "puffRise",
+      "puffSpread",
+      "puffTrail",
+      "puffSpin",
+      "puffOpacity",
+      "smokeColor",
+      "smokeLight",
+      "skidColor",
+      "skidOpacity",
+      "skidWidth",
+      "skidLift"
+     ],
+     "properties": {
+      "wheels": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "slipOnRad": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1.5
+      },
+      "sampleS": {
+       "type": "number",
+       "minimum": 0.005,
+       "maximum": 0.2
+      },
+      "untilS": {
+       "type": "number",
+       "minimum": 1,
+       "maximum": 60
+      },
+      "puffEveryS": {
+       "type": "number",
+       "minimum": 0.01,
+       "maximum": 1
+      },
+      "puffLifeS": {
+       "type": "number",
+       "minimum": 0.1,
+       "maximum": 10
+      },
+      "puffSize": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 2,
+       "items": {
+        "type": "number",
+        "minimum": 0.05,
+        "maximum": 10
+       }
+      },
+      "puffRise": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 5
+      },
+      "puffSpread": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 5
+      },
+      "puffTrail": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 20
+      },
+      "puffSpin": {
+       "type": "number",
+       "minimum": -5,
+       "maximum": 5
+      },
+      "puffOpacity": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "smokeColor": {
+       "type": "string",
+       "pattern": "^#[0-9a-f]{6}$"
+      },
+      "smokeLight": {
+       "type": "string",
+       "pattern": "^#[0-9a-f]{6}$"
+      },
+      "skidColor": {
+       "type": "string",
+       "pattern": "^#[0-9a-f]{6}$"
+      },
+      "skidOpacity": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "skidWidth": {
+       "type": "number",
+       "minimum": 0.05,
+       "maximum": 0.6
+      },
+      "skidLift": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 0.05
+      }
+     }
+    },
+    "pivots": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kind",
+       "at",
+       "axis",
+       "travel"
+      ],
+      "properties": {
+       "kind": {
+        "type": "string",
+        "enum": [
+         "hinge",
+         "slide"
+        ]
+       },
+       "parent": {
+        "type": "string"
+       },
+       "at": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {
+         "type": "number",
+         "minimum": -3,
+         "maximum": 3
+        }
+       },
+       "axis": {
+        "type": "string",
+        "enum": [
+         "x",
+         "y",
+         "z"
+        ]
+       },
+       "travel": {
+        "type": "number",
+        "minimum": -3.2,
+        "maximum": 3.2
+       }
+      }
+     }
+    },
+    "lamps": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "on",
+       "off"
+      ],
+      "properties": {
+       "on": {
+        "type": "string",
+        "pattern": "^#[0-9a-f]{6}$"
+       },
+       "off": {
+        "type": "string",
+        "pattern": "^#[0-9a-f]{6}$"
+       }
+      }
+     }
+    }
+   }
+  },
+  "look": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "about": {
+     "type": "string"
+    },
+    "bodyInk": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.05
+     }
+    },
+    "paint": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "light",
+      "step",
+      "inkAt"
+     ],
+     "properties": {
+      "light": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "step": {
+       "type": "number",
+       "minimum": 0.001,
+       "maximum": 0.2
+      },
+      "inkAt": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     }
+    }
+   }
+  },
+  "design": {
+   "type": "object"
+  },
+  "occupants": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object"
+   }
+  }
+ }
+}

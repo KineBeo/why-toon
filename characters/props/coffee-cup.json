@@ -1,0 +1,75 @@
+{
+ "id": "coffee-cup",
+ "name": "paper coffee cup",
+ "about": "A takeaway paper cup with a lid and a card sleeve. Frame: +y up the cup, origin in the middle of the cup base. The grip socket sits on the cup side at mid height, where the palm holds it; the engine shifts the cup so that point is in the palm. No maker or brand is drawn.",
+ "realSize": {
+  "axis": "y",
+  "length": 0.12
+ },
+ "dims": {
+  "height": {
+   "m": 0.12,
+   "src": "takeaway coffee cup 8 to 12 oz with lid: about 12 cm tall (cup makers' catalogues, 12 oz cup 11 cm plus lid 1 cm)"
+  },
+  "topRadius": {
+   "m": 0.04,
+   "src": "12 oz cup rim diameter 90 mm: 4.5 cm radius, lid lip 4.0 cm; rounded to the lid"
+  },
+  "bottomRadius": {
+   "m": 0.028,
+   "src": "12 oz cup base diameter 56 mm"
+  },
+  "sleeveHeight": {
+   "m": 0.04,
+   "src": "card cup sleeve about 40 mm tall (catalogues)"
+  },
+  "lidHeight": {
+   "m": 0.015,
+   "src": "flat sip lid about 15 mm tall"
+  }
+ },
+ "sockets": {
+  "bottom": [
+   0,
+   0,
+   0
+  ],
+  "top": [
+   0,
+   0.12,
+   0
+  ],
+  "rim": [
+   0,
+   0.12,
+   0
+  ],
+  "gripL": [
+   0.034,
+   0.055,
+   0
+  ],
+  "gripR": [
+   -0.034,
+   0.055,
+   0
+  ]
+ },
+ "gripPoints": [
+  "gripL",
+  "gripR"
+ ],
+ "collision": [
+  {
+   "from": "bottom",
+   "to": "top",
+   "radius": 0.035
+  }
+ ],
+ "allowedArchetypes": [
+  "adult",
+  "child",
+  "baby",
+  "elder"
+ ]
+}

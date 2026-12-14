@@ -1,0 +1,95 @@
+{
+ "id": "ruler",
+ "name": "Ruler",
+ "label": "ng\u01b0\u1eddi c\u1ea7m quy\u1ec1n",
+ "order": 8,
+ "era": "modern",
+ "setting": "palace",
+ "silhouette": "jewelled crown + ermine cape + sceptre",
+ "silhouetteTest": true,
+ "gait": "stately",
+ "set": {
+  "archetype": "adult",
+  "body": {
+   "height": 1.84,
+   "girth": 1.08,
+   "headSize": 1,
+   "armScale": 1.1
+  },
+  "face": {
+   "part": "rick",
+   "slots": {
+    "skin": "skin-day"
+   }
+  },
+  "hair": {
+   "part": "wavy",
+   "slots": {
+    "color": "hair-grey"
+   }
+  },
+  "shirt": {
+   "part": "solid",
+   "slots": {
+    "base": "kerchief-red"
+   }
+  },
+  "pants": {
+   "part": "plain",
+   "slots": {
+    "color": "kerchief-red"
+   }
+  },
+  "limbs": {
+   "part": "sleeve",
+   "slots": {
+    "color": "kerchief-red",
+    "legs": "kerchief-red"
+   }
+  },
+  "hands": {
+   "part": "gold-ring",
+   "slots": {
+    "color": "skin-day",
+    "fingerless": "gold-bright"
+   }
+  },
+  "feet": {
+   "part": "boots-high",
+   "slots": {
+    "color": "boot-brown",
+    "sole": "sole-black"
+   }
+  },
+  "facialhair": {
+   "part": "moustache",
+   "slots": {
+    "color": "hair-grey"
+   }
+  },
+  "headwear": {
+   "part": "ruler-crown-jewelled",
+   "params": {
+    "linerFaceOpen": 0.7,
+    "noLiner": true
+   }
+  },
+  "outerwear": {
+   "part": "ruler-cape-g14"
+  },
+  "belt": {
+   "part": "buckle",
+   "slots": {
+    "color": "velvet-red",
+    "buckle": "gold-bright"
+   }
+  }
+ },
+ "held": [
+  {
+   "prop": "props/sceptre.json",
+   "hand": "R",
+   "grip": "grip"
+  }
+ ]
+}

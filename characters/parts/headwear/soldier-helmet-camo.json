@@ -1,0 +1,657 @@
+{
+ "id": "soldier-helmet-camo",
+ "kind": "headwear",
+ "builder": "kit",
+ "socket": "head",
+ "slots": {
+  "color": "camo-olive",
+  "spotA": "camo-dark",
+  "spotB": "camo-light",
+  "spotC": "camo-brown",
+  "mount": "camo-black",
+  "strap": "vest-strap"
+ },
+ "params": {
+  "items": [
+   {
+    "on": "head",
+    "shape": "dome",
+    "at": [
+     0,
+     0.39,
+     0.0
+    ],
+    "size": [
+     1.12,
+     1.5
+    ],
+    "rot": [
+     0.18,
+     0,
+     0
+    ],
+    "c": "color"
+   },
+   {
+    "on": "head",
+    "shape": "torus",
+    "at": [
+     0.0,
+     0.4679,
+     0.0142
+    ],
+    "size": [
+     1.1172,
+     0.07
+    ],
+    "rot": [
+     1.7508,
+     0,
+     0
+    ],
+    "c": "color"
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     0.3797,
+     1.0941,
+     0.4054
+    ],
+    "size": [
+     0.25811213676478245
+    ],
+    "c": "spotA",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     -0.0493,
+     1.3185,
+     -0.0494
+    ],
+    "size": [
+     0.22388267002951026
+    ],
+    "c": "spotB",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     -0.01,
+     1.3597,
+     -0.0398
+    ],
+    "size": [
+     0.18449947901303818
+    ],
+    "c": "spotC",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     0.2587,
+     1.0269,
+     0.676
+    ],
+    "size": [
+     0.1908855616012638
+    ],
+    "c": "spotA",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     -0.5295,
+     1.0795,
+     0.4076
+    ],
+    "size": [
+     0.19485623533795746
+    ],
+    "c": "spotB",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     -0.2547,
+     1.2064,
+     -0.1025
+    ],
+    "size": [
+     0.29372507309484064
+    ],
+    "c": "spotC",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     0.393,
+     1.0335,
+     -0.4092
+    ],
+    "size": [
+     0.2971506126711504
+    ],
+    "c": "spotA",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     -0.1503,
+     1.2734,
+     0.2847
+    ],
+    "size": [
+     0.21475311435980116
+    ],
+    "c": "spotB",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     0.2034,
+     1.224,
+     0.3782
+    ],
+    "size": [
+     0.21701781889223212
+    ],
+    "c": "spotC",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     0.7505,
+     0.6882,
+     0.409
+    ],
+    "size": [
+     0.24979201963949593
+    ],
+    "c": "spotA",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     0.526,
+     1.0118,
+     -0.4044
+    ],
+    "size": [
+     0.24572933588514695
+    ],
+    "c": "spotB",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     0.0783,
+     1.2652,
+     0.3618
+    ],
+    "size": [
+     0.20471504553831918
+    ],
+    "c": "spotC",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     0.3436,
+     1.0241,
+     -0.5986
+    ],
+    "size": [
+     0.217697660445215
+    ],
+    "c": "spotA",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     0.2081,
+     1.1086,
+     -0.5676
+    ],
+    "size": [
+     0.21597203962364186
+    ],
+    "c": "spotB",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     -0.8106,
+     0.8376,
+     -0.192
+    ],
+    "size": [
+     0.20929158128665834
+    ],
+    "c": "spotC",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     -0.1036,
+     1.0669,
+     -0.5366
+    ],
+    "size": [
+     0.28501649946881147
+    ],
+    "c": "spotA",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     0.7215,
+     0.8431,
+     -0.0958
+    ],
+    "size": [
+     0.29762098169910983
+    ],
+    "c": "spotB",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     0.1266,
+     1.2623,
+     -0.0689
+    ],
+    "size": [
+     0.2708569115478299
+    ],
+    "c": "spotC",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     0.0222,
+     1.3483,
+     -0.1508
+    ],
+    "size": [
+     0.1847048708456925
+    ],
+    "c": "spotA",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     -0.7454,
+     0.8804,
+     0.1588
+    ],
+    "size": [
+     0.24876311283328606
+    ],
+    "c": "spotB",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     0.7729,
+     0.7444,
+     -0.2682
+    ],
+    "size": [
+     0.26343544395283913
+    ],
+    "c": "spotC",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     -0.3416,
+     1.0775,
+     -0.5074
+    ],
+    "size": [
+     0.23474463975616955
+    ],
+    "c": "spotA",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     -0.2895,
+     0.5883,
+     0.8484
+    ],
+    "size": [
+     0.23689180049035732
+    ],
+    "c": "spotB",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     0.2728,
+     0.7658,
+     0.7602
+    ],
+    "size": [
+     0.26417904255653085
+    ],
+    "c": "spotC",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     -0.0308,
+     0.7671,
+     0.7905
+    ],
+    "size": [
+     0.27863097439316575
+    ],
+    "c": "spotA",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     0.2821,
+     1.2204,
+     -0.1774
+    ],
+    "size": [
+     0.2602383259061026
+    ],
+    "c": "spotB",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     0.0402,
+     1.344,
+     0.0069
+    ],
+    "size": [
+     0.20016580546878535
+    ],
+    "c": "spotC",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     0.0926,
+     1.1786,
+     0.3859
+    ],
+    "size": [
+     0.2721879586167025
+    ],
+    "c": "spotA",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     0.2823,
+     1.259,
+     0.1625
+    ],
+    "size": [
+     0.22691396437598724
+    ],
+    "c": "spotB",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     0.4198,
+     0.5643,
+     0.8012
+    ],
+    "size": [
+     0.2339024881139197
+    ],
+    "c": "spotC",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     -0.4311,
+     0.8889,
+     0.5778
+    ],
+    "size": [
+     0.27831358054028893
+    ],
+    "c": "spotA",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     0.8527,
+     0.7366,
+     -0.0934
+    ],
+    "size": [
+     0.22983558206540383
+    ],
+    "c": "spotB",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     -0.3189,
+     1.0285,
+     0.48
+    ],
+    "size": [
+     0.29492774447567893
+    ],
+    "c": "spotC",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "sphere",
+    "at": [
+     0.279,
+     1.2449,
+     0.2973
+    ],
+    "size": [
+     0.20783482401834427
+    ],
+    "c": "spotA",
+    "ink": false
+   },
+   {
+    "on": "head",
+    "shape": "box",
+    "at": [
+     0,
+     0.7333,
+     0.986
+    ],
+    "size": [
+     0.38,
+     0.26,
+     0.16,
+     0.04
+    ],
+    "rot": [
+     -0.15,
+     0,
+     0
+    ],
+    "c": "mount"
+   },
+   {
+    "on": "head",
+    "shape": "box",
+    "at": [
+     0,
+     0.5768,
+     1.0729
+    ],
+    "size": [
+     0.18,
+     0.16,
+     0.1,
+     0.03
+    ],
+    "rot": [
+     -0.1,
+     0,
+     0
+    ],
+    "c": "mount"
+   },
+   {
+    "on": "head",
+    "shape": "box",
+    "at": [
+     1.06,
+     0.6163,
+     0.0943
+    ],
+    "size": [
+     0.1,
+     0.16,
+     0.55,
+     0.03
+    ],
+    "rot": [
+     0.6,
+     0,
+     -0.25
+    ],
+    "c": "mount",
+    "mirror": true
+   },
+   {
+    "on": "head",
+    "shape": "tube",
+    "path": [
+     [
+      1.0,
+      0.2,
+      0.0
+     ],
+     [
+      1.03,
+      -0.2,
+      0.05
+     ],
+     [
+      0.8,
+      -0.65,
+      0.25
+     ],
+     [
+      0.35,
+      -0.92,
+      0.35
+     ],
+     [
+      0,
+      -0.97,
+      0.3
+     ]
+    ],
+    "size": [
+     0.045
+    ],
+    "c": "strap",
+    "mirror": true
+   }
+  ],
+  "liner": {
+   "y": 0.39,
+   "r": 1.12,
+   "rotX": 0.18
+  }
+ },
+ "sizesSrc": "AC-7 step 1.1 (Kai 11/12, reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png): design values for the role identity at 480 px; tuned by eye on the front view",
+ "sizes": {
+  "coverDeg": {
+   "value": 95,
+   "unit": "degrees from the crown pole; the hair is cut at this line so it does not show under the helmet",
+   "range": [
+    60,
+    180
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "modern"
+  ],
+  "setting": [
+   "field"
+  ]
+ },
+ "note": "AC-7 v4 (12/12): the whole helmet turned forward 0.60 rad about its dome centre (tilt -0.42 -> +0.18; the rim then reads level in the side view) and raised 0.25 head radii so the front rim stays above the eyes so it sits level like the film engineer hard hat, not tipped back off the forehead; the chin strap now runs from the rim down the side of the head and ends under the jaw (0, -0.97, 0.3) instead of hanging below the head to the vest"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "m-child-hair-brown-driver-rick",
+ "name": "child, hair-brown, driver, rick",
+ "archetype": "child",
+ "body": {},
+ "face": {
+  "part": "rick"
+ },
+ "hair": {
+  "part": "receding",
+  "slots": {
+   "color": "hair-brown"
+  }
+ },
+ "limbs": {
+  "part": "sleeve"
+ },
+ "pants": {
+  "part": "plain"
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots"
+ },
+ "shirt": {
+  "part": "solid"
+ },
+ "headwear": {
+  "part": "ivy-cap"
+ },
+ "facialhair": {
+  "part": "moustache"
+ },
+ "outerwear": {
+  "part": "driver-jacket"
+ }
+}

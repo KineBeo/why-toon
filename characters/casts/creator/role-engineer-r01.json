@@ -1,0 +1,70 @@
+{
+ "id": "role-engineer-r01",
+ "name": "Engineer (role, modern)",
+ "archetype": "adult",
+ "body": {
+  "height": 1.84,
+  "girth": 0.95,
+  "headSize": 0.88,
+  "armScale": 1.1
+ },
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-day"
+  }
+ },
+ "hair": {
+  "part": "side-part",
+  "slots": {
+   "color": "hair-black"
+  }
+ },
+ "shirt": {
+  "part": "solid",
+  "slots": {
+   "base": "shirt-lightblue"
+  }
+ },
+ "pants": {
+  "part": "plain",
+  "slots": {
+   "color": "khaki-tan"
+  }
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "shirt-lightblue",
+   "legs": "khaki-tan"
+  }
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots",
+  "slots": {
+   "color": "boot-brown",
+   "sole": "sole-black"
+  }
+ },
+ "headwear": {
+  "part": "worker-hardhat-detail",
+  "slots": {
+   "color": "hardhat-white",
+   "peak": "hardhat-white",
+   "band": "steel-grey"
+  },
+  "params": {
+   "linerFaceOpen": 0.7,
+   "hatChop": true
+  },
+  "sizes": {
+   "capY": 0.61115
+  }
+ },
+ "outerwear": {
+  "part": "engineer-shirt-detail"
+ }
+}

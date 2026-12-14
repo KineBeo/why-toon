@@ -1,0 +1,69 @@
+{
+  "name": "medieval",
+  "about": "An English village street c. 1300 at dawn: the smith worked all night by lantern to shoe the lord's warhorse before he rides. One flight, no cuts: wide establishing shot over the thatched street at night → down the street into the first warm sun → push-in to the last horseshoe, still glowing in the tongs over the anvil.",
+  "duration": 10,
+  "ref": "REF.md",
+  "era": {
+    "when": "c. 1300, late summer, an English nucleated village; from blue night to the first warm sun",
+    "materials": "long-straw thatch, limewashed wattle-and-daub panels in oak posts, oak plank doors and shutters, hazel wattle hurdles, a stone forge hearth with charcoal, a wrought-iron block anvil in an elm stump, oak quench tub with iron hoops, iron horseshoes, leather and red wool war saddle, horn lantern, rubble-stone church tower, timber post mill"
+  },
+  "sizes": {
+    "houseLength": { "cm": 900, "ref": "Peasant house length" },
+    "houseWidth": { "cm": 450, "ref": "Peasant house width" },
+    "wallHeight": { "cm": 175, "ref": "Wall height to the eaves" },
+    "thatch": { "cm": 30, "ref": "Thatch coat depth" },
+    "toft": { "cm": 1600, "ref": "Toft frontage (house spacing along the street)" },
+    "street": { "cm": 700, "ref": "Street (hollow way) width" },
+    "horseshoe": { "cm": 11.2, "ref": "Horseshoe (13th c.)" },
+    "anvil": { "cm": 80, "ref": "Anvil working face height" },
+    "hurdle": { "cm": 105, "ref": "Wattle hurdle" },
+    "tub": { "cm": 60, "ref": "Quench tub" },
+    "postMill": { "cm": 990, "ref": "Post mill" },
+    "tower": { "cm": 1700, "ref": "Church tower" },
+    "oak": { "cm": 1200, "ref": "Oak tree" }
+  },
+  "timeOfDay": {
+    "from": "night", "to": "sun",
+    "dawn": [2.2, 6.2], "sun": [4.3, 7.6], "disc": [4.8, 5.8],
+    "sunDir": [0.1, 0.15, -0.97],
+    "exposure": [[0, 2.15], [3.6, 1.9], [6.4, 0.64], [7.8, 0.64], [9.2, 0.736]]
+  },
+  "palette": {
+    "colors": ["#d9cdb0", "#c4a060", "#5a4636", "#5e7a46", "#6b5444"],
+    "accents": ["#f0641e", "#b3262c"],
+    "subjects": [{ "name": "hot iron", "hex": "#f0641e" }]
+  },
+  "bands": {
+    "fore": ["glowing horseshoe in the tongs", "anvil on a stump", "tongs and hammer", "quench tub", "rail of new horseshoes", "war saddle on the rail", "hitching rail", "smith's lantern", "charcoal heap", "smithy", "forge hearth", "handcart", "ale-stake", "ale barrel", "woodpile", "street stone", "straw wisp"],
+    "mid": ["cottage", "wattle hurdle", "oak tree"],
+    "back": ["cottage", "church tower", "post mill", "oak tree"]
+  },
+  "hero": { "name": "the last horseshoe of the night, still glowing, held in the tongs off the anvil's edge", "kind": "glowing horseshoe in the tongs", "pos": [-1.7, 0.86, -12.9], "sizeCm": 11.2, "sizeRef": "Horseshoe (13th c.)" },
+  "story": [
+    { "item": "rail of new horseshoes", "tells": "a night's work: fourteen new shoes hang on the rail" },
+    { "item": "war saddle on the rail", "tells": "the lord's high war saddle with its red cloth waits on the hitching rail: his horse must be shod before he rides" },
+    { "item": "smith's lantern", "tells": "the smith worked by lantern; it is still burning at dawn" },
+    { "item": "charcoal heap", "tells": "the charcoal heap is nearly spent" },
+    { "item": "quench tub", "tells": "the last shoe is about to go into the water" }
+  ],
+  "camera": {
+    "keys": [
+      [0.0, [1.7, 4.7, 20.5], [0.1, 1.1, -22], 46],
+      [3.0, [1.0, 3.1, 16.2], [0.0, 1.3, -22], 44],
+      [4.4, [0.35, 1.72, 11.2], [0.0, 1.45, -22], 42],
+      [6.0, [0.4, 1.6, 2.0], [-1.8, 1.3, -22], 41],
+      [7.5, [0.2, 1.45, -6.6], [-1.3, 0.95, -14.5], 40],
+      [8.9, [-1.05, 1.2, -12.1], "hero", 40],
+      [10.0, "hero-end", "hero", 40]
+    ],
+    "end": { "dir": [0.8, 0.32, 0.5], "dist": 0.36 },
+    "phases": { "establish": [0, 3], "flight": [3, 7.5], "push": [7.5, 10] },
+    "dof": [7.6, 9.4],
+    "shadowClose": [8.0, 9.4],
+    "focusMax": 18
+  },
+  "practicals": [
+    { "name": "the smith's horn lantern on the smithy post", "pos": [-3.85, 2.05, -12.64], "target": [-3.0, 0, -14.0], "color": "#ffb45e", "intensity": 40, "angle": 0.95, "penumbra": 0.6, "fade": [5.5, 8.0] }
+  ],
+  "backdrop": { "hills": [[-70, -170, 80, 18], [20, -190, 90, 26], [100, -160, 70, 16], [-150, -110, 60, 14]] }
+}

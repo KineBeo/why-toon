@@ -1,0 +1,61 @@
+{
+ "cast": "casts/farmhand.json",
+ "acting": "acting/die-bitch.json",
+ "prop": "props/ak.json",
+ "voice": "voice/words.json",
+ "camera": "shots/camera.json",
+ "cameraKey": "swap",
+ "clip": {
+  "t0": 2.85,
+  "duration": 3
+ },
+ "renderQuery": "shot=die-bitch-swap",
+ "probeTimes": [
+  0.5,
+  1.5,
+  2.5
+ ],
+ "goldenTimes": [
+  0.5,
+  1.5,
+  2.5
+ ],
+ "subtitles": false,
+ "label": [
+  "c\u00f9ng file di\u1ec5n: acting/die-bitch.json",
+  "th\u00e2n kh\u00e1c: Hollis 1,95 m, g\u1ea7y, m\u0169 r\u01a1m",
+  "c\u00f9ng kh\u1ea9u AK-47 (0,877 m)"
+ ],
+ "stage": {
+  "lightOffWindow": [
+   -3,
+   -2
+  ],
+  "sunDirection": [
+   0.36,
+   0.62,
+   0.7
+  ],
+  "exposure": [
+   [
+    0,
+    0.8
+   ]
+  ],
+  "shadowClose": [
+   90,
+   91
+  ],
+  "heroHead": [
+   0.15,
+   1.38,
+   3.4
+  ],
+  "lightDurationS": 10,
+  "lightAtS": 5
+ },
+ "render": {
+  "w": 480,
+  "h": 854
+ }
+}

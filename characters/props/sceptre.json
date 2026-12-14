@@ -1,0 +1,46 @@
+{
+ "id": "sceptre",
+ "name": "sceptre",
+ "about": "A royal sceptre: a gold rod with collars, a jewelled orb and a small cross at the top. Frame: origin at the grip, -z up the rod to the orb. No maker or brand is drawn.",
+ "realSize": {
+  "axis": "z",
+  "length": 0.85
+ },
+ "dims": {
+  "length": {
+   "m": 0.85,
+   "src": "AC-7 step 1.1: common size of the real object, read so it reads at 480x854 in one hand"
+  }
+ },
+ "sockets": {
+  "grip": [
+   0,
+   0,
+   0
+  ],
+  "orb": [
+   0,
+   0,
+   -0.66
+  ],
+  "foot": [
+   0,
+   0,
+   0.66
+  ]
+ },
+ "gripPoints": [
+  "grip"
+ ],
+ "collision": [
+  {
+   "from": "orb",
+   "to": "foot",
+   "radius": 0.05
+  }
+ ],
+ "allowedArchetypes": [
+  "adult",
+  "elder"
+ ]
+}
