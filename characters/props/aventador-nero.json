@@ -1,8 +1,0 @@
-{
- "extends": "aventador",
- "id": "aventador-nero",
- "name": "Lamborghini Aventador LP700-4, Nero Aldebaran",
- "paint": {
-  "base": {"value": "#3a3a45", "unit": "srgb", "measured": false, "src": "Nero Aldebaran drawn as a dark charcoal one value step above the ink, so lit and shaded panels still read under the black outlines (review F19: pure #16161B read as a wireframe)"}
- }
-}

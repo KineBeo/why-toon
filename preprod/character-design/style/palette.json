@@ -1,0 +1,575 @@
+{
+ "about": "Single source of truth for every named colour a cast or part may use. A cast and a part name a colour; only this file holds the hex. A colour has no range: it is a pick from a set, not a quantity, so the value is checked against the hex pattern and the src says where it came from.",
+ "colors": {
+  "bandana-blue": {
+   "value": "#2a4fb7",
+   "unit": "hex colour",
+   "group": "accent",
+   "src": "chosen for the cast matrix as a second accent that stays distinct from bandana-red (hue 224 vs 3 degrees); no approved golden uses it"
+  },
+  "bandana-red": {
+   "value": "#b7302a",
+   "unit": "hex colour",
+   "group": "accent",
+   "src": "char-ak/look/gunman.js (approved Dutch look) bandana colour 0xb7302a"
+  },
+  "brass": {
+   "value": "#b9a46a",
+   "unit": "hex colour",
+   "group": "accent",
+   "src": "char-ak/look/gunman.js (approved Dutch look) belt buckle colour"
+  },
+  "button-gold": {
+   "value": "#e8c46a",
+   "unit": "hex colour",
+   "group": "accent",
+   "src": "char-ak/look/build.js (approved Dutch and Hollis look) overall button colour"
+  },
+  "kerchief-red": {
+   "value": "#c8382c",
+   "unit": "hex colour",
+   "group": "accent",
+   "src": "char-ak/look/farmhand.js (approved Hollis look) neckerchief colour"
+  },
+  "polka-cream": {
+   "value": "#f1e6d8",
+   "unit": "hex colour",
+   "group": "accent",
+   "src": "char-ak/look/gunman.js (approved Dutch look) bandana dot colour"
+  },
+  "wrap-cream": {
+   "value": "#e9dfd6",
+   "unit": "hex colour",
+   "group": "accent",
+   "src": "char-ak/look/gunman.js (approved Dutch look) fingerless glove wrap colour"
+  },
+  "boot-brown": {
+   "value": "#4a3226",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/gunman.js (approved Dutch look) boot colour"
+  },
+  "boot-tan": {
+   "value": "#6b4a2e",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/farmhand.js (approved Hollis look) boot colour"
+  },
+  "camo-black": {
+   "value": "#262420",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/gunman.js (approved Dutch look) camo blob colour"
+  },
+  "camo-brown": {
+   "value": "#7a5a3a",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/gunman.js (approved Dutch look) camo blob colour"
+  },
+  "camo-dark": {
+   "value": "#3f4a2a",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/gunman.js (approved Dutch look) camo blob colour"
+  },
+  "camo-light": {
+   "value": "#8e9466",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/gunman.js (approved Dutch look) camo blob colour"
+  },
+  "camo-olive": {
+   "value": "#6f7a4a",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/gunman.js (approved Dutch look) camo base colour"
+  },
+  "check-cream": {
+   "value": "#efe2cf",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/farmhand.js (approved Hollis look) shirt check line colour"
+  },
+  "check-red": {
+   "value": "#b23a32",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/farmhand.js (approved Hollis look) shirt check base colour"
+  },
+  "denim": {
+   "value": "#3d5a8c",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/farmhand.js (approved Hollis look) overalls and trouser colour"
+  },
+  "denim-strap": {
+   "value": "#34507e",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/farmhand.js (approved Hollis look) overall strap colour"
+  },
+  "fatigue-khaki": {
+   "value": "#5b5a3c",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/gunman.js (approved Dutch look) trouser colour"
+  },
+  "glove-black": {
+   "value": "#232026",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/gunman.js (approved Dutch look) glove colour"
+  },
+  "hand-bare": {
+   "value": "#f7f2ec",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/farmhand.js (approved Hollis look) bare hand colour"
+  },
+  "hatband-brown": {
+   "value": "#7a3a26",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/farmhand.js (approved Hollis look) hat band colour"
+  },
+  "leather-black": {
+   "value": "#2a2420",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/gunman.js (approved Dutch look) belt colour"
+  },
+  "pouch-olive": {
+   "value": "#5d6a40",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/gunman.js (approved Dutch look) chest rig pouch colour"
+  },
+  "sleeve-ink": {
+   "value": "#2b2630",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/gunman.js (approved Dutch look) and char-ak/look/farmhand.js (approved Hollis look) arm and leg tube colour, shared by both approved characters"
+  },
+  "sole-black": {
+   "value": "#1e1a1a",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/gunman.js (approved Dutch look) boot sole colour"
+  },
+  "sole-dark": {
+   "value": "#2a2220",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/farmhand.js (approved Hollis look) boot sole colour"
+  },
+  "straw": {
+   "value": "#e0bd6a",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/farmhand.js (approved Hollis look) straw hat colour"
+  },
+  "tee-blue": {
+   "value": "#6e8aa0",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "chosen for the neutral model-sheet characters: a low-saturation blue (hue 205, saturation 0.2) that reads against every skin colour; no approved golden uses it"
+  },
+  "trouser-grey": {
+   "value": "#4d4a44",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "chosen for the neutral model-sheet characters: a mid grey (luma 0.3) that separates from tee-blue and from the studio floor; no approved golden uses it"
+  },
+  "vest-olive": {
+   "value": "#55603a",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/gunman.js (approved Dutch look) chest rig colour"
+  },
+  "vest-strap": {
+   "value": "#47502f",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "char-ak/look/gunman.js (approved Dutch look) chest rig strap colour"
+  },
+  "hair-black": {
+   "value": "#1f1b1b",
+   "unit": "hex colour",
+   "group": "hair",
+   "src": "chosen for the cast matrix: near black (luma 0.12) so the dark end of the hair axis is distinct from hair-brown; no approved golden uses it"
+  },
+  "hair-brown": {
+   "value": "#4a3830",
+   "unit": "hex colour",
+   "group": "hair",
+   "src": "char-ak/look/gunman.js (approved Dutch look) hair colour 0x4a3830 (approved Rick-clip look)"
+  },
+  "hair-ginger": {
+   "value": "#b8662e",
+   "unit": "hex colour",
+   "group": "hair",
+   "src": "char-ak/look/farmhand.js (approved Hollis look) hair colour"
+  },
+  "hair-grey": {
+   "value": "#96b4e6",
+   "unit": "hex colour",
+   "group": "hair",
+   "src": "mid grey hair for the elder default; Kai 09/12 (grey hair for elders); hex tuned cool because the warm studio key light renders it as a neutral grey (render check 09/12: about 160,157,164)"
+  },
+  "hair-white": {
+   "value": "#eef2ff",
+   "unit": "hex colour",
+   "group": "hair",
+   "src": "white hair, the cast override for the oldest elders; Kai 09/12; hex tuned cool for the same warm key light"
+  },
+  "skin-pale": {
+   "value": "#eef0ff",
+   "unit": "hex colour",
+   "group": "skin",
+   "src": "char-ak/look/build.js (approved Dutch and Hollis look) head base colour; the toon ramp \"head\" warms it"
+  },
+  "skin-tan": {
+   "value": "#d9b08c",
+   "unit": "hex colour",
+   "group": "skin",
+   "src": "chosen for the cast matrix second face set: a warmer skin (hue 28) under the same head ramp; Kai 09/12: skin colour is not important"
+  },
+  "shirt-white": {
+   "value": "#b0bfd8",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "film-local: off-white dress shirt of the engineer (visual-dev B1); a cool light blue-grey value because the toon grade warms light colours (a warm white and a pale white both rendered as skin)"
+  },
+  "tie-dark": {
+   "value": "#26262e",
+   "unit": "hex colour",
+   "group": "accent",
+   "src": "film-local: narrow dark tie, 1960s West German office wear (visual-dev B1)"
+  },
+  "trouser-charcoal": {
+   "value": "#3a3b42",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "film-local: charcoal office trousers of the engineer (visual-dev B1)"
+  },
+  "cap-grey": {
+   "value": "#5d6672",
+   "unit": "hex colour",
+   "group": "accent",
+   "src": "film-local: grey wool flat cap of the taxi driver (visual-dev B1); dark slate value because the grade warms it to a mid grey-brown"
+  },
+  "cardigan-cream": {
+   "value": "#e4ead8",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "film-local: cream driver cardigan (visual-dev B1); slightly green-cool value because the toon grade warms light colours to orange"
+  },
+  "trouser-brown": {
+   "value": "#5a4636",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "film-local: brown work trousers of the taxi driver (visual-dev B1)"
+  },
+  "sweater-teal": {
+   "value": "#4f9a96",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "film-local: teal sweater of the mathematician, the one saturated colour among the three (visual-dev B1)"
+  },
+  "trouser-navy": {
+   "value": "#2e3a52",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "film-local: navy trousers of the mathematician (visual-dev B1)"
+  },
+  "glasses-black": {
+   "value": "#202026",
+   "unit": "hex colour",
+   "group": "accent",
+   "src": "film-local wardrobe (visual-dev round 2): near-black round spectacle frames of the engineer; a dark value so the toon grade keeps them readable against pale skin"
+  },
+  "jacket-trim": {
+   "value": "#7a6652",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "film-local wardrobe (visual-dev round 2): brown rib and collar trim of the driver jacket; a mid brown that the grade warms but keeps darker than the cream body"
+  },
+  "zip-dark": {
+   "value": "#3b3b42",
+   "unit": "hex colour",
+   "group": "accent",
+   "src": "film-local wardrobe (visual-dev round 2): dark zip line and buttons of the driver jacket"
+  },
+  "sweater-trim": {
+   "value": "#2f6a67",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "film-local wardrobe (visual-dev round 2): darker teal rib and V-neck trim of the mathematician sweater; one step darker than sweater-teal"
+  },
+  "skin-day": {
+   "value": "#efd3c2",
+   "unit": "hex colour",
+   "group": "skin",
+   "src": "visual-dev round 3: skin-pale (#eef0ff) is an albedo tuned for the warm dawn key of the orchard (lit L* 76, b* 27 in die-bitch); under the neutral bright day key of neckar-bridge it lit to L* 91, b* 1.5 (grey-white, round 2 sf-doubt-2). This albedo lit by the same key reads L* 78-84, b* 18-24, inside the skin rows of style/clearance.json (skinLMax, skinBMin)"
+  },
+  "cap-band": {
+   "value": "#444c57",
+   "unit": "hex colour",
+   "group": "accent",
+   "src": "visual-dev round 4: band of the taxi driver ivy cap, a step darker than cap-grey (#5d6672) so the band reads against the crown"
+  },
+  "glint-white": {
+   "value": "#f2f4ff",
+   "unit": "hex colour",
+   "group": "accent",
+   "src": "visual-dev round 4: lens highlight of the round glasses; a cool near-white because the toon grade warms light colours"
+  },
+  "hardhat-yellow": {
+   "value": "#f2c230",
+   "unit": "hex colour",
+   "group": "accent",
+   "src": "road-worker hard hat: safety yellow, EN 397 allows yellow; storyboard L07 sketch shows a yellow hard hat on both workers; film-local (visual-dev round 5)"
+  },
+  "hardhat-band": {
+   "value": "#c99a1c",
+   "unit": "hex colour",
+   "group": "accent",
+   "src": "darker band of the same yellow, 20 percent less light, so the hat band reads; film-local (visual-dev round 5)"
+  },
+  "overall-blue": {
+   "value": "#35567f",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "road-worker blue work trousers (storyboard L07 sketch), a step darker than denim so the legs read against the grey road; film-local (visual-dev round 5)"
+  },
+  "shirt-work-beige": {
+   "value": "#d9c7a1",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "road-worker long-sleeve work shirt, beige (storyboard L07 sketch); film-local (visual-dev round 5)"
+  },
+  "suit-tobacco": {
+   "value": "#6e5a58",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "film-local: the engineer two-button suit jacket, a tobacco brown (visual-dev round 6). Mid value so the jacket reads against the charcoal trousers and the pale shirt; a warm colour that no other actor wears (driver cream, mathematician teal); 1969 office suits were brown, grey and tan; round 8: a deep espresso (#6e5a58); a lighter camel (#a08470) graded to orange and read cheap, the darker suit frames the white shirt and the burgundy tie"
+  },
+  "suit-lapel": {
+   "value": "#2c2026",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "film-local: lapel and welt of the engineer jacket, one step darker than suit-tobacco (#8a6246) so the lapel edge reads without an ink line only (visual-dev round 6); round 8: a near-black chocolate (#2c2026), two steps under the jacket so the lapel V reads at 360 px"
+  },
+  "sliderule-ivory": {
+   "value": "#e8dcc0",
+   "unit": "hex colour",
+   "group": "accent",
+   "src": "film-local: the celluloid body of a pocket slide rule (visual-dev round 6); a warm off-white, brighter than the shirt-white (#b0bfd8) so the rule reads on the brown jacket"
+  },
+  "cursor-black": {
+   "value": "#2a2630",
+   "unit": "hex colour",
+   "group": "accent",
+   "src": "film-local: the sliding cursor of the slide rule, near the ink colour (visual-dev round 6)"
+  },
+  "pencil-red": {
+   "value": "#b8402e",
+   "unit": "hex colour",
+   "group": "accent",
+   "src": "film-local: a red pencil in the jacket pocket, the single warm accent of the engineer (visual-dev round 6); same hue family as kerchief-red (#c8382c) but a step darker"
+  },
+  "horn-black": {
+   "value": "#17141a",
+   "unit": "hex colour",
+   "group": "accent",
+   "src": "film-local: thick horn-rimmed frames of the engineer, 1960s West German spectacles (visual-dev round 6); darker than glasses-black (#202026) so the heavy rim reads as a shape at 360 px"
+  },
+  "tie-burgundy": {
+   "value": "#8e2434",
+   "unit": "hex colour",
+   "group": "accent",
+   "src": "film-local: the engineer's silk tie, a deep burgundy (round 8 premium pass); the one saturated accent down the centre line, darker than pencil-red so the two reds stay apart"
+  },
+  "shoe-oxblood": {
+   "value": "#4a2226",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "film-local: polished oxblood oxford shoes of the engineer (round 8 premium pass); darker and redder than boot-brown so the feet stop matching the jacket"
+  },
+  "tie-knit-rust": {
+   "value": "#9a4a2a",
+   "unit": "hex colour",
+   "group": "accent",
+   "src": "film-local r11: rust wool knit tie of the mathematician, a late-1960s academic tie; warm against the teal sweater so the two never merge"
+  },
+  "blaumann-blue": {
+   "value": "#2f4f86",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "film-local r11: Blaumann work jacket blue, a step brighter than overall-blue so jacket and trousers separate on the road"
+  },
+  "blaumann-trim": {
+   "value": "#22395f",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "film-local r11: collar, lapel and seam trim of the Blaumann, one step darker than blaumann-blue"
+  },
+  "glove-leather": {
+   "value": "#b08a5a",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "film-local r11: tan split-leather work gloves of the road workers"
+  },
+  "glove-cuff": {
+   "value": "#8a6a42",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "film-local r11: gauntlet cuff of the work gloves, one step darker than glove-leather"
+  },
+  "hivis-orange": {
+   "value": "#f47a20",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "reflect-yellow": {
+   "value": "#f2e85a",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "reflect-silver": {
+   "value": "#dfe3e8",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "ermine-white": {
+   "value": "#f7f3ea",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "ermine-black": {
+   "value": "#1b1919",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "gold-bright": {
+   "value": "#f0c23e",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "gem-blue": {
+   "value": "#2d5fd4",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "gem-green": {
+   "value": "#2f9e5c",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "velvet-red": {
+   "value": "#a4202c",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "tweed-brown": {
+   "value": "#7c5838",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "tweed-fleck": {
+   "value": "#a98458",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "vest-tan": {
+   "value": "#b89870",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "shirt-lightblue": {
+   "value": "#8cc0f0",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "khaki-tan": {
+   "value": "#c8b088",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "farmer-brown": {
+   "value": "#8a6248",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "farmer-dark": {
+   "value": "#3e3b38",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "navy-deep": {
+   "value": "#2c4472",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "paper-white": {
+   "value": "#f2f2ee",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "hardhat-white": {
+   "value": "#b4c8f0",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "tee-royal": {
+   "value": "#3f6fc4",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "plans-blue": {
+   "value": "#4a78b8",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "steel-grey": {
+   "value": "#9aa1ab",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "case-brown": {
+   "value": "#6e4428",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  },
+  "wood-brown": {
+   "value": "#8a5a32",
+   "unit": "hex colour",
+   "group": "cloth",
+   "src": "AC-7 step 1.1: identity colour read off the reference sheet visual-dev/characters/ac7-refs/ai-sheet-8roles.png"
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "id": "engineer",
+ "name": "Engineer (Stuttgart traffic engineer, lead)",
+ "archetype": "adult",
+ "body": {
+  "height": 1.95,
+  "girth": 0.78,
+  "headSize": 0.86,
+  "armScale": 1.08
+ },
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-day"
+  }
+ },
+ "hair": {
+  "part": "side-part-detail",
+  "slots": {
+   "color": "hair-black"
+  }
+ },
+ "shirt": {
+  "part": "solid",
+  "slots": {
+   "base": "shirt-white"
+  }
+ },
+ "pants": {
+  "part": "plain",
+  "slots": {
+   "color": "trouser-charcoal"
+  }
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "shirt-white",
+   "legs": "trouser-charcoal"
+  }
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots",
+  "slots": {
+   "color": "shoe-oxblood",
+   "sole": "sole-black"
+  }
+ },
+ "accessory": {
+  "part": "necktie-detail",
+  "slots": {
+   "color": "tie-burgundy",
+   "collar": "shirt-white",
+   "clip": "button-gold"
+  }
+ },
+ "eyewear": {
+  "part": "horn-glasses-detail",
+  "sizes": {
+   "ringTube": 0.03635
+  }
+ },
+ "proportions": {
+  "hipHeight": 0.5,
+  "torso": 0.22,
+  "headRadius": 0.13,
+  "bodyRadius": 0.072,
+  "shoulderHalfWidth": 0.07
+ },
+ "outerwear": {
+  "part": "suit-jacket-detail"
+ },
+ "gait": "stoop"
+}

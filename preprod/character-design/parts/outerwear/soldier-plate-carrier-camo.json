@@ -1,0 +1,390 @@
+{
+ "id": "soldier-plate-carrier-camo",
+ "kind": "outerwear",
+ "builder": "kit",
+ "socket": "torso",
+ "slots": {
+  "color": "camo-olive",
+  "pouch": "pouch-olive",
+  "flap": "camo-dark",
+  "web": "camo-dark",
+  "patch": "camo-black",
+  "mount": "camo-black"
+ },
+ "params": {
+  "items": [
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "band",
+    "size": [
+     0.3,
+     0.92,
+     0.006
+    ],
+    "grow": 1.12,
+    "c": "color"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0,
+     0.66,
+     0
+    ],
+    "surf": 0.0,
+    "size": [
+     1.25,
+     0.55,
+     0.16,
+     0.05
+    ],
+    "c": "color"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0,
+     0.66,
+     0
+    ],
+    "surf": 0.0,
+    "back": true,
+    "size": [
+     1.25,
+     0.6,
+     0.16,
+     0.05
+    ],
+    "c": "color"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0,
+     0.82,
+     0
+    ],
+    "surf": 0.09,
+    "size": [
+     0.42,
+     0.16,
+     0.04,
+     0.02
+    ],
+    "c": "patch"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0,
+     0.58,
+     0
+    ],
+    "surf": 0.085,
+    "size": [
+     1.2,
+     0.03,
+     0.02,
+     0.008
+    ],
+    "c": "web"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0,
+     0.68,
+     0
+    ],
+    "surf": 0.085,
+    "size": [
+     1.2,
+     0.03,
+     0.02,
+     0.008
+    ],
+    "c": "web"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0,
+     0.78,
+     0
+    ],
+    "surf": 0.085,
+    "size": [
+     1.2,
+     0.03,
+     0.02,
+     0.008
+    ],
+    "c": "web"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0,
+     0.86,
+     0
+    ],
+    "surf": 0.085,
+    "size": [
+     1.2,
+     0.03,
+     0.02,
+     0.008
+    ],
+    "c": "web"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     -0.45,
+     0.47,
+     0
+    ],
+    "surf": 0.1,
+    "size": [
+     0.27,
+     0.4,
+     0.2,
+     0.05
+    ],
+    "c": "pouch"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     -0.45,
+     0.64,
+     0
+    ],
+    "surf": 0.13,
+    "size": [
+     0.28,
+     0.1,
+     0.22,
+     0.03
+    ],
+    "c": "flap"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     -0.15,
+     0.47,
+     0
+    ],
+    "surf": 0.1,
+    "size": [
+     0.27,
+     0.4,
+     0.2,
+     0.05
+    ],
+    "c": "pouch"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     -0.15,
+     0.64,
+     0
+    ],
+    "surf": 0.13,
+    "size": [
+     0.28,
+     0.1,
+     0.22,
+     0.03
+    ],
+    "c": "flap"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0.15,
+     0.47,
+     0
+    ],
+    "surf": 0.1,
+    "size": [
+     0.27,
+     0.4,
+     0.2,
+     0.05
+    ],
+    "c": "pouch"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0.15,
+     0.64,
+     0
+    ],
+    "surf": 0.13,
+    "size": [
+     0.28,
+     0.1,
+     0.22,
+     0.03
+    ],
+    "c": "flap"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0.45,
+     0.47,
+     0
+    ],
+    "surf": 0.1,
+    "size": [
+     0.27,
+     0.4,
+     0.2,
+     0.05
+    ],
+    "c": "pouch"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0.45,
+     0.64,
+     0
+    ],
+    "surf": 0.13,
+    "size": [
+     0.28,
+     0.1,
+     0.22,
+     0.03
+    ],
+    "c": "flap"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0.86,
+     0.5,
+     0
+    ],
+    "surf": 0.06,
+    "size": [
+     0.3,
+     0.42,
+     0.3,
+     0.06
+    ],
+    "c": "pouch",
+    "mirror": true
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0.86,
+     0.7,
+     0
+    ],
+    "surf": 0.09,
+    "size": [
+     0.32,
+     0.1,
+     0.32,
+     0.03
+    ],
+    "c": "flap",
+    "mirror": true
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "tube",
+    "path": [
+     [
+      0.5,
+      0.94,
+      0.75
+     ],
+     [
+      0.62,
+      1.08,
+      0
+     ],
+     [
+      0.5,
+      0.94,
+      -0.75
+     ]
+    ],
+    "size": [
+     0.11
+    ],
+    "c": "color",
+    "mirror": true
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "cyl",
+    "at": [
+     -0.62,
+     0.98,
+     -0.35
+    ],
+    "size": [
+     0.04,
+     0.04,
+     0.6
+    ],
+    "c": "mount"
+   }
+  ]
+ },
+ "facets": {
+  "era": [
+   "modern"
+  ],
+  "setting": [
+   "field"
+  ]
+ }
+}

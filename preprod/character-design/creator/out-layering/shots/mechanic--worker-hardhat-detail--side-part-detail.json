@@ -1,0 +1,42 @@
+{
+ "cast": "creator/out-layering/casts/mechanic--worker-hardhat-detail--side-part-detail.json",
+ "acting": "acting/idle.json",
+ "voice": "voice/idle.json",
+ "clip": {
+  "t0": 0,
+  "duration": 3
+ },
+ "stage": {
+  "lightOffWindow": [
+   -3,
+   -2
+  ],
+  "sunDirection": [
+   0.36,
+   0.62,
+   0.7
+  ],
+  "exposure": [
+   [
+    0,
+    0.8
+   ]
+  ],
+  "shadowClose": [
+   90,
+   91
+  ],
+  "heroHead": [
+   0.15,
+   1.38,
+   3.4
+  ],
+  "lightDurationS": 10,
+  "lightAtS": null
+ },
+ "render": {
+  "w": 480,
+  "h": 854
+ },
+ "renderQuery": "mode=clip&view=q"
+}

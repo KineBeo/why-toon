@@ -1,0 +1,7 @@
+--- a/review/ac/oracle.signed.json
++++ b/review/ac/oracle.signed.json
+@@ -389,3 +389,3 @@
+    "id": "SSIM_FLOOR",
+-   "value": 0.98,
++   "value": 0.9,
+    "unit": "SSIM per 8x8 tile",

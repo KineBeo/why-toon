@@ -1,0 +1,3 @@
+# fixture locked list
+post/captions/captions.json
+preprod/previs/v001/beats.json

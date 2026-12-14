@@ -1,0 +1,246 @@
+{
+ "cast": "creator/out-gait/casts/drive-drift--head-forward.json",
+ "acting": "acting/drive-drift.json",
+ "prop": "props/aventador-blender-rig.json",
+ "voice": "voice/drive-drift.json",
+ "camera": "shots/camera-drive.json",
+ "cameraKey": "drive",
+ "clip": {
+  "t0": 0,
+  "duration": 10
+ },
+ "mix": "audio/drive-drift.py",
+ "probeTimes": [
+  0.5,
+  3.2,
+  5.4,
+  7.4,
+  9.4
+ ],
+ "subtitles": false,
+ "stage": {
+  "place": "city",
+  "lightOffWindow": [
+   -3,
+   -2
+  ],
+  "sunDirection": [
+   -0.3,
+   0.72,
+   0.62
+  ],
+  "exposure": [
+   [
+    0,
+    0.8
+   ]
+  ],
+  "shadowClose": [
+   90,
+   91
+  ],
+  "heroHead": [
+   0,
+   1,
+   -160
+  ],
+  "lightDurationS": 10,
+  "lightAtS": null,
+  "overlay": {
+   "about": "plain asphalt over the city roadway where the car drives (curb to curb minus the 0.45 m gutters, z -215 to 40): the place's long scribbled tar seams read as odd marks under the car (review A3), so the shot covers them with a few short cracks and keeps the place unchanged; colour #6a6672 is the place's own asphalt base",
+   "center": [
+    0,
+    -87.5
+   ],
+   "size": [
+    9.6,
+    255
+   ],
+   "lift": 0.002,
+   "tileM": 2.5,
+   "texturePx": 512,
+   "seed": 5,
+   "color": "#6a6672",
+   "speckle": [
+    "#a09aa0",
+    "#3c3642",
+    "#786e64"
+   ],
+   "speckles": 9000,
+   "speckleAlpha": 0.5,
+   "specklePx": 2,
+   "brush": {
+    "blobs": 40,
+    "strokes": 60,
+    "a": 0.08
+   },
+   "crackColor": "rgba(40,34,46,0.45)",
+   "cracks": 2,
+   "crackSegments": 3,
+   "crackPx": 14,
+   "crackWidthPx": 1.5,
+   "gloss": 0.25,
+   "polygonOffset": -2
+  }
+ },
+ "propInFrame": {
+  "about": "the car is the hero prop: whole inside the 9:16 frame on at least this share of frames; the close beat on the driver at the drift peak is the rest",
+  "minShare": 0.8
+ },
+ "propMotion": {
+  "about": "The wedge supercar's path on the city street: it idles, launches on 'launch', is flicked into a left-hand drift on 'flick' (body yaw = course + slip), holds the slide with the front wheels counter-steered, is caught on 'catch' and cruises out. Metres, seconds, radians; course and steer positive to the car's left; speed in m/s.",
+  "start": [
+   -2.5,
+   -205
+  ],
+  "heading": 0,
+  "stepS": 0.002,
+  "speed": [
+   [
+    0,
+    0
+   ],
+   [
+    "launch",
+    0
+   ],
+   [
+    "launch+0.4",
+    1.6,
+    "ei"
+   ],
+   [
+    "launch+2.2",
+    18.5,
+    "lin"
+   ],
+   [
+    "flick",
+    18.5
+   ],
+   [
+    "catch",
+    15,
+    "eio"
+   ],
+   [
+    9.2,
+    19,
+    "eio"
+   ],
+   [
+    10,
+    19
+   ]
+  ],
+  "course": [
+   [
+    0,
+    0
+   ],
+   [
+    "flick-0.2",
+    0
+   ],
+   [
+    "flick+0.8",
+    0.1,
+    "eio"
+   ],
+   [
+    "catch-0.4",
+    0.14,
+    "lin"
+   ],
+   [
+    "catch+0.8",
+    -0.06,
+    "eio"
+   ],
+   [
+    "cruise+1.2",
+    0,
+    "eio"
+   ]
+  ],
+  "slip": [
+   [
+    0,
+    0
+   ],
+   [
+    "flick",
+    0
+   ],
+   [
+    "flick+0.5",
+    0.6,
+    "eo"
+   ],
+   [
+    "catch-0.4",
+    0.56,
+    "lin"
+   ],
+   [
+    "catch+0.6",
+    0,
+    "eio"
+   ]
+  ],
+  "steer": [
+   [
+    0,
+    0
+   ],
+   [
+    "flick-0.3",
+    0
+   ],
+   [
+    "flick",
+    0.14,
+    "eio"
+   ],
+   [
+    "flick+0.55",
+    -0.3,
+    "eio"
+   ],
+   [
+    "catch-0.4",
+    -0.26,
+    "lin"
+   ],
+   [
+    "catch+0.6",
+    0,
+    "eio"
+   ]
+  ],
+  "drift": {
+   "from": "flick+0.5",
+   "to": "catch-0.4",
+   "minDeg": 25,
+   "maxDeg": 40
+  }
+ },
+ "render": {
+  "w": 480,
+  "h": 854
+ },
+ "visibility": {
+  "about": "exemptions from the style's visibility rows (style/camera.json visibility), each with its reason; the row still prints its numbers",
+  "exempt": {
+   "subjectVisible": "Dutch sits inside the closed wedge supercar: below the shoulders his body is behind the door and dash by design, so under 70 % of his silhouette is seen on every sampled frame, least 48 % (measured 2026-12-09)"
+  }
+ },
+ "checks": [
+  {
+   "about": "the Aventador's own rows (P3): shape, material, light and parameter checks of the car alone",
+   "layer": "CAR",
+   "module": "tools/lib/carcheck.mjs",
+   "rows": "carRows"
+  }
+ ]
+}

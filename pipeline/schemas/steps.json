@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "source": "AC-11 v2 G2 (the chain is data; refuse a step whose previous artifact is missing, empty or stale; cheapest rows first; freeze step present) and §6 core tree",
+  "rules": {
+    "refuse": "before a step runs, every artifact named in its requires must exist, be non-empty, carry the sha256 recorded when its producer finished, and be newer than that producer's start",
+    "order": "static rows run in the freeze step, before the first step with renders: true",
+    "red_runs_on": "qc requires only the freeze step, so every gate runs even when production or post is red (proxy rule 'every gate runs even red'); a reel row with no reel measures nothing and fails"
+  },
+  "steps": [
+    {
+      "id": "entry", "owner": "runner", "freeze": true, "renders": false,
+      "requires": [],
+      "inputs": ["topic.lock", "topic.oracle"],
+      "artifact": "entry/entry.json",
+      "rows": "every row with step entry in rows.json",
+      "run": { "kind": "rows" }
+    },
+    {
+      "id": "production", "owner": "production lane", "freeze": false, "renders": true,
+      "requires": ["entry"],
+      "inputs": ["topic.locked_reel", "topic.runner_dir", "topic.beatsheet", "topic.voice"],
+      "artifact": "production/picture.mp4",
+      "rows": [],
+      "run": {
+        "proxy":  { "kind": "copy-locked", "from": "topic.locked_reel", "why": "proxy = the locked previs picture, no re-render" },
+        "ladder": { "kind": "cmd", "cmd": ["node", "{REPO}/production/render-shots.mjs", "--film", "{FILM}", "--topic", "{TOPIC_FILE}", "--out", "{STEP_DIR}", "--cache", "{CACHE}", "--quality", "ladder"] },
+        "final":  { "kind": "cmd", "cmd": ["node", "{REPO}/production/render-shots.mjs", "--film", "{FILM}", "--topic", "{TOPIC_FILE}", "--out", "{STEP_DIR}", "--cache", "{CACHE}", "--quality", "final"] }
+      }
+    },
+    {
+      "id": "post", "owner": "post lane", "freeze": false, "renders": true,
+      "requires": ["production"],
+      "inputs": ["production/picture.mp4"],
+      "artifact": "post/reel.mp4",
+      "also": ["post/mix.wav", "post/captions.srt", "post/stems/voice.wav", "post/stems/music.wav", "post/stems/sfx.wav", "post/post-report.json"],
+      "rows": [],
+      "stage_map": { "proxy": "proxy", "ladder": "final", "final": "final" },
+      "run": { "kind": "cmd", "needs_file": "{REPO}/post/run-post.mjs",
+        "cmd": ["node", "{REPO}/post/run-post.mjs", "--stage", "{POST_STAGE}", "--video", "{ART:production}", "--film", "{FILM}", "--topic", "{TOPIC_FILE}", "--out", "{STEP_DIR}"] }
+    },
+    {
+      "id": "qc", "owner": "tester", "freeze": false, "renders": false,
+      "requires": ["entry"], "after": ["post"],
+      "inputs": ["post/reel.mp4", "post/mix.wav", "post/captions.srt", "post/stems/*.wav"],
+      "artifact": "qc/rows.json",
+      "rows": "every row with step qc in rows.json",
+      "run": { "kind": "rows" }
+    },
+    {
+      "id": "page", "owner": "runner", "freeze": false, "renders": false,
+      "requires": ["qc"],
+      "inputs": ["qc/rows.json", "timeline.json", "topic.review_page"],
+      "artifact": "page/page.json",
+      "rows": "every row with step page in rows.json",
+      "run": { "kind": "rows" }
+    }
+  ]
+}

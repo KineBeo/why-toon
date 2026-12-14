@@ -1,0 +1,7 @@
+# AC-13 {FILM_WORDS}: words that belong to one film and must not appear in the core (G6 SPLIT).
+# Frozen: film-words.sha256 holds the sha256 of this file; tree-lint --split refuses to run if it changes.
+# One entry per line, literal; "re:" = a regex. All entries form one alternation, so overlapping entries count once.
+re:why-more-road-worse-traffic
+visual-dev
+re:films/why-[a-z-]+
+why-more-road

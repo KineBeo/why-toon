@@ -1,0 +1,282 @@
+{
+ "name": "neckar-riverbank",
+ "about": "The bank of the Neckar in Stuttgart in 1969: a gravel footpath with benches, calm water, a red rowing boat moored off the bank, the stone bridge in the middle distance.",
+ "duration": 10,
+ "ref": "REF.md",
+ "era": {
+  "when": "1969, Stuttgart, West Germany, a calm afternoon",
+  "materials": "gravel, grass, reeds, sandstone bridge masonry, painted timber boat and benches, cast-iron lamps, rendered houses"
+ },
+ "sizes": {
+  "path": {
+   "cm": 300,
+   "ref": "Riverbank footpath width"
+  },
+  "drop": {
+   "cm": 220,
+   "ref": "Bank drop to the water"
+  },
+  "bench": {
+   "cm": 45,
+   "ref": "Park bench seat height"
+  },
+  "boat": {
+   "cm": 450,
+   "ref": "Rowing boat length"
+  },
+  "deck": {
+   "cm": 620,
+   "ref": "Bridge deck height above water"
+  },
+  "span": {
+   "cm": 2400,
+   "ref": "Arch span"
+  },
+  "lamp": {
+   "cm": 450,
+   "ref": "Street lamp height"
+  }
+ },
+ "timeOfDay": {
+  "from": "day",
+  "to": "day",
+  "dawn": [
+   0,
+   0.2
+  ],
+  "sun": [
+   0,
+   0.3
+  ],
+  "disc": [
+   0.1,
+   0.4
+  ],
+  "sunDir": [
+   0.3,
+   0.8,
+   0.5
+  ],
+  "exposure": [
+   [
+    0,
+    1.0
+   ],
+   [
+    10,
+    1.0
+   ]
+  ],
+  "keyLight": {
+   "direction": "from high behind the lens, left shoulder, elevation 53 deg",
+   "kelvin": 5700,
+   "note": "engine day preset (engine/light.js PRESETS.day), key colour from timeOfDay.sky.kelvin; same in every shot of this place"
+  },
+  "sky": {
+   "zenith": "#4388d6",
+   "horizon": "#dbeadf",
+   "haze": "#c1d7d0",
+   "kelvin": 5700,
+   "src": "estimate: a clear-sky palette picked for this place (blue overhead, pale at the horizon, haze tinted by the surroundings); no photo sample, see <film design>/places/r2/README.md"
+  }
+ },
+ "palette": {
+  "colors": [
+   "#6f8fa6",
+   "#a7b88a",
+   "#e9e1cc"
+  ],
+  "accents": [
+   "#c24a2f"
+  ],
+  "subjects": [
+   {
+    "name": "red rowing boat hull",
+    "hex": "#c24a2f"
+   }
+  ]
+ },
+ "bands": {
+  "fore": [
+   "hero rowing boat",
+   "bench",
+   "reed bed",
+   "mooring post"
+  ],
+  "mid": [
+   "willow tree",
+   "footpath",
+   "lamp post",
+   "riverbank slope"
+  ],
+  "back": [
+   "stone bridge",
+   "far bank house",
+   "wooded hill",
+   "quay wall"
+  ]
+ },
+ "hero": {
+  "name": "a red rowing boat moored just off the bank",
+  "kind": "hero rowing boat",
+  "pos": [
+   -7.2,
+   -1.7,
+   -16
+  ],
+  "sizeCm": 450,
+  "sizeRef": "Rowing boat length"
+ },
+ "story": [
+  {
+   "item": "bench",
+   "tells": "people sit here and watch the river, it is calm"
+  },
+  {
+   "item": "mooring post",
+   "tells": "the boat is tied up, nobody is going anywhere in a hurry"
+  },
+  {
+   "item": "stone bridge",
+   "tells": "the bridge with the traffic is far behind, out of earshot"
+  }
+ ],
+ "camera": {
+  "keys": [
+   [
+    0,
+    [
+     2,
+     9,
+     26
+    ],
+    [
+     -10,
+     0,
+     -55
+    ],
+    46
+   ],
+   [
+    3,
+    [
+     1.2,
+     3.6,
+     16
+    ],
+    [
+     -9,
+     0,
+     -45
+    ],
+    44
+   ],
+   [
+    4.4,
+    [
+     0.8,
+     2.5,
+     8
+    ],
+    [
+     -6,
+     -0.8,
+     -25
+    ],
+    42
+   ],
+   [
+    6,
+    [
+     0.5,
+     2.3,
+     0
+    ],
+    [
+     -6,
+     -1,
+     -20
+    ],
+    41
+   ],
+   [
+    7.5,
+    [
+     0.2,
+     1.9,
+     -7
+    ],
+    [
+     -6.8,
+     -1.4,
+     -16
+    ],
+    40
+   ],
+   [
+    8.9,
+    [
+     0.2,
+     1.9,
+     -11
+    ],
+    "hero",
+    40
+   ],
+   [
+    10.0,
+    "hero-end",
+    "hero",
+    40
+   ]
+  ],
+  "end": {
+   "dir": [
+    0.9,
+    0.5,
+    0.6
+   ],
+   "dist": 7
+  },
+  "phases": {
+   "establish": [
+    0,
+    3
+   ],
+   "flight": [
+    3,
+    7.5
+   ],
+   "push": [
+    7.5,
+    10
+   ]
+  },
+  "dof": [
+   7.6,
+   9.4
+  ],
+  "shadowClose": [
+   8,
+   9.4
+  ],
+  "focusMax": 18
+ },
+ "practicals": [],
+ "backdrop": {
+  "hills": [
+   [
+    -90,
+    -260,
+    70,
+    10
+   ],
+   [
+    90,
+    -260,
+    70,
+    9
+   ]
+  ]
+ }
+}

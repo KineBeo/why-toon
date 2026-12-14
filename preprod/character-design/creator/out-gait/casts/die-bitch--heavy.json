@@ -1,0 +1,42 @@
+{
+ "id": "dutch",
+ "name": "Dutch (gunman)",
+ "archetype": "adult",
+ "body": {
+  "height": 1.65,
+  "girth": 1.08,
+  "headSize": 1,
+  "armScale": 1.15
+ },
+ "face": {
+  "part": "rick"
+ },
+ "hair": {
+  "part": "shell"
+ },
+ "shirt": {
+  "part": "camo"
+ },
+ "pants": {
+  "part": "fatigues"
+ },
+ "belt": {
+  "part": "buckle"
+ },
+ "limbs": {
+  "part": "sleeve"
+ },
+ "hands": {
+  "part": "fingerless"
+ },
+ "feet": {
+  "part": "boots"
+ },
+ "headwear": {
+  "part": "bandana"
+ },
+ "outerwear": {
+  "part": "chest-rig"
+ },
+ "gait": "heavy"
+}

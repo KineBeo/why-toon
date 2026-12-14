@@ -1,0 +1,46 @@
+{
+ "id": "shovel",
+ "name": "shovel",
+ "about": "A round-point construction shovel: a wooden shaft with a D grip at the top and a steel blade at the bottom. Frame: +z down the shaft from the grip (origin) to the blade. No maker or brand is drawn.",
+ "realSize": {
+  "axis": "z",
+  "length": 1.1
+ },
+ "dims": {
+  "length": {
+   "m": 1.1,
+   "src": "AC-7 step 1.1: common size of the real object, read so it reads at 480x854 in one hand"
+  }
+ },
+ "sockets": {
+  "grip": [
+   0,
+   0,
+   0
+  ],
+  "top": [
+   0,
+   0,
+   -0.25
+  ],
+  "blade": [
+   0,
+   0,
+   1.02
+  ]
+ },
+ "gripPoints": [
+  "grip"
+ ],
+ "collision": [
+  {
+   "from": "top",
+   "to": "blade",
+   "radius": 0.03
+  }
+ ],
+ "allowedArchetypes": [
+  "adult",
+  "elder"
+ ]
+}

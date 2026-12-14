@@ -1,0 +1,141 @@
+{
+ "id": "ruler-cloak",
+ "kind": "outerwear",
+ "builder": "cape",
+ "socket": "torso",
+ "slots": {
+  "color": "kerchief-red",
+  "trim": "shirt-white"
+ },
+ "params": {
+  "secondary": {
+   "stiffness": 60,
+   "damping": 15,
+   "speedGain": 0.12,
+   "bobGain": 0.1,
+   "fullSpeed": 1.5,
+   "range": [
+    -0.08,
+    0.5
+   ],
+   "collisionMargin": 0.6,
+   "about": "the fall turns back about the shoulder line, the hem most; collisionMargin: fraction of the leg radius kept clear",
+   "src": "AC-6 G10 SLICE-2 MOTION, engine/secondary.js makeSwing: a damped spring (stiffness 1/s^2, damping 1/s) on one swing angle, pulled toward speedGain (rad per m/s of forward travel) + bobGain (rad per m/s of vertical bounce, times min(1, speed / fullSpeed m/s)), stopped at range [lo, hi] rad; design values tuned on the run clip of creator/motion-test.mjs, not measured on cloth"
+  }
+ },
+ "sizesSrc": "AC-6 slice 4.0 (Kai 10/12 \"ok gộp\"): design values for the ruler silhouette of review/ac/AC-6-creator-seed.illustration.png (crown with points, wide long cloak) at 480 px; ranges are the tuning room in the Creator. engine/wardrobe.js cape: a yoke from the neck past the shoulder joints (arms hang inside), then a fall to hemDrop of the hip height, widening to hemSpread",
+ "sizes": {
+  "neckY": {
+   "value": 0.99,
+   "unit": "fraction of torso height",
+   "range": [
+    0.8,
+    1.2
+   ]
+  },
+  "shoulderY": {
+   "value": 0.8,
+   "unit": "fraction of torso height",
+   "range": [
+    0.6,
+    1
+   ]
+  },
+  "neckRadius": {
+   "value": 0.8,
+   "unit": "fraction of body radius",
+   "range": [
+    0.5,
+    1.2
+   ]
+  },
+  "topSpread": {
+   "value": 1.7,
+   "unit": "fraction of shoulder half-width (rig shoulderX)",
+   "range": [
+    1.1,
+    2.5
+   ]
+  },
+  "hemSpread": {
+   "value": 3.4,
+   "unit": "fraction of shoulder half-width (rig shoulderX)",
+   "range": [
+    1.5,
+    5
+   ]
+  },
+  "hemDrop": {
+   "value": 0.9,
+   "unit": "fraction of hip height below the torso bottom",
+   "range": [
+    0.2,
+    1
+   ]
+  },
+  "yokeShare": {
+   "value": 0.12,
+   "unit": "fraction of the cape length that is the yoke",
+   "range": [
+    0.05,
+    0.3
+   ]
+  },
+  "flareExponent": {
+   "value": 0.85,
+   "unit": "exponent of the widening (1 straight, below 1 a bell)",
+   "range": [
+    0.4,
+    1.5
+   ]
+  },
+  "openRad": {
+   "value": 1,
+   "unit": "radians of the front opening",
+   "range": [
+    0,
+    3
+   ]
+  },
+  "depthRatio": {
+   "value": 0.62,
+   "unit": "ratio of depth to width",
+   "range": [
+    0.4,
+    1
+   ]
+  },
+  "backShift": {
+   "value": 0.35,
+   "unit": "fraction of body radius",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "hemDip": {
+   "value": 0.04,
+   "unit": "metres at the reference height: how much lower the back hem hangs",
+   "range": [
+    0,
+    0.15
+   ]
+  },
+  "hemTube": {
+   "value": 0.012,
+   "unit": "metres at the reference height: hem and front-edge trim tube radius (0 for none)",
+   "range": [
+    0,
+    0.03
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "modern"
+  ],
+  "setting": [
+   "palace"
+  ]
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "id": "layering-soldier--ivy-cap--side-part",
+ "name": "Soldier (role, modern)",
+ "archetype": "adult",
+ "body": {
+  "height": 1.9,
+  "girth": 1.08,
+  "headSize": 1,
+  "armScale": 1.1
+ },
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-day"
+  }
+ },
+ "hair": {
+  "part": "side-part",
+  "slots": {
+   "color": "hair-ginger"
+  }
+ },
+ "shirt": {
+  "part": "camo"
+ },
+ "pants": {
+  "part": "fatigues"
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "camo-olive",
+   "legs": "fatigue-khaki"
+  }
+ },
+ "hands": {
+  "part": "fingerless"
+ },
+ "feet": {
+  "part": "boots",
+  "slots": {
+   "color": "leather-black",
+   "sole": "sole-black"
+  }
+ },
+ "belt": {
+  "part": "buckle"
+ },
+ "headwear": {
+  "part": "ivy-cap"
+ },
+ "outerwear": {
+  "part": "soldier-plate-carrier"
+ }
+}

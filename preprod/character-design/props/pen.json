@@ -1,0 +1,52 @@
+{
+ "id": "pen",
+ "name": "ballpoint pen",
+ "about": "A ballpoint pen with its cap off. Frame: +z along the pen toward the tip, origin where the fingers hold it (grip). tip is the ball point. No maker or brand is drawn.",
+ "realSize": {
+  "axis": "z",
+  "length": 0.14
+ },
+ "dims": {
+  "length": {
+   "m": 0.14,
+   "src": "ballpoint pen about 14 cm (ISO 12757 pen lengths 130 to 150 mm)"
+  },
+  "thickness": {
+   "m": 0.01,
+   "src": "real barrel 7 mm; the schema floor for a prop dimension is 1 cm and a held pencil reads as a 1 cm stick at 480x854 (hand radius 3.1 cm)"
+  }
+ },
+ "sockets": {
+  "grip": [
+   0,
+   0,
+   0
+  ],
+  "tip": [
+   0,
+   0,
+   0.07
+  ],
+  "back": [
+   0,
+   0,
+   -0.07
+  ]
+ },
+ "gripPoints": [
+  "grip"
+ ],
+ "collision": [
+  {
+   "from": "back",
+   "to": "tip",
+   "radius": 0.005
+  }
+ ],
+ "allowedArchetypes": [
+  "adult",
+  "child",
+  "baby",
+  "elder"
+ ]
+}

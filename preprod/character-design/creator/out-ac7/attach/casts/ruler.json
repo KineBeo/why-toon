@@ -1,0 +1,74 @@
+{
+ "id": "ac7-ruler",
+ "name": "Ruler (role, modern)",
+ "archetype": "adult",
+ "body": {
+  "height": 1.84,
+  "girth": 1.08,
+  "headSize": 1,
+  "armScale": 1.1
+ },
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-day"
+  }
+ },
+ "hair": {
+  "part": "wavy",
+  "slots": {
+   "color": "hair-ginger"
+  }
+ },
+ "shirt": {
+  "part": "solid",
+  "slots": {
+   "base": "kerchief-red"
+  }
+ },
+ "pants": {
+  "part": "plain",
+  "slots": {
+   "color": "kerchief-red"
+  }
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "kerchief-red",
+   "legs": "kerchief-red"
+  }
+ },
+ "hands": {
+  "part": "gold-ring",
+  "slots": {
+   "color": "skin-day",
+   "fingerless": "gold-bright"
+  }
+ },
+ "feet": {
+  "part": "boots-high",
+  "slots": {
+   "color": "boot-brown",
+   "sole": "sole-black"
+  }
+ },
+ "headwear": {
+  "part": "ruler-crown-jewelled",
+  "params": {
+   "linerFaceOpen": 0.7,
+   "noLiner": true
+  }
+ },
+ "outerwear": {
+  "part": "ruler-cape-g14"
+ },
+ "belt": {
+  "part": "buckle",
+  "slots": {
+   "color": "velvet-red",
+   "buckle": "gold-bright"
+  }
+ },
+ "gait": "stately"
+}

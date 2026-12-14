@@ -1,0 +1,58 @@
+{
+ "id": "layering-ruler--worker-hardhat-detail--wavy",
+ "name": "Ruler (role, modern)",
+ "archetype": "adult",
+ "body": {
+  "height": 1.84,
+  "girth": 1.08,
+  "headSize": 1,
+  "armScale": 1.1
+ },
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-day"
+  }
+ },
+ "hair": {
+  "part": "wavy",
+  "slots": {
+   "color": "hair-ginger"
+  }
+ },
+ "shirt": {
+  "part": "solid",
+  "slots": {
+   "base": "tie-burgundy"
+  }
+ },
+ "pants": {
+  "part": "plain",
+  "slots": {
+   "color": "tie-burgundy"
+  }
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "kerchief-red",
+   "legs": "tie-burgundy"
+  }
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots",
+  "slots": {
+   "color": "leather-black",
+   "sole": "sole-black"
+  }
+ },
+ "headwear": {
+  "part": "worker-hardhat-detail"
+ },
+ "outerwear": {
+  "part": "ruler-cloak"
+ }
+}

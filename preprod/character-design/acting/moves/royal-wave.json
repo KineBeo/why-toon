@@ -1,0 +1,368 @@
+{
+ "about": "Move royal-wave (Vẫy tay kiểu vua), authored. Chin up, slow turn of the wrist from the elbow (small, side to side, three times), a nod, lowers.",
+ "units": {
+  "time": "seconds",
+  "position": "metres on the ground (x, z)",
+  "yaw, lean, roll, twist, chestLean, head, aim": "radians",
+  "handR, handL": "arm-relative offset from the shoulder, in arm lengths [side, up, forward]",
+  "stance": "[spread in hip widths, stagger as a fraction of the style step, hop in metres]"
+ },
+ "dur": 4.2,
+ "position": [
+  0.15,
+  3.4
+ ],
+ "tracks": {
+  "yaw": [
+   [
+    0,
+    0
+   ],
+   [
+    4.2,
+    0,
+    "eio"
+   ]
+  ],
+  "crouch": [
+   [
+    0,
+    0
+   ],
+   [
+    4.2,
+    0,
+    "eio"
+   ]
+  ],
+  "lean": [
+   [
+    0,
+    0
+   ],
+   [
+    4.2,
+    0,
+    "eio"
+   ]
+  ],
+  "roll": [
+   [
+    0,
+    0
+   ],
+   [
+    4.2,
+    0,
+    "eio"
+   ]
+  ],
+  "twist": [
+   [
+    0,
+    0
+   ],
+   [
+    4.2,
+    0,
+    "eio"
+   ]
+  ],
+  "chestLean": [
+   [
+    0,
+    0
+   ],
+   [
+    0.5,
+    -0.1,
+    "eio"
+   ],
+   [
+    3.6,
+    -0.1
+   ],
+   [
+    4.1,
+    0,
+    "eio"
+   ],
+   [
+    4.2,
+    0,
+    "eio"
+   ]
+  ],
+  "head": [
+   [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    0.5,
+    [
+     0,
+     -0.12,
+     0.05
+    ],
+    "eio"
+   ],
+   [
+    1.5,
+    [
+     0.1,
+     -0.1,
+     0.05
+    ],
+    "eio"
+   ],
+   [
+    2.5,
+    [
+     -0.1,
+     -0.1,
+     0.05
+    ],
+    "eio"
+   ],
+   [
+    3.6,
+    [
+     0,
+     -0.1,
+     0.03
+    ]
+   ],
+   [
+    4.1,
+    [
+     0,
+     0,
+     0
+    ],
+    "eio"
+   ],
+   [
+    4.2,
+    [
+     0,
+     0,
+     0
+    ],
+    "eio"
+   ]
+  ],
+  "squash": [
+   [
+    0,
+    1
+   ],
+   [
+    4.2,
+    1,
+    "eio"
+   ]
+  ],
+  "bodySquash": [
+   [
+    0,
+    1
+   ],
+   [
+    4.2,
+    1,
+    "eio"
+   ]
+  ],
+  "stance": [
+   [
+    0,
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   [
+    4.2,
+    [
+     1,
+     0,
+     0
+    ],
+    "eio"
+   ]
+  ],
+  "handR": [
+   [
+    0,
+    [
+     -0.12,
+     -0.92,
+     0.05
+    ]
+   ],
+   [
+    0.5,
+    [
+     -0.35,
+     -0.2,
+     0.5
+    ],
+    "eio"
+   ],
+   [
+    1.1,
+    [
+     -0.2,
+     -0.15,
+     0.5
+    ],
+    "eio"
+   ],
+   [
+    1.7,
+    [
+     -0.5,
+     -0.15,
+     0.5
+    ],
+    "eio"
+   ],
+   [
+    2.3,
+    [
+     -0.2,
+     -0.15,
+     0.5
+    ],
+    "eio"
+   ],
+   [
+    2.9,
+    [
+     -0.5,
+     -0.15,
+     0.5
+    ],
+    "eio"
+   ],
+   [
+    3.5,
+    [
+     -0.35,
+     -0.2,
+     0.5
+    ],
+    "eio"
+   ],
+   [
+    4.1,
+    [
+     -0.12,
+     -0.92,
+     0.05
+    ],
+    "eio"
+   ],
+   [
+    4.2,
+    [
+     -0.12,
+     -0.92,
+     0.05
+    ],
+    "eio"
+   ]
+  ],
+  "aim": [
+   [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    4.2,
+    [
+     0,
+     0,
+     0
+    ],
+    "eio"
+   ]
+  ],
+  "handL": [
+   [
+    0,
+    [
+     0.12,
+     -0.92,
+     0.05
+    ]
+   ],
+   [
+    4.2,
+    [
+     0.12,
+     -0.92,
+     0.05
+    ],
+    "eio"
+   ]
+  ],
+  "face": [
+   [
+    0,
+    "R02"
+   ],
+   [
+    0.5,
+    "R06"
+   ],
+   [
+    4,
+    "R02"
+   ],
+   [
+    4.2,
+    "R02",
+    "eio"
+   ]
+  ],
+  "blinks": [
+   2
+  ]
+ },
+ "events": [],
+ "intent": {
+  "contacts": [],
+  "plants": [
+   {
+    "foot": "R",
+    "from": 0,
+    "to": 4.2
+   },
+   {
+    "foot": "L",
+    "from": 0,
+    "to": 4.2
+   }
+  ],
+  "snapEvents": [],
+  "sync": [],
+  "sounds": []
+ },
+ "allowedArchetypes": [
+  "adult",
+  "child",
+  "baby",
+  "elder"
+ ]
+}

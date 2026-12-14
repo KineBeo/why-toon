@@ -1,0 +1,357 @@
+{
+ "id": "mechanic-coverall-g14",
+ "kind": "outerwear",
+ "builder": "kit",
+ "socket": "torso",
+ "slots": {
+  "color": "navy-deep",
+  "trim": "hivis-orange",
+  "zip": "steel-grey",
+  "tool": "pencil-red",
+  "pocket": "overall-blue",
+  "stitch": "boot-tan",
+  "rivet": "brass",
+  "pull": "brass",
+  "patch": "paper-white",
+  "patchBar": "bandana-red",
+  "refl": "reflect-silver",
+  "belt": "boot-brown",
+  "toolH": "hivis-orange",
+  "toolS": "steel-grey",
+  "rag": "kerchief-red"
+ },
+ "params": {
+  "items": [
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "band",
+    "size": [
+     -0.1,
+     0.97,
+     0.01
+    ],
+    "grow": 1.06,
+    "c": "color"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0,
+     0.6,
+     0
+    ],
+    "surf": 0.13,
+    "size": [
+     0.05,
+     0.75,
+     0.03,
+     0.01
+    ],
+    "c": "zip"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "band",
+    "size": [
+     0.27,
+     0.33,
+     0.02
+    ],
+    "grow": 1.08,
+    "c": "belt"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "tube",
+    "path": [
+     [
+      -0.5,
+      1.0,
+      0.5
+     ],
+     [
+      -0.3,
+      0.92,
+      0.82
+     ],
+     [
+      0,
+      0.78,
+      0.95
+     ]
+    ],
+    "size": [
+     0.05
+    ],
+    "c": "trim",
+    "mirror": true
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0.4,
+     0.66,
+     0
+    ],
+    "surf": 0.13,
+    "size": [
+     0.3,
+     0.28,
+     0.05,
+     0.03
+    ],
+    "c": "pocket",
+    "mirror": true
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0.4,
+     0.78,
+     0
+    ],
+    "surf": 0.16,
+    "size": [
+     0.32,
+     0.08,
+     0.06,
+     0.02
+    ],
+    "c": "trim",
+    "mirror": true
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0.6,
+     0.12,
+     0
+    ],
+    "surf": 0.13,
+    "size": [
+     0.3,
+     0.3,
+     0.05,
+     0.03
+    ],
+    "c": "pocket",
+    "mirror": true
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0.5,
+     0.62,
+     0
+    ],
+    "surf": 0.19,
+    "size": [
+     0.06,
+     0.22,
+     0.03,
+     0.015
+    ],
+    "c": "tool"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0,
+     0.3,
+     0
+    ],
+    "surf": 0.21,
+    "size": [
+     0.16,
+     0.1,
+     0.04,
+     0.015
+    ],
+    "c": "rivet"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "band",
+    "size": [
+     0.4,
+     0.45,
+     0.014
+    ],
+    "grow": 1.09,
+    "c": "refl"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     -0.42,
+     0.62,
+     0
+    ],
+    "surf": 0.18,
+    "size": [
+     0.28,
+     0.14,
+     0.03,
+     0.01
+    ],
+    "c": "patch",
+    "mirror": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     -0.42,
+     0.6,
+     0
+    ],
+    "surf": 0.2,
+    "size": [
+     0.24,
+     0.035,
+     0.03,
+     0.005
+    ],
+    "c": "patchBar",
+    "mirror": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.28,
+     0.78,
+     0
+    ],
+    "surf": 0.2,
+    "size": [
+     0.03
+    ],
+    "c": "rivet",
+    "mirror": true
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.52,
+     0.78,
+     0
+    ],
+    "surf": 0.2,
+    "size": [
+     0.03
+    ],
+    "c": "rivet",
+    "mirror": true
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0,
+     0.92,
+     0
+    ],
+    "surf": 0.16,
+    "size": [
+     0.05,
+     0.1,
+     0.03,
+     0.01
+    ],
+    "c": "pull"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0.3,
+     0.88,
+     0
+    ],
+    "surf": 0.18,
+    "size": [
+     0.08,
+     0.16,
+     0.03,
+     0.015
+    ],
+    "c": "toolH"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0.3,
+     1.0,
+     0
+    ],
+    "surf": 0.18,
+    "size": [
+     0.03,
+     0.07,
+     0.02,
+     0.005
+    ],
+    "c": "toolS"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "box",
+    "at": [
+     0.62,
+     0.1,
+     0
+    ],
+    "surf": 0.2,
+    "size": [
+     0.12,
+     0.2,
+     0.04,
+     0.02
+    ],
+    "rot": [
+     0,
+     0,
+     0.15
+    ],
+    "c": "rag",
+    "mirror": false
+   }
+  ]
+ },
+ "facets": {
+  "era": [
+   "modern"
+  ],
+  "setting": [
+   "city"
+  ]
+ }
+}

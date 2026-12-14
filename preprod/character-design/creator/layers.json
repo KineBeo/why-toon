@@ -1,0 +1,295 @@
+{
+ "about": "AC-7 creator layer list C1 to C28 (Kai 12/12 'Bảng khong thiếu nhé'). Each layer is one control group; its options come from the source named, never from code. tab: the rail tab that shows it (1 click from the opening screen); bar/head layers sit on the opening screen (0 clicks).",
+ "defaultCast": "engineer",
+ "hatParams": {
+  "src": "params the roles already give a hat: roles/{soldier,farmer,worker,mechanic,engineer}.json headwear {linerFaceOpen 0.7, hatChop true}, roles/ruler.json {linerFaceOpen 0.7, noLiner true}. hatChop goes to every hat whose builder is in style/layering.json hatChop.builders; noLiner to the crowns listed here (their engine builder reads params.noLiner). noChop: hats the chop turns into a bald dome (tester 13/12, scratchpad/hattest sheet-flat-cap.png, sheet-straw-hat.png): they keep today's liner.",
+  "linerFaceOpen": 0.7,
+  "noLiner": [
+   "ruler-crown",
+   "ruler-crown-jewelled"
+  ],
+  "noChop": [
+   "flat-cap",
+   "straw-hat"
+  ]
+ },
+ "goldCasts": [
+  "engineer",
+  "taxidriver"
+ ],
+ "tabs": [
+  {
+   "id": "body",
+   "icon": "🧍",
+   "vi": "Thân"
+  },
+  {
+   "id": "face",
+   "icon": "🙂",
+   "vi": "Mặt"
+  },
+  {
+   "id": "hair",
+   "icon": "💇",
+   "vi": "Tóc, râu, kính"
+  },
+  {
+   "id": "headwear",
+   "icon": "🧢",
+   "vi": "Mũ"
+  },
+  {
+   "id": "top",
+   "icon": "👕",
+   "vi": "Áo"
+  },
+  {
+   "id": "bottom",
+   "icon": "👖",
+   "vi": "Quần, giày"
+  },
+  {
+   "id": "hands",
+   "icon": "🧤",
+   "vi": "Tay, đồ cầm"
+  },
+  {
+   "id": "finish",
+   "icon": "🎨",
+   "vi": "Màu, chất liệu"
+  },
+  {
+   "id": "motion",
+   "icon": "🕺",
+   "vi": "Động tác"
+  },
+  {
+   "id": "roles",
+   "icon": "🎭",
+   "vi": "Vai, tệp"
+  }
+ ],
+ "layers": [
+  {
+   "id": "C1",
+   "vi": "Tuổi và dáng người",
+   "tab": "body",
+   "control": "body",
+   "source": "style/body.json"
+  },
+  {
+   "id": "C2",
+   "vi": "Khuôn mặt và màu da",
+   "tab": "face",
+   "control": "part",
+   "kind": "face",
+   "source": "parts/face"
+  },
+  {
+   "id": "C3",
+   "vi": "Biểu cảm",
+   "tab": "face",
+   "control": "expression",
+   "source": "style/expressions.json",
+   "view": true
+  },
+  {
+   "id": "C22",
+   "vi": "Dấu trên da",
+   "tab": "face",
+   "control": "skin",
+   "source": "style/skin.json"
+  },
+  {
+   "id": "C4",
+   "vi": "Tóc",
+   "tab": "hair",
+   "control": "part",
+   "kind": "hair",
+   "source": "parts/hair"
+  },
+  {
+   "id": "C5",
+   "vi": "Râu",
+   "tab": "hair",
+   "control": "part",
+   "kind": "facialhair",
+   "source": "parts/facialhair"
+  },
+  {
+   "id": "C6",
+   "vi": "Kính",
+   "tab": "hair",
+   "control": "part",
+   "kind": "eyewear",
+   "source": "parts/eyewear"
+  },
+  {
+   "id": "C7",
+   "vi": "Mũ",
+   "tab": "headwear",
+   "control": "part",
+   "kind": "headwear",
+   "source": "parts/headwear"
+  },
+  {
+   "id": "C8",
+   "vi": "Áo trong",
+   "tab": "top",
+   "control": "part",
+   "kind": "shirt",
+   "source": "parts/shirt"
+  },
+  {
+   "id": "C9",
+   "vi": "Áo ngoài",
+   "tab": "top",
+   "control": "part",
+   "kind": "outerwear",
+   "source": "parts/outerwear"
+  },
+  {
+   "id": "C15",
+   "vi": "Phụ kiện",
+   "tab": "top",
+   "control": "part",
+   "kind": "accessory",
+   "source": "parts/accessory"
+  },
+  {
+   "id": "C11",
+   "vi": "Thắt lưng",
+   "tab": "top",
+   "control": "part",
+   "kind": "belt",
+   "source": "parts/belt"
+  },
+  {
+   "id": "C10",
+   "vi": "Quần",
+   "tab": "bottom",
+   "control": "part",
+   "kind": "pants",
+   "source": "parts/pants"
+  },
+  {
+   "id": "C12",
+   "vi": "Giày",
+   "tab": "bottom",
+   "control": "part",
+   "kind": "feet",
+   "source": "parts/feet"
+  },
+  {
+   "id": "C13",
+   "vi": "Bàn tay",
+   "tab": "hands",
+   "control": "part",
+   "kind": "hands",
+   "source": "parts/hands"
+  },
+  {
+   "id": "C14",
+   "vi": "Tay chân",
+   "tab": "hands",
+   "control": "part",
+   "kind": "limbs",
+   "source": "parts/limbs"
+  },
+  {
+   "id": "C24",
+   "vi": "Đồ cầm tay",
+   "tab": "hands",
+   "control": "prop",
+   "source": "props/",
+   "view": true
+  },
+  {
+   "id": "C16",
+   "vi": "Màu từng ô",
+   "tab": "finish",
+   "control": "colours",
+   "source": "style/palette.json"
+  },
+  {
+   "id": "C23",
+   "vi": "Chất liệu",
+   "tab": "finish",
+   "control": "material",
+   "source": "style/look.json ramps"
+  },
+  {
+   "id": "C19",
+   "vi": "Độ cũ",
+   "tab": "finish",
+   "control": "wear",
+   "source": "style/wear.json"
+  },
+  {
+   "id": "C17",
+   "vi": "Che, giấu",
+   "tab": "finish",
+   "control": "hide",
+   "source": "style/layering.json",
+   "view": true
+  },
+  {
+   "id": "C18",
+   "vi": "Chuyển động phụ",
+   "tab": "finish",
+   "control": "secondary",
+   "source": "parts params.secondary"
+  },
+  {
+   "id": "C25",
+   "vi": "Động tác",
+   "tab": "motion",
+   "control": "moves",
+   "source": "style/moveset.json",
+   "view": true
+  },
+  {
+   "id": "C20",
+   "vi": "Dáng đi",
+   "tab": "motion",
+   "control": "gait",
+   "source": "style/gait.json"
+  },
+  {
+   "id": "C21",
+   "vi": "Diễn xuất",
+   "tab": "motion",
+   "control": "acting",
+   "source": "acting/",
+   "view": true
+  },
+  {
+   "id": "C26",
+   "vi": "Vai có sẵn",
+   "tab": "roles",
+   "control": "roles",
+   "source": "roles/",
+   "head": true
+  },
+  {
+   "id": "C27",
+   "vi": "Nhân vật trong phim",
+   "tab": "roles",
+   "control": "overlays",
+   "source": "roles/overlays",
+   "head": true
+  },
+  {
+   "id": "C28",
+   "vi": "Tệp và thao tác",
+   "tab": "roles",
+   "control": "files",
+   "source": "creator/serve.mjs",
+   "bar": true
+  }
+ ],
+ "motionPreview": {
+  "move": "walk",
+  "src": "the move a gait or secondary change starts so the change is seen in motion (AC-7 G26, Kai 13/12); data, not typed in app.js (G20)"
+ }
+}

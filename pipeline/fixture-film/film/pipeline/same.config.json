@@ -1,0 +1,21 @@
+{
+ "why": "fixture config for mutants.mjs",
+ "locked_list": "pipeline/locked-files.txt",
+ "topic": "topic.json",
+ "runner": "preprod/previs/v001/runner",
+ "beatsheet": "preprod/previs/v001/beats.json",
+ "fps": 3,
+ "frame_fracs": [
+  0.25,
+  0.5,
+  0.75
+ ],
+ "frames_expected": 3,
+ "noise": {
+  "mean_max": 1,
+  "px_threshold": 24,
+  "px_pct_max": 0.05
+ },
+ "cache_dir": "production/render",
+ "rerun": {}
+}

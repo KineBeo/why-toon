@@ -1,0 +1,81 @@
+{
+ "id": "worker",
+ "name": "Worker",
+ "label": "c\u00f4ng nh\u00e2n",
+ "order": 3,
+ "era": "modern",
+ "setting": "city",
+ "silhouette": "hard hat + hi-vis vest",
+ "silhouetteTest": true,
+ "held": [
+  {
+   "prop": "props/shovel.json",
+   "hand": "R",
+   "grip": "grip"
+  }
+ ],
+ "gait": "heavy",
+ "set": {
+  "archetype": "adult",
+  "body": {
+   "height": 1.68,
+   "girth": 1.08,
+   "headSize": 1,
+   "armScale": 1.1
+  },
+  "face": {
+   "part": "rick",
+   "slots": {
+    "skin": "skin-day"
+   }
+  },
+  "hair": {
+   "part": "shell",
+   "slots": {
+    "color": "hair-brown"
+   }
+  },
+  "shirt": {
+   "part": "solid",
+   "slots": {
+    "base": "tee-royal"
+   }
+  },
+  "pants": {
+   "part": "plain",
+   "slots": {
+    "color": "denim"
+   }
+  },
+  "limbs": {
+   "part": "sleeve",
+   "slots": {
+    "color": "tee-royal",
+    "legs": "denim"
+   }
+  },
+  "hands": {
+   "part": "worker-gloves"
+  },
+  "feet": {
+   "part": "boots",
+   "slots": {
+    "color": "boot-brown",
+    "sole": "sole-black"
+   }
+  },
+  "headwear": {
+   "part": "worker-hardhat-detail",
+   "params": {
+    "linerFaceOpen": 0.7,
+    "hatChop": true
+   },
+   "sizes": {
+    "capY": 0.4658
+   }
+  },
+  "outerwear": {
+   "part": "worker-hivis-vest"
+  }
+ }
+}

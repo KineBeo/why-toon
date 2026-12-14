@@ -1,0 +1,60 @@
+{
+ "id": "ac7-soldier",
+ "name": "Soldier (role, modern)",
+ "archetype": "adult",
+ "body": {
+  "height": 1.9,
+  "girth": 1.08,
+  "headSize": 1,
+  "armScale": 1.1
+ },
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-day"
+  }
+ },
+ "hair": {
+  "part": "shell",
+  "slots": {
+   "color": "hair-ginger"
+  }
+ },
+ "shirt": {
+  "part": "camo"
+ },
+ "pants": {
+  "part": "fatigues"
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "camo-olive",
+   "legs": "camo-dark"
+  }
+ },
+ "hands": {
+  "part": "fingerless"
+ },
+ "feet": {
+  "part": "boots-high",
+  "slots": {
+   "color": "leather-black",
+   "sole": "sole-black"
+  }
+ },
+ "belt": {
+  "part": "buckle"
+ },
+ "headwear": {
+  "part": "soldier-helmet-camo",
+  "params": {
+   "linerFaceOpen": 0.7,
+   "hatChop": true
+  }
+ },
+ "outerwear": {
+  "part": "soldier-plate-carrier-camo"
+ },
+ "gait": "upright"
+}

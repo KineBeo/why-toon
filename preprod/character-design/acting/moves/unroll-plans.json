@@ -1,0 +1,416 @@
+{
+ "about": "Move unroll-plans (Mở cuộn bản vẽ), authored. Both hands together in front, a quick pull apart (anticipation: hands in first), hold wide, glance down at the sheet, roll up.",
+ "units": {
+  "time": "seconds",
+  "position": "metres on the ground (x, z)",
+  "yaw, lean, roll, twist, chestLean, head, aim": "radians",
+  "handR, handL": "arm-relative offset from the shoulder, in arm lengths [side, up, forward]",
+  "stance": "[spread in hip widths, stagger as a fraction of the style step, hop in metres]"
+ },
+ "dur": 4,
+ "position": [
+  0.15,
+  3.4
+ ],
+ "tracks": {
+  "yaw": [
+   [
+    0,
+    0
+   ],
+   [
+    4,
+    0,
+    "eio"
+   ]
+  ],
+  "crouch": [
+   [
+    0,
+    0
+   ],
+   [
+    4,
+    0,
+    "eio"
+   ]
+  ],
+  "lean": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0.08,
+    "eio"
+   ],
+   [
+    3,
+    0.08
+   ],
+   [
+    3.9,
+    0,
+    "eio"
+   ],
+   [
+    4,
+    0,
+    "eio"
+   ]
+  ],
+  "roll": [
+   [
+    0,
+    0
+   ],
+   [
+    4,
+    0,
+    "eio"
+   ]
+  ],
+  "twist": [
+   [
+    0,
+    0
+   ],
+   [
+    4,
+    0,
+    "eio"
+   ]
+  ],
+  "chestLean": [
+   [
+    0,
+    0
+   ],
+   [
+    4,
+    0,
+    "eio"
+   ]
+  ],
+  "head": [
+   [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    0.4,
+    [
+     0,
+     0.15,
+     0
+    ],
+    "eio"
+   ],
+   [
+    1,
+    [
+     0,
+     0.25,
+     0
+    ],
+    "eio"
+   ],
+   [
+    2,
+    [
+     0.15,
+     0.2,
+     0.03
+    ],
+    "eio"
+   ],
+   [
+    3,
+    [
+     0,
+     0.12,
+     0
+    ],
+    "eio"
+   ],
+   [
+    3.9,
+    [
+     0,
+     0,
+     0
+    ],
+    "eio"
+   ],
+   [
+    4,
+    [
+     0,
+     0,
+     0
+    ],
+    "eio"
+   ]
+  ],
+  "squash": [
+   [
+    0,
+    1
+   ],
+   [
+    4,
+    1,
+    "eio"
+   ]
+  ],
+  "bodySquash": [
+   [
+    0,
+    1
+   ],
+   [
+    4,
+    1,
+    "eio"
+   ]
+  ],
+  "stance": [
+   [
+    0,
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   [
+    4,
+    [
+     1,
+     0,
+     0
+    ],
+    "eio"
+   ]
+  ],
+  "handR": [
+   [
+    0,
+    [
+     -0.12,
+     -0.92,
+     0.05
+    ]
+   ],
+   [
+    0.4,
+    [
+     -0.1,
+     -0.35,
+     0.55
+    ],
+    "eio"
+   ],
+   [
+    0.6,
+    [
+     -0.05,
+     -0.3,
+     0.5
+    ],
+    "eio"
+   ],
+   [
+    1,
+    [
+     -0.5,
+     -0.42,
+     0.5
+    ],
+    "snap"
+   ],
+   [
+    3,
+    [
+     -0.5,
+     -0.42,
+     0.5
+    ]
+   ],
+   [
+    3.5,
+    [
+     -0.08,
+     -0.35,
+     0.55
+    ],
+    "eio"
+   ],
+   [
+    3.9,
+    [
+     -0.12,
+     -0.92,
+     0.05
+    ],
+    "eio"
+   ],
+   [
+    4,
+    [
+     -0.12,
+     -0.92,
+     0.05
+    ],
+    "eio"
+   ]
+  ],
+  "aim": [
+   [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    4,
+    [
+     0,
+     0,
+     0
+    ],
+    "eio"
+   ]
+  ],
+  "handL": [
+   [
+    0,
+    [
+     0.12,
+     -0.92,
+     0.05
+    ]
+   ],
+   [
+    0.4,
+    [
+     0.1,
+     -0.35,
+     0.55
+    ],
+    "eio"
+   ],
+   [
+    0.6,
+    [
+     0.05,
+     -0.3,
+     0.5
+    ],
+    "eio"
+   ],
+   [
+    1,
+    [
+     0.5,
+     -0.42,
+     0.5
+    ],
+    "snap"
+   ],
+   [
+    3,
+    [
+     0.5,
+     -0.42,
+     0.5
+    ]
+   ],
+   [
+    3.5,
+    [
+     0.08,
+     -0.35,
+     0.55
+    ],
+    "eio"
+   ],
+   [
+    3.9,
+    [
+     0.12,
+     -0.92,
+     0.05
+    ],
+    "eio"
+   ],
+   [
+    4,
+    [
+     0.12,
+     -0.92,
+     0.05
+    ],
+    "eio"
+   ]
+  ],
+  "face": [
+   [
+    0,
+    "R02"
+   ],
+   [
+    1,
+    "R18"
+   ],
+   [
+    3.5,
+    "R03"
+   ],
+   [
+    3.9,
+    "R02"
+   ],
+   [
+    4,
+    "R02",
+    "eio"
+   ]
+  ],
+  "blinks": [
+   2.5
+  ]
+ },
+ "events": [],
+ "intent": {
+  "contacts": [],
+  "plants": [
+   {
+    "foot": "R",
+    "from": 0,
+    "to": 4
+   },
+   {
+    "foot": "L",
+    "from": 0,
+    "to": 4
+   }
+  ],
+  "snapEvents": [],
+  "sync": [],
+  "sounds": []
+ },
+ "allowedArchetypes": [
+  "adult",
+  "child",
+  "baby",
+  "elder"
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "id": "soldier",
+ "name": "Soldier",
+ "label": "lính",
+ "order": 1,
+ "era": "modern",
+ "setting": "field",
+ "silhouette": "camo helmet + plate carrier with pouches",
+ "silhouetteTest": true,
+ "held": [
+  {
+   "prop": "props/ak.json",
+   "hand": "R",
+   "grip": "grip"
+  }
+ ],
+ "gait": "upright",
+ "set": {
+  "archetype": "adult",
+  "body": {
+   "height": 1.9,
+   "girth": 1.08,
+   "headSize": 1,
+   "armScale": 1.1
+  },
+  "face": {
+   "part": "rick",
+   "slots": {
+    "skin": "skin-day"
+   }
+  },
+  "hair": {
+   "part": "shell",
+   "slots": {
+    "color": "hair-black"
+   }
+  },
+  "shirt": {
+   "part": "camo"
+  },
+  "pants": {
+   "part": "fatigues"
+  },
+  "limbs": {
+   "part": "sleeve",
+   "slots": {
+    "color": "camo-olive",
+    "legs": "camo-dark"
+   }
+  },
+  "hands": {
+   "part": "fingerless"
+  },
+  "feet": {
+   "part": "boots-high",
+   "slots": {
+    "color": "leather-black",
+    "sole": "sole-black"
+   }
+  },
+  "belt": {
+   "part": "buckle"
+  },
+  "headwear": {
+   "part": "soldier-helmet-camo",
+   "params": {
+    "linerFaceOpen": 0.7,
+    "hatChop": true
+   }
+  },
+  "outerwear": {
+   "part": "soldier-plate-carrier-camo"
+  }
+ }
+}

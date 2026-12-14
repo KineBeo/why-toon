@@ -1,0 +1,22 @@
+{
+ "id": "sleeve",
+ "kind": "limbs",
+ "builder": "limbs",
+ "socket": "limbs",
+ "slots": {
+  "color": "sleeve-ink",
+  "legs": "=color"
+ },
+ "params": {},
+ "facets": {
+  "era": [
+   "modern",
+   "1960s"
+  ],
+  "setting": [
+   "city",
+   "field",
+   "office"
+  ]
+ }
+}

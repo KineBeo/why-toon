@@ -1,0 +1,58 @@
+{
+ "id": "layering-engineer--mechanic-cap--wavy-detail",
+ "name": "Engineer (role, modern)",
+ "archetype": "adult",
+ "body": {
+  "height": 1.84,
+  "girth": 0.95,
+  "headSize": 0.88,
+  "armScale": 1.1
+ },
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-day"
+  }
+ },
+ "hair": {
+  "part": "wavy-detail",
+  "slots": {
+   "color": "hair-ginger"
+  }
+ },
+ "shirt": {
+  "part": "solid",
+  "slots": {
+   "base": "shirt-white"
+  }
+ },
+ "pants": {
+  "part": "plain",
+  "slots": {
+   "color": "trouser-charcoal"
+  }
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "shirt-white",
+   "legs": "trouser-charcoal"
+  }
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots",
+  "slots": {
+   "color": "boot-brown",
+   "sole": "sole-black"
+  }
+ },
+ "headwear": {
+  "part": "mechanic-cap"
+ },
+ "outerwear": {
+  "part": "engineer-hivis-vest"
+ }
+}

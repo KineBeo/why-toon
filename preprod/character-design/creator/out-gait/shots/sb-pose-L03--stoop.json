@@ -1,0 +1,49 @@
+{
+ "cast": "creator/out-gait/casts/sb-pose-L03--stoop.json",
+ "acting": "acting/sb-L03.json",
+ "voice": "voice/sb-L03.json",
+ "clip": {
+  "t0": 0,
+  "duration": 4.28
+ },
+ "stage": {
+  "lightOffWindow": [
+   -3,
+   -2
+  ],
+  "sunDirection": [
+   0.36,
+   0.62,
+   0.7
+  ],
+  "exposure": [
+   [
+    0,
+    0.8
+   ]
+  ],
+  "shadowClose": [
+   90,
+   91
+  ],
+  "heroHead": [
+   0,
+   1.4,
+   0
+  ],
+  "lightDurationS": 10,
+  "lightAtS": null
+ },
+ "render": {
+  "w": 480,
+  "h": 854
+ },
+ "renderQuery": "mode=clip&view=q",
+ "prop": "props/clipboard.json",
+ "held": [
+  {
+   "prop": "props/pencil.json",
+   "hand": "R"
+  }
+ ]
+}

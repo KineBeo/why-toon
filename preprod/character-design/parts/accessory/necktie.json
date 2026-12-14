@@ -1,0 +1,162 @@
+{
+ "id": "necktie",
+ "kind": "accessory",
+ "builder": "necktie",
+ "socket": "torso",
+ "slots": {
+  "color": "tie-dark",
+  "collar": "shirt-white",
+  "clip": "=color"
+ },
+ "params": {},
+ "sizesSrc": "film-local wardrobe (film design round 2): a proper necktie: a flat extruded blade that widens from the knot to a pointed tip, a rounded knot, and two shirt-collar flaps; the neckerchief ring and cone read as a scarf; torso-relative; range half to double of the value, outside it the tie stops reading as a tie Added details (film design round 4, Kai: no stripes, no knit ribs): design value, film design round 4; range half to double of the design value, zero values 0 to a design maximum; every new size is 0 (off) in the shared part and on in the -detail part of the same family. Necktie details: a tie clip (clipY, clipWidth, clipHeight, clipDepth, slot clip). No stripes.",
+ "sizes": {
+  "knotY": {
+   "value": 0.97,
+   "unit": "fraction of torso height, top of the knot",
+   "range": [
+    0.5,
+    1.0
+   ]
+  },
+  "length": {
+   "value": 0.5,
+   "unit": "fraction of torso height, knot to tip",
+   "range": [
+    0.2,
+    0.9
+   ]
+  },
+  "knotWidth": {
+   "value": 0.28,
+   "unit": "fraction of body radius",
+   "range": [
+    0.14,
+    0.56
+   ]
+  },
+  "bladeWidth": {
+   "value": 0.36,
+   "unit": "fraction of body radius, widest point of the blade",
+   "range": [
+    0.18,
+    0.72
+   ]
+  },
+  "tipShare": {
+   "value": 0.14,
+   "unit": "ratio of the length taken by the pointed tip",
+   "range": [
+    0.05,
+    0.3
+   ]
+  },
+  "thickness": {
+   "value": 0.008,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.003,
+    0.02
+   ]
+  },
+  "standoff": {
+   "value": 0.006,
+   "unit": "m at the reference body; times height / referenceHeight, blade distance in front of the torso",
+   "range": [
+    0.002,
+    0.02
+   ]
+  },
+  "knotHeight": {
+   "value": 0.09,
+   "unit": "fraction of torso height",
+   "range": [
+    0.045,
+    0.18
+   ]
+  },
+  "knotBulge": {
+   "value": 1.2,
+   "unit": "ratio, knot width over blade top width",
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  "knotRound": {
+   "value": 0.003,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.001,
+    0.006
+   ]
+  },
+  "collarSize": {
+   "value": 0.35,
+   "unit": "fraction of body radius, shirt collar flap size (0 none)",
+   "range": [
+    0.0,
+    0.7
+   ]
+  },
+  "collarSpread": {
+   "value": 0.6,
+   "unit": "ratio, how far the flap tip swings out",
+   "range": [
+    0.2,
+    1.2
+   ]
+  },
+  "collarRise": {
+   "value": 0.0,
+   "unit": "fraction of torso height, collar above the knot top",
+   "range": [
+    -0.05,
+    0.08
+   ]
+  },
+  "clipY": {
+   "value": 0.7,
+   "unit": "fraction of torso height, height of the tie clip on the blade",
+   "range": [
+    0.2,
+    0.95
+   ]
+  },
+  "clipWidth": {
+   "value": 0,
+   "unit": "fraction of body radius, width of the tie clip (0 none)",
+   "range": [
+    0,
+    0.7
+   ]
+  },
+  "clipHeight": {
+   "value": 0.004,
+   "unit": "m at the reference body; times height / referenceHeight, height of the clip bar",
+   "range": [
+    0.001,
+    0.01
+   ]
+  },
+  "clipDepth": {
+   "value": 0.004,
+   "unit": "m at the reference body; times height / referenceHeight, depth of the clip bar",
+   "range": [
+    0.002,
+    0.01
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "modern",
+   "1960s"
+  ],
+  "setting": [
+   "city",
+   "field",
+   "office"
+  ]
+ }
+}

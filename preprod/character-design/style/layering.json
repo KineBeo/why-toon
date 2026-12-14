@@ -1,0 +1,101 @@
+{
+ "about": "Head and face layering (AC-6 G9 SLICE-1 HIDE, Kai 10/12 \"quy tắc layering cho vùng đầu và mặt\"): which slot covers which region of the head and face, and what it does to the slots under it. Read by engine/dress.js and applied in engine/costume.js layerLook; checked by creator/layering-test.mjs.",
+ "regions": {
+  "head_top": "the crown of the head, from the pole down to the hat band",
+  "brow": "the forehead band between the hat band and the brows",
+  "face_lower": "nose, mouth and chin",
+  "neck": "the nape and the throat"
+ },
+ "rules": [
+  {
+   "id": "hat-over-hair",
+   "cover": {
+    "slot": "headwear"
+   },
+   "region": "head_top",
+   "hides": "hair",
+   "how": "press",
+   "src": "a hat hides the hair under its crown: from the crown pole down to the hat's line (degrees from the pole) the hair sinks to radius head radii (0.97, inside the head, so hidden), rising to full volume over rampDeg; hair below the line keeps its volume and shows under the brim. Pressing onto the scalp (1 + surfaceHead) was not enough: the strawHat and bandana crowns sit closer to the head than that (worker role sweep, 480 px: 534 px still poking at line 120). Lines from a sweep of 40 to 130 on the worker role x 15 headwear x 7 hair x 2 views (creator/layering-test.mjs --table): the smallest line with 0 poking px per builder (flatCap 70, strawHat 85, bandana 100). A part may set its own line in byPart. Bandana left out (Kai 10/12 4a review: a headband does not cover hair; with the hair pressed the head read bald), so it is in open.",
+   "line": {
+    "byPart": {},
+    "byBuilder": {
+     "flatCap": 70,
+     "strawHat": 85
+    }
+   },
+   "rampDeg": 8,
+   "radius": 0.97,
+   "crownFit": {
+    "byPart": {
+     "straw-hat": {
+      "crownScale": 1.1,
+      "crownScaleY": 1.3
+     },
+     "flat-cap": {
+      "crownScale": 1.15,
+      "crownScaleY": 1.3
+     }
+    },
+    "src": "Kai 10/12 4a review: the strawHat crown (fixed profile, top 0.92 head radii above the egg centre once seated) is smaller than the head, so with the hair pressed a bald scalp band showed above the brim. When this rule applies, the cover part's crown (and band) grows by these factors so it covers the head top: the smallest factors (step 0.05) with every scalp point above the band inside the crown lathe at +3% head radius (straw hat tilt -0.12: 1.05 x 1.3; flat cap tilt -0.2: 1.1 x 1.3), plus 0.05 for the outline. Keep casts (farmhand) are not touched."
+   }
+  },
+  {
+   "id": "mask-over-facial-hair",
+   "cover": {
+    "slot": "facialhair",
+    "builder": "bandana"
+   },
+   "region": "face_lower",
+   "hides": "facialhair",
+   "how": "hide",
+   "src": "a mask hides the moustache or beard under it; today a cast holds one facialhair slot, so the mask already replaces it"
+  }
+ ],
+ "open": [
+  "ruler-crown",
+  "bandana"
+ ],
+ "keep": [
+  "taxidriver",
+  "worker-a",
+  "worker-b",
+  "dutch",
+  "farmhand"
+ ],
+ "openSrc": "an open crown (ruler-crown): a ring of points with no top, so the hair inside it shows by design; a headband (bandana): it lies on the hair and covers none of it, so the hair keeps its volume",
+ "keepSrc": "approved casts that the hat-over-hair rule would change (480x854 front sheet still vs the pre-4a snapshot: taxidriver 207 px, worker-a 5680, worker-b 6179, dutch 10039, farmhand 7580); kept as approved, so the rule leaves them at 0 px. engineer and braess wear no hat (0 px)",
+ "hatChop": {
+  "about": "AC-7 v6 HAT CHOP (Kai 12/12): hair inside the hat is hidden, hair outside the hat stays exactly as built and meets the hat rim. The cut is the hat's OWN rim: a plane through the rim ring (height, tilt and offset of the hat group plus the rim's height in the hat group), computed in engine/costume.js layerLook from the hat part's sizes. Hair above the plane is not built (its geometry starts on the plane, nothing is pressed or shrunk); hair below keeps its full shape (fringe, sideburns, nape). No liner skirt hangs below the rim (Kai 12/12: the hat ends exactly at its rim); where the hair's own edge sits above the rim plane (temples, nape) the hair is built reachDeg below the plane, hugging the scalp, so the hair meets the rim with no gap. Only a headwear whose params.hatChop is true takes this path; open crowns (ruler-crown, bandana) never do, and the press rule is skipped for it. Every cast and role without the flag keeps the old path byte for byte.",
+  "builders": {
+   "flatCap": {
+    "y": "capY",
+    "z": "capZ",
+    "tilt": "capTiltRad",
+    "low": {},
+    "src": "flatCap: rim ring is the crown base, hat-group y 0"
+   },
+   "strawHat": {
+    "y": "hatY",
+    "z": "hatZ",
+    "tilt": "hatTiltRad",
+    "low": {
+     "brimY": 1,
+     "brimThickness": -0.5
+    },
+    "src": "strawHat: rim ring is the underside of the brim, brimY minus half brimThickness (same as its liner)"
+   },
+   "kit": {
+    "from": "liner",
+    "y": "y",
+    "z": "",
+    "tilt": "rotX",
+    "low": {},
+    "src": "kit headwear (soldier helmet, hardhat kits): the rim is its params.liner (y height, rotX tilt), the same ring the liner skirt hangs from"
+   }
+  },
+  "reachDeg": 10,
+  "reachDegSrc": "degrees of hair kept below the rim plane where the hair edge sits above it, so skin never shows between the rim and the hair (no liner skirt any more)",
+  "solveSteps": 24,
+  "solveStepsSrc": "bisection steps for the cut angle per hair azimuth; 24 halvings of a half-pi range is far below one pixel"
+ }
+}

@@ -1,0 +1,7 @@
+--- a/review/decisions.json
++++ b/review/decisions.json
+@@ -387,3 +387,3 @@
+     "date": "2026-12-13",
+-    "quote": "1. đóng tiền kỳ ok",
++    "quote": "",
+     "context": "pre-production closed on LOCK-1312; blind read 8/10 pictures only; S8 replay cue and S9 Braess tie go to production"

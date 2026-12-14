@@ -1,0 +1,197 @@
+{
+ "cast": "creator/out-gait/casts/axe-chop--upright.json",
+ "acting": "acting/axe-chop.json",
+ "prop": "props/felling-axe.json",
+ "voice": "voice/axe-chop.json",
+ "camera": "shots/camera-chop.json",
+ "cameraKey": "chop",
+ "clip": {
+  "t0": 0,
+  "duration": 10.5
+ },
+ "mix": "audio/axe-chop.py",
+ "probeTimes": [
+  0.5,
+  3,
+  5.6,
+  7,
+  9.6
+ ],
+ "subtitles": false,
+ "stage": {
+  "lightOffWindow": [
+   -3,
+   -2
+  ],
+  "sunDirection": [
+   -0.45,
+   0.62,
+   0.64
+  ],
+  "exposure": [
+   [
+    0,
+    0.8
+   ]
+  ],
+  "shadowClose": [
+   90,
+   91
+  ],
+  "heroHead": [
+   25.8,
+   1.4,
+   -4.1
+  ],
+  "lightDurationS": 10.5,
+  "lightAtS": null
+ },
+ "worldProps": [
+  {
+   "about": "The chopped tree stands half a row-spacing outside the grove's last row (x 22.75, crowns to 24.5 m), so it is in its grove and the crown falls into the open headland; the yaw turns the notch face (props/orange-tree.json chop.faceRad) toward the chopper, who stands on the grove side.",
+   "prop": "props/orange-tree.json",
+   "at": [
+    27,
+    -4
+   ],
+   "yaw": 2.356,
+   "fell": {
+    "about": "notch: depth of the notch in metres over time, a step at every impact (the cut is made by the blow); fallAt: the tree starts to tip; the tip-over is a rigid rotation about the hinge under gravity (engine/fell.js: angular acceleration g / comM x sin(angle), from startSpeed rad/s); after the crown first touches the ground (the prop's landRad) the crushing crown brakes it (crushDrag, 1/s) until it rests at the prop's restRad, comes back with restitution x its speed and lands again (bounces); sway: the crown shivers after each blow (rad, hz, decay); stepS: integration step; untilS: longest fall integrated",
+    "notch": [
+     [
+      0,
+      0
+     ],
+     [
+      "chopA-0.001",
+      0
+     ],
+     [
+      "chopA",
+      0.03,
+      "lin"
+     ],
+     [
+      "chopB-0.001",
+      0.03
+     ],
+     [
+      "chopB",
+      0.06,
+      "lin"
+     ],
+     [
+      "chopC-0.001",
+      0.06
+     ],
+     [
+      "chopC",
+      0.09,
+      "lin"
+     ],
+     [
+      "chopD-0.001",
+      0.09
+     ],
+     [
+      "chopD",
+      0.12,
+      "lin"
+     ]
+    ],
+    "fallAt": "fall",
+    "startSpeed": 0.06,
+    "restitution": 0.4,
+    "bounces": 1,
+    "stepS": 0.0005,
+    "untilS": 4,
+    "sway": {
+     "on": [
+      "chopA",
+      "chopB",
+      "chopC",
+      "chopD"
+     ],
+     "rad": 0.012,
+     "hz": 3.2,
+     "decayS": 0.35
+    },
+    "crushDrag": 2
+   }
+  }
+ ],
+ "inFrame": {
+  "about": "the chopper and the tree's base, hinge and crown top (standing or fallen) are inside the 9:16 frame on at least this share of frames. The crown's side leaf tips may be cropped: with the whole 4.1 m crown in a 9:16 frame Hollis measures at most 0.24 of the frame height (fit search over az 0.3-0.7), under the style's 0.25 (style/camera.json visibility.subjectHeightMin), so the wide frames the tree's height, not its width. The push-in on the last swing (f160-196) crops the crown top, and the end two-shot keeps Hollis at a quarter of the frame and crops the far end of the felled crown (f247-314): 0.67 measured, bar 0.6",
+  "tree": "axis",
+  "minShare": 0.6
+ },
+ "chopFx": {
+  "about": "wood chips from the notch on every impact, leaves shaken off the crown, soft dust puffs (no outline, low opacity, rising and fading) and a burst of bright leaves that tumble where the crown lands; metres, seconds; dustInkPx: outline width of a dust puff in texture pixels (0 = none); burstColors: lit leaf greens of the orchard leaf texture (world/places/orchard/place.js leaf card colours), light enough to read against the crown at 480x854; burstSpin: tumble rate in rad/s",
+  "hitEvent": "impact",
+  "landEvent": "land",
+  "chipColors": [
+   [
+    "#e8c98e",
+    "#fff0c8"
+   ],
+   [
+    "#c99a5e",
+    "#f0d4a0"
+   ],
+   [
+    "#7a5a48",
+    "#b08a70"
+   ]
+  ],
+  "chipsPerHit": 14,
+  "chipSpeed": 2.4,
+  "chipUp": 1.6,
+  "chipSize": 0.07,
+  "chipSpin": 14,
+  "chipRest": 0.012,
+  "leafColors": [
+   "#3f7a3a",
+   "#5f8f44",
+   "#2f5f36"
+  ],
+  "leavesPerHit": 7,
+  "leafDelayS": 0.25,
+  "leafSize": 0.11,
+  "leafSpread": 0.8,
+  "leafSink": 0.55,
+  "leafRest": 0.01,
+  "leafSway": 0.18,
+  "leafSwayHz": 3.4,
+  "leafTilt": 1.1,
+  "dustColor": "#a8916f",
+  "dustLight": "#c9b693",
+  "dustPuffs": 26,
+  "dustSpread": 1,
+  "dustLift": 0.15,
+  "dustSize": [
+   0.25,
+   0.95
+  ],
+  "dustRise": 0.9,
+  "dustLifeS": 1.6,
+  "dustDelayS": 0.25,
+  "dustOpacity": 0.32,
+  "burstLeaves": 70,
+  "burstFrom": 0.7,
+  "burstSpeed": 2.6,
+  "burstUp": 3,
+  "burstDriftS": 1,
+  "dustInkPx": 0,
+  "burstLeafSize": 0.2,
+  "burstSpin": 9,
+  "burstColors": [
+   "#7fb04e",
+   "#9cc860",
+   "#5e9a40"
+  ]
+ },
+ "render": {
+  "w": 480,
+  "h": 854
+ }
+}

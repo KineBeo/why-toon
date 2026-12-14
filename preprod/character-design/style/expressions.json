@@ -1,0 +1,1256 @@
+{
+ "about": "Expressions as data: one row per face. faces/src/faces.py draws any row from the part vocabulary (eyes, brows, mouth, extras); style/schemas/style-expressions.schema.json gives every part and every number its unit and range; faces/src/check_expressions.py checks this file. Numbers are px of the 512 px decal (1 px = head diameter / 512), before the face shape scales them.",
+ "rows": [
+  {
+   "code": "R01",
+   "key": "deadpan",
+   "name": "Deadpan",
+   "eyes": {
+    "kind": "lidded",
+    "params": {
+     "drop": 4
+    }
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": 6,
+      "inner": 2,
+      "arch": 3
+     },
+     "right": {
+      "dy": 2,
+      "inner": 0,
+      "arch": 4
+     }
+    }
+   },
+   "mouth": {
+    "kind": "dash",
+    "params": {
+     "w": 50,
+     "t": 18,
+     "dx": -4
+    }
+   },
+   "extras": []
+  },
+  {
+   "code": "R02",
+   "key": "neutral",
+   "name": "Neutral",
+   "eyes": {
+    "kind": "plain",
+    "params": {}
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "arch": 6
+     },
+     "right": {
+      "dy": -4,
+      "arch": 6
+     }
+    }
+   },
+   "mouth": {
+    "kind": "dash",
+    "params": {
+     "w": 46,
+     "t": 16,
+     "dx": 2
+    }
+   },
+   "extras": []
+  },
+  {
+   "code": "R03",
+   "key": "smile",
+   "name": "Smile",
+   "eyes": {
+    "kind": "arc",
+    "params": {}
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": -6,
+      "inner": -4,
+      "arch": 8
+     },
+     "right": {
+      "dy": -8,
+      "inner": -4,
+      "arch": 8
+     }
+    }
+   },
+   "mouth": {
+    "kind": "smile",
+    "params": {
+     "w": 78,
+     "h": 28,
+     "dy": 4
+    }
+   },
+   "extras": [
+    {
+     "kind": "blush",
+     "params": {}
+    }
+   ]
+  },
+  {
+   "code": "R04",
+   "key": "grin",
+   "name": "Grin",
+   "eyes": {
+    "kind": "plain",
+    "params": {
+     "gy": -2
+    }
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": -10,
+      "arch": 8
+     },
+     "right": {
+      "dy": -12,
+      "arch": 8
+     }
+    }
+   },
+   "mouth": {
+    "kind": "grin",
+    "params": {}
+   },
+   "extras": []
+  },
+  {
+   "code": "R05",
+   "key": "laugh",
+   "name": "Laugh",
+   "eyes": {
+    "kind": "arc",
+    "params": {
+     "dy": 2
+    },
+    "blink": "keep"
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": -16,
+      "inner": -6,
+      "arch": 10
+     },
+     "right": {
+      "dy": -18,
+      "inner": -6,
+      "arch": 10
+     }
+    }
+   },
+   "mouth": {
+    "kind": "open",
+    "params": {
+     "w": 150,
+     "h": 100,
+     "top_arch": -8,
+     "teeth": true
+    }
+   },
+   "extras": [
+    {
+     "kind": "blush",
+     "params": {
+      "dy": -4
+     }
+    }
+   ]
+  },
+  {
+   "code": "R06",
+   "key": "smug",
+   "name": "Smug",
+   "eyes": {
+    "kind": "lidded",
+    "params": {},
+    "perSide": {
+     "left": {
+      "drop": 8,
+      "gx": 6
+     },
+     "right": {
+      "drop": 4,
+      "gx": 6
+     }
+    }
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": 10,
+      "inner": 4,
+      "arch": 2
+     },
+     "right": {
+      "dy": -14,
+      "inner": 10,
+      "arch": 9
+     }
+    }
+   },
+   "mouth": {
+    "kind": "smirk",
+    "params": {
+     "side": "right",
+     "dx": 18
+    }
+   },
+   "extras": []
+  },
+  {
+   "code": "R07",
+   "key": "surprised",
+   "name": "Surprised",
+   "eyes": {
+    "kind": "ring",
+    "params": {}
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": -30,
+      "arch": 10
+     },
+     "right": {
+      "dy": -34,
+      "arch": 10
+     }
+    }
+   },
+   "mouth": {
+    "kind": "o",
+    "params": {
+     "rx": 16,
+     "ry": 20,
+     "dy": 6
+    }
+   },
+   "extras": []
+  },
+  {
+   "code": "R08",
+   "key": "shocked",
+   "name": "Shocked",
+   "eyes": {
+    "kind": "ring",
+    "params": {
+     "pup": 9
+    }
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": -40,
+      "inner": -6,
+      "arch": 12
+     },
+     "right": {
+      "dy": -42,
+      "inner": -6,
+      "arch": 12
+     }
+    }
+   },
+   "mouth": {
+    "kind": "o",
+    "params": {
+     "rx": 30,
+     "ry": 44,
+     "dy": 18
+    }
+   },
+   "extras": []
+  },
+  {
+   "code": "R09",
+   "key": "scared",
+   "name": "Scared",
+   "eyes": {
+    "kind": "ring",
+    "params": {
+     "gx": -14,
+     "pup": 13
+    }
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": -26,
+      "inner": -18,
+      "arch": 4
+     },
+     "right": {
+      "dy": -28,
+      "inner": -18,
+      "arch": 4
+     }
+    }
+   },
+   "mouth": {
+    "kind": "box",
+    "params": {
+     "w": 100,
+     "h": 62,
+     "dy": 14
+    }
+   },
+   "extras": [
+    {
+     "kind": "sweat",
+     "params": {}
+    }
+   ]
+  },
+  {
+   "code": "R10",
+   "key": "worried",
+   "name": "Worried",
+   "eyes": {
+    "kind": "plain",
+    "params": {
+     "gy": 4,
+     "s": 0.85
+    }
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": -12,
+      "inner": -18,
+      "arch": 2
+     },
+     "right": {
+      "dy": -14,
+      "inner": -20,
+      "arch": 2
+     }
+    }
+   },
+   "mouth": {
+    "kind": "wavy",
+    "params": {
+     "w": 96,
+     "dy": 6
+    }
+   },
+   "extras": [
+    {
+     "kind": "sweat",
+     "params": {
+      "s": 0.9
+     }
+    }
+   ]
+  },
+  {
+   "code": "R11",
+   "key": "sad",
+   "name": "Sad",
+   "eyes": {
+    "kind": "lidded",
+    "params": {
+     "drop": 10,
+     "tilt": -14,
+     "gy": 4
+    }
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": -4,
+      "inner": -20,
+      "arch": 0
+     },
+     "right": {
+      "dy": -6,
+      "inner": -20,
+      "arch": 0
+     }
+    }
+   },
+   "mouth": {
+    "kind": "frown",
+    "params": {
+     "w": 62,
+     "h": 18,
+     "dy": 8
+    }
+   },
+   "extras": []
+  },
+  {
+   "code": "R12",
+   "key": "crying",
+   "name": "Crying",
+   "eyes": {
+    "kind": "cry",
+    "params": {},
+    "blink": "keep"
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": -10,
+      "inner": -24,
+      "arch": 0
+     },
+     "right": {
+      "dy": -12,
+      "inner": -24,
+      "arch": 0
+     }
+    }
+   },
+   "mouth": {
+    "kind": "open",
+    "params": {
+     "w": 118,
+     "h": 84,
+     "top_arch": 10,
+     "teeth": false,
+     "dy": 14
+    }
+   },
+   "extras": [
+    {
+     "kind": "tears",
+     "params": {}
+    }
+   ]
+  },
+  {
+   "code": "R13",
+   "key": "angry",
+   "name": "Angry",
+   "eyes": {
+    "kind": "lidded",
+    "params": {
+     "drop": 8,
+     "tilt": 16
+    }
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": 18,
+      "inner": 26,
+      "arch": -2
+     },
+     "right": {
+      "dy": 16,
+      "inner": 26,
+      "arch": -2
+     }
+    }
+   },
+   "mouth": {
+    "kind": "frown",
+    "params": {
+     "w": 58,
+     "h": 14,
+     "dy": 10,
+     "t": 15
+    }
+   },
+   "extras": []
+  },
+  {
+   "code": "R14",
+   "key": "yelling",
+   "name": "Yelling",
+   "talk": true,
+   "eyes": {
+    "kind": "squeeze",
+    "params": {},
+    "blink": "keep"
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": 10,
+      "inner": 30,
+      "arch": -2
+     },
+     "right": {
+      "dy": 8,
+      "inner": 30,
+      "arch": -2
+     }
+    }
+   },
+   "mouth": {
+    "kind": "open",
+    "params": {
+     "w": 150,
+     "h": 110,
+     "top_arch": 12,
+     "teeth": true,
+     "bottom_teeth": true,
+     "dy": 14
+    }
+   },
+   "extras": [
+    {
+     "kind": "vein",
+     "params": {}
+    }
+   ]
+  },
+  {
+   "code": "R15",
+   "key": "suspicious",
+   "name": "Suspicious",
+   "eyes": {
+    "kind": "lidded",
+    "params": {},
+    "perSide": {
+     "left": {
+      "drop": 16,
+      "tilt": 4,
+      "gx": 14,
+      "low": 10
+     },
+     "right": {
+      "drop": 12,
+      "tilt": 2,
+      "gx": 14,
+      "low": 10
+     }
+    }
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": 16,
+      "inner": 12,
+      "arch": 0
+     },
+     "right": {
+      "dy": -6,
+      "inner": -4,
+      "arch": 6
+     }
+    }
+   },
+   "mouth": {
+    "kind": "dash",
+    "params": {
+     "w": 40,
+     "t": 15,
+     "dx": 26,
+     "tilt": 6
+    }
+   },
+   "extras": []
+  },
+  {
+   "code": "R16",
+   "key": "bored",
+   "name": "Bored",
+   "eyes": {
+    "kind": "slit",
+    "params": {
+     "dy": 4
+    }
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": 22,
+      "inner": 0,
+      "arch": 1
+     },
+     "right": {
+      "dy": 20,
+      "inner": 2,
+      "arch": 1
+     }
+    }
+   },
+   "mouth": {
+    "kind": "dash",
+    "params": {
+     "w": 44,
+     "t": 15,
+     "dx": -6,
+     "dy": 4
+    }
+   },
+   "extras": []
+  },
+  {
+   "code": "R17",
+   "key": "embarrassed",
+   "name": "Embarrassed",
+   "eyes": {
+    "kind": "plain",
+    "params": {
+     "gx": -10,
+     "gy": 8,
+     "s": 0.85
+    }
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": -10,
+      "inner": -16,
+      "arch": 3
+     },
+     "right": {
+      "dy": -10,
+      "inner": -14,
+      "arch": 3
+     }
+    }
+   },
+   "mouth": {
+    "kind": "wavy",
+    "params": {
+     "w": 70,
+     "dx": -6,
+     "dy": 4,
+     "amp": 6
+    }
+   },
+   "extras": [
+    {
+     "kind": "blush",
+     "params": {}
+    },
+    {
+     "kind": "sweat",
+     "params": {
+      "x": 404,
+      "y": 156,
+      "s": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "code": "R18",
+   "key": "determined",
+   "name": "Determined",
+   "eyes": {
+    "kind": "lidded",
+    "params": {
+     "drop": 2,
+     "tilt": 8
+    }
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": 12,
+      "inner": 18,
+      "arch": 0
+     },
+     "right": {
+      "dy": 10,
+      "inner": 18,
+      "arch": 0
+     }
+    }
+   },
+   "mouth": {
+    "kind": "frown",
+    "params": {
+     "w": 64,
+     "h": 8,
+     "dy": 6,
+     "t": 14
+    }
+   },
+   "extras": []
+  },
+  {
+   "code": "R19",
+   "key": "manic",
+   "name": "Manic grin",
+   "eyes": {
+    "kind": "ring",
+    "params": {}
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": -24,
+      "arch": 6
+     },
+     "right": {
+      "dy": -26,
+      "arch": 6
+     }
+    }
+   },
+   "mouth": {
+    "kind": "grin",
+    "params": {
+     "w": 168,
+     "h": 60,
+     "lift": 18
+    }
+   },
+   "extras": []
+  },
+  {
+   "code": "R20",
+   "key": "deadtalk",
+   "name": "Deadpan talk",
+   "talk": true,
+   "eyes": {
+    "kind": "lidded",
+    "params": {
+     "drop": 4
+    }
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": 4,
+      "inner": 2,
+      "arch": 3
+     },
+     "right": {
+      "dy": -4,
+      "inner": 6,
+      "arch": 4
+     }
+    }
+   },
+   "mouth": {
+    "kind": "talk",
+    "params": {}
+   },
+   "extras": []
+  },
+  {
+   "code": "R21",
+   "key": "goofy",
+   "name": "Goofy (tongue)",
+   "eyes": {
+    "kind": "ring",
+    "params": {},
+    "perSide": {
+     "left": {
+      "gx": 16,
+      "gy": -10
+     },
+     "right": {
+      "gx": -14,
+      "gy": 8
+     }
+    }
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": -12,
+      "inner": -6,
+      "arch": 6
+     },
+     "right": {
+      "dy": -20,
+      "inner": 4,
+      "arch": 6
+     }
+    }
+   },
+   "mouth": {
+    "kind": "tongue",
+    "params": {}
+   },
+   "extras": []
+  },
+  {
+   "code": "R22",
+   "key": "strain",
+   "name": "Strain",
+   "eyes": {
+    "kind": "squeeze",
+    "params": {},
+    "blink": "keep"
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": 12,
+      "inner": 24,
+      "arch": 0
+     },
+     "right": {
+      "dy": 10,
+      "inner": 24,
+      "arch": 0
+     }
+    }
+   },
+   "mouth": {
+    "kind": "box",
+    "params": {
+     "w": 104,
+     "h": 66,
+     "dy": 6
+    }
+   },
+   "extras": []
+  },
+  {
+   "code": "T01",
+   "key": "talk_a",
+   "name": "Talk A (Di-)",
+   "talk": true,
+   "eyes": {
+    "kind": "lidded",
+    "params": {
+     "drop": 8,
+     "tilt": 16
+    }
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": 16,
+      "inner": 28,
+      "arch": -2
+     },
+     "right": {
+      "dy": 14,
+      "inner": 28,
+      "arch": -2
+     }
+    }
+   },
+   "mouth": {
+    "kind": "open",
+    "params": {
+     "w": 132,
+     "h": 118,
+     "top_arch": 10,
+     "teeth": true,
+     "dy": 16,
+     "dx": -6
+    }
+   },
+   "extras": []
+  },
+  {
+   "code": "T02",
+   "key": "talk_i",
+   "name": "Talk I (-ie, -i-)",
+   "talk": true,
+   "eyes": {
+    "kind": "lidded",
+    "params": {
+     "drop": 8,
+     "tilt": 16
+    }
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": 16,
+      "inner": 28,
+      "arch": -2
+     },
+     "right": {
+      "dy": 14,
+      "inner": 28,
+      "arch": -2
+     }
+    }
+   },
+   "mouth": {
+    "kind": "open",
+    "params": {
+     "w": 150,
+     "h": 64,
+     "top_arch": 4,
+     "teeth": true,
+     "bottom_teeth": true,
+     "tongue": false,
+     "dy": 6,
+     "dx": -4
+    }
+   },
+   "extras": []
+  },
+  {
+   "code": "T03",
+   "key": "talk_b",
+   "name": "Talk B (b-)",
+   "talk": true,
+   "eyes": {
+    "kind": "lidded",
+    "params": {
+     "drop": 8,
+     "tilt": 16
+    }
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": 16,
+      "inner": 28,
+      "arch": -2
+     },
+     "right": {
+      "dy": 14,
+      "inner": 28,
+      "arch": -2
+     }
+    }
+   },
+   "mouth": {
+    "kind": "bilabial",
+    "params": {}
+   },
+   "extras": []
+  },
+  {
+   "code": "T04",
+   "key": "talk_ch",
+   "name": "Talk CH (-tch)",
+   "talk": true,
+   "eyes": {
+    "kind": "lidded",
+    "params": {
+     "drop": 8,
+     "tilt": 16
+    }
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": 16,
+      "inner": 28,
+      "arch": -2
+     },
+     "right": {
+      "dy": 14,
+      "inner": 28,
+      "arch": -2
+     }
+    }
+   },
+   "mouth": {
+    "kind": "box",
+    "params": {
+     "w": 124,
+     "h": 56,
+     "dy": 10,
+     "dx": -4,
+     "tilt": -3
+    }
+   },
+   "extras": []
+  },
+  {
+   "code": "F01",
+   "key": "fire",
+   "name": "Fire (yell)",
+   "eyes": {
+    "kind": "squeeze",
+    "params": {},
+    "blink": "keep"
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": 12,
+      "inner": 30,
+      "arch": -2
+     },
+     "right": {
+      "dy": 10,
+      "inner": 30,
+      "arch": -2
+     }
+    }
+   },
+   "mouth": {
+    "kind": "open",
+    "params": {
+     "w": 156,
+     "h": 104,
+     "top_arch": 14,
+     "teeth": true,
+     "bottom_teeth": true,
+     "dy": 14,
+     "tongue": false
+    }
+   },
+   "extras": [
+    {
+     "kind": "vein",
+     "params": {}
+    }
+   ]
+  },
+  {
+   "code": "F02",
+   "key": "fire2",
+   "name": "Fire (manic)",
+   "eyes": {
+    "kind": "ring",
+    "params": {
+     "pup": 11
+    }
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": 6,
+      "inner": 26,
+      "arch": 0
+     },
+     "right": {
+      "dy": 4,
+      "inner": 26,
+      "arch": 0
+     }
+    }
+   },
+   "mouth": {
+    "kind": "grin",
+    "params": {
+     "w": 176,
+     "h": 64,
+     "lift": 20
+    }
+   },
+   "extras": []
+  },
+  {
+   "code": "F03",
+   "key": "hmm",
+   "name": "Empty click",
+   "eyes": {
+    "kind": "plain",
+    "params": {
+     "gy": 14,
+     "s": 0.8
+    }
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": -6,
+      "inner": -10,
+      "arch": 3
+     },
+     "right": {
+      "dy": -10,
+      "inner": -12,
+      "arch": 3
+     }
+    }
+   },
+   "mouth": {
+    "kind": "o",
+    "params": {
+     "rx": 12,
+     "ry": 13,
+     "dx": 8,
+     "dy": 8
+    }
+   },
+   "extras": []
+  },
+  {
+   "code": "R23",
+   "key": "proud",
+   "name": "Proud",
+   "eyes": {
+    "kind": "shut",
+    "params": {}
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": -26,
+      "arch": 10,
+      "inner": 0
+     },
+     "right": {
+      "dy": -26,
+      "arch": 10,
+      "inner": 0
+     }
+    }
+   },
+   "mouth": {
+    "kind": "smile",
+    "params": {
+     "w": 120,
+     "h": 40,
+     "dy": 6,
+     "t": 18
+    }
+   },
+   "extras": []
+  },
+  {
+   "code": "R24",
+   "key": "sly",
+   "name": "Sly",
+   "eyes": {
+    "kind": "lidded",
+    "params": {},
+    "perSide": {
+     "left": {
+      "drop": 10,
+      "tilt": -8,
+      "gx": -30
+     },
+     "right": {
+      "drop": 22,
+      "tilt": 8,
+      "gx": -30
+     }
+    }
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": -34,
+      "inner": 0,
+      "arch": 18
+     },
+     "right": {
+      "dy": 18,
+      "inner": 18,
+      "arch": -2
+     }
+    }
+   },
+   "mouth": {
+    "kind": "smirk",
+    "params": {
+     "side": "left",
+     "dx": -34,
+     "dy": 6,
+     "w": 110
+    }
+   },
+   "extras": []
+  },
+  {
+   "code": "R25",
+   "key": "smug_calm",
+   "name": "Smug calm",
+   "eyes": {
+    "kind": "lidded",
+    "params": {
+     "drop": 30,
+     "gx": 0
+    }
+   },
+   "brows": {
+    "kind": "brow",
+    "params": {},
+    "perSide": {
+     "left": {
+      "dy": 2,
+      "inner": 2,
+      "arch": 0
+     },
+     "right": {
+      "dy": 2,
+      "inner": 2,
+      "arch": 0
+     }
+    }
+   },
+   "mouth": {
+    "kind": "smirk",
+    "params": {
+     "side": "right",
+     "dx": 18,
+     "dy": 2,
+     "w": 110
+    }
+   },
+   "extras": []
+  }
+ ]
+}

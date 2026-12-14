@@ -1,0 +1,64 @@
+{
+ "_doc": "AC-6 G12 SLICE-4 GAIT. Acting says what a figure does; gait says how it does it. A cast (or a role file, top-level gait) may name one style below: gait: \"<style>\". No field = the clip exactly as acted (0 px). The style is an additive layer on top of the clip's pose (engine/player.js), it never moves the path (x, z, yaw) or a hand target that a prop socket holds. Every field is optional and defaults to no change. Always on: lean (rad, hips pitch, + forward), chestLean (rad, + forward stoop, - chest out), headPitch (rad, + head down/forward, - chin up), breathe (scale of the breathing in style/acting.json, 1 = as is), sway {rad, periodS} (a slow side-to-side weight shift as hip roll). While travelling (weight = speed / fullSpeed, 0 when the clip stands on its spot): bounce (scale of the clip's own step hop), travelCrouch (fraction of hip height, bent knees), travelLean (rad, extra hip lean), armSwing (scale of each free hand's forward swing about its shoulder).",
+ "fullSpeed": 1.4,
+ "speedWindowS": 0.1,
+ "styles": {
+  "upright": {
+   "about": "soldier: upright and stiff, chest out, chin up, small held breath, short tight arm swing",
+   "lean": -0.05,
+   "chestLean": -0.15,
+   "headPitch": -0.12,
+   "breathe": 0.5,
+   "bounce": 0.6,
+   "armSwing": 0.45,
+   "travelLean": -0.08
+  },
+  "stoop": {
+   "about": "farmer: a slight stoop from long field work, head down, loose wide arm swing",
+   "lean": 0.07,
+   "chestLean": 0.16,
+   "headPitch": 0.1,
+   "sway": {
+    "rad": 0.02,
+    "periodS": 4.2
+   },
+   "armSwing": 1.3,
+   "travelCrouch": 0.05
+  },
+  "heavy": {
+   "about": "worker: heavy step, knees bent, deep bounce, weight rolling side to side",
+   "lean": 0.07,
+   "chestLean": 0.1,
+   "breathe": 1.6,
+   "sway": {
+    "rad": 0.035,
+    "periodS": 2.4
+   },
+   "bounce": 2.2,
+   "travelCrouch": 0.12,
+   "armSwing": 1.15
+  },
+  "stately": {
+   "about": "merchant, ruler: stately and slow, leaning back a little, belly first, a slow sway, arms barely swing",
+   "lean": -0.06,
+   "chestLean": -0.04,
+   "headPitch": -0.04,
+   "breathe": 0.8,
+   "sway": {
+    "rad": 0.025,
+    "periodS": 6
+   },
+   "bounce": 0.45,
+   "armSwing": 0.3,
+   "travelLean": -0.1
+  },
+  "head-forward": {
+   "about": "scholar: head pushed forward and down over the chest, rounded shoulders, small careful steps",
+   "lean": 0.02,
+   "chestLean": 0.12,
+   "headPitch": 0.22,
+   "bounce": 0.7,
+   "armSwing": 0.5
+  }
+ }
+}

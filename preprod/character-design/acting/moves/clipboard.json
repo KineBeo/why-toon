@@ -1,0 +1,247 @@
+{
+ "about": "Move clipboard (Xem bảng kẹp), extracted from acting/sb-L02-engineer.json (pose values: handL [0.15,-0.75,0.35], aimL [-0.35,0.1,0], handR [-0.1,-0.97,0], head [0.1,-0.28,0.03]). Needs the clipboard prop (gripLead in the left hand). Eyes go down to read, a slow glance up, back to the page, then lowers.",
+ "units": {
+  "time": "seconds",
+  "position": "metres on the ground (x, z)",
+  "yaw, lean, roll, twist, chestLean, head, aim": "radians",
+  "handR, handL": "arm-relative offset from the shoulder, in arm lengths [side, up, forward]",
+  "stance": "[spread in hip widths, stagger as a fraction of the style step, hop in metres]"
+ },
+ "dur": 4,
+ "position": [
+  0.15,
+  3.4
+ ],
+ "tracks": {
+  "yaw": [
+   [
+    0,
+    0
+   ]
+  ],
+  "crouch": [
+   [
+    0,
+    0
+   ]
+  ],
+  "lean": [
+   [
+    0,
+    0
+   ]
+  ],
+  "roll": [
+   [
+    0,
+    0
+   ]
+  ],
+  "twist": [
+   [
+    0,
+    0
+   ]
+  ],
+  "chestLean": [
+   [
+    0,
+    0
+   ]
+  ],
+  "head": [
+   [
+    0,
+    [
+     0.1,
+     -0.28,
+     0.03
+    ]
+   ],
+   [
+    1.2,
+    [
+     0.1,
+     -0.28,
+     0.03
+    ]
+   ],
+   [
+    1.8,
+    [
+     0.05,
+     -0.05,
+     0.03
+    ],
+    "eio"
+   ],
+   [
+    2.4,
+    [
+     0.05,
+     -0.05,
+     0.03
+    ]
+   ],
+   [
+    2.9,
+    [
+     0.1,
+     -0.28,
+     0.03
+    ],
+    "eio"
+   ],
+   [
+    4,
+    [
+     0.1,
+     -0.28,
+     0.03
+    ],
+    "eio"
+   ]
+  ],
+  "squash": [
+   [
+    0,
+    1
+   ]
+  ],
+  "bodySquash": [
+   [
+    0,
+    1
+   ]
+  ],
+  "stance": [
+   [
+    0,
+    [
+     1,
+     0,
+     0
+    ]
+   ]
+  ],
+  "handR": [
+   [
+    0,
+    [
+     -0.12,
+     -0.92,
+     0.05
+    ]
+   ],
+   [
+    0.4,
+    [
+     -0.1,
+     -0.97,
+     0
+    ],
+    "eio"
+   ],
+   [
+    3.4,
+    [
+     -0.1,
+     -0.97,
+     0
+    ]
+   ],
+   [
+    3.9,
+    [
+     -0.12,
+     -0.92,
+     0.05
+    ],
+    "eio"
+   ]
+  ],
+  "aim": [
+   [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  "handL": [
+   [
+    0,
+    [
+     0.15,
+     -0.75,
+     0.35
+    ]
+   ]
+  ],
+  "face": [
+   [
+    0,
+    "R03"
+   ],
+   [
+    1.8,
+    "R02"
+   ],
+   [
+    2.9,
+    "R03"
+   ]
+  ],
+  "blinks": [
+   1.5,
+   3.2
+  ],
+  "aimL": [
+   [
+    0,
+    [
+     -0.35,
+     0.1,
+     0
+    ]
+   ]
+  ]
+ },
+ "events": [],
+ "intent": {
+  "contacts": [
+   {
+    "id": "clip-L",
+    "hand": "L",
+    "point": "gripLead",
+    "from": 0,
+    "to": 4
+   }
+  ],
+  "plants": [
+   {
+    "foot": "R",
+    "from": 0,
+    "to": 4
+   },
+   {
+    "foot": "L",
+    "from": 0,
+    "to": 4
+   }
+  ],
+  "snapEvents": [],
+  "sync": [],
+  "sounds": []
+ },
+ "allowedArchetypes": [
+  "adult",
+  "child",
+  "baby",
+  "elder"
+ ],
+ "propHand": "L",
+ "propGrip": "gripLead"
+}

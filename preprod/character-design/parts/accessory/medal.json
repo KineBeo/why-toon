@@ -1,0 +1,103 @@
+{
+ "id": "medal",
+ "kind": "accessory",
+ "builder": "neckerchief",
+ "socket": "back",
+ "slots": {
+  "color": "button-gold"
+ },
+ "params": {},
+ "sizesSrc": "AC-6 G8 new part on the existing neckerchief builder: a ribbon ring at the collar and a flat gold medal on the chest (soldier, ruler); range half to double, outside it the medal leaves the chest",
+ "sizes": {
+  "ringRadius": {
+   "value": 0.64,
+   "unit": "fraction of body radius",
+   "range": [
+    0.28,
+    1.12
+   ]
+  },
+  "ringTube": {
+   "value": 0.06,
+   "unit": "fraction of body radius",
+   "range": [
+    0.025,
+    0.1
+   ]
+  },
+  "ringY": {
+   "value": 0.9,
+   "unit": "fraction of torso height",
+   "range": [
+    0.465,
+    1.86
+   ]
+  },
+  "ringSquashY": {
+   "value": 0.9,
+   "unit": "ratio",
+   "range": [
+    0.45,
+    1.8
+   ]
+  },
+  "tipRadius": {
+   "value": 0.36,
+   "unit": "fraction of body radius",
+   "range": [
+    0.13,
+    0.52
+   ]
+  },
+  "tipHeight": {
+   "value": 0.16,
+   "unit": "fraction of body radius",
+   "range": [
+    0.06,
+    0.24
+   ]
+  },
+  "tipTiltRad": {
+   "value": 1.45,
+   "unit": "radians",
+   "range": [
+    0.725,
+    2.9
+   ]
+  },
+  "tipY": {
+   "value": 0.62,
+   "unit": "fraction of torso height",
+   "range": [
+    0.33,
+    1.32
+   ]
+  },
+  "tipZ": {
+   "value": 1.0,
+   "unit": "fraction of body radius",
+   "range": [
+    0.45,
+    1.8
+   ]
+  },
+  "tipFlatten": {
+   "value": 0.35,
+   "unit": "ratio",
+   "range": [
+    0.175,
+    0.7
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "modern",
+   "1960s"
+  ],
+  "setting": [
+   "field",
+   "city"
+  ]
+ }
+}

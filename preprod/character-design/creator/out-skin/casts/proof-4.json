@@ -1,0 +1,71 @@
+{
+ "id": "role-mechanic",
+ "name": "Mechanic or driver (role, modern)",
+ "archetype": "adult",
+ "body": {
+  "height": 1.65,
+  "girth": 1.08,
+  "headSize": 0.92,
+  "armScale": 1.1
+ },
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-day"
+  }
+ },
+ "hair": {
+  "part": "side-part",
+  "slots": {
+   "color": "hair-brown"
+  }
+ },
+ "shirt": {
+  "part": "solid",
+  "slots": {
+   "base": "navy-deep"
+  }
+ },
+ "pants": {
+  "part": "plain",
+  "slots": {
+   "color": "navy-deep"
+  }
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "navy-deep",
+   "legs": "navy-deep"
+  }
+ },
+ "hands": {
+  "part": "worker-gloves",
+  "slots": {
+   "color": "steel-grey",
+   "fingerless": "trouser-grey"
+  }
+ },
+ "feet": {
+  "part": "boots",
+  "slots": {
+   "color": "leather-black",
+   "sole": "sole-black"
+  }
+ },
+ "headwear": {
+  "part": "mechanic-cap",
+  "slots": {
+   "color": "navy-deep",
+   "peak": "navy-deep",
+   "band": "blaumann-trim"
+  },
+  "params": {
+   "linerFaceOpen": 0.7,
+   "hatChop": true
+  }
+ },
+ "outerwear": {
+  "part": "mechanic-coverall"
+ }
+}

@@ -1,0 +1,6 @@
+{
+  "why": "AC-13 {DEBT}: pre-existing debt. Each number may only go down (G8 git-log.sh fails if a measured number is higher). Measured 14/12, slice 1a.",
+  "not_built": { "value": 11, "how": "check files in <e2e>/tools/checks/*.mjs whose first line says 'not built yet' (G3 G5 G6 G7 G19 G20 G21 G22 G23 G25 G26), m2int f291dcb" },
+  "pending_mutants": { "value": 50, "how": "faults in <e2e>/faults.json with mutant.kind == 'pending' (50 of 81), m2int f291dcb" },
+  "film_words": { "value": 295, "how": "node pipeline/lint/tree-lint.mjs --split: 295 in 81 core files. The AC says 297: the 2 others were the literal words inside the old tools/tree-lint.mjs, which now reads them from film-words.txt" }
+}

@@ -1,0 +1,46 @@
+{
+ "id": "plans",
+ "name": "rolled plans",
+ "about": "A roll of drawing sheets (construction plans), white paper with a blue edge, tied with a band. Frame: +z along the roll from the grip (origin). No maker or brand is drawn.",
+ "realSize": {
+  "axis": "z",
+  "length": 0.6
+ },
+ "dims": {
+  "length": {
+   "m": 0.6,
+   "src": "AC-7 step 1.1: common size of the real object, read so it reads at 480x854 in one hand"
+  }
+ },
+ "sockets": {
+  "grip": [
+   0,
+   0,
+   0
+  ],
+  "top": [
+   0,
+   0,
+   -0.18
+  ],
+  "bottom": [
+   0,
+   0,
+   0.42
+  ]
+ },
+ "gripPoints": [
+  "grip"
+ ],
+ "collision": [
+  {
+   "from": "top",
+   "to": "bottom",
+   "radius": 0.05
+  }
+ ],
+ "allowedArchetypes": [
+  "adult",
+  "elder"
+ ]
+}

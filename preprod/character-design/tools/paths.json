@@ -1,0 +1,4 @@
+{
+ "env": "OUT_DIR",
+ "outDir": { "topic_key": "char_out_dir", "fallback": "out/characters", "unit": "path from the library root", "src": "Kai 09/12, plan P1 '3. ok': renders leave the core; the value lives in the film's topic.json (char_out_dir), git-ignored at the library root" }
+}

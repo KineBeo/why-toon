@@ -1,0 +1,58 @@
+{
+ "id": "layering-engineer--worker-hardhat-detail--side-part-groomed",
+ "name": "Engineer (role, modern)",
+ "archetype": "adult",
+ "body": {
+  "height": 1.84,
+  "girth": 0.95,
+  "headSize": 0.88,
+  "armScale": 1.1
+ },
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-day"
+  }
+ },
+ "hair": {
+  "part": "side-part-groomed",
+  "slots": {
+   "color": "hair-ginger"
+  }
+ },
+ "shirt": {
+  "part": "solid",
+  "slots": {
+   "base": "shirt-white"
+  }
+ },
+ "pants": {
+  "part": "plain",
+  "slots": {
+   "color": "trouser-charcoal"
+  }
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "shirt-white",
+   "legs": "trouser-charcoal"
+  }
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots",
+  "slots": {
+   "color": "boot-brown",
+   "sole": "sole-black"
+  }
+ },
+ "headwear": {
+  "part": "worker-hardhat-detail"
+ },
+ "outerwear": {
+  "part": "engineer-hivis-vest"
+ }
+}

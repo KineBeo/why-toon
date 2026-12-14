@@ -1,0 +1,267 @@
+{
+ "_doc": "AC-6 G11 SLICE-3 WEAR. A cast (or a role's set) may carry wear: {state, amount}; no field or state clean = the figure as approved (no decal, 0 px). Each state lists decals drawn into the cloth texture of a body zone: garment (an outer shell such as a coverall or coat: along 0 = its top, 1 = its hem), torso (the body's lathe: along 0 = neck, 1 = bottom; around 0.5 = front), legs (trouser legs, along 0 = hip, 1 = ankle), arms (sleeves, along 0 = shoulder, 1 = wrist). around 0..1 runs round the zone and wraps. amount (0..2, default 1) scales count and alpha. kinds: patch (soft dirt blot), band (dirt fading in toward along[1]), tear (a rip running round the zone: pale under-layer fill, dark edge, loose threads), fray (ragged dark cuff at the end). skipBare: left off when the zone is bare skin. draw: how the decal kinds are drawn (canvasPx = the limb and garment texture size, along x round).",
+ "states": {
+  "clean": [],
+  "dust": [
+   {
+    "zone": "garment",
+    "kind": "patch",
+    "color": "#cdb68c",
+    "alpha": 0.8,
+    "along": [
+     0.45,
+     1.0
+    ],
+    "around": [
+     0,
+     1
+    ],
+    "count": 26,
+    "radius": [
+     0.04,
+     0.08
+    ],
+    "aroundRadius": [
+     0.05,
+     0.09
+    ],
+    "seed": 9
+   },
+   {
+    "zone": "garment",
+    "kind": "band",
+    "color": "#c2a97e",
+    "alpha": 0.7,
+    "along": [
+     0.75,
+     1.0
+    ],
+    "seed": 8
+   },
+   {
+    "zone": "torso",
+    "kind": "patch",
+    "color": "#cdb68c",
+    "alpha": 0.75,
+    "along": [
+     0.3,
+     0.95
+    ],
+    "around": [
+     0.0,
+     1.0
+    ],
+    "count": 24,
+    "radius": [
+     0.035,
+     0.07
+    ],
+    "aroundRadius": [
+     0.035,
+     0.07
+    ],
+    "seed": 10
+   },
+   {
+    "zone": "torso",
+    "kind": "band",
+    "color": "#c2a97e",
+    "alpha": 0.6,
+    "along": [
+     0.6,
+     1.0
+    ],
+    "seed": 14
+   },
+   {
+    "zone": "legs",
+    "kind": "patch",
+    "color": "#d2bb90",
+    "alpha": 0.8,
+    "along": [
+     0.55,
+     1.0
+    ],
+    "count": 12,
+    "radius": [
+     0.04,
+     0.08
+    ],
+    "aroundRadius": [
+     0.12,
+     0.25
+    ],
+    "seed": 11
+   },
+   {
+    "zone": "legs",
+    "kind": "band",
+    "color": "#c8ae80",
+    "alpha": 0.85,
+    "along": [
+     0.75,
+     1.0
+    ],
+    "seed": 12
+   },
+   {
+    "zone": "arms",
+    "kind": "patch",
+    "color": "#d2bb90",
+    "alpha": 0.6,
+    "along": [
+     0.6,
+     1.0
+    ],
+    "count": 5,
+    "radius": [
+     0.04,
+     0.07
+    ],
+    "aroundRadius": [
+     0.12,
+     0.22
+    ],
+    "seed": 13,
+    "skipBare": true
+   }
+  ],
+  "torn": [
+   {
+    "zone": "garment",
+    "kind": "tear",
+    "color": "#efe2cc",
+    "edge": "#1d1714",
+    "edgePx": 2,
+    "alpha": 1,
+    "along": [
+     0.45,
+     0.62
+    ],
+    "around": [
+     0,
+     1
+    ],
+    "count": 4,
+    "length": [
+     0.08,
+     0.12
+    ],
+    "seed": 19
+   },
+   {
+    "zone": "garment",
+    "kind": "fray",
+    "color": "#1d1714",
+    "alpha": 0.85,
+    "along": [
+     0.93,
+     1.0
+    ],
+    "teeth": 22,
+    "seed": 18
+   },
+   {
+    "zone": "torso",
+    "kind": "tear",
+    "color": "#efe2cc",
+    "edge": "#1d1714",
+    "edgePx": 3,
+    "alpha": 1,
+    "along": [
+     0.3,
+     0.7
+    ],
+    "around": [
+     0.3,
+     0.7
+    ],
+    "count": 3,
+    "length": [
+     0.05,
+     0.08
+    ],
+    "seed": 20
+   },
+   {
+    "zone": "legs",
+    "kind": "tear",
+    "color": "#efe2cc",
+    "edge": "#1d1714",
+    "alpha": 1,
+    "along": [
+     0.42,
+     0.58
+    ],
+    "count": 2,
+    "length": [
+     0.3,
+     0.42
+    ],
+    "seed": 21
+   },
+   {
+    "zone": "legs",
+    "kind": "fray",
+    "color": "#1d1714",
+    "alpha": 0.9,
+    "along": [
+     0.9,
+     1.0
+    ],
+    "teeth": 10,
+    "seed": 22
+   },
+   {
+    "zone": "arms",
+    "kind": "tear",
+    "color": "#efe2cc",
+    "edge": "#1d1714",
+    "alpha": 1,
+    "along": [
+     0.4,
+     0.6
+    ],
+    "count": 2,
+    "length": [
+     0.3,
+     0.4
+    ],
+    "seed": 23,
+    "skipBare": true
+   },
+   {
+    "zone": "arms",
+    "kind": "fray",
+    "color": "#1d1714",
+    "alpha": 0.85,
+    "along": [
+     0.9,
+     1.0
+    ],
+    "teeth": 8,
+    "seed": 24,
+    "skipBare": true
+   }
+  ]
+ },
+ "draw": {
+  "canvasPx": [
+   512,
+   128
+  ],
+  "patchAlphaJitter": 0.4,
+  "tearSpread": 0.25,
+  "tearHalfWidth": 0.35,
+  "tearPoints": 9,
+  "tearJitter": 0.45,
+  "threadPx": 1.5,
+  "threadLength": 0.8,
+  "threadJitterPx": 4,
+  "frayRoot": 0.15,
+  "frayTip": [
+   0.55,
+   0.9
+  ]
+ }
+}

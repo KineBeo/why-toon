@@ -1,0 +1,31 @@
+{
+  "source": "AC-11 v2 §1 Binary Quality Gate (26 rows) and Stages table",
+  "rows": [
+    { "id": "G1",  "key": "lock",     "name": "LOCK",        "layer": "static",        "step": "entry", "reel": false },
+    { "id": "G2",  "key": "steps",    "name": "STEPS",       "layer": "construction",  "step": "entry", "reel": false },
+    { "id": "G3",  "key": "guard",    "name": "GUARD",       "layer": "static",        "step": "entry", "reel": false },
+    { "id": "G4",  "key": "shape",    "name": "CORE-SHAPE",  "layer": "static",        "step": "entry", "reel": false },
+    { "id": "G5",  "key": "repro",    "name": "REPRO",       "layer": "planted-fault", "step": "qc",    "reel": false },
+    { "id": "G6",  "key": "char",     "name": "CHAR-ENGINE", "layer": "planted-fault", "step": "qc",    "reel": false },
+    { "id": "G7",  "key": "world",    "name": "WORLD",       "layer": "planted-fault", "step": "qc",    "reel": false },
+    { "id": "G8",  "key": "motion",   "name": "MOTION",      "layer": "planted-fault", "step": "qc",    "reel": true },
+    { "id": "G9",  "key": "model",    "name": "MODEL",       "layer": "planted-fault", "step": "qc",    "reel": false },
+    { "id": "G10", "key": "swap",     "name": "SWAP-GROUND", "layer": "runtime",       "step": "qc",    "reel": true },
+    { "id": "G11", "key": "blind",    "name": "BLIND",       "layer": "runtime",       "step": "qc",    "reel": true },
+    { "id": "G12", "key": "light",    "name": "LIGHT",       "layer": "runtime",       "step": "qc",    "reel": true },
+    { "id": "G13", "key": "sync",     "name": "SYNC",        "layer": "runtime",       "step": "qc",    "reel": true },
+    { "id": "G14", "key": "render",   "name": "RENDER",      "layer": "runtime",       "step": "qc",    "reel": true },
+    { "id": "G15", "key": "mix",      "name": "MIX",         "layer": "runtime",       "step": "qc",    "reel": true },
+    { "id": "G16", "key": "phone",    "name": "PHONE",       "layer": "runtime",       "step": "qc",    "reel": true },
+    { "id": "G17", "key": "page",     "name": "PAGE",        "layer": "static",        "step": "page",  "reel": true },
+    { "id": "G18", "key": "proxy",    "name": "PROXY",       "layer": "runtime",       "step": "page",  "reel": false },
+    { "id": "G19", "key": "ladder",   "name": "LADDER",      "layer": "runtime",       "step": "qc",    "reel": false },
+    { "id": "G20", "key": "topic2",   "name": "TOPIC-2",     "layer": "runtime",       "step": "qc",    "reel": false },
+    { "id": "G21", "key": "extend",   "name": "EXTEND",      "layer": "runtime",       "step": "qc",    "reel": false },
+    { "id": "G22", "key": "session",  "name": "SESSION",     "layer": "runtime",       "step": "qc",    "reel": false },
+    { "id": "G23", "key": "film2",    "name": "FILM-2",      "layer": "runtime",       "step": "qc",    "reel": false },
+    { "id": "G24", "key": "pyramid",  "name": "PYRAMID",     "layer": "planted-fault", "step": "qc",    "reel": false },
+    { "id": "G25", "key": "close",    "name": "CLOSE-OK",    "layer": "owner's eye",   "step": "entry", "reel": false },
+    { "id": "G26", "key": "ship",     "name": "SHIP",        "layer": "owner's eye",   "step": "qc",    "reel": false }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+ "$id": "voice-take.schema.json",
+ "title": "A voice take's record: who spoke it and how long it runs",
+ "x-files": ["vo/takes/*/vo/take.json"],
+ "type": "object",
+ "required": ["provider", "model", "voice", "seconds"],
+ "properties": {
+  "provider": { "type": "string", "minLength": 1 },
+  "model": { "type": "string", "minLength": 1 },
+  "voice": { "type": "string", "minLength": 1 },
+  "seconds": { "type": "number" }
+ }
+}

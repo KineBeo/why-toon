@@ -1,0 +1,67 @@
+{
+ "id": "road-map",
+ "name": "road map",
+ "about": "A paper city road map lying flat on a desk: a cream sheet, grey side streets, one thick red road and a red X on it. A world prop (shot.worldProps): its origin is the middle of the sheet on the desk top, +x across the sheet, +z down the sheet toward the lens, y up. No maker or brand is drawn.",
+ "realSize": {
+  "axis": "x",
+  "length": 0.84
+ },
+ "dims": {
+  "width": {
+   "m": 0.84,
+   "src": "folded city road map opened out, about 84 cm wide (ISO A1 sheet 841 x 594 mm)"
+  },
+  "depth": {
+   "m": 0.594,
+   "src": "same A1 sheet, 594 mm"
+  },
+  "deskTop": {
+   "m": 0.75,
+   "src": "world/places/stuttgart-city-hall/spec.json sizes.deskH 75 cm (the desk the map lies on)"
+  },
+  "thickness": {
+   "m": 0.01,
+   "src": "paper is 0.2 mm; the schema floor for a prop dimension is 1 cm and the sheet reads as a plate"
+  },
+  "roadWidth": {
+   "m": 0.1,
+   "src": "authored: the planned new road as a 10 cm red band with white centre dashes (a new road reads as a road, not a strip)"
+  },
+  "dashLen": {
+   "m": 0.05,
+   "src": "authored: centre-line dash 5 cm on the red band"
+  }
+ },
+ "sockets": {
+  "centre": [
+   0,
+   0,
+   0
+  ],
+  "redX": [
+   0.18,
+   0.012,
+   -0.05
+  ],
+  "left": [
+   -0.42,
+   0,
+   0
+  ],
+  "right": [
+   0.42,
+   0,
+   0
+  ]
+ },
+ "gripPoints": [
+  "centre"
+ ],
+ "collision": [],
+ "allowedArchetypes": [
+  "adult",
+  "child",
+  "baby",
+  "elder"
+ ]
+}

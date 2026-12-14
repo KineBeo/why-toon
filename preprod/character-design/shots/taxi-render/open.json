@@ -1,0 +1,109 @@
+{
+ "cast": "casts/taxidriver.json",
+ "acting": "acting/idle.json",
+ "voice": "voice/idle.json",
+ "clip": {
+  "t0": 0,
+  "duration": 3
+ },
+ "stage": {
+  "lightOffWindow": [
+   -3,
+   -2
+  ],
+  "sunDirection": [
+   0.36,
+   0.62,
+   0.7
+  ],
+  "exposure": [
+   [
+    0,
+    0.8
+   ]
+  ],
+  "shadowClose": [
+   90,
+   91
+  ],
+  "heroHead": [
+   0.15,
+   1.38,
+   3.4
+  ],
+  "lightDurationS": 10,
+  "lightAtS": null,
+  "place": "neckar-bridge"
+ },
+ "render": {
+  "w": 480,
+  "h": 854
+ },
+ "renderQuery": "mode=clip&view=q",
+ "mark": [
+  0,
+  0
+ ],
+ "prop": "props/taxi.json",
+ "propMotion": {
+  "about": "The taxi's path in the shot: metres, seconds; heading 0 faces +z; speed in m/s.",
+  "start": [
+   0,
+   0
+  ],
+  "heading": 0,
+  "stepS": 0.002,
+  "speed": [
+   [
+    0,
+    0
+   ]
+  ],
+  "course": [
+   [
+    0,
+    0
+   ]
+  ],
+  "slip": [
+   [
+    0,
+    0
+   ]
+  ],
+  "steer": [
+   [
+    0,
+    0
+   ]
+  ],
+  "drift": {
+   "from": 0,
+   "to": 3,
+   "minDeg": 0,
+   "maxDeg": 5
+  },
+  "pivots": {
+   "doorL": [
+    [
+     0,
+     1
+    ]
+   ],
+   "windowL": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  "lamps": {
+   "head": [
+    [
+     0,
+     1
+    ]
+   ]
+  }
+ }
+}

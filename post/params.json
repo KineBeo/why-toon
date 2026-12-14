@@ -1,0 +1,101 @@
+{
+  "_doc": "Post lane parameters. Every number has a source; 'ước tính' marks an estimate no published guide backs.",
+  "inputs": {
+    "_doc": "Film files come from the topic file (topics/<topic>.json, passed as --topic): each value here is the topic key to read.",
+    "voice": {"value": "voice", "source": "topic key: the locked take's voice (oracle inputs)"},
+    "words": {"value": "words", "source": "topic key: the locked take's word times (oracle inputs)"},
+    "beats": {"value": "beatsheet", "source": "topic key; oracle STORY_BEATS"},
+    "music": {"value": "music", "source": "topic key: swarm11 dry run step 5, temp track reused as is"},
+    "music_cues": {"value": "music_cues", "source": "topic key: animatic cue list; each cue lands on its line's start in the locked take"}
+  },
+  "loudness": {
+    "integrated_lufs": {"value": -14, "tol": 1, "source": "AC-11 {LOUD}: YouTube -14 LUFS (Wikipedia Audio normalization)"},
+    "true_peak_dbtp": {"value": -1, "source": "AC-11 {LOUD}: EBU R128 true peak"},
+    "limiter_ceiling_dbtp": {"value": -1.6, "source": "ước tính: 0.6 dB headroom for AAC encode overshoot"},
+    "voice_over_music_db": {"value": 10, "source": "AC-11 G15: music 10 dB or more under the voice"},
+    "music_between_lines_max_db": {"value": -3, "source": "ước tính, Kai to sign: the loudest 400 ms of music between spoken lines (EBU Tech 3341 momentary, no gate) stays 3 LU or more under the voice integrated level. Design level there is music_target_under_voice_db - duck_db = 8 LU under; 5 LU allowed for a musical swell; louder and the next line sounds quiet (definition: post/measure.py)"},
+    "stem_peak_ids": {"value": {"voice": "VO_PEAK", "sfx": "SFX_PEAK", "music": "MUSIC_PEAK"}, "source": "topic oracle.additions.json ids: Kai 13/12 mix-track-levels, 'âm thanh follow theo cái này' (peak band of each stem at final level, definition: post/measure.py)"},
+    "stem_peak_under_top_db": {"value": {"voice": 0.5, "sfx": 3, "music": 3}, "source": "ước tính: where each stem's peak is aimed, this far under the top of its band (voice near the top so the mix reaches the loudness target with the least voice limiting; sfx and music mid-band)"},
+    "cut_click_window_s": {"value": 0.005, "source": "ước tính: a click at a cut lands within 5 ms of the cut sample"},
+    "cut_click_context_s": {"value": 0.1, "source": "ước tính: the steps of the 100 ms around the cut are the reference"},
+    "cut_click_ratio": {"value": 2, "source": "ước tính: a step over twice the largest step around it stands out as a click (6 dB)"},
+    "asr_model": {"value": "medium.en", "source": "ước tính: a second ASR, not the one that made the word times (core/tts/asr_check.py default base.en); faster-whisper medium.en is cached locally (no download). Same Whisper family, a different model"},
+    "music_accent_under_peak_db": {"value": 8, "source": "ước tính: accent hit on each music cue, under the music peak"},
+    "duck_db": {"value": 8, "source": "ước tính: music dips this much while the voice speaks"},
+    "duck_attack_s": {"value": 0.08, "source": "ước tính"},
+    "duck_release_s": {"value": 0.35, "source": "ước tính"},
+    "voice_hp_hz": {"value": 70, "source": "ước tính: rumble cut under a male voice"},
+    "voice_comp_thr_db": {"value": -18, "source": "ước tính: threshold under the voice peak"},
+    "voice_comp_ratio": {"value": 3, "source": "ước tính"},
+    "room_tone_dbfs_rms": {"value": -48, "source": "ước tính: audible bed under voice, above dither"},
+    "vad_threshold_dbfs": {"value": -45, "source": "ước tính: 10 ms RMS of the voice over this counts as speech (room tone sits at -48)"},
+    "vad_hold_s": {"value": 0.15, "source": "ước tính: speech held this long so ducking does not pump between words"},
+    "vad_frame_s": {"value": 0.01, "source": "ước tính: RMS window of the voice activity detector"},
+    "cut_crossfade_s": {"value": 0.03, "source": "ước tính: equal-power crossfade at every cut, no click"},
+    "music_loop_crossfade_s": {"value": 0.25, "source": "ước tính"}
+  },
+  "captions": {
+    "_doc": "Captions follow the golden short (Kai 13/12, decisions.json captions-follow-golden). Band, words per cue, lines, chars, font size and style come from the signed oracle additions (topics/<topic>/oracle.additions.json rows named in oracle_rows); nothing here repeats those numbers.",
+    "oracle_rows": {"value": {"band": "CAPTION_BAND", "words": "CAPTION_WORDS", "lines": "CAPTION_LINES", "chars": "CAPTION_CHARS_MAX", "font": "CAPTION_FONT", "style": "CAPTION_STYLE"}, "source": "oracle additions v2 signed by Kai 13/12 (e2e commit 1528128)"},
+    "gap_fill_s": {"value": 0.5, "source": "ước tính: a gap shorter than this is closed so captions do not flicker"},
+    "safe_zone_pct": {"value": {"left": 11.1, "right": 17.8}, "source": "left and right only (the band itself is CAPTION_BAND, signed): top, bottom, left: strictest of three cited; right: YouTube Shorts (the golden's platform) 17.8 %, not TikTok's 27.8 % button column, which would leave 294 px and force 16-char lines that break the caption rules (B14 sweep); a TikTok cut needs right 27.8 %. Three cited 9:16 safe zones (1080x1920): TikTok In-Feed top 240 px = 12.5 %, bottom 660 px = 34.4 %, sides 120 px = 11.1 %, right 300 px = 27.8 % below y 840 (https://www.manypixels.co/blog/social-media-design/tiktok-ad-specs, relaying TikTok's safe-zone files); Meta Reels top 14 %, bottom 35 %, sides 6 % (https://blog.adnabu.com/meta-ads/meta-safe-zones/, relaying Meta's Ads Guide); YouTube Shorts vertical top 288 px = 15 %, bottom 672 px = 35 %, left 48 px, right 192 px = 17.8 % (https://www.socialync.io/tools/safe-zones/youtube-shorts). Official files (TikTok Business Help Center, Google https://services.google.com/fh/files/misc/universalsafezones-youtube.pdf) are images not read by B14."},
+    "font_files": {"value": ["/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/System/Library/Fonts/Helvetica.ttc"], "source": "system fonts (no download)"},
+    "text_style": {"value": "outline", "source": "golden short https://www.youtube.com/shorts/7xS87iActkU (Kai 13/12), 22 frames at 1 per 3 s measured by B14 (e2e-out/b14/golden-captions.png, golden-measure.json): white bold text, black outline, no box, case as spoken (lower case, punctuation kept)"},
+    "stroke_px": {"value": 3, "source": "ước tính from the golden frames: black outline about 4 px at 1280 px tall, 3 px at 854 so it reads at 480 px wide"},
+    "fill_rgb": {"value": [255, 251, 240], "source": "Màn 2 toon look (item 54, 14/12): warm white so it sits in the morning palette; every channel >= style_check.white_min 225"},
+    "stroke_rgb": {"value": [43, 17, 51], "source": "Màn 2 toon look (item 54, 14/12): deep plum outline, the toon line colour; luma 28, under style_check.dark_lum_max 90, so it still reads as the signed dark outline"},
+    "dodge": {"value": {"x_step_px": 6, "margin_px": 6}, "source": "ước tính: each cue picks the spot in the band and safe width nearest the centre whose box (grown by margin_px) touches no label or face while it is on screen (item 54); x tried every 6 px"},
+    "style_check": {"value": {"white_min": 225, "dark_lum_max": 90, "diff_min": 40, "near_px": 2, "far_frac_max": 0.12, "outline_frac_min": 0.25, "line_gap_rows": 4, "font_tol": 0.1, "min_ink_px": 40, "cap_ratio": 0.716, "open_px": 3}, "source": "ước tính: pixel test of a burned caption (post/capstyle.py), reel frame minus the picture frame under it. white_min: text white every channel ≥ 225 (labels.white_min); dark_lum_max: outline luma ≤ 90; diff_min: a pixel changed by ≥ 40 levels is caption ink (H.264 noise at crf 26 measured under 20); near_px: ink within stroke_px + this of white glyphs is outline, farther is a box; far_frac_max: ≤ 12 % of the ink may be far (anti-alias, chroma bleed); outline_frac_min: ≥ 25 % of the ink is dark outline; line_gap_rows: white rows split by ≥ 4 empty rows are two lines (an i-dot gap is 2-3 px at 30 px); font_tol: a white glyph is at most the em (CAPTION_FONT) + 10 % tall; cap_ratio: Arial Bold cap height / em = 1467/2048 (font metrics), so the tallest glyph of the film is at least cap_ratio x em - 10 %; open_px: changed pixels are opened with a 3x3 square first, so 1-2 px codec noise on picture edges (0.1 % of the frame measured over 40 levels away from the caption) is not ink, while 3 px outlined strokes are; min_ink_px: fewer changed pixels = no caption on the frame"}
+  },
+  "labels": {
+    "_doc": "On-screen label detector (post/labels.py): white strokes next to a dark or saturated fill, as on the roof badges and clock tags.",
+    "white_min": {"value": 225, "source": "ước tính: every RGB channel at or over this is label text white (badge text measured 240-255 in frames 30 s and 50 s of the locked reel)"},
+    "fill_sat_min": {"value": 110, "source": "ước tính: a fill whose RGB max minus min is at least this, green the top channel, counts too (the green minute badge #1fa64a: luma 114 over fill_lum_max, max-min 135; red #e0241b is dark enough by luma). Only where green is the top channel (blue: sky and water): the S1 rug, orange (top channel red) next to cream stripes, gave a false 226x76 px label at 4.2 s"},
+    "face_min_r_px": {"value": 10, "source": "ước tính: a face of radius 10 px or more at 480 px (light.json, not occluded) is one a viewer reads; smaller is a background figure under ~60 px tall"},
+    "face_max_r_px": {"value": 120, "source": "ước tính: a face over 120 px radius is a close-up wider than half the frame; no spot in the band clears it and the caption sits on the chin or chest, as in the golden short"},
+    "fill_lum_max": {"value": 100, "source": "ước tính: a badge fill has luma under this (black badge ~20, red #d8261c ~90)"},
+    "stroke_radius_px": {"value": 2, "source": "ước tính: white and fill pixels this close make a text stroke edge at 480 px"},
+    "grow_px": {"value": 4, "source": "ước tính: stroke edges this close join into one label box"},
+    "min_stroke_px": {"value": 1200, "source": "ước tính, re-measured on world-m2-merged3 after the int32 luma fix (item 54, 14/12): minute badges 1,500-3,100 stroke px, BEEP! bubble 1,700, sun and shadow on the deck 60-900"},
+    "fill_frac_min": {"value": 0.25, "source": "ước tính, same frames: a badge box is at least this share fill (badges 0.30-0.55); lamp posts and railings against the sky 0.04-0.13"},
+    "max_box_frac": {"value": 0.08, "source": "ước tính: a badge box covers at most this share of the frame (roof badge measured 132x71 px = 2.3 % at 68.2 s); a hard cut from a black frame lit a 480x746 px region = 87 % at 68.0 s (B12 run, cue #25), a frame edge, not a badge"},
+    "aspect_min": {"value": 0.2, "source": "ước tính: badge width / height at least this (badges measured about 1.9 wide to 1 tall)"},
+    "aspect_max": {"value": 8, "source": "ước tính: badge width / height at most this (a one-line tag is at most about 6 to 1; a frame-wide band is wider)"},
+    "margin_px": {"value": 6, "source": "ước tính: a caption box closer than this to a label counts as touching it"},
+    "sample_fps": {"value": 5, "source": "ước tính: 5 frames a second; the shortest cue (1.0 s) gets 5 looks"}
+  },
+  "delivery": {
+    "fps": {"value": 30, "source": "AC-11 {HYGIENE}: constant 30 fps"},
+    "width": {"value": 480, "source": "AC-11 {RES_FINAL} = 480 x 854"},
+    "height": {"value": 854, "source": "AC-11 {RES_FINAL} = 480 x 854"},
+    "audio_rate": {"value": 48000, "source": "AC-11 {HYGIENE}: AAC 48 kHz"},
+    "audio_kbps": {"value": 192, "source": "ước tính"},
+    "crf": {"proxy": 26, "final": 18, "source": "ước tính: proxy is the lowest quality that still reads"}
+  },
+  "sound_classes": {
+    "_doc": "A beat's 'does' text picks the first class whose word list has a match (generic English verbs, no film words). Each class is a recipe of core/audio/sfx.py functions.",
+    "source": "ước tính",
+    "rules": [
+      {"class": "boom", "words": ["boom", "blow", "explod", "crash"]},
+      {"class": "brake", "words": ["stop", "brake", "pulls up", "halt"]},
+      {"class": "laugh", "words": ["laugh"]},
+      {"class": "tick", "words": ["tick", "tap", "cross", "mark"]},
+      {"class": "paper", "words": ["map", "notebook", "paper", "plan", "push"]},
+      {"class": "jam", "words": ["jam", "squeeze", "packed", "crawl", "piles", "stuck"]},
+      {"class": "whoosh", "words": ["lean", "turn", "point", "shrug", "aim", "look", "grow"]},
+      {"class": "ding", "words": ["clock", "green", "flow", "sip", "close", "barrier", "how"]}
+    ],
+    "default": "pop"
+  },
+  "room_tones": {
+    "_doc": "A place name picks the first tone whose word list matches; generic words only.",
+    "source": "ước tính",
+    "rules": [
+      {"tone": "interior", "words": ["hall", "desk", "office", "room"]},
+      {"tone": "overhead", "words": ["plan", "map"]},
+      {"tone": "water", "words": ["river", "bank", "bridge"]},
+      {"tone": "street", "words": ["road", "street", "section"]}
+    ],
+    "default": "street"
+  }
+}

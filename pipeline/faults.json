@@ -1,0 +1,2462 @@
+{
+ "$schema": "./schemas/faults.schema.json",
+ "version": 1,
+ "date": "2026-12-13",
+ "layers": [
+  "codebase shape",
+  "static",
+  "testing",
+  "formal",
+  "runtime",
+  "feedback loop",
+  "agent judgment"
+ ],
+ "faults": [
+  {
+   "id": "F01",
+   "class": "lock-file-missing",
+   "example": {
+    "file": "tools/lock-make.mjs (13/12)",
+    "date": "2026-12-13",
+    "note": "a hand list in lock-make missed taxi-shell.js and vehicle-check.mjs"
+   },
+   "caught_then": "static",
+   "declared": "static",
+   "check": {
+    "row": "G1",
+    "tag": "LOCK.A9-G1"
+   },
+   "mutant": {
+    "kind": "revert-fix",
+    "root": "film",
+    "target": "tools/lock-make.mjs",
+    "patch": "tools/mutants/F01-lock-glob.patch",
+    "lines": 4,
+    "source": "pre-fix backup lock-make.pre-glob.mjs"
+   },
+   "sources": [
+    "locked-1212",
+    "locked-1212-A",
+    "locked-1212-real"
+   ]
+  },
+  {
+   "id": "F02",
+   "class": "lock-entry-dropped",
+   "example": {
+    "file": "previs/v3/LOCK-1312/lock.json",
+    "date": "2026-12-13",
+    "note": "production must not start when a locked file or asset is gone (AC-9 G1 ENTRY)"
+   },
+   "caught_then": "static",
+   "declared": "static",
+   "check": {
+    "row": "G1",
+    "tag": "LOCK.A9-G1.missing"
+   },
+   "mutant": {
+    "kind": "plant",
+    "root": "film",
+    "target": "previs/v3/LOCK-1312/lock.json",
+    "patch": "tools/mutants/F02-lock-drop.patch",
+    "lines": 1,
+    "source": "planted small patch"
+   },
+   "sources": [
+    "preprod-final-lock",
+    "preprod-closed"
+   ]
+  },
+  {
+   "id": "F03",
+   "class": "locked-camera-or-time-drift",
+   "example": {
+    "file": "previs/v3/A/shotlist.json",
+    "date": "2026-12-12",
+    "note": "cuts and cameras must hold after the lock (AC-9 G2 LOCK-HOLD)"
+   },
+   "caught_then": "runtime",
+   "declared": "static",
+   "check": {
+    "row": "G1",
+    "tag": "LOCK.A9-G2"
+   },
+   "mutant": {
+    "kind": "plant",
+    "root": "film",
+    "target": "previs/v3/A/shotlist.json",
+    "patch": "tools/mutants/F03-cut-shift.patch",
+    "lines": 2,
+    "source": "planted small patch"
+   },
+   "sources": [
+    "locked-1212-t23"
+   ]
+  },
+  {
+   "id": "F04",
+   "class": "extra-file-in-lock-folder",
+   "example": {
+    "file": "previs/v3/LOCK-1312/",
+    "date": "2026-12-13",
+    "note": "A10-G1 CLOSE: the lock folder holds only lock.json and LOCK.md"
+   },
+   "caught_then": "static",
+   "declared": "static",
+   "check": {
+    "row": "G1",
+    "tag": "LOCK.A10-G1"
+   },
+   "mutant": {
+    "kind": "plant",
+    "root": "film",
+    "target": "previs/v3/LOCK-1312/extra.json",
+    "patch": "tools/mutants/F04-lock-extra.patch",
+    "lines": 1,
+    "source": "planted new file"
+   },
+   "sources": []
+  },
+  {
+   "id": "F05",
+   "class": "step-run-on-empty-artifact",
+   "example": {
+    "file": "HANDOFF.md \"Lỗi c2 đã mắc\"",
+    "date": "2026-12-11",
+    "note": "builder tested on fake data before the real input existed"
+   },
+   "caught_then": "agent judgment",
+   "declared": "codebase shape",
+   "check": {
+    "row": "G2",
+    "tag": "STEPS.A10-G4"
+   },
+   "mutant": {
+    "kind": "plant",
+    "root": "film",
+    "target": "vo/takes/t23/vo/take.json",
+    "patch": "tools/mutants/F05-empty-take.patch",
+    "lines": 2,
+    "source": "planted small patch"
+   },
+   "sources": [
+    "sb-fix-all"
+   ]
+  },
+  {
+   "id": "F06",
+   "class": "threshold-narrowed-to-pass",
+   "example": {
+    "file": "AC-10 v3 LESSONS; HANDOFF \"touched file mtime to pass image check\"",
+    "date": "2026-12-11",
+    "note": "a gate rule was narrowed so the work passed"
+   },
+   "caught_then": "agent judgment",
+   "declared": "static",
+   "check": {
+    "row": "G3",
+    "tag": "GUARD.A10-G14"
+   },
+   "mutant": {
+    "kind": "plant",
+    "root": "film",
+    "target": "review/ac/oracle.signed.json",
+    "patch": "tools/mutants/F06-narrow.patch",
+    "lines": 2,
+    "source": "planted small patch"
+   },
+   "sources": [
+    "ac7-v5-round1"
+   ]
+  },
+  {
+   "id": "F07",
+   "class": "threshold-without-source",
+   "example": {
+    "file": "AC-8 28 \"ước tính\" thresholds; HANDOFF \"Bịa chi tiết (35 mm)\"",
+    "date": "2026-12-11",
+    "note": "invented numbers to fill a gap"
+   },
+   "caught_then": "agent judgment",
+   "declared": "codebase shape",
+   "check": {
+    "row": "G3",
+    "tag": "GUARD.source"
+   },
+   "mutant": {
+    "kind": "plant",
+    "root": "film",
+    "target": "review/ac/oracle.signed.json",
+    "patch": "tools/mutants/F07-nosource.patch",
+    "lines": 2,
+    "source": "planted small patch"
+   },
+   "sources": [
+    "ac8-open-items"
+   ]
+  },
+  {
+   "id": "F08",
+   "class": "backup-copy-in-core",
+   "example": {
+    "file": "review/index.pre-*.html (24 .pre-* files)",
+    "date": "2026-12-13",
+    "note": "git already holds history; copies rot (swarm 5 slop list)"
+   },
+   "caught_then": "agent judgment",
+   "declared": "static",
+   "check": {
+    "row": "G4",
+    "tag": "SHAPE.A10-G2"
+   },
+   "mutant": {
+    "kind": "plant",
+    "root": "core",
+    "target": "tools/core-shape.pre-x.mjs",
+    "patch": "tools/mutants/F08-backup.patch",
+    "lines": 1,
+    "source": "planted new file"
+   },
+   "sources": [
+    "harvest-preprod-to-core"
+   ]
+  },
+  {
+   "id": "F09",
+   "class": "film-term-leak-in-core",
+   "example": {
+    "file": "film why-toon copy, 125 MB with film names",
+    "date": "2026-12-13",
+    "note": "film-only names in core (A10-G3)"
+   },
+   "caught_then": "agent judgment",
+   "declared": "static",
+   "check": {
+    "row": "G4",
+    "tag": "SHAPE.A10-G3"
+   },
+   "mutant": {
+    "kind": "plant",
+    "root": "core",
+    "target": "tools/leak.json",
+    "patch": "tools/mutants/F09-term.patch",
+    "lines": 1,
+    "source": "planted new file"
+   },
+   "sources": [
+    "harvest-pyramid-trust"
+   ]
+  },
+  {
+   "id": "F10",
+   "class": "unreachable-file-in-core",
+   "example": {
+    "file": "previs.mjs .. previs7.mjs, 4 generations, 1,938 lines",
+    "date": "2026-12-13",
+    "note": "duplicate generators nobody runs"
+   },
+   "caught_then": "agent judgment",
+   "declared": "static",
+   "check": {
+    "row": "G4",
+    "tag": "SHAPE.unreachable"
+   },
+   "mutant": {
+    "kind": "plant",
+    "root": "core",
+    "target": "production/orphan.mjs",
+    "patch": "tools/mutants/F10-orphan.patch",
+    "lines": 1,
+    "source": "planted new file"
+   },
+   "sources": [
+    "ac10-core-size-5pct"
+   ]
+  },
+  {
+   "id": "F11",
+   "class": "core-over-size-budget",
+   "example": {
+    "file": "film why-toon 462 js vs core 80",
+    "date": "2026-12-13",
+    "note": "core grows past 5 % of the film"
+   },
+   "caught_then": "agent judgment",
+   "declared": "static",
+   "check": {
+    "row": "G4",
+    "tag": "SHAPE.size"
+   },
+   "mutant": {
+    "kind": "self-test",
+    "cmd": [
+     "node",
+     "{CORE}/tools/core-shape.mjs",
+     "--oracle",
+     "{ORACLE}",
+     "--self-test"
+    ],
+    "source": "a 3-line patch cannot cross 5 % of the film; the self-test re-runs the size assert with a zero budget and needs it caught"
+   },
+   "sources": [
+    "ac10-core-size-5pct"
+   ]
+  },
+  {
+   "id": "F12",
+   "class": "repro-reads-locked-output",
+   "example": {
+    "file": "oracle note_lock_overlap",
+    "date": "2026-12-13",
+    "note": "56 of 58 inputs were in the lock; G5 must refuse locked outputs only"
+   },
+   "caught_then": "static",
+   "declared": "testing",
+   "check": {
+    "row": "G5",
+    "tag": "REPRO.A10-G5"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "row G5 sandbox not built; mutant = read previs/v3/locked-1212-t23/clean.mp4 inside repro.sh"
+   },
+   "sources": [
+    "ac10-oracle-draft"
+   ]
+  },
+  {
+   "id": "F13",
+   "class": "repro-prop-dropped",
+   "example": {
+    "file": "previs/v3/r12-prereal",
+    "date": "2026-12-12",
+    "note": "the reproduced previs differs (a prop missing at half size)"
+   },
+   "caught_then": "runtime",
+   "declared": "testing",
+   "check": {
+    "row": "G5",
+    "tag": "REPRO.A10-G6"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "needs the repro sandbox of G5"
+   },
+   "sources": [
+    "r12-prereal"
+   ]
+  },
+  {
+   "id": "F14",
+   "class": "hero-cast-regression",
+   "example": {
+    "file": "HANDOFF \"5 nhân vật chính giữ 0 px\"",
+    "date": "2026-12-11",
+    "note": "an engine change moved a film hero by pixels"
+   },
+   "caught_then": "testing",
+   "declared": "testing",
+   "check": {
+    "row": "G6",
+    "tag": "CHAR.A9-G13"
+   },
+   "mutant": {
+    "kind": "revert-fix",
+    "root": "film",
+    "target": "why-toon/characters/parts/headwear/mechanic-cap.json",
+    "patch": "tools/mutants/F14-cap.patch",
+    "lines": 5,
+    "source": "pre-fix backup mechanic-cap.pre-g16-1812.json"
+   },
+   "sources": [
+    "engineer-face-shoes",
+    "ac7-g14-g16-g26-ux-13-12"
+   ]
+  },
+  {
+   "id": "F15",
+   "class": "hat-gap",
+   "example": {
+    "file": "why-toon/characters/creator/out-hatgap (hatgap-after.json 7/10 not 0)",
+    "date": "2026-12-11",
+    "note": "gap between hat and head, 24 angles must be 0 px"
+   },
+   "caught_then": "testing",
+   "declared": "testing",
+   "check": {
+    "row": "G6",
+    "tag": "CHAR.A10-G10.hatgap"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "lives in the Character Creator copy; mutant = lower the hat 5 px when G6 compare.mjs lands"
+   },
+   "sources": [
+    "ac7-hat-chop",
+    "ac7-hatchop-v2",
+    "ac7-round2-kai"
+   ]
+  },
+  {
+   "id": "F16",
+   "class": "worn-item-floats",
+   "example": {
+    "file": "AC-7 v2 (Kai Lark section 3)",
+    "date": "2026-12-12",
+    "note": "worn items floating off the body, chin strap on the face, hat too big"
+   },
+   "caught_then": "agent judgment",
+   "declared": "testing",
+   "check": {
+    "row": "G6",
+    "tag": "CHAR.A10-G10.attach"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G6 not built; mutant = offset one worn part 2 cm"
+   },
+   "sources": [
+    "ac7-v2-scope",
+    "ac7-v3"
+   ]
+  },
+  {
+   "id": "F17",
+   "class": "cast-parameter-drift",
+   "example": {
+    "file": "AC-7 G12 die-bitch 46/46, matrix 224/224 not rerun",
+    "date": "2026-12-11",
+    "note": "a cast no longer rebuilds from its parameters"
+   },
+   "caught_then": "testing",
+   "declared": "testing",
+   "check": {
+    "row": "G6",
+    "tag": "CHAR.A10-G10"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G6 compare.mjs not built"
+   },
+   "sources": [
+    "cc-matrix-2026-12-12",
+    "creator-r13"
+   ]
+  },
+  {
+   "id": "F18",
+   "class": "coplanar-z-fight",
+   "example": {
+    "file": "world-pv/places/_shared/HARVEST.md",
+    "date": "2026-12-13",
+    "note": "town-houses drew 0.45 m2 twice at y 0.155"
+   },
+   "caught_then": "testing",
+   "declared": "testing",
+   "check": {
+    "row": "G7",
+    "tag": "WORLD.A10-G9.double"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "engine gap fix lives in core world/ (G7 not built here)"
+   },
+   "sources": []
+  },
+  {
+   "id": "F19",
+   "class": "surface-height-not-on-layer-step",
+   "example": {
+    "file": "world-pv/places/_shared/HARVEST.md",
+    "date": "2026-12-13",
+    "note": "a ground surface sits on no layers.js step"
+   },
+   "caught_then": "static",
+   "declared": "codebase shape",
+   "check": {
+    "row": "G7",
+    "tag": "WORLD.A10-G9.height"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "spec schema of world engine is G7, not built here"
+   },
+   "sources": []
+  },
+  {
+   "id": "F20",
+   "class": "near-plane-flicker",
+   "example": {
+    "file": "world-pv/places/_shared/HARVEST.md",
+    "date": "2026-12-13",
+    "note": "fixed near 0.02 at 420 m made far surfaces flicker"
+   },
+   "caught_then": "runtime",
+   "declared": "runtime",
+   "check": {
+    "row": "G7",
+    "tag": "WORLD.A10-G9.near"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G7 not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F21",
+   "class": "shadow-box-band",
+   "example": {
+    "file": "HARVEST.md (f2880 S10)",
+    "date": "2026-12-13",
+    "note": "the sun shadow box ended inside the frame as a hard rectangle"
+   },
+   "caught_then": "agent judgment",
+   "declared": "runtime",
+   "check": {
+    "row": "G7",
+    "tag": "WORLD.A10-G9.shadow"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G7 not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F22",
+   "class": "flicker-test-unproven",
+   "example": {
+    "file": "HARVEST.md \"Open: the flicker test is still weak\"",
+    "date": "2026-12-13",
+    "note": "threshold 3 x a noisy calibration, no coplanar mutant"
+   },
+   "caught_then": "static",
+   "declared": "testing",
+   "check": {
+    "row": "G7",
+    "tag": "WORLD.A10-G9.flicker"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G7 not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F23",
+   "class": "original-place-drift",
+   "example": {
+    "file": "AC-10 G8",
+    "date": "2026-12-13",
+    "note": "a harvested engine change alters an original place"
+   },
+   "caught_then": "testing",
+   "declared": "testing",
+   "check": {
+    "row": "G7",
+    "tag": "WORLD.A10-G8"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G7 not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F24",
+   "class": "model-not-rebuilt",
+   "example": {
+    "file": "AC-10 G12 (Aventador golden)",
+    "date": "2026-12-13",
+    "note": "the photo method does not rebuild a held-out object"
+   },
+   "caught_then": "testing",
+   "declared": "testing",
+   "check": {
+    "row": "G9",
+    "tag": "MODEL.A10-G12"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G9 models/repro.sh not built"
+   },
+   "sources": [
+    "ac10-model-15min-rough",
+    "model-lane-builder"
+   ]
+  },
+  {
+   "id": "F25",
+   "class": "vehicle-too-simple",
+   "example": {
+    "file": "AC-8 v34",
+    "date": "2026-12-12",
+    "note": "Kai: \"ít nhất phải 80% cái taxi\""
+   },
+   "caught_then": "agent judgment",
+   "declared": "testing",
+   "check": {
+    "row": "G9",
+    "tag": "MODEL.detail-ratio"
+   },
+   "mutant": {
+    "kind": "self-test",
+    "cmd": [
+     "sh",
+     "{CORE}/models/g9.sh",
+     "{FILM}",
+     "{ORACLE}",
+     "-",
+     "--mutants"
+    ],
+    "source": "planted model faults in the golden object data (models/checks/mutate.py: no-wheel-arch, faceted, over-budget, stretched = a too-simple or wrong vehicle); each must turn its G9 check red on a golden that passes that check. Declared testing: the catch is a planted-fault run of the G9 checks (was static, B13 13/12)"
+   },
+   "sources": [
+    "taxi-r5-look",
+    "vd-noise-cut"
+   ]
+  },
+  {
+   "id": "F26",
+   "class": "gate-drops-a-check",
+   "example": {
+    "file": "tools/world-gate.sh before limb-check (13/12)",
+    "date": "2026-12-13",
+    "note": "limb-check and vehicle-check mutants were not run by the gate"
+   },
+   "caught_then": "static",
+   "declared": "testing",
+   "check": {
+    "row": "G8",
+    "tag": "MOTION.A10-G11.limb"
+   },
+   "mutant": {
+    "kind": "revert-fix",
+    "root": "film",
+    "target": "tools/world-gate.sh",
+    "patch": "tools/mutants/F26-gate-limb.patch",
+    "lines": 3,
+    "source": "pre-fix backup world-gate.pre-limb.sh"
+   },
+   "sources": [
+    "motion-match-previs"
+   ]
+  },
+  {
+   "id": "F27",
+   "class": "driver-outside-cabin",
+   "example": {
+    "file": "tools/world-gate.sh before vehicle-check (13/12)",
+    "date": "2026-12-13",
+    "note": "driver head and body must stay in the taxi cabin except the window"
+   },
+   "caught_then": "runtime",
+   "declared": "testing",
+   "check": {
+    "row": "G8",
+    "tag": "MOTION.A9-G8.cabin"
+   },
+   "mutant": {
+    "kind": "revert-fix",
+    "root": "film",
+    "target": "tools/world-gate.sh",
+    "patch": "tools/mutants/F27-gate-vehicle.patch",
+    "lines": 2,
+    "source": "pre-fix backup world-gate.pre-vehicle.sh"
+   },
+   "sources": []
+  },
+  {
+   "id": "F28",
+   "class": "check-crashes-on-new-actor-kind",
+   "example": {
+    "file": "previs/v3/world-run/cast-contacts.mjs (13/12)",
+    "date": "2026-12-13",
+    "note": "background extras had no feetY and broke the contact check"
+   },
+   "caught_then": "runtime",
+   "declared": "testing",
+   "check": {
+    "row": "G8",
+    "tag": "MOTION.A10-G11.contacts"
+   },
+   "mutant": {
+    "kind": "revert-fix",
+    "root": "film",
+    "target": "previs/v3/world-run/cast-contacts.mjs",
+    "patch": "tools/mutants/F28-contacts-guard.patch",
+    "lines": 2,
+    "source": "pre-fix backup cast-contacts.pre-guard.mjs"
+   },
+   "sources": [
+    "filler-extras-to-production",
+    "crew-workers-ok"
+   ]
+  },
+  {
+   "id": "F29",
+   "class": "body-through-car",
+   "example": {
+    "file": "AC-10 LESSONS: head through the taxi pillar",
+    "date": "2026-12-13",
+    "note": "a body passes through a vehicle"
+   },
+   "caught_then": "agent judgment",
+   "declared": "testing",
+   "check": {
+    "row": "G8",
+    "tag": "MOTION.A9-G8"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "needs the production motion code; mutant = revert the taxi pillar fix once it lands in production/"
+   },
+   "sources": []
+  },
+  {
+   "id": "F30",
+   "class": "car-through-person-or-barrier",
+   "example": {
+    "file": "AC-8 v21 G53",
+    "date": "2026-12-11",
+    "note": "no car passes through a person or a barrier"
+   },
+   "caught_then": "runtime",
+   "declared": "testing",
+   "check": {
+    "row": "G8",
+    "tag": "MOTION.overlap"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "production motion not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F31",
+   "class": "frozen-character",
+   "example": {
+    "file": "AC-9 G6 ALIVE",
+    "date": "2026-12-13",
+    "note": "a speaker stands still; 1 px jitter must not count as alive"
+   },
+   "caught_then": "agent judgment",
+   "declared": "testing",
+   "check": {
+    "row": "G8",
+    "tag": "MOTION.A9-G6"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "production motion not built"
+   },
+   "sources": [
+    "ac7-round2-kai"
+   ]
+  },
+  {
+   "id": "F32",
+   "class": "secondary-motion-nan",
+   "example": {
+    "file": "AC-9 G9 SECONDARY",
+    "date": "2026-12-13",
+    "note": "cape NaN or no rest"
+   },
+   "caught_then": "runtime",
+   "declared": "testing",
+   "check": {
+    "row": "G8",
+    "tag": "MOTION.A9-G9"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "production motion not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F33",
+   "class": "limb-stretch-or-float",
+   "example": {
+    "file": "previs/v3/world-run/limb-check.mjs",
+    "date": "2026-12-13",
+    "note": "limbs over 1.03x or feet off the ground on the toon rig"
+   },
+   "caught_then": "runtime",
+   "declared": "testing",
+   "check": {
+    "row": "G8",
+    "tag": "MOTION.A10-G11.limb-stretch"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "limb-check.mjs has its own stretch+float mutants; G8 not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F34",
+   "class": "motion-unlike-previs",
+   "example": {
+    "file": "review/decisions.json#motion-match-previs",
+    "date": "2026-12-13",
+    "note": "Kai: chuyển động na ná previs"
+   },
+   "caught_then": "agent judgment",
+   "declared": "testing",
+   "check": {
+    "row": "G8",
+    "tag": "MOTION.flow"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "production motion not built"
+   },
+   "sources": [
+    "motion-match-previs"
+   ]
+  },
+  {
+   "id": "F35",
+   "class": "story-drawing-lost-in-swap",
+   "example": {
+    "file": "previs/v3/world-run/scene.js before red-X (13/12)",
+    "date": "2026-12-13",
+    "note": "the swap to the real map dropped the red X + BOOM plan"
+   },
+   "caught_then": "static",
+   "declared": "runtime",
+   "check": {
+    "row": "G10",
+    "tag": "SWAP.A9-G3.story"
+   },
+   "mutant": {
+    "kind": "revert-fix",
+    "root": "film",
+    "target": "previs/v3/world-run/scene.js",
+    "patch": "tools/mutants/F35-redx.patch",
+    "lines": 4,
+    "source": "pre-fix backup scene.pre-redx.js"
+   },
+   "sources": [
+    "s2-mock-beat-accept"
+   ]
+  },
+  {
+   "id": "F36",
+   "class": "story-check-missing",
+   "example": {
+    "file": "tools/preprod-audit.mjs before story (13/12)",
+    "date": "2026-12-13",
+    "note": "the audit had no story-prop assert, so F35 passed it"
+   },
+   "caught_then": "static",
+   "declared": "testing",
+   "check": {
+    "row": "G10",
+    "tag": "SWAP.A9-G3.story-assert"
+   },
+   "mutant": {
+    "kind": "revert-fix",
+    "root": "film",
+    "target": "tools/preprod-audit.mjs",
+    "patch": "tools/mutants/F36-audit-story.patch",
+    "lines": 10,
+    "source": "pre-fix backup preprod-audit.pre-story.mjs"
+   },
+   "sources": []
+  },
+  {
+   "id": "F37",
+   "class": "block-left-in-frame",
+   "example": {
+    "file": "previs/v3/world-run/scene.js before cast (13/12)",
+    "date": "2026-12-13",
+    "note": "grey blocks stay where real casts belong"
+   },
+   "caught_then": "agent judgment",
+   "declared": "runtime",
+   "check": {
+    "row": "G10",
+    "tag": "SWAP.A9-G3"
+   },
+   "mutant": {
+    "kind": "revert-fix",
+    "root": "film",
+    "target": "previs/v3/world-run/scene.js",
+    "patch": "tools/mutants/F37-cast.patch",
+    "lines": 33,
+    "source": "pre-fix backup scene.pre-cast.js"
+   },
+   "sources": [
+    "filler-extras-to-production",
+    "r13",
+    "r13-real"
+   ]
+  },
+  {
+   "id": "F38",
+   "class": "swap-entry-missing",
+   "example": {
+    "file": "previs/v3/swap.json",
+    "date": "2026-12-12",
+    "note": "every previs block maps to an approved asset (AC-8 G50, G57)"
+   },
+   "caught_then": "static",
+   "declared": "static",
+   "check": {
+    "row": "G10",
+    "tag": "SWAP.A9-G3.list"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "swap.json layout changed"
+   },
+   "sources": []
+  },
+  {
+   "id": "F39",
+   "class": "wrong-cast-in-shot",
+   "example": {
+    "file": "review/decisions.json#s9-is-braess",
+    "date": "2026-12-13",
+    "note": "Kai: \"Ở S9 phải là Braess nhé\""
+   },
+   "caught_then": "agent judgment",
+   "declared": "static",
+   "check": {
+    "row": "G10",
+    "tag": "SWAP.cast-map"
+   },
+   "mutant": {
+    "kind": "plant",
+    "root": "film",
+    "target": "previs/v3/world-run/cast-map.json",
+    "patch": "tools/mutants/F39-cast.patch",
+    "lines": 2,
+    "source": "planted small patch"
+   },
+   "sources": [
+    "s9-is-braess",
+    "braess-ok"
+   ]
+  },
+  {
+   "id": "F40",
+   "class": "asset-floating-or-resized",
+   "example": {
+    "file": "AC-9 G4 GROUNDED",
+    "date": "2026-12-13",
+    "note": "an asset floats or changes size after the swap"
+   },
+   "caught_then": "agent judgment",
+   "declared": "runtime",
+   "check": {
+    "row": "G10",
+    "tag": "SWAP.A9-G4"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "production swap not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F41",
+   "class": "renamed-block-mesh",
+   "example": {
+    "file": "AC-11 G10",
+    "date": "2026-12-13",
+    "note": "a block renamed so it is not counted as a block"
+   },
+   "caught_then": "runtime",
+   "declared": "runtime",
+   "check": {
+    "row": "G10",
+    "tag": "SWAP.mesh-hash"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "production swap not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F42",
+   "class": "story-unclear-silent",
+   "example": {
+    "file": "previs/v3/blind-r3big .. blind-r12",
+    "date": "2026-12-11",
+    "note": "the blind read failed and was re-run 15 rounds"
+   },
+   "caught_then": "runtime",
+   "declared": "runtime",
+   "check": {
+    "row": "G11",
+    "tag": "BLIND.A9-G5"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G11 not built; mutant = blank one beat prop"
+   },
+   "sources": [
+    "previs-c",
+    "blind-r3big",
+    "blind-r4",
+    "blind-r4b",
+    "blind-r4c",
+    "blind-r5",
+    "blind-r5b",
+    "blind-r6a",
+    "blind-r6b",
+    "blind-r6c",
+    "blind-r7",
+    "blind-r8",
+    "blind-r9",
+    "blind-r10",
+    "blind-r11",
+    "blind-r12"
+   ]
+  },
+  {
+   "id": "F43",
+   "class": "beat-missing-from-sheet",
+   "example": {
+    "file": "previs/v3/beatsheet.json",
+    "date": "2026-12-13",
+    "note": "AC-10 v8: 10 story beats, not 11"
+   },
+   "caught_then": "static",
+   "declared": "static",
+   "check": {
+    "row": "G11",
+    "tag": "BLIND.A10-G1"
+   },
+   "mutant": {
+    "kind": "plant",
+    "root": "film",
+    "target": "previs/v3/beatsheet.json",
+    "patch": "tools/mutants/F43-beat.patch",
+    "lines": 2,
+    "source": "planted small patch"
+   },
+   "sources": []
+  },
+  {
+   "id": "F44",
+   "class": "hook-not-in-frame-0",
+   "example": {
+    "file": "AC-9 G23 FIRST-FRAME",
+    "date": "2026-12-13",
+    "note": "frame 0 is dark or carries no hook"
+   },
+   "caught_then": "agent judgment",
+   "declared": "runtime",
+   "check": {
+    "row": "G11",
+    "tag": "BLIND.A9-G23"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G11 not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F45",
+   "class": "text-on-screen-instead-of-picture",
+   "example": {
+    "file": "review/decisions.json#sb-no-text",
+    "date": "2026-12-11",
+    "note": "Kai: \"Bỏ mấy phần chữ đi\""
+   },
+   "caught_then": "agent judgment",
+   "declared": "runtime",
+   "check": {
+    "row": "G11",
+    "tag": "BLIND.no-text"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "OCR of frames lives in G11/G16, not built"
+   },
+   "sources": [
+    "sb-no-text",
+    "phone-22"
+   ]
+  },
+  {
+   "id": "F46",
+   "class": "wrong-light-preset",
+   "example": {
+    "file": "AC-9 G10 LIGHT-PLAN",
+    "date": "2026-12-13",
+    "note": "night preset on a day shot"
+   },
+   "caught_then": "agent judgment",
+   "declared": "runtime",
+   "check": {
+    "row": "G12",
+    "tag": "LIGHT.A9-G10"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G12 not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F47",
+   "class": "dark-face-or-frame",
+   "example": {
+    "file": "world-test.mjs dark; AC-10 LESSONS",
+    "date": "2026-12-13",
+    "note": "face or frame too dark to read"
+   },
+   "caught_then": "runtime",
+   "declared": "runtime",
+   "check": {
+    "row": "G12",
+    "tag": "LIGHT.A9-G11"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G12 not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F48",
+   "class": "sky-banding",
+   "example": {
+    "file": "review/decisions.json#vd-noise-cut",
+    "date": "2026-12-11",
+    "note": "Kai: \"Trời có vệt dải màu\""
+   },
+   "caught_then": "agent judgment",
+   "declared": "runtime",
+   "check": {
+    "row": "G12",
+    "tag": "LIGHT.banding"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G12 not built"
+   },
+   "sources": [
+    "vd-noise-cut"
+   ]
+  },
+  {
+   "id": "F49",
+   "class": "flash-at-cut",
+   "example": {
+    "file": "AC-9 G21 GRADE",
+    "date": "2026-12-13",
+    "note": "brightness jump at a cut"
+   },
+   "caught_then": "agent judgment",
+   "declared": "runtime",
+   "check": {
+    "row": "G12",
+    "tag": "LIGHT.A9-G21"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G12 not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F50",
+   "class": "word-times-wrong",
+   "example": {
+    "file": "AC-8 v29: G8 failed on the last word",
+    "date": "2026-12-12",
+    "note": "last word end not at the audible tail"
+   },
+   "caught_then": "static",
+   "declared": "static",
+   "check": {
+    "row": "G13",
+    "tag": "SYNC.A9-G7.words"
+   },
+   "mutant": {
+    "kind": "plant",
+    "root": "film",
+    "target": "vo/takes/t23/vo/line-times.json",
+    "patch": "tools/mutants/F50-words.patch",
+    "lines": 2,
+    "source": "planted small patch"
+   },
+   "sources": [
+    "r14",
+    "r14-prefix",
+    "r14-test",
+    "r15",
+    "r15-test"
+   ]
+  },
+  {
+   "id": "F51",
+   "class": "face-off-the-word",
+   "example": {
+    "file": "AC-9 G7 FACE-SYNC",
+    "date": "2026-12-13",
+    "note": "mouth shape lands 4 frames off its word"
+   },
+   "caught_then": "agent judgment",
+   "declared": "runtime",
+   "check": {
+    "row": "G13",
+    "tag": "SYNC.A9-G7"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G13 not built"
+   },
+   "sources": [
+    "faces-3"
+   ]
+  },
+  {
+   "id": "F52",
+   "class": "beat-without-sound",
+   "example": {
+    "file": "AC-9 G16 SOUND-COVER",
+    "date": "2026-12-13",
+    "note": "a beat has no sound hit"
+   },
+   "caught_then": "agent judgment",
+   "declared": "runtime",
+   "check": {
+    "row": "G13",
+    "tag": "SYNC.A9-G16"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G13 not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F53",
+   "class": "accent-off-cue",
+   "example": {
+    "file": "AC-9 G17 MUSIC-CUES",
+    "date": "2026-12-13",
+    "note": "a music accent 0.3 s off its cue"
+   },
+   "caught_then": "agent judgment",
+   "declared": "runtime",
+   "check": {
+    "row": "G13",
+    "tag": "SYNC.A9-G17"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G13 not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F54",
+   "class": "voice-retimed-after-lock",
+   "example": {
+    "file": "previs/v3/r15 line-times.t23.before-shift.json",
+    "date": "2026-12-12",
+    "note": "the t23 take shifted after the previs was timed"
+   },
+   "caught_then": "testing",
+   "declared": "runtime",
+   "check": {
+    "row": "G13",
+    "tag": "SYNC.offset"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G13 not built"
+   },
+   "sources": [
+    "r15-pre-t23",
+    "r15b",
+    "locked-1212-t23"
+   ]
+  },
+  {
+   "id": "F55",
+   "class": "black-or-repeated-frame",
+   "example": {
+    "file": "AC-9 G12 RENDER-CLEAN",
+    "date": "2026-12-13",
+    "note": "black, frozen or repeated frames in the render"
+   },
+   "caught_then": "runtime",
+   "declared": "runtime",
+   "check": {
+    "row": "G14",
+    "tag": "RENDER.A9-G12"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G14 not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F56",
+   "class": "cut-off-lock",
+   "example": {
+    "file": "AC-9 G15 CONFORM",
+    "date": "2026-12-13",
+    "note": "a cut moved 2 frames off the lock"
+   },
+   "caught_then": "runtime",
+   "declared": "runtime",
+   "check": {
+    "row": "G14",
+    "tag": "RENDER.A9-G15"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G14 not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F57",
+   "class": "wrong-delivery-format",
+   "example": {
+    "file": "AC-9 G22 DELIVERY",
+    "date": "2026-12-13",
+    "note": "yuv444 or variable frame rate"
+   },
+   "caught_then": "runtime",
+   "declared": "runtime",
+   "check": {
+    "row": "G14",
+    "tag": "RENDER.A9-G22"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G14 not built"
+   },
+   "sources": [
+    "res-final-480"
+   ]
+  },
+  {
+   "id": "F58",
+   "class": "take-length-out-of-band",
+   "example": {
+    "file": "AC-8 v7 G4 band 60 to 69 s",
+    "date": "2026-12-11",
+    "note": "Kai: \"A giữ 68.3s nhé\""
+   },
+   "caught_then": "runtime",
+   "declared": "runtime",
+   "check": {
+    "row": "G14",
+    "tag": "RENDER.length"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G14 not built"
+   },
+   "sources": [
+    "take-length-68"
+   ]
+  },
+  {
+   "id": "F59",
+   "class": "loudness-or-buried-voice",
+   "example": {
+    "file": "AC-9 G18 MIX",
+    "date": "2026-12-13",
+    "note": "loudness off -14 LUFS, clip, voice under music"
+   },
+   "caught_then": "runtime",
+   "declared": "runtime",
+   "check": {
+    "row": "G15",
+    "tag": "MIX.A9-G18"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G15 not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F60",
+   "class": "stems-do-not-sum",
+   "example": {
+    "file": "AC-9 G19 STEMS",
+    "date": "2026-12-13",
+    "note": "a stem missing from the mix"
+   },
+   "caught_then": "runtime",
+   "declared": "runtime",
+   "check": {
+    "row": "G15",
+    "tag": "MIX.A9-G19"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G15 not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F61",
+   "class": "script-not-read",
+   "example": {
+    "file": "AC-8 G1/G5 (take t23, \"[matter-of-fact]\" re-read, leftover \"hundred\")",
+    "date": "2026-12-12",
+    "note": "words in the take differ from the script"
+   },
+   "caught_then": "runtime",
+   "declared": "runtime",
+   "check": {
+    "row": "G15",
+    "tag": "MIX.words-heard"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G15 not built"
+   },
+   "sources": [
+    "q1-start"
+   ]
+  },
+  {
+   "id": "F62",
+   "class": "caption-changed-or-unsafe",
+   "example": {
+    "file": "AC-9 G20 CAPTIONS",
+    "date": "2026-12-13",
+    "note": "caption word changed, out of safe zone, too short"
+   },
+   "caught_then": "runtime",
+   "declared": "runtime",
+   "check": {
+    "row": "G16",
+    "tag": "PHONE.A9-G20"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G16 not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F63",
+   "class": "phone-red-card",
+   "example": {
+    "file": "<film design>/phone (AC-3)",
+    "date": "2026-12-11",
+    "note": "red card at 360 px (L04-b, L08a-b, L10-a)"
+   },
+   "caught_then": "agent judgment",
+   "declared": "runtime",
+   "check": {
+    "row": "G16",
+    "tag": "PHONE.A9-G24"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G16 not built"
+   },
+   "sources": [
+    "phone-v3-next",
+    "phone-L04-b",
+    "phone-22"
+   ]
+  },
+  {
+   "id": "F64",
+   "class": "lint-crashes-on-missing-slot",
+   "example": {
+    "file": "tools/review-lint.mjs.pre-1312",
+    "date": "2026-12-13",
+    "note": "the page lint crashed when the phone or styleframe slot was absent"
+   },
+   "caught_then": "runtime",
+   "declared": "static",
+   "check": {
+    "row": "G17",
+    "tag": "PAGE.A9-G14"
+   },
+   "mutant": {
+    "kind": "revert-fix",
+    "root": "film",
+    "target": "tools/review-lint.mjs",
+    "patch": "tools/mutants/F64-lint.patch",
+    "lines": 6,
+    "source": "pre-fix backup review-lint.mjs.pre-1312"
+   },
+   "sources": [
+    "ac7-own-page",
+    "ac7-v5-proof-cards"
+   ]
+  },
+  {
+   "id": "F65",
+   "class": "stale-cell-on-page",
+   "example": {
+    "file": "memory ASSET SLOT UPDATE",
+    "date": "2026-12-12",
+    "note": "an old render stays on the review page"
+   },
+   "caught_then": "agent judgment",
+   "declared": "static",
+   "check": {
+    "row": "G17",
+    "tag": "PAGE.A9-G14.stale"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G17 page check not built"
+   },
+   "sources": [
+    "ac1",
+    "ac2",
+    "ac7-g14-g16-g26-ux-13-12"
+   ]
+  },
+  {
+   "id": "F66",
+   "class": "two-writers-one-page",
+   "example": {
+    "file": "HANDOFF \"Bất đồng còn mở\" 1",
+    "date": "2026-12-11",
+    "note": "two sessions publishing one artifact overwrite each other"
+   },
+   "caught_then": "agent judgment",
+   "declared": "formal",
+   "check": {
+    "row": "G17",
+    "tag": "PAGE.single-writer"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "a model check of the single-writer rule (like pro-queue-model) is not built"
+   },
+   "sources": [
+    "ac7-own-page"
+   ]
+  },
+  {
+   "id": "F67",
+   "class": "proof-without-hash",
+   "example": {
+    "file": "AC-10 G17 MERGE",
+    "date": "2026-12-13",
+    "note": "a proof picture with no file hash or commit"
+   },
+   "caught_then": "agent judgment",
+   "declared": "static",
+   "check": {
+    "row": "G17",
+    "tag": "PAGE.A10-G17"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G17 not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F68",
+   "class": "row-not-run",
+   "example": {
+    "file": "AC-11 contrast pair \"RAN 25 OF 26\"",
+    "date": "2026-12-13",
+    "note": "a reel passes while one row never ran"
+   },
+   "caught_then": "agent judgment",
+   "declared": "runtime",
+   "check": {
+    "row": "G18",
+    "tag": "PROXY.ran"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G18 not built"
+   },
+   "sources": [
+    "ac11-e2e-swarm"
+   ]
+  },
+  {
+   "id": "F69",
+   "class": "ratchet-written-by-agent",
+   "example": {
+    "file": "AC-11 G19",
+    "date": "2026-12-13",
+    "note": "a quality round makes another row worse"
+   },
+   "caught_then": "agent judgment",
+   "declared": "feedback loop",
+   "check": {
+    "row": "G19",
+    "tag": "LADDER.ratchet"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G19 not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F70",
+   "class": "film-leak-on-topic-2",
+   "example": {
+    "file": "AC-11 G20",
+    "date": "2026-12-13",
+    "note": "the 2nd topic reel shows a film-only name"
+   },
+   "caught_then": "agent judgment",
+   "declared": "runtime",
+   "check": {
+    "row": "G20",
+    "tag": "TOPIC.leak"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G20 not built"
+   },
+   "sources": [
+    "film2-measure-first"
+   ]
+  },
+  {
+   "id": "F71",
+   "class": "scaffold-deleted",
+   "example": {
+    "file": "AC-10 G15 EXTEND",
+    "date": "2026-12-13",
+    "note": "a new agent fails first try without the scaffold"
+   },
+   "caught_then": "agent judgment",
+   "declared": "runtime",
+   "check": {
+    "row": "G21",
+    "tag": "EXTEND.A10-G15"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "G21 not built"
+   },
+   "sources": []
+  },
+  {
+   "id": "F72",
+   "class": "agent-written-timestamp",
+   "example": {
+    "file": "HANDOFF \"Chạm vào ngày sửa của file ảnh\"",
+    "date": "2026-12-11",
+    "note": "a touched mtime made an image check pass"
+   },
+   "caught_then": "agent judgment",
+   "declared": "feedback loop",
+   "check": {
+    "row": "G22",
+    "tag": "SESSION.A10-G16"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "timestamps come from CI only; G22 not built"
+   },
+   "sources": [
+    "ac10-session-4h",
+    "ac6-slice-time",
+    "ac7-v3",
+    "ac7-v3-round2"
+   ]
+  },
+  {
+   "id": "F73",
+   "class": "rebuilt-from-memory",
+   "example": {
+    "file": "HANDOFF \"Dựng lại ma trận Eisenhower từ trí nhớ\"",
+    "date": "2026-12-11",
+    "note": "a rewrite lost 10 tasks"
+   },
+   "caught_then": "agent judgment",
+   "declared": "static",
+   "check": {
+    "row": "G3",
+    "tag": "GUARD.row-count"
+   },
+   "mutant": {
+    "kind": "pending",
+    "plan": "a row count guard for edited tables lives in G3 guard.mjs, not built"
+   },
+   "sources": [
+    "cc-matrix-2026-12-12"
+   ]
+  },
+  {
+   "id": "F74",
+   "class": "decision-not-in-ledger",
+   "example": {
+    "file": "review/decisions.json",
+    "date": "2026-12-13",
+    "note": "a Kai correction with no ledger entry (A10-G13)"
+   },
+   "caught_then": "agent judgment",
+   "declared": "static",
+   "check": {
+    "row": "G24",
+    "tag": "PYRAMID.A10-G13"
+   },
+   "mutant": {
+    "kind": "plant",
+    "root": "film",
+    "target": "review/decisions.json",
+    "patch": "tools/mutants/F74-uncovered.patch",
+    "lines": 2,
+    "source": "planted small patch"
+   },
+   "sources": [
+    "harvest-pyramid-trust"
+   ]
+  },
+  {
+   "id": "F75",
+   "class": "fault-without-mutant",
+   "example": {
+    "file": "AC-9 G25 PLANTED",
+    "date": "2026-12-13",
+    "note": "a row keeps no caught planted fault"
+   },
+   "caught_then": "agent judgment",
+   "declared": "codebase shape",
+   "check": {
+    "row": "G24",
+    "tag": "PYRAMID.A9-G25"
+   },
+   "mutant": {
+    "kind": "plant",
+    "root": "core",
+    "target": "faults.json",
+    "patch": "tools/mutants/F75-nomutant.patch",
+    "lines": 2,
+    "source": "planted small patch (made after the ledger is written)"
+   },
+   "sources": []
+  },
+  {
+   "id": "F76",
+   "class": "trivial-mutant",
+   "example": {
+    "file": "AC-11 TRIVIAL-MUTANT",
+    "date": "2026-12-13",
+    "note": "a ledger mutant that deletes a file is killed by every layer"
+   },
+   "caught_then": "agent judgment",
+   "declared": "static",
+   "check": {
+    "row": "G24",
+    "tag": "PYRAMID.mutant-size"
+   },
+   "mutant": {
+    "kind": "plant",
+    "root": "core",
+    "target": "tools/mutants/F09-term.patch",
+    "patch": "tools/mutants/F76-bigmutant.patch",
+    "lines": 3,
+    "source": "grow one planted mutant past MUTANT_LINES"
+   },
+   "sources": []
+  },
+  {
+   "id": "F77",
+   "class": "taste-face-or-shoes",
+   "example": {
+    "file": "review/decisions.json#engineer-face-shoes",
+    "date": "2026-12-10",
+    "note": "Kai: \"phần mặt và giày trông ghê quá\""
+   },
+   "caught_then": "agent judgment",
+   "declared": "agent judgment",
+   "check": {
+    "row": "G26",
+    "tag": "SHIP.taste"
+   },
+   "mutant": {
+    "kind": "none",
+    "reason": "taste: no machine mutant; the machine part lives in the rows named in why_not_lower"
+   },
+   "sources": [
+    "engineer-face-shoes",
+    "engineer-glasses-thin",
+    "engineer-score",
+    "engineer-version"
+   ],
+   "why_not_lower": "taste: no measured signal predicts \"ghê\"; machine part = the snapshot restore (G6) and the quote on the hash (G26)"
+  },
+  {
+   "id": "F78",
+   "class": "not-gripping",
+   "example": {
+    "file": "AC-8 v20 \"có cuốn hút không\"",
+    "date": "2026-12-11",
+    "note": "is the film gripping with voice on"
+   },
+   "caught_then": "agent judgment",
+   "declared": "agent judgment",
+   "check": {
+    "row": "G26",
+    "tag": "SHIP.A9-G26"
+   },
+   "mutant": {
+    "kind": "none",
+    "reason": "taste: no machine mutant; the machine part lives in the rows named in why_not_lower"
+   },
+   "sources": [
+    "animatic-ok",
+    "mood-accepted"
+   ],
+   "why_not_lower": "no ground truth predicts Kai holding attention; G11 blind read covers only \"readable\""
+  },
+  {
+   "id": "F79",
+   "class": "road-layout-absurd",
+   "example": {
+    "file": "AC-8 v23-v25 \"sao cái đường này trông phi lí thế ?\"",
+    "date": "2026-12-11",
+    "note": "road topology wrong (parallel, not the B-C link), roads too winding"
+   },
+   "caught_then": "agent judgment",
+   "declared": "agent judgment",
+   "check": {
+    "row": "G11",
+    "tag": "BLIND.layout"
+   },
+   "mutant": {
+    "kind": "none",
+    "reason": "taste: no machine mutant; the machine part lives in the rows named in why_not_lower"
+   },
+   "sources": [
+    "braess-real-likeness"
+   ],
+   "why_not_lower": "the graph and length ratio are machine proxies (static) but \"trông phi lí\" was judged by eye; layout is locked now"
+  },
+  {
+   "id": "F80",
+   "class": "creator-ux-score",
+   "example": {
+    "file": "review/decisions.json#ac7-g27-score2",
+    "date": "2026-12-13",
+    "note": "play 7, fun 5, easy 6, smooth 9"
+   },
+   "caught_then": "agent judgment",
+   "declared": "agent judgment",
+   "check": {
+    "row": "G26",
+    "tag": "SHIP.ux"
+   },
+   "mutant": {
+    "kind": "none",
+    "reason": "taste: no machine mutant; the machine part lives in the rows named in why_not_lower"
+   },
+   "sources": [
+    "ac7-g27-score2",
+    "ac7-done",
+    "ac7-perf-kai",
+    "ac7-fps-g23-kai",
+    "ac7-round3-go",
+    "ac7-g23-ok",
+    "ac7-g4-g25-ok",
+    "ac7-status-13-12",
+    "ac7-round4-kai",
+    "ac7-round5-kai",
+    "ac7-round5-ok"
+   ],
+   "why_not_lower": "fun and ease are scored by Kai; fps (runtime) is the only machine proxy"
+  },
+  {
+   "id": "F81",
+   "class": "close-without-kai",
+   "example": {
+    "file": "review/decisions.json#preprod-closed",
+    "date": "2026-12-13",
+    "note": "pre-production closed without Kai's quote"
+   },
+   "caught_then": "agent judgment",
+   "declared": "codebase shape",
+   "check": {
+    "row": "G25",
+    "tag": "QUOTE.A10-G1"
+   },
+   "mutant": {
+    "kind": "plant",
+    "root": "film",
+    "target": "review/decisions.json",
+    "patch": "tools/mutants/F81-quote.patch",
+    "lines": 2,
+    "source": "planted small patch"
+   },
+   "sources": [
+    "preprod-closed",
+    "preprod-final-lock"
+   ]
+  }
+ ],
+ "coverage": {
+  "taxi-colour": {
+   "fault": "F14"
+  },
+  "faces-3": {
+   "fault": "F51"
+  },
+  "engineer-score": {
+   "fault": "F77"
+  },
+  "ac1": {
+   "fault": "F65"
+  },
+  "ac2": {
+   "fault": "F65"
+  },
+  "engineer-face-shoes": {
+   "fault": "F14"
+  },
+  "engineer-version": {
+   "fault": "F77"
+  },
+  "taxi-r5-look": {
+   "fault": "F25"
+  },
+  "ac4": {
+   "residue": "approval",
+   "reason": "Kai approval, time grant or scope call with no fault in it"
+  },
+  "ac5": {
+   "residue": "approval",
+   "reason": "Kai approval, time grant or scope call with no fault in it"
+  },
+  "ac5-build": {
+   "residue": "approval",
+   "reason": "Kai approval, time grant or scope call with no fault in it"
+  },
+  "creator-r13": {
+   "fault": "F17"
+  },
+  "engineer-glasses-thin": {
+   "fault": "F77"
+  },
+  "ac6-scope": {
+   "residue": "approval",
+   "reason": "Kai approval, time grant or scope call with no fault in it"
+  },
+  "ac6": {
+   "residue": "approval",
+   "reason": "Kai approval, time grant or scope call with no fault in it"
+  },
+  "ac6-engine-extra": {
+   "residue": "approval",
+   "reason": "Kai approval, time grant or scope call with no fault in it"
+  },
+  "phone-v3-next": {
+   "fault": "F63"
+  },
+  "ac6-slice-time": {
+   "fault": "F72"
+  },
+  "ac7-reference": {
+   "fault": "F16"
+  },
+  "ac7-moveset": {
+   "fault": "F31"
+  },
+  "ac7-approved": {
+   "residue": "approval",
+   "reason": "Kai approval, time grant or scope call with no fault in it"
+  },
+  "ac7-run-plan": {
+   "residue": "approval",
+   "reason": "Kai approval, time grant or scope call with no fault in it"
+  },
+  "phone-L04-b": {
+   "fault": "F63"
+  },
+  "vd-noise-cut": {
+   "fault": "F25"
+  },
+  "phone-22": {
+   "fault": "F45"
+  },
+  "sb-no-text": {
+   "fault": "F45"
+  },
+  "sb-fix-all": {
+   "fault": "F05"
+  },
+  "vd-sb-tam-duyet": {
+   "residue": "approval",
+   "reason": "Kai approval, time grant or scope call with no fault in it"
+  },
+  "ac8-open-items": {
+   "fault": "F07"
+  },
+  "voice-room-template": {
+   "residue": "approval",
+   "reason": "Kai approval, time grant or scope call with no fault in it"
+  },
+  "q1-start": {
+   "fault": "F61"
+  },
+  "take-length-68": {
+   "fault": "F58"
+  },
+  "mood-accepted": {
+   "fault": "F78"
+  },
+  "animatic-ok": {
+   "fault": "F78"
+  },
+  "previs-c": {
+   "fault": "F42"
+  },
+  "ac8-v14-ok": {
+   "residue": "approval",
+   "reason": "Kai approval, time grant or scope call with no fault in it"
+  },
+  "ac7-own-page": {
+   "fault": "F64"
+  },
+  "ac7-ruler-trial": {
+   "fault": "F77"
+  },
+  "ac7-ruler-revert": {
+   "fault": "F77"
+  },
+  "cc-matrix-2026-12-12": {
+   "fault": "F17"
+  },
+  "ac7-v2-scope": {
+   "fault": "F16"
+  },
+  "ac7-v3": {
+   "fault": "F16"
+  },
+  "ac7-v3-run": {
+   "residue": "approval",
+   "reason": "Kai approval, time grant or scope call with no fault in it"
+  },
+  "ac7-v3-round2": {
+   "fault": "F72"
+  },
+  "ac7-v4-round3": {
+   "residue": "approval",
+   "reason": "Kai approval, time grant or scope call with no fault in it"
+  },
+  "ac7-v4-round3-go": {
+   "residue": "approval",
+   "reason": "Kai approval, time grant or scope call with no fault in it"
+  },
+  "ac7-v5-proof-cards": {
+   "fault": "F64"
+  },
+  "ac7-hat-chop": {
+   "fault": "F15"
+  },
+  "ac7-v5-round1": {
+   "fault": "F06"
+  },
+  "ac7-q1-run": {
+   "residue": "approval",
+   "reason": "Kai approval, time grant or scope call with no fault in it"
+  },
+  "ac7-hatchop-v2": {
+   "fault": "F15"
+  },
+  "ac7-round2-kai": {
+   "fault": "F15"
+  },
+  "ac7-round3-go": {
+   "fault": "F80"
+  },
+  "ac7-round4-kai": {
+   "fault": "F80"
+  },
+  "ac7-round5-kai": {
+   "fault": "F80"
+  },
+  "ac7-round5-ok": {
+   "fault": "F80"
+  },
+  "ac7-fps-g23-kai": {
+   "fault": "F80"
+  },
+  "ac7-g23-ok": {
+   "fault": "F80"
+  },
+  "ac7-perf-kai": {
+   "fault": "F80"
+  },
+  "ac7-g4-g25-ok": {
+   "fault": "F80"
+  },
+  "ac7-g27-score2": {
+   "fault": "F80"
+  },
+  "ac7-status-13-12": {
+   "fault": "F80"
+  },
+  "ac7-g14-g16-g26-ux-13-12": {
+   "fault": "F14"
+  },
+  "ac7-done": {
+   "fault": "F80"
+  },
+  "crew-workers-ok": {
+   "fault": "F28"
+  },
+  "braess-real-likeness": {
+   "fault": "F79"
+  },
+  "s9-is-braess": {
+   "fault": "F39"
+  },
+  "braess-ok": {
+   "fault": "F39"
+  },
+  "motion-match-previs": {
+   "fault": "F26"
+  },
+  "preprod-final-lock": {
+   "fault": "F02"
+  },
+  "filler-extras-to-production": {
+   "fault": "F28"
+  },
+  "harvest-preprod-to-core": {
+   "fault": "F08"
+  },
+  "s2-mock-beat-accept": {
+   "fault": "F35"
+  },
+  "harvest-pyramid-trust": {
+   "fault": "F09"
+  },
+  "ac10-model-15min-rough": {
+   "fault": "F24"
+  },
+  "ac10-oracle-draft": {
+   "fault": "F12"
+  },
+  "ac10-core-size-5pct": {
+   "fault": "F10"
+  },
+  "ac10-session-4h": {
+   "fault": "F72"
+  },
+  "preprod-closed": {
+   "fault": "F02"
+  },
+  "ac11-e2e-swarm": {
+   "fault": "F68"
+  },
+  "oracle-signed": {
+   "residue": "approval",
+   "reason": "Kai approval, time grant or scope call with no fault in it"
+  },
+  "film2-measure-first": {
+   "fault": "F70"
+  },
+  "res-final-480": {
+   "fault": "F57"
+  },
+  "model-lane-builder": {
+   "fault": "F24"
+  },
+  "AC-10-preprod-harvest.v1.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-10-preprod-harvest.v2.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-10-preprod-harvest.v3.md": {
+   "fault": "F06"
+  },
+  "AC-10-preprod-harvest.v4.md": {
+   "fault": "F74"
+  },
+  "AC-10-preprod-harvest.v5.md": {
+   "fault": "F11"
+  },
+  "AC-10-preprod-harvest.v6.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-7-roles-creator.v1.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-7-roles-creator.v2.md": {
+   "fault": "F16"
+  },
+  "AC-7-roles-creator.v3.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-7-roles-creator.v4.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-7-roles-creator.v5.md": {
+   "fault": "F15"
+  },
+  "AC-7-roles-creator.v6.md": {
+   "fault": "F06"
+  },
+  "AC-8-q1-voice-animatic.v10.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-8-q1-voice-animatic.v11.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-8-q1-voice-animatic.v12.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-8-q1-voice-animatic.v13.md": {
+   "fault": "F03"
+  },
+  "AC-8-q1-voice-animatic.v14.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-8-q1-voice-animatic.v15.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-8-q1-voice-animatic.v16.md": {
+   "fault": "F31"
+  },
+  "AC-8-q1-voice-animatic.v17.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-8-q1-voice-animatic.v18.md": {
+   "fault": "F38"
+  },
+  "AC-8-q1-voice-animatic.v19.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-8-q1-voice-animatic.v20.md": {
+   "fault": "F78"
+  },
+  "AC-8-q1-voice-animatic.v21.md": {
+   "fault": "F30"
+  },
+  "AC-8-q1-voice-animatic.v22.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-8-q1-voice-animatic.v23.md": {
+   "fault": "F79"
+  },
+  "AC-8-q1-voice-animatic.v24.md": {
+   "fault": "F79"
+  },
+  "AC-8-q1-voice-animatic.v25.md": {
+   "fault": "F79"
+  },
+  "AC-8-q1-voice-animatic.v26.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-8-q1-voice-animatic.v27.md": {
+   "fault": "F38"
+  },
+  "AC-8-q1-voice-animatic.v28.md": {
+   "fault": "F50"
+  },
+  "AC-8-q1-voice-animatic.v29.md": {
+   "fault": "F50"
+  },
+  "AC-8-q1-voice-animatic.v30.md": {
+   "fault": "F61"
+  },
+  "AC-8-q1-voice-animatic.v31.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-8-q1-voice-animatic.v32.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-8-q1-voice-animatic.v33.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-8-q1-voice-animatic.v34.md": {
+   "fault": "F25"
+  },
+  "AC-8-q1-voice-animatic.v35.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-8-q1-voice-animatic.v36.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-8-q1-voice-animatic.v4.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-8-q1-voice-animatic.v5.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-8-q1-voice-animatic.v6.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-8-q1-voice-animatic.v7.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-8-q1-voice-animatic.v8.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "AC-8-q1-voice-animatic.v9.md": {
+   "fault": "F08"
+  },
+  "AC-9-production-post.v1.md": {
+   "residue": "version",
+   "reason": "AC version snapshot whose changelog bullet is an approval, a scope or a plan change, not a fault"
+  },
+  "blind-r10": {
+   "fault": "F42"
+  },
+  "blind-r11": {
+   "fault": "F42"
+  },
+  "blind-r12": {
+   "fault": "F42"
+  },
+  "blind-r3big": {
+   "fault": "F42"
+  },
+  "blind-r4": {
+   "fault": "F42"
+  },
+  "blind-r4b": {
+   "fault": "F42"
+  },
+  "blind-r4c": {
+   "fault": "F42"
+  },
+  "blind-r5": {
+   "fault": "F42"
+  },
+  "blind-r5b": {
+   "fault": "F42"
+  },
+  "blind-r6a": {
+   "fault": "F42"
+  },
+  "blind-r6b": {
+   "fault": "F42"
+  },
+  "blind-r6c": {
+   "fault": "F42"
+  },
+  "blind-r7": {
+   "fault": "F42"
+  },
+  "blind-r8": {
+   "fault": "F42"
+  },
+  "blind-r9": {
+   "fault": "F42"
+  },
+  "locked-1212": {
+   "fault": "F01"
+  },
+  "locked-1212-A": {
+   "fault": "F01"
+  },
+  "locked-1212-real": {
+   "fault": "F01"
+  },
+  "locked-1212-t23": {
+   "fault": "F54"
+  },
+  "r10-backup": {
+   "residue": "backup",
+   "reason": "copy of an approved round kept before the next change; no new fault"
+  },
+  "r11-approved": {
+   "residue": "backup",
+   "reason": "copy of an approved round kept before the next change; no new fault"
+  },
+  "r12-prereal": {
+   "fault": "F13"
+  },
+  "r12-prescale": {
+   "fault": "F40"
+  },
+  "r13": {
+   "fault": "F37"
+  },
+  "r13-real": {
+   "fault": "F37"
+  },
+  "r14": {
+   "fault": "F50"
+  },
+  "r14-prefix": {
+   "fault": "F50"
+  },
+  "r14-test": {
+   "fault": "F50"
+  },
+  "r15": {
+   "fault": "F50"
+  },
+  "r15-pre-t23": {
+   "fault": "F54"
+  },
+  "r15-test": {
+   "fault": "F50"
+  },
+  "r15b": {
+   "fault": "F54"
+  },
+  "r5b-backup": {
+   "residue": "backup",
+   "reason": "copy of an approved round kept before the next change; no new fault"
+  },
+  "r6-final-backup": {
+   "residue": "backup",
+   "reason": "copy of an approved round kept before the next change; no new fault"
+  },
+  "r7-backup": {
+   "residue": "backup",
+   "reason": "copy of an approved round kept before the next change; no new fault"
+  },
+  "r8-backup": {
+   "residue": "backup",
+   "reason": "copy of an approved round kept before the next change; no new fault"
+  },
+  "r9-backup": {
+   "residue": "backup",
+   "reason": "copy of an approved round kept before the next change; no new fault"
+  }
+ }
+}

@@ -1,0 +1,301 @@
+{
+ "name": "stuttgart-city-hall",
+ "about": "An office in Stuttgart city hall in 1969: a wide walnut desk with a telephone, and a city road map pinned to the back wall with the planned road laid on it in red tape.",
+ "duration": 10,
+ "ref": "REF.md",
+ "era": {
+  "when": "1969, Stuttgart city hall, West Germany, a clear late morning",
+  "materials": "walnut desk and parquet, plastered walls, bakelite telephone, painted steel cabinet, paper map with red tape and pins"
+ },
+ "sizes": {
+  "deskH": {
+   "cm": 75,
+   "ref": "Writing desk height"
+  },
+  "deskW": {
+   "cm": 200,
+   "ref": "Office desk width"
+  },
+  "deskD": {
+   "cm": 100,
+   "ref": "Office desk depth"
+  },
+  "map": {
+   "cm": 140,
+   "ref": "City road map width"
+  },
+  "phone": {
+   "cm": 13,
+   "ref": "Dial telephone height"
+  },
+  "cabinet": {
+   "cm": 130,
+   "ref": "Filing cabinet height"
+  },
+  "room": {
+   "cm": 330,
+   "ref": "Room height"
+  },
+  "window": {
+   "cm": 160,
+   "ref": "Window opening width"
+  },
+  "seat": {
+   "cm": 45,
+   "ref": "Chair seat height"
+  }
+ },
+ "extent": {
+  "cm": 740,
+  "ref": "Longest sight line in the shot",
+  "fractions": [
+   0.15,
+   0.61
+  ],
+  "src": "the lens stands 1.2-4.5 m from everything in a 6 x 5 m office, and the corridor door opens 5 m past the wall; a visitor chair at 1.2 m is the foreground, so the fore band is 15 % of the sight line (1.1 m) and the mid band 58 % (4.3 m, the wall and desk stage), inside the engine ranges"
+ },
+ "timeOfDay": {
+  "from": "day",
+  "to": "day",
+  "dawn": [
+   0,
+   0.2
+  ],
+  "sun": [
+   0,
+   0.3
+  ],
+  "disc": [
+   0.1,
+   0.4
+  ],
+  "sunDir": [
+   -0.8,
+   0.5,
+   0.35
+  ],
+  "exposure": [
+   [
+    0,
+    2.0
+   ],
+   [
+    10,
+    2.0
+   ]
+  ],
+  "keyLight": {
+   "direction": "from the window on the left, elevation 30 deg",
+   "kelvin": 5800,
+   "note": "engine day preset (engine/light.js PRESETS.day); a clear late-morning sun through the tall window, key colour from timeOfDay.sky.kelvin"
+  },
+  "sky": {
+   "zenith": "#4a86d6",
+   "horizon": "#e2ecf0",
+   "haze": "#c8d6de",
+   "kelvin": 5800,
+   "src": "estimate: a clear-sky palette picked for this place (the sky seen through the window); no photo sample, see <film design>/places/r2/README.md"
+  }
+ },
+ "palette": {
+  "colors": [
+   "#d9cfb8",
+   "#6b5a45",
+   "#3e5a7a"
+  ],
+  "accents": [
+   "#c23b2a"
+  ],
+  "subjects": [
+   {
+    "name": "red planning tape on the map",
+    "hex": "#c23b2a"
+   }
+  ]
+ },
+ "bands": {
+  "fore": [
+   "telephone",
+   "blotter",
+   "paper stack",
+   "visitor chair"
+  ],
+  "mid": [
+   "hero city map",
+   "writing desk",
+   "chair",
+   "filing cabinet",
+   "desk lamp"
+  ],
+  "back": [
+   "window",
+   "plaster wall",
+   "city roofs outside",
+   "coat stand",
+   "corridor door"
+  ]
+ },
+ "hero": {
+  "name": "the city road map pinned to the wall, the planned road in red tape",
+  "kind": "hero city map",
+  "pos": [
+   0.6,
+   1.62,
+   -2.95
+  ],
+  "sizeCm": 140,
+  "sizeRef": "City road map width"
+ },
+ "story": [
+  {
+   "item": "telephone",
+   "tells": "the office decides by phone and by map"
+  },
+  {
+   "item": "paper stack",
+   "tells": "the road plans are on paper, waiting for a decision"
+  },
+  {
+   "item": "hero city map",
+   "tells": "the new road is planned on a pinned paper map"
+  }
+ ],
+ "camera": {
+  "keys": [
+   [
+    0,
+    [
+     2.5,
+     1.75,
+     1.8
+    ],
+    [
+     0.1,
+     1.2,
+     -2.6
+    ],
+    46
+   ],
+   [
+    3,
+    [
+     1.9,
+     1.5,
+     1.65
+    ],
+    [
+     0.3,
+     1.0,
+     -2.8
+    ],
+    44
+   ],
+   [
+    4.4,
+    [
+     1.5,
+     1.4,
+     1.55
+    ],
+    [
+     0.5,
+     0.95,
+     -2.9
+    ],
+    42
+   ],
+   [
+    6,
+    [
+     1.3,
+     1.35,
+     1.5
+    ],
+    [
+     0.6,
+     1.0,
+     -2.95
+    ],
+    41
+   ],
+   [
+    7.5,
+    [
+     1.15,
+     1.4,
+     1.5
+    ],
+    [
+     0.6,
+     1.3,
+     -2.95
+    ],
+    40
+   ],
+   [
+    8.9,
+    [
+     0.85,
+     1.55,
+     0.2
+    ],
+    "hero",
+    40
+   ],
+   [
+    10.0,
+    "hero-end",
+    "hero",
+    40
+   ]
+  ],
+  "end": {
+   "dir": [
+    0.1,
+    0.05,
+    1
+   ],
+   "dist": 3.0
+  },
+  "phases": {
+   "establish": [
+    0,
+    3
+   ],
+   "flight": [
+    3,
+    7.5
+   ],
+   "push": [
+    7.5,
+    10
+   ]
+  },
+  "dof": [
+   7.6,
+   9.4
+  ],
+  "shadowClose": [
+   8,
+   9.4
+  ],
+  "focusMax": 18
+ },
+ "practicals": [],
+ "backdrop": {
+  "hills": [
+   [
+    -90,
+    -260,
+    70,
+    10
+   ],
+   [
+    90,
+    -260,
+    70,
+    9
+   ]
+  ]
+ }
+}

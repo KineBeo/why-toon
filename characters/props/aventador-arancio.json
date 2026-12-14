@@ -1,8 +1,0 @@
-{
- "extends": "aventador",
- "id": "aventador-arancio",
- "name": "Lamborghini Aventador LP700-4, Arancio Argos",
- "paint": {
-  "base": {"value": "#F06A13", "unit": "srgb", "measured": false, "src": "Arancio Argos: screen match of the factory colour (no official hex)"}
- }
-}

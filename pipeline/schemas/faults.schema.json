@@ -1,0 +1,73 @@
+{
+ "$id": "faults.schema.json",
+ "title": "Fault ledger: one entry per fault class the film met, with the check and the planted mutant that proves it",
+ "x-files": ["faults.json"],
+ "type": "object",
+ "required": ["version", "layers", "faults", "coverage"],
+ "properties": {
+  "$schema": { "type": "string" },
+  "version": { "type": "integer" },
+  "date": { "type": "string" },
+  "layers": { "type": "array", "minItems": 7, "items": { "enum": ["codebase shape", "static", "testing", "formal", "runtime", "feedback loop", "agent judgment"] } },
+  "faults": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "class", "example", "caught_then", "declared", "check", "mutant"],
+    "properties": {
+     "id": { "type": "string", "pattern": "^F[0-9]{2,3}$" },
+     "class": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+     "example": {
+      "type": "object", "required": ["file", "date"], "additionalProperties": false,
+      "properties": { "file": { "type": "string", "minLength": 1 }, "date": { "type": "string", "pattern": "^2026-[0-9]{2}-[0-9]{2}$" }, "note": { "type": "string" } }
+     },
+     "caught_then": { "enum": ["codebase shape", "static", "testing", "formal", "runtime", "feedback loop", "agent judgment"] },
+     "declared": { "enum": ["codebase shape", "static", "testing", "formal", "runtime", "feedback loop", "agent judgment"] },
+     "check": {
+      "type": "object", "required": ["row", "tag"], "additionalProperties": false,
+      "properties": { "row": { "type": "string", "pattern": "^G[0-9]{1,2}$" }, "tag": { "type": "string", "pattern": "^[A-Z]+\\.[A-Za-z0-9.-]+$" } }
+     },
+     "mutant": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+       "kind": { "enum": ["revert-fix", "plant", "self-test", "pending", "none"] },
+       "cmd": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+       "root": { "enum": ["film", "core"] },
+       "target": { "type": "string", "minLength": 1 },
+       "patch": { "type": "string", "pattern": "^tools/mutants/[A-Za-z0-9-]+\\.patch$" },
+       "lines": { "type": "integer" },
+       "source": { "type": "string" },
+       "plan": { "type": "string", "minLength": 1 },
+       "reason": { "type": "string", "minLength": 1 }
+      },
+      "allOf": [
+       { "if": { "properties": { "kind": { "enum": ["revert-fix", "plant"] } } }, "then": { "required": ["root", "target", "patch", "lines", "source"] } },
+       { "if": { "properties": { "kind": { "const": "pending" } } }, "then": { "required": ["plan"] } },
+       { "if": { "properties": { "kind": { "const": "self-test" } } }, "then": { "required": ["cmd", "source"] } },
+       { "if": { "properties": { "kind": { "const": "none" } } }, "then": { "required": ["reason"] } }
+      ]
+     },
+     "why_not_lower": { "type": "string", "minLength": 10 },
+     "sources": { "type": "array", "items": { "type": "string" } }
+    },
+    "allOf": [
+     { "if": { "properties": { "declared": { "const": "agent judgment" } } }, "then": { "required": ["why_not_lower"] } },
+     { "if": { "properties": { "mutant": { "properties": { "kind": { "const": "none" } } } } }, "then": { "properties": { "declared": { "const": "agent judgment" } } } }
+    ]
+   }
+  },
+  "coverage": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "anyOf": [
+     { "required": ["fault"], "properties": { "fault": { "type": "string", "pattern": "^F[0-9]{2,3}$" } } },
+     { "required": ["residue", "reason"], "properties": { "residue": { "enum": ["approval", "version", "backup"] }, "reason": { "type": "string", "minLength": 10 } } }
+    ]
+   }
+  }
+ }
+}

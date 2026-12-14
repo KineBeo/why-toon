@@ -1,0 +1,418 @@
+{
+ "about": "Move drive (copy of acting/drive-drift.json with the voice marks written as seconds, seated at the wheel, hands on the wheel). A driver in a seated car: grin, blip the throttle, launch, throw the car into a drift with an excited yell while the hands turn the wheel and the head turns into the slide, catch it, smug grin. Body-normalized like die-bitch: angles in radians, hands and feet on prop points. The car's path lives in the shot (propMotion); the hip joints ride the prop's 'seat' socket (mount).",
+ "units": {
+  "time": "seconds, or a mark from voice/drive-drift.json (rev, launch, flick, catch, cruise) with an optional +/- offset",
+  "mount": "the prop socket the body's hip-joint midpoint rides (its frame carries the seat recline)",
+  "yaw, lean, roll, twist, chestLean, head, aim": "radians, relative to the mount; head [yaw (+ to the body's left), pitch (+down), roll]",
+  "handR, handL, footR, footL": "a prop socket name (gripR, gripL on the steering wheel; pedalGas, footrest)",
+  "face": "a face code from faces/manifest.json; {cycle:[...], every:s} swaps through codes"
+ },
+ "mount": "seat",
+ "position": [
+  0,
+  0
+ ],
+ "tracks": {
+  "yaw": [
+   [
+    0,
+    0
+   ]
+  ],
+  "crouch": [
+   [
+    0,
+    0
+   ]
+  ],
+  "lean": [
+   [
+    0,
+    0
+   ],
+   [
+    1.7,
+    0
+   ],
+   [
+    2,
+    -0.1,
+    "eo"
+   ],
+   [
+    3.3,
+    -0.03,
+    "eio"
+   ],
+   [
+    4.2,
+    0
+   ],
+   [
+    6.8,
+    0
+   ],
+   [
+    7.1,
+    0.08,
+    "eio"
+   ],
+   [
+    7.8,
+    0,
+    "eio"
+   ]
+  ],
+  "roll": [
+   [
+    0,
+    0
+   ],
+   [
+    4.2,
+    0
+   ],
+   [
+    4.6,
+    0.12,
+    "eio"
+   ],
+   [
+    6.4,
+    0.1
+   ],
+   [
+    7.4,
+    -0.05,
+    "eio"
+   ],
+   [
+    8,
+    0,
+    "eio"
+   ]
+  ],
+  "twist": [
+   [
+    0,
+    0
+   ],
+   [
+    4.2,
+    0
+   ],
+   [
+    4.7,
+    0.12,
+    "eio"
+   ],
+   [
+    6.8,
+    0.1
+   ],
+   [
+    7.4,
+    0,
+    "eio"
+   ]
+  ],
+  "chestLean": [
+   [
+    0,
+    0
+   ],
+   [
+    0.5,
+    0
+   ],
+   [
+    0.72,
+    0.06,
+    "eio"
+   ],
+   [
+    1,
+    0,
+    "eio"
+   ]
+  ],
+  "head": [
+   [
+    0,
+    [
+     0.35,
+     0.05,
+     0
+    ]
+   ],
+   [
+    0.4,
+    [
+     0.35,
+     0.05,
+     0
+    ]
+   ],
+   [
+    0.8,
+    [
+     0.5,
+     0.1,
+     0.06
+    ],
+    "eio"
+   ],
+   [
+    1.4,
+    [
+     0.3,
+     0.02,
+     0
+    ],
+    "eio"
+   ],
+   [
+    2.1,
+    [
+     0.25,
+     -0.08,
+     0
+    ],
+    "eio"
+   ],
+   [
+    4,
+    [
+     0.2,
+     0,
+     0
+    ]
+   ],
+   [
+    4.6,
+    [
+     0.55,
+     -0.05,
+     -0.1
+    ],
+    "eio"
+   ],
+   [
+    6.4,
+    [
+     0.5,
+     -0.04,
+     -0.08
+    ]
+   ],
+   [
+    7.3,
+    [
+     0.4,
+     0.04,
+     0.08
+    ],
+    "eio"
+   ],
+   [
+    8.4,
+    [
+     0.55,
+     0.06,
+     0.1
+    ],
+    "eio"
+   ],
+   [
+    10,
+    [
+     0.55,
+     0.06,
+     0.1
+    ]
+   ]
+  ],
+  "squash": [
+   [
+    0,
+    1
+   ],
+   [
+    0.6,
+    1
+   ],
+   [
+    0.7,
+    0.94,
+    "eio"
+   ],
+   [
+    0.95,
+    1,
+    "eio"
+   ],
+   [
+    4.2,
+    1
+   ],
+   [
+    4.35,
+    1.06,
+    "eio"
+   ],
+   [
+    4.7,
+    1,
+    "eio"
+   ]
+  ],
+  "bodySquash": [
+   [
+    0,
+    1
+   ]
+  ],
+  "stance": [
+   [
+    0,
+    [
+     1,
+     0,
+     0
+    ]
+   ]
+  ],
+  "handR": [
+   [
+    0,
+    "gripR"
+   ]
+  ],
+  "aim": [
+   [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  "handL": [
+   [
+    0,
+    "gripL"
+   ]
+  ],
+  "footR": [
+   [
+    0,
+    "pedalGas"
+   ]
+  ],
+  "footL": [
+   [
+    0,
+    "footrest"
+   ]
+  ],
+  "face": [
+   [
+    0,
+    "R04"
+   ],
+   [
+    0.6,
+    "R19"
+   ],
+   [
+    1.2,
+    "R04"
+   ],
+   [
+    1.7,
+    "R18"
+   ],
+   [
+    4.2,
+    {
+     "cycle": [
+      "R14",
+      "R05"
+     ],
+     "every": 0.2
+    }
+   ],
+   [
+    6.8,
+    "R05"
+   ],
+   [
+    7.2,
+    "R06"
+   ]
+  ],
+  "blinks": [
+   1.2,
+   3.4,
+   8.6
+  ]
+ },
+ "events": [
+  {
+   "t": 0.6,
+   "type": "rev",
+   "note": "throttle blip at idle"
+  },
+  {
+   "t": 1.7,
+   "type": "launch",
+   "note": "clutch dropped, rear tyres chirp"
+  },
+  {
+   "t": 4.2,
+   "type": "flick",
+   "note": "the car is thrown sideways, tyres start to screech"
+  },
+  {
+   "t": 6.8,
+   "type": "catch",
+   "note": "the slide is caught, tyres bite"
+  }
+ ],
+ "intent": {
+  "contacts": [
+   {
+    "id": "right hand on the wheel",
+    "hand": "R",
+    "point": "gripR",
+    "from": 0,
+    "to": 10
+   },
+   {
+    "id": "left hand on the wheel",
+    "hand": "L",
+    "point": "gripL",
+    "from": 0,
+    "to": 10
+   }
+  ],
+  "plants": [],
+  "snapEvents": [],
+  "sync": [],
+  "sounds": [
+   "rev",
+   "launch",
+   "flick",
+   "catch"
+  ]
+ },
+ "allowedArchetypes": [
+  "adult",
+  "child",
+  "baby",
+  "elder",
+  "test-big-head"
+ ],
+ "dur": 10
+}

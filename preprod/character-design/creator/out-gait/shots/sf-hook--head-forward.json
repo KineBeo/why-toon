@@ -1,0 +1,49 @@
+{
+ "cast": "creator/out-gait/casts/sf-hook--head-forward.json",
+ "acting": "acting/sf-hook.json",
+ "voice": "voice/idle.json",
+ "clip": {
+  "t0": 0,
+  "duration": 3
+ },
+ "stage": {
+  "lightOffWindow": [
+   -3,
+   -2
+  ],
+  "sunDirection": [
+   -0.88,
+   0.22,
+   0.42
+  ],
+  "exposure": [
+   [
+    0,
+    1.7
+   ],
+   [
+    10,
+    1.7
+   ]
+  ],
+  "shadowClose": [
+   90,
+   91
+  ],
+  "heroHead": [
+   0,
+   1.7,
+   -2.3
+  ],
+  "lightDurationS": 10,
+  "lightAtS": null,
+  "place": "stuttgart-city-hall"
+ },
+ "render": {
+  "w": 480,
+  "h": 854
+ },
+ "camera": "shots/camera-sf-hook.json",
+ "cameraKey": "shot",
+ "subtitles": false
+}

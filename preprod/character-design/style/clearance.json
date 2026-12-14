@@ -1,0 +1,249 @@
+{
+ "about": "Feature clearance (engine/clearance.js): which expressions a costume must leave the brows visible for, and the decal constants the face line is read with. The face line itself is computed from style/face.json and style/expressions.json, never typed here.",
+ "decalPx": {
+  "value": 512,
+  "unit": "px, width of the face decal; every number in style/expressions.json is px of this decal",
+  "range": [
+   256,
+   1024
+  ],
+  "src": "style/expressions.json about: numbers are px of the 512 px decal (faces/src/faces.py D = 512)"
+ },
+ "browDefaultArchPx": {
+  "value": 6,
+  "unit": "px, arch of a brow row that does not name one",
+  "range": [
+   0,
+   12
+  ],
+  "src": "faces/src/faces.py brow(): arch default 6"
+ },
+ "browRows": {
+  "value": [
+   "R01",
+   "R02",
+   "R03",
+   "R05",
+   "R06",
+   "R10",
+   "R13",
+   "R23",
+   "R24",
+   "R25"
+  ],
+  "unit": "expression codes whose brows a costume must leave visible: the acting range (deadpan, neutral, smile, laugh, smug, worried, angry, proud, sly); the extremes shock and scream may tuck under a brim",
+  "range": [
+   1,
+   31
+  ],
+  "src": "style/expressions.json rows used by the film's shots (acting/*.json face tracks) plus the two rows added for the engineer (R23, R24); extremes R07 R08 R09 left out because a raised brow under a hat brim reads as surprise anyway (Disney, The Illusion of Life: brows go under the hat)"
+ },
+ "minBrowVisible": {
+  "value": 0.85,
+  "unit": "fraction of a brow's decal ink still visible with the costume on",
+  "range": [
+   0.5,
+   1
+  ],
+  "src": "set from the measured clean case: the engineer without glasses and hair edge shows 1.0; 0.85 leaves the hair fringe a little overlap and fails a rim or brim on the brow (round 2 blind test: 3/3 misreads at about 0.5)"
+ },
+ "inkDiffLevels": {
+  "value": 40,
+  "unit": "grey levels (0-255), difference between the dressed and the undressed head that counts as covered",
+  "range": [
+   10,
+   120
+  ],
+  "src": "tools/lib/clearance.py; hair, cap or frame differs from skin by more than 100 levels (measured: 5th percentile 48 on the shaded brim shadow, 75 median on a cap), a skin shadow by about 50-90, so this level only drops pure toon shading noise; the dark test below separates shadow from cloth"
+ },
+ "castList": {
+  "value": [
+   "engineer",
+   "taxidriver",
+   "braess"
+  ],
+  "unit": "cast ids measured by tools/clearance-gate.mjs",
+  "range": [
+   1,
+   64
+  ],
+  "src": "the three film casts of visual-dev round 2 (casts/engineer.json, taxidriver.json, braess.json); a cast with a hat, glasses or hair over the brow line is added here"
+ },
+ "mutants": {
+  "value": [
+   {
+    "name": "glasses-at-brow-height",
+    "cast": "engineer",
+    "parts": {
+     "eyewear": {
+      "eyeYTrim": 0.33
+     }
+    }
+   },
+   {
+    "name": "brim-on-the-brows",
+    "cast": "taxidriver",
+    "parts": {
+     "headwear": {
+      "capY": 0.3,
+      "browGap": -1.0
+     }
+    }
+   },
+   {
+    "name": "round-2-brim-no-lift",
+    "cast": "taxidriver",
+    "parts": {
+     "headwear": {
+      "browGap": -1.0
+     }
+    }
+   }
+  ],
+  "unit": "costume mutants: size overrides (outside the part ranges) that put a costume on the brows; the row must fail on each",
+  "range": [
+   1,
+   16
+  ],
+  "src": "visual-dev/taste/r2/expressions-blind.jpg: round glasses at brow height on the engineer and the cap brim on the brows of the taxi driver were the two collisions the blind test found"
+ },
+ "stillPx": {
+  "value": [
+   270,
+   480
+  ],
+  "unit": "px, width and height of the face stills the gate measures",
+  "range": [
+   135,
+   960
+  ],
+  "src": "visual-dev/characters/r2/raw/shoot.mjs faces mode: 270x480, the size of the round 2 expression contact sheet cells"
+ },
+ "browInkLevels": {
+  "value": 80,
+  "unit": "grey levels (0-255), distance from the key green that counts as brow ink in the brows-only still",
+  "range": [
+   30,
+   200
+  ],
+  "src": "tools/lib/clearance.py: brow ink is near black (#0b080a), anti-aliased edges and the DOF blur fall between 0 and 80, the key green background is uniform"
+ },
+ "skinLMax": {
+  "value": 86,
+  "unit": "CIELAB L* of the median cheek skin of a head in a rendered shot",
+  "range": [
+   50,
+   100
+  ],
+  "src": "measured: die-bitch (approved golden, dawn orchard) L* 76; round 2 sf-doubt-2 (day bridge) L* 90.4 and 91.1 read grey-white to Kai; 86 sits between, 10 L* above the golden"
+ },
+ "skinBMin": {
+  "value": 12,
+  "unit": "CIELAB b* (yellow) of the median cheek skin of a head in a rendered shot",
+  "range": [
+   0,
+   40
+  ],
+  "src": "measured: die-bitch b* 27 (a* 12); round 2 sf-doubt-2 b* 1.5 (grey-white); 12 is the point where the skin still reads as skin, not as grey"
+ },
+ "skinSample": {
+  "value": {
+   "discMax": 0.8,
+   "yMin": 0.1,
+   "yMax": 0.7,
+   "lumaMin": 120,
+   "minPixels": 200
+  },
+  "unit": "fractions of the head radius: the cheek band that is sampled (distance from the head centre, rows below the centre) plus the darkest luma kept and the fewest pixels allowed",
+  "range": [
+   0,
+   1
+  ],
+  "src": "tools/lib/clearance.py skin: the band below the eyes and above the chin, inside the head disc; luma 120 drops moustache, mouth, shadow and ink; chosen on die-bitch and sf-doubt-2 stills"
+ },
+ "skinShots": {
+  "value": [
+   {
+    "shot": "die-bitch",
+    "t": 3.0
+   },
+   {
+    "shot": "sf-doubt-2",
+    "t": 1.5
+   },
+   {
+    "shot": "sf-hook",
+    "t": 1.5
+   }
+  ],
+  "unit": "shots (and the time in seconds) whose heads must read as skin",
+  "range": [
+   1,
+   32
+  ],
+  "src": "the approved golden die-bitch plus the two Stuttgart shots built on the round 2 casts"
+ },
+ "skinMutants": {
+  "value": [
+   {
+    "name": "skin-pale-on-the-day-bridge",
+    "shot": "sf-doubt-2",
+    "t": 1.5,
+    "skin": "skin-pale"
+   }
+  ],
+  "unit": "cast skin overrides that must fail the skin row",
+  "range": [
+   1,
+   8
+  ],
+  "src": "visual-dev/characters/r2/sf-doubt-2.jpg: skin-pale on the day bridge read grey-white"
+ },
+ "coverLumaRatio": {
+  "value": 0.6,
+  "unit": "ratio, dressed pixel luma over the undressed (bare skin) luma below which a changed pixel counts as covered by a costume part",
+  "range": [
+   0.2,
+   0.9
+  ],
+  "src": "measured on the taxi driver (visual-dev r3): the cap's soft shadow on the forehead darkens skin to 0.74 of its bare luma, the cap brim is 0.38-0.47 and hair and frames under 0.2; a shadow on a brow is not a covered brow"
+ },
+ "skinStillPx": {
+  "value": [
+   480,
+   854
+  ],
+  "unit": "px, width and height of the shot stills the skin row measures",
+  "range": [
+   240,
+   1080
+  ],
+  "src": "the shots' own render size (shots/*.json render 480x854, the review size of the film)"
+ },
+ "seatDepthMin": {
+  "value": 0.15,
+  "unit": "head radii: head top (hair top at the pole) minus crown rim height, on each of front, back, left, right",
+  "range": [
+   0.1,
+   0.5
+  ],
+  "src": "review/ac/AC-4-cap-seat.md G1 (estimate from the hard hat, 0.206 at its worst side read as seated); Kai 10/12 'ok AC A'"
+ },
+ "seatMutants": {
+  "value": [
+   {
+    "name": "rigid-lift-floating-cap",
+    "cast": "taxidriver",
+    "part": "driver-cap",
+    "capY": 1.007,
+    "note": "the r11 cap: the whole crown lifted 0.567 by the old brow rule, rim at the hair top at the back"
+   }
+  ],
+  "unit": "planted faults the seat row must FAIL",
+  "src": "review/ac/AC-4-cap-seat.md G4; r11 holderY 1.007 from visual-dev/characters/r12/cap/measure.json",
+  "range": [
+   1,
+   8
+  ]
+ }
+}

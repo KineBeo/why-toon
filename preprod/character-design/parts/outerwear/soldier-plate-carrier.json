@@ -1,0 +1,241 @@
+{
+ "id": "soldier-plate-carrier",
+ "kind": "outerwear",
+ "builder": "chestRig",
+ "socket": "torso",
+ "slots": {
+  "color": "vest-olive",
+  "strap": "vest-strap",
+  "pouchColor": "pouch-olive"
+ },
+ "params": {
+  "pouches": 3
+ },
+ "sizesSrc": "AC-6 seed (Kai 10/12 \"chốt AC6\"): builder default made from an existing part with the same builder; changed values are a design value for the role silhouette at 480 px, range widened to half and double of the new value; tuning happens later in the Creator",
+ "sizes": {
+  "bottomY": {
+   "value": 0.3,
+   "unit": "fraction of torso height",
+   "range": [
+    0.15,
+    0.84
+   ]
+  },
+  "topY": {
+   "value": 0.9,
+   "unit": "fraction of torso height",
+   "range": [
+    0.43,
+    1.8
+   ]
+  },
+  "vestScale": {
+   "value": 1.45,
+   "unit": "ratio",
+   "range": [
+    0.535,
+    2.9
+   ]
+  },
+  "vestOutset": {
+   "value": 0.012,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.003,
+    0.024
+   ]
+  },
+  "vestArcStartRad": {
+   "value": -3.1,
+   "unit": "radians",
+   "range": [
+    -6.2,
+    -0.725
+   ]
+  },
+  "vestArcSpanRad": {
+   "value": 6.2,
+   "unit": "radians",
+   "range": [
+    1.45,
+    12.4
+   ]
+  },
+  "strapX": {
+   "value": 0.42,
+   "unit": "fraction of body radius",
+   "range": [
+    0.21,
+    0.84
+   ]
+  },
+  "strapApexX": {
+   "value": 0.5,
+   "unit": "fraction of body radius",
+   "range": [
+    0.25,
+    1.0
+   ]
+  },
+  "strapZ": {
+   "value": 0.72,
+   "unit": "fraction of body radius",
+   "range": [
+    0.36,
+    1.44
+   ]
+  },
+  "strapDrop": {
+   "value": 0.01,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.005,
+    0.02
+   ]
+  },
+  "strapApexY": {
+   "value": 1.0,
+   "unit": "fraction of torso height",
+   "range": [
+    0.5,
+    2.0
+   ]
+  },
+  "strapTube": {
+   "value": 0.012,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.006,
+    0.024
+   ]
+  },
+  "pouchSpacing": {
+   "value": 0.08,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.032,
+    0.16
+   ]
+  },
+  "pouchWidth": {
+   "value": 0.075,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.029,
+    0.15
+   ]
+  },
+  "pouchHeight": {
+   "value": 0.11,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.05,
+    0.22
+   ]
+  },
+  "pouchDepth": {
+   "value": 0.06,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.02,
+    0.12
+   ]
+  },
+  "pouchRound": {
+   "value": 0.012,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.006,
+    0.024
+   ]
+  },
+  "pouchRowY": {
+   "value": 0.48,
+   "unit": "fraction of torso height",
+   "range": [
+    0.24,
+    1.12
+   ]
+  },
+  "pouchOutset": {
+   "value": 0.012,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.006,
+    0.024
+   ]
+  },
+  "pouchTurn": {
+   "value": 0.8,
+   "unit": "ratio",
+   "range": [
+    0.4,
+    1.6
+   ]
+  },
+  "flapWidth": {
+   "value": 0.062,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.031,
+    0.124
+   ]
+  },
+  "flapHeight": {
+   "value": 0.03,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.015,
+    0.06
+   ]
+  },
+  "flapDepth": {
+   "value": 0.046,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.023,
+    0.092
+   ]
+  },
+  "flapRound": {
+   "value": 0.01,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.005,
+    0.02
+   ]
+  },
+  "flapY": {
+   "value": 0.045,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.0225,
+    0.09
+   ]
+  },
+  "flapZ": {
+   "value": 0.002,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.001,
+    0.004
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "modern"
+  ],
+  "setting": [
+   "field",
+   "city"
+  ]
+ },
+ "settingSlots": {
+  "city": {
+   "color": "camo-black",
+   "strap": "leather-black",
+   "pouchColor": "camo-black"
+  }
+ }
+}

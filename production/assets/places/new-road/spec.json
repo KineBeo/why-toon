@@ -1,0 +1,287 @@
+{
+ "name": "new-road",
+ "about": "A newly built Stuttgart city road in 1969: fresh dark asphalt, white lane lines, four lanes packed bumper to bumper with cars, a red VW Beetle in the middle of the jam.",
+ "duration": 10,
+ "ref": "REF.md",
+ "era": {
+  "when": "1969, Stuttgart, West Germany, daytime",
+  "materials": "fresh asphalt, painted lane lines, concrete kerbs and flags, rendered brick apartment blocks, cast-iron lamp masts, painted steel cars with chrome"
+ },
+ "sizes": {
+  "lane": {
+   "cm": 350,
+   "ref": "Traffic lane width"
+  },
+  "footway": {
+   "cm": 300,
+   "ref": "Footway width"
+  },
+  "kerb": {
+   "cm": 15,
+   "ref": "Kerb height"
+  },
+  "lamp": {
+   "cm": 900,
+   "ref": "Street lamp height"
+  },
+  "storey": {
+   "cm": 300,
+   "ref": "Storey height (1960s apartment block)"
+  },
+  "line": {
+   "cm": 12,
+   "ref": "Lane line width"
+  },
+  "merc": {
+   "cm": 468,
+   "ref": "Mercedes-Benz /8 (W115) length"
+  },
+  "beetle": {
+   "cm": 407,
+   "ref": "VW Beetle 1300 length"
+  }
+ },
+ "timeOfDay": {
+  "from": "day",
+  "to": "day",
+  "dawn": [
+   0,
+   0.2
+  ],
+  "sun": [
+   0,
+   0.3
+  ],
+  "disc": [
+   0.1,
+   0.4
+  ],
+  "sunDir": [
+   0.25,
+   0.85,
+   0.46
+  ],
+  "exposure": [
+   [
+    0,
+    1.0
+   ],
+   [
+    10,
+    1.0
+   ]
+  ],
+  "keyLight": {
+   "direction": "from high upper right behind the lens, elevation 58 deg",
+   "kelvin": 6000,
+   "note": "engine day preset (engine/light.js PRESETS.day), key colour from timeOfDay.sky.kelvin; same in every shot of this place"
+  },
+  "sky": {
+   "zenith": "#4a8cdc",
+   "horizon": "#e6eef0",
+   "haze": "#cfdbe0",
+   "kelvin": 6000,
+   "src": "estimate: a clear-sky palette picked for this place (blue overhead, pale at the horizon, haze tinted by the surroundings); no photo sample, see <film design>/places/r2/README.md"
+  }
+ },
+ "palette": {
+  "colors": [
+   "#2b2d30",
+   "#f2f0e8",
+   "#c23b2a",
+   "#8a9aa6"
+  ],
+  "accents": [
+   "#d8b26a"
+  ],
+  "subjects": [
+   {
+    "name": "red Beetle paint",
+    "hex": "#c23b2a"
+   }
+  ]
+ },
+ "bands": {
+  "fore": [
+   "hero red car",
+   "kerb",
+   "litter bin",
+   "bus stop sign"
+  ],
+  "mid": [
+   "queued car",
+   "lamp post",
+   "lane marking",
+   "apartment block"
+  ],
+  "back": [
+   "distant tower block",
+   "hillside housing",
+   "poplar tree",
+   "wooded hill"
+  ]
+ },
+ "hero": {
+  "name": "a red VW Beetle stuck in the middle of the jam",
+  "kind": "hero red car",
+  "pos": [
+   1.75,
+   0.75,
+   -10
+  ],
+  "sizeCm": 407,
+  "sizeRef": "VW Beetle 1300 length"
+ },
+ "story": [
+  {
+   "item": "queued car",
+   "tells": "every lane is full bumper to bumper: the new road is already jammed"
+  },
+  {
+   "item": "lane marking",
+   "tells": "the paint is crisp white: the road is brand new"
+  },
+  {
+   "item": "hero red car",
+   "tells": "one red Beetle among the grey sedans, the car the eye follows"
+  }
+ ],
+ "camera": {
+  "keys": [
+   [
+    0,
+    [
+     1,
+     11,
+     34
+    ],
+    [
+     0,
+     0,
+     -70
+    ],
+    46
+   ],
+   [
+    3,
+    [
+     -0.5,
+     4.2,
+     22
+    ],
+    [
+     0,
+     1,
+     -60
+    ],
+    44
+   ],
+   [
+    4.4,
+    [
+     0,
+     2.2,
+     13
+    ],
+    [
+     0,
+     1,
+     -45
+    ],
+    42
+   ],
+   [
+    6,
+    [
+     0.2,
+     1.95,
+     6
+    ],
+    [
+     0,
+     1,
+     -30
+    ],
+    41
+   ],
+   [
+    7.5,
+    [
+     0.2,
+     2.4,
+     0
+    ],
+    [
+     1,
+     0.8,
+     -10
+    ],
+    40
+   ],
+   [
+    8.9,
+    [
+     -0.5,
+     2.6,
+     -4
+    ],
+    "hero",
+    40
+   ],
+   [
+    10.0,
+    "hero-end",
+    "hero",
+    40
+   ]
+  ],
+  "end": {
+   "dir": [
+    -0.5,
+    0.3,
+    0.8
+   ],
+   "dist": 6
+  },
+  "phases": {
+   "establish": [
+    0,
+    3
+   ],
+   "flight": [
+    3,
+    7.5
+   ],
+   "push": [
+    7.5,
+    10
+   ]
+  },
+  "dof": [
+   7.6,
+   9.4
+  ],
+  "shadowClose": [
+   8,
+   9.4
+  ],
+  "focusMax": 18
+ },
+ "practicals": [],
+ "backdrop": {
+  "hills": [
+   [
+    -90,
+    -260,
+    70,
+    10
+   ],
+   [
+    90,
+    -260,
+    70,
+    9
+   ]
+  ]
+ }
+}

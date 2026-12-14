@@ -1,0 +1,89 @@
+{
+ "id": "clipboard",
+ "name": "clipboard",
+ "about": "A DIN A4 clipboard: a hardboard board with a sprung steel clip at the top and a sheet of paper under it. Frame: +y up the long edge, +x across the board toward the holder's left, +z out of the paper face. Origin: the right hand's grip on the right edge at mid height (gripTrail); the left hand holds gripLead on the left edge. No maker or brand is drawn.",
+ "realSize": {
+  "axis": "y",
+  "length": 0.315
+ },
+ "dims": {
+  "width": {
+   "m": 0.23,
+   "src": "hardboard clipboard for DIN A4 paper (210 x 297 mm), the common office size: board 230 mm wide (DIN 476 paper plus a 10 mm margin each side)"
+  },
+  "height": {
+   "m": 0.315,
+   "src": "same board, 315 mm tall (297 mm sheet plus the clip bar)"
+  },
+  "thickness": {
+   "m": 0.01,
+   "src": "3 mm hardboard board plus the sheet and the clip spring seen edge-on; the schema floor for a prop dimension is 1 cm and a held clipboard reads as a plate about 1 cm thick at 480x854 (hand radius 3.1 cm)"
+  },
+  "clipWidth": {
+   "m": 0.07,
+   "src": "sprung clip about 70 mm wide on a DIN A4 board (office clipboard catalogues)"
+  },
+  "clipHeight": {
+   "m": 0.04,
+   "src": "clip body about 40 mm tall, same catalogues"
+  },
+  "gripDrop": {
+   "m": 0.08,
+   "src": "the support hand holds the lower left edge, a hand-breadth (NASA-STD-3000 hand breadth 8.9 cm) below the middle"
+  }
+ },
+ "sockets": {
+  "gripTrail": [
+   0,
+   0,
+   0
+  ],
+  "gripLead": [
+   0.23,
+   -0.08,
+   0
+  ],
+  "top": [
+   0.115,
+   0.1575,
+   0
+  ],
+  "bottom": [
+   0.115,
+   -0.1575,
+   0
+  ],
+  "tally": [
+   0.15,
+   -0.06,
+   0.003
+  ],
+  "tallyHand": [
+   0.1642,
+   -0.009,
+   0.0758
+  ],
+  "tallyHover": [
+   0.1753,
+   0.0306,
+   0.1324
+  ]
+ },
+ "gripPoints": [
+  "gripTrail",
+  "gripLead"
+ ],
+ "collision": [
+  {
+   "from": "bottom",
+   "to": "top",
+   "radius": 0.02
+  }
+ ],
+ "allowedArchetypes": [
+  "adult",
+  "child",
+  "baby",
+  "elder"
+ ]
+}

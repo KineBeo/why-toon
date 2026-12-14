@@ -1,0 +1,80 @@
+{
+ "id": "motion-ruler-mutant",
+ "name": "Ruler (role, modern)",
+ "archetype": "adult",
+ "body": {
+  "height": 1.84,
+  "girth": 1.08,
+  "headSize": 1,
+  "armScale": 1.1
+ },
+ "face": {
+  "part": "rick",
+  "slots": {
+   "skin": "skin-day"
+  }
+ },
+ "hair": {
+  "part": "wavy",
+  "slots": {
+   "color": "hair-grey"
+  }
+ },
+ "shirt": {
+  "part": "solid",
+  "slots": {
+   "base": "tie-burgundy"
+  }
+ },
+ "pants": {
+  "part": "plain",
+  "slots": {
+   "color": "tie-burgundy"
+  }
+ },
+ "limbs": {
+  "part": "sleeve",
+  "slots": {
+   "color": "kerchief-red",
+   "legs": "tie-burgundy"
+  }
+ },
+ "hands": {
+  "part": "bare"
+ },
+ "feet": {
+  "part": "boots",
+  "slots": {
+   "color": "leather-black",
+   "sole": "sole-black"
+  }
+ },
+ "facialhair": {
+  "part": "moustache",
+  "slots": {
+   "color": "hair-grey"
+  }
+ },
+ "headwear": {
+  "part": "ruler-crown"
+ },
+ "outerwear": {
+  "part": "ruler-cloak",
+  "params": {
+   "secondary": {
+    "stiffness": 60,
+    "damping": 0,
+    "speedGain": 0.12,
+    "bobGain": 0.1,
+    "fullSpeed": 1.5,
+    "range": [
+     -0.08,
+     0.5
+    ],
+    "collisionMargin": 0.6,
+    "about": "the fall turns back about the shoulder line, the hem most; collisionMargin: fraction of the leg radius kept clear",
+    "src": "AC-6 G10 SLICE-2 MOTION, engine/secondary.js makeSwing: a damped spring (stiffness 1/s^2, damping 1/s) on one swing angle, pulled toward speedGain (rad per m/s of forward travel) + bobGain (rad per m/s of vertical bounce, times min(1, speed / fullSpeed m/s)), stopped at range [lo, hi] rad; design values tuned on the run clip of creator/motion-test.mjs, not measured on cloth"
+   }
+  }
+ }
+}

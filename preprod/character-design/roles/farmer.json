@@ -1,0 +1,77 @@
+{
+ "id": "farmer",
+ "name": "Farmer",
+ "label": "n\u00f4ng d\u00e2n",
+ "order": 2,
+ "era": "modern",
+ "setting": "field",
+ "silhouette": "conical hat + loose tunic + hoe",
+ "silhouetteTest": true,
+ "gait": "stoop",
+ "set": {
+  "archetype": "adult",
+  "body": {
+   "height": 1.66,
+   "girth": 0.95,
+   "headSize": 1,
+   "armScale": 1.1
+  },
+  "face": {
+   "part": "rick",
+   "slots": {
+    "skin": "skin-day"
+   }
+  },
+  "hair": {
+   "part": "shell",
+   "slots": {
+    "color": "hair-black"
+   }
+  },
+  "shirt": {
+   "part": "solid",
+   "slots": {
+    "base": "farmer-brown"
+   }
+  },
+  "pants": {
+   "part": "plain",
+   "slots": {
+    "color": "farmer-dark"
+   }
+  },
+  "limbs": {
+   "part": "sleeve",
+   "slots": {
+    "color": "farmer-brown",
+    "legs": "farmer-dark"
+   }
+  },
+  "hands": {
+   "part": "bare"
+  },
+  "feet": {
+   "part": "bare-feet"
+  },
+  "accessory": {
+   "part": "conical-chinstrap"
+  },
+  "headwear": {
+   "part": "conical-hat",
+   "params": {
+    "linerFaceOpen": 0.7,
+    "hatChop": true
+   }
+  },
+  "outerwear": {
+   "part": "farmer-tunic-g14"
+  }
+ },
+ "held": [
+  {
+   "prop": "props/hoe.json",
+   "hand": "R",
+   "grip": "grip"
+  }
+ ]
+}

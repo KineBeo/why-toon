@@ -1,6 +1,0 @@
-{
- "extends": "aventador",
- "id": "aventador-s090",
- "name": "Lamborghini Aventador LP700-4 at 0.9x",
- "scale": {"value": 0.9, "unit": "ratio", "src": "R4 size variant: every length of the design times 0.9"}
-}

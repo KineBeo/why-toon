@@ -1,0 +1,154 @@
+{
+ "_about": "The gate's bar. Each number sits next to where it was measured. v2 = the approved orchard (<test films>/world10-v2), v1 = world10, test10 set = world10/old (test10's set flown on the same path). Re-measure with tools/gate-proof.sh.",
+ "luma_floor": {
+  "phase": [
+   "establish",
+   "flight",
+   "flight",
+   "push"
+  ],
+  "min": [
+   37.6,
+   77.8,
+   94.6,
+   31.4
+  ],
+  "src": "v2 mp4 mean luma 39.6 / 81.9 / 99.6 / 33.1 at 1.5 / 5 / 6.5 / 9.5 s, x 0.95 (the regression band). v1 35.9 / 72.9 / 87.8 / 27.6 was 'too dark' (Kai) and fails all four"
+ },
+ "colourful_flight": {
+  "min": 30.0,
+  "src": "Hasler-Susstrunk colourfulness at 5 / 6.5 s: v2 35.1 / 38.8 (warm sunrise in the flight), v1 25.8 / 25.3 (the 'grey flat middle'). 30 = v2's lower value less 15 %"
+ },
+ "subject_hue": {
+  "probes": [
+   3
+  ],
+  "min_px": 1000,
+  "max_drift": 8,
+  "min_sat": 0.75,
+  "src": "the subject where it reads (push-in probe, >= 1000 px): v2 drift -1.5 deg, sat 0.99; v1 -5 deg, 0.90; test10 set -18.4 deg, sat 0.62 (oranges tinted salmon by the dawn light). At 5 s v2's own small far fruit drift -31 deg in cool shadow and haze: not gated (v2 is the bar), listed in GATE-PROOF.md"
+ },
+ "legacy_subjects": [
+  {
+   "name": "orange peel",
+   "hex": "#f08a1c"
+  }
+ ],
+ "ink": {
+  "hue": [
+   285,
+   335
+  ],
+  "min_luma": 30,
+  "src": "the hull colour: v2 #352834 hue 305 deg (plum), test10 #3b2233 319 deg (plum), v1 #3d2a2c 354 deg (brown that read red next to green: fails). Luma >= 30: v2 45, black 0",
+  "black_luma": 12,
+  "max_black_frac": 0.25,
+  "src_screen": "share of on-screen ink pixels (ink mask) darker than luma 12, all four probes: v2 9.4 %; the same world with the ink set to #000000 42.3 % (GATE-PROOF.md, counterfactual). 25 % is about the midpoint"
+ },
+ "depth_layers": {
+  "probes": [
+   1,
+   2
+  ],
+  "min": [
+   0.14,
+   0.34,
+   0.05
+  ],
+  "src": "share of non-sky pixels by distance (fore < 6 m, mid 6-30 m, back > 30 m) in the flight: v2 0.34 / 0.57 / 0.09 at 5 s and 0.23 / 0.66 / 0.11 at 6.5 s. Floor = 0.6 x v2's lower value. No failing film measured (legacy films have no depth pass): doc-level confidence The bands scale with the place's own extent (spec.extent, engine/spec.js depthBins; fractions 0.10 / 0.50 of a 60 m sight line = the orchard's 6 / 30 m); the shares are unchanged."
+ },
+ "hero_end": {
+  "min_width": 0.45,
+  "src": "the hero mask's width / frame width on the last frame: v2 0.60 (Kai approved). 0.45 = 0.75 x v2. No failing film measured: doc-level confidence"
+ },
+ "report": {
+  "tris_min": 2700000,
+  "tris_src": "test10 set 822,604 (plain blocky shapes, fail), v2 9,128,956: 2.7 M is their geometric mean",
+  "kinds_min": 12,
+  "kinds_src": "v2 placed 16 kinds (17 with the aisle branch counted). 12 = 0.75 x 16; test10 reports none",
+  "shaping_min": 4,
+  "shaping_src": "craft-kit sculpt / mesh / bake tools called: v2 10, test10 0 (it imported only planks, glowTex, canvas, texOf, brushwork)",
+  "ao_src": "test10 turned GTAO off because glow sprites turned square; the engine keeps it on and hides sprites, cards and glass from its pass",
+  "shadow_src": "v2's sun casts shadows (the hero's leaf and twig shadows on the peel)",
+  "colliders_min": 1,
+  "colliders_src": "with no collider the clearance checks measure nothing and pass; the orchard registers 228 (one per crown)",
+  "cam_clear_min": 0.3,
+  "cam_clear_src": "the lens's least clearance from every crown over 300 frames: v2 0.489 m, v1 0.276 m (it flew into a tunnel carved in the hero crown, which read as an alcove)",
+  "hero_clear_min": 0.05,
+  "hero_clear_src": "hero centre to its own crown: v2 0.072 m (on an outer shoot, 12 cm out along the aisle line), v1 placed it 0.02 m off a carved notch",
+  "hero_sun_min": 0.0,
+  "hero_sun_src": "the sun's ray from the hero, least clearance from any crown: v2 0.072 m (real, shadowed sun). v1 lit the hero with a shadowless spotlight (not measurable; a place can no longer add a light: tools/lint.mjs)",
+  "bands_src": "STYLE.md \u00a72: dense dressing in three bands (fore, mid, back) that tells what happened; every kind the spec lists must be placed in its band"
+ },
+ "day_sky": {
+  "probes": [
+   0,
+   1,
+   2
+  ],
+  "min_share": 0.02,
+  "hue": [
+   190,
+   235
+  ],
+  "min_luma": 150,
+  "src": "median beauty colour of the open-sky pixels (depth mask empty) where sky >= 2 % of the frame, in the establish and flight probes. Round 1 (engine dawn preset, the 4 outdoor Stuttgart places): hue 300-314 deg lavender, luma 113-154, read as dusk by 3 of 3 Haiku viewers. Round 2 day preset: hue 201-223 deg, luma 166-201. Hue band 190-235 = cyan-blue; luma 150 is above round 1's mid value"
+ },
+ "day_key": {
+  "kelvin": [
+   5000,
+   7000
+  ],
+  "src": "colour temperature (McCamy) of the real sun light colour the engine used. Round 1 dawn preset #ffc68a = 3482 K (read warm, dusk); a midday sun is 5000-6500 K (CIE D50-D65, same range as engine/constants.js DAY.kelvin); 7000 K allows a blue-leaning sky"
+ },
+ "lit_lead": {
+  "probes": [
+   0,
+   1,
+   2
+  ],
+  "min_L": 50,
+  "src": "mean CIE L* of the frame-centre box (x 30-70 %, y 35-65 %) in the establish and flight probes, the viewer measure of round 1 (target >= 50, STYLE.md section 3: a dark place keeps a lit face). Round 1: braess-desk 33.9 (fail), the 4 outdoor places and the city hall 51.6-66.1. The orchard is a night-to-dawn film, not a day place, so this row does not apply to it"
+ },
+ "preset_light": {
+  "probes": [
+   3
+  ],
+  "min_px": 1000,
+  "blown_level": 240,
+  "src": "rows for a place on a day-cycle preset (report.light.state 'preset'); the floors and the clip share are per preset in engine/light-presets.js (frameLumaMin, heroLumaMin, clipMax) next to their sources. Hero / subject luminance = median luma of the hero mask pixels at the push-in probe (>= 1000 px); clip = share of frame pixels with a channel above 250 (never neon, STYLE.md section 3); frame floor = mean luma of the probe frames.",
+  "low_sun_deg": 6,
+  "low_sun_src": "golden hour is the sun 0-6 deg above the horizon (https://en.wikipedia.org/wiki/Golden_hour_(photography)): a key that low is shaded by any bridge rail or car, so the ray-clear check is skipped at or under 6 deg. neckar-bridge at dawn (4 deg) -1.09 m and dusk (1 deg) -17.1 m blocked; golden (7 deg) clear"
+ },
+ "material_band": {
+  "min_spread": 25,
+  "min_fragment_px": 6,
+  "max_fragments": 4,
+  "max_edge": 8.0,
+  "max_speck_share": 0.08,
+  "src_fragments": "components of the shadow class (Otsu split of the object's luma, 8-connected, >= 6 px) per object over 4 materials x 3 shapes x 4 angles x 2 presets: baseline worst 3; mutant grain-heavy (grain 0.4) 31; mutant fine-bevel (bevelFrac 0.002) 8. Bar 4 = baseline + 1",
+  "src_edge": "boundary pixels between shadow and lit class inside the object / sqrt(object area): baseline worst 5.39 (a clean band is one smooth curve); grain-heavy 24.65. Bar 8 sits between",
+  "src_speck": "share of shadow-class pixels that sit in fragments under 6 px: baseline worst 0.009; bar 0.08 (about 9 x the baseline; catches fine salt-and-pepper noise)",
+  "_about": "tools/boards.py materials; min_spread = an object whose lit-to-shadow luma spread (p92 - p8) is under 25 has no visible band at that angle and is not counted"
+ },
+ "bgprops": {
+  "min_px": 150,
+  "ring_px": 10,
+  "max_ratio": 0.9,
+  "min_kinds_seen": 7,
+  "max_calls": 900,
+  "max_kit_calls": 48,
+  "src_ratio": "p90 of a centre-surround luma map (difference of Gaussians 6 / 24 px, on the grayscale street frame) inside each prop instance (eroded 1 px, not touching the frame edge) over the same for the hero cream taxi, neckar-bridge at noon: baseline worst prop 0.81 x hero (bin); mutant bright-bin (a saturated #ff2200 bin, which is dark grey in B/W against the pale footway) 1.03. Bar 0.9 sits between. A bright yellow bin is NOT caught here (it is as light as the pale footway: 0.74): the colour rule for that is props.palSatMax / palValueMax (tools/test.mjs)",
+  "src_contrast": "not barred: |median luma of the prop - median luma of its ring| is reported per prop in measures.json for information",
+  "src_calls": "renderer.info over one full frame (shadow pass, scene, GTAO, grade) with autoReset off. neckar-bridge alone 758-761; the kit adds 42 = 7 kinds x (mesh + ink hull) x 3 passes for 22 instances; the same 22 as one mesh each adds 94. Bars: kit share 48 (= 42 + one more kind), frame 900. Mutant no-instancing: 94 > 48. Wall time is software GL in the headless browser (a relative number only): 25.0 ms with the kit, 23.5 without",
+  "max_mass_ratio": 0.25,
+  "src_mass": "saliency mass = sum of the same map over the prop's mask (size counts, a big column draws the eye) over the hero's: baseline worst 0.162 (column); bar 0.25 = 1.5 x the baseline. A prop a quarter as heavy as the hero is a rival",
+  "dog": [
+   [
+    6,
+    24
+   ]
+  ]
+ },
+ "_boards_about": "material_band and bgprops: tools/boards.py (materials | bgprops) next to tools/boards.mjs"
+}

@@ -1,0 +1,63 @@
+{
+ "cast": "casts/taxidriver.json",
+ "acting": "acting/sf-doubt.json",
+ "voice": "voice/idle.json",
+ "clip": {
+  "t0": 0,
+  "duration": 3
+ },
+ "stage": {
+  "lightOffWindow": [
+   -3,
+   -2
+  ],
+  "sunDirection": [
+   -0.45,
+   0.62,
+   0.64
+  ],
+  "exposure": [
+   [
+    0,
+    1.0
+   ],
+   [
+    10,
+    1.0
+   ]
+  ],
+  "shadowClose": [
+   90,
+   91
+  ],
+  "heroHead": [
+   -0.15,
+   1.5,
+   -12.6
+  ],
+  "lightDurationS": 10,
+  "lightAtS": null,
+  "place": "neckar-bridge"
+ },
+ "render": {
+  "w": 480,
+  "h": 854
+ },
+ "camera": "shots/camera-sf-doubt-2.json",
+ "cameraKey": "shot",
+ "subtitles": false,
+ "facing": 0.95,
+ "actors": [
+  {
+   "id": "engineer",
+   "cast": "casts/engineer.json",
+   "acting": "acting/sf-doubt-engineer.json",
+   "prop": "props/clipboard.json",
+   "mark": [
+    0.85,
+    -12.5
+   ],
+   "facing": -0.9
+  }
+ ]
+}

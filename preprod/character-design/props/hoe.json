@@ -1,0 +1,46 @@
+{
+ "id": "hoe",
+ "name": "hoe",
+ "about": "A Vietnamese field hoe (cuoc): a long wooden handle with a flat steel blade set at a right angle at the far end. Frame: +z along the handle from the grip (origin) to the blade; +y the blade side. No maker or brand is drawn.",
+ "realSize": {
+  "axis": "z",
+  "length": 1.0
+ },
+ "dims": {
+  "length": {
+   "m": 1.0,
+   "src": "AC-7 step 1.1: common size of the real object, read so it reads at 480x854 in one hand"
+  }
+ },
+ "sockets": {
+  "grip": [
+   0,
+   0,
+   0
+  ],
+  "top": [
+   0,
+   0,
+   -0.17
+  ],
+  "blade": [
+   0,
+   0.15,
+   0.8
+  ]
+ },
+ "gripPoints": [
+  "grip"
+ ],
+ "collision": [
+  {
+   "from": "top",
+   "to": "blade",
+   "radius": 0.02
+  }
+ ],
+ "allowedArchetypes": [
+  "adult",
+  "elder"
+ ]
+}

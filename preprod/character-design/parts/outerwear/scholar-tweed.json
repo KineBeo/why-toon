@@ -1,0 +1,1872 @@
+{
+ "id": "scholar-tweed",
+ "kind": "outerwear",
+ "builder": "kit",
+ "socket": "torso",
+ "slots": {
+  "color": "tweed-brown",
+  "trim": "boot-brown",
+  "collar": "boot-brown",
+  "lapel": "boot-brown",
+  "button": "boot-brown",
+  "seam": "=lapel",
+  "shirtCollar": "shirt-white",
+  "welt": "boot-brown",
+  "rule": "sliderule-ivory",
+  "cursor": "cursor-black",
+  "pencil": "pencil-red",
+  "tip": "straw",
+  "tick": "cursor-black",
+  "ferrule": "brass",
+  "pen": "cursor-black",
+  "penMetal": "button-gold",
+  "fleck": "tweed-fleck",
+  "fleck2": "boot-brown",
+  "vest": "vest-tan",
+  "vestRib": "camo-brown"
+ },
+ "params": {
+  "under": "suit",
+  "pockets": 2,
+  "items": [
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "band",
+    "size": [
+     0.25,
+     0.8,
+     0.012
+    ],
+    "grow": 1.05,
+    "c": "vest"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "band",
+    "size": [
+     0.25,
+     0.29,
+     0.008
+    ],
+    "grow": 1.03,
+    "c": "vestRib"
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -1.101,
+     0.512,
+     0.205
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.501,
+     0.323,
+     1.002
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -0.598,
+     0.456,
+     -0.947
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -0.704,
+     0.581,
+     0.871
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.792,
+     0.687,
+     -0.792
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.09,
+     0.625,
+     1.116
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.889,
+     0.146,
+     0.682
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.979,
+     0.763,
+     -0.544
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     1.041,
+     0.778,
+     -0.412
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -0.595,
+     0.439,
+     0.949
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -0.988,
+     0.639,
+     -0.528
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -0.853,
+     0.157,
+     -0.726
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -1.118,
+     0.238,
+     0.063
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -0.828,
+     0.145,
+     0.754
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -0.579,
+     0.229,
+     -0.959
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -0.982,
+     0.409,
+     -0.539
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -0.699,
+     0.843,
+     -0.875
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.626,
+     0.226,
+     0.929
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -1.076,
+     0.395,
+     0.312
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -0.727,
+     0.204,
+     0.852
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     1.087,
+     0.944,
+     -0.27
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -0.197,
+     0.511,
+     1.103
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -0.935,
+     0.187,
+     -0.616
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -0.818,
+     0.325,
+     0.765
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     1.109,
+     0.237,
+     -0.155
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -0.688,
+     0.908,
+     -0.884
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.164,
+     0.225,
+     1.108
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.249,
+     0.123,
+     1.092
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.163,
+     0.932,
+     1.108
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     1.064,
+     0.692,
+     -0.351
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -1.06,
+     0.412,
+     0.361
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -1.106,
+     0.756,
+     -0.179
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.189,
+     0.762,
+     1.104
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -0.867,
+     0.29,
+     0.709
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     1.119,
+     0.937,
+     -0.055
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     1.082,
+     0.785,
+     -0.291
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     1.116,
+     0.729,
+     -0.095
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -1.107,
+     0.54,
+     0.167
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -0.764,
+     0.125,
+     0.819
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -0.71,
+     0.338,
+     -0.866
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -1.064,
+     0.689,
+     0.351
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.778,
+     0.48,
+     -0.806
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.855,
+     0.94,
+     -0.723
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.784,
+     0.41,
+     -0.8
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -1.112,
+     0.293,
+     0.131
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -1.12,
+     0.274,
+     -0.007
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.673,
+     0.865,
+     0.895
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     1.098,
+     0.508,
+     -0.222
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.8,
+     0.78,
+     0.784
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -0.932,
+     0.661,
+     -0.622
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.949,
+     0.765,
+     -0.595
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     1.079,
+     0.506,
+     0.299
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -1.114,
+     0.771,
+     -0.113
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -0.857,
+     0.781,
+     0.721
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.712,
+     0.436,
+     -0.865
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -0.549,
+     0.905,
+     0.976
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     1.031,
+     0.245,
+     0.438
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -1.045,
+     0.228,
+     -0.404
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.964,
+     0.786,
+     -0.57
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -1.08,
+     0.803,
+     -0.298
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.672,
+     0.659,
+     -0.896
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -0.786,
+     0.566,
+     0.798
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -1.053,
+     0.112,
+     -0.382
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.715,
+     0.652,
+     -0.862
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     0.154,
+     0.894,
+     1.109
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -0.378,
+     0.841,
+     1.054
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     1.111,
+     0.279,
+     -0.14
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -1.076,
+     0.349,
+     0.31
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -1.093,
+     0.598,
+     0.246
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck",
+    "ink": false
+   },
+   {
+    "on": "torso",
+    "units": "body",
+    "shape": "sphere",
+    "at": [
+     -1.063,
+     0.456,
+     0.352
+    ],
+    "size": [
+     0.035
+    ],
+    "c": "fleck2",
+    "ink": false
+   }
+  ]
+ },
+ "sizesSrc": "AC-7 step 1.1 (Kai 11/12, reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png): design values for the role identity at 480 px; tuned by eye on the front view",
+ "sizes": {
+  "bottomY": {
+   "value": -0.18,
+   "unit": "fraction of torso height, hem height",
+   "range": [
+    -0.36,
+    0.6
+   ]
+  },
+  "topY": {
+   "value": 0.99,
+   "unit": "fraction of torso height, shoulder line",
+   "range": [
+    0.5,
+    1.0
+   ]
+  },
+  "fullness": {
+   "value": 1.3569999999999998,
+   "unit": "ratio of torso radius; bulk of the garment",
+   "range": [
+    0.6785,
+    2.714
+   ]
+  },
+  "outset": {
+   "value": 0.014,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.0,
+    0.03
+   ]
+  },
+  "neckDepth": {
+   "value": 0.48,
+   "unit": "fraction of torso height, how far the neck cut drops at the front",
+   "range": [
+    0.0,
+    0.6
+   ]
+  },
+  "neckHalfWidth": {
+   "value": 0.5,
+   "unit": "fraction of body radius, half width of the neck cut at the shoulder line",
+   "range": [
+    0.25,
+    1.0
+   ]
+  },
+  "neckExponent": {
+   "value": 1.0,
+   "unit": "ratio, 1 is a V, 2 or more a rounder U",
+   "range": [
+    1,
+    3
+   ]
+  },
+  "hemRibHeight": {
+   "value": 0,
+   "unit": "fraction of torso height, rib band at the hem (0 none)",
+   "range": [
+    0.0,
+    0.2
+   ]
+  },
+  "ribOutset": {
+   "value": 0.004,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.001,
+    0.02
+   ]
+  },
+  "neckTrimTube": {
+   "value": 0,
+   "unit": "m at the reference body; times height / referenceHeight, neck trim thickness (0 none)",
+   "range": [
+    0.0,
+    0.02
+   ]
+  },
+  "zipTube": {
+   "value": 0.004,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.001,
+    0.01
+   ]
+  },
+  "collarTube": {
+   "value": 0,
+   "unit": "m at the reference body; times height / referenceHeight, collar ring thickness (0 none)",
+   "range": [
+    0.0,
+    0.04
+   ]
+  },
+  "collarRadius": {
+   "value": 0.46,
+   "unit": "fraction of body radius",
+   "range": [
+    0.3,
+    0.9
+   ]
+  },
+  "collarLift": {
+   "value": 0.0,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    -0.03,
+    0.05
+   ]
+  },
+  "pocketY": {
+   "value": 0.24,
+   "unit": "fraction of torso height",
+   "range": [
+    0.1,
+    0.6
+   ]
+  },
+  "pocketX": {
+   "value": 0.55,
+   "unit": "fraction of body radius",
+   "range": [
+    0.3,
+    0.8
+   ]
+  },
+  "pocketWidth": {
+   "value": 0.085,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.03,
+    0.12
+   ]
+  },
+  "pocketHeight": {
+   "value": 0.06,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.03,
+    0.1
+   ]
+  },
+  "pocketDepth": {
+   "value": 0.02,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.01,
+    0.04
+   ]
+  },
+  "pocketRound": {
+   "value": 0.008,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.002,
+    0.02
+   ]
+  },
+  "pocketOutset": {
+   "value": 0.012,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.004,
+    0.03
+   ]
+  },
+  "pocketTurn": {
+   "value": 0.8,
+   "unit": "ratio",
+   "range": [
+    0.4,
+    1.2
+   ]
+  },
+  "lapelWidth": {
+   "value": 0.46,
+   "unit": "fraction of body radius, width of the folded-back lapel panel (0 none)",
+   "range": [
+    0,
+    0.6
+   ]
+  },
+  "lapelLength": {
+   "value": 1.0,
+   "unit": "fraction of the neck cut depth, how far down the V edge the lapel runs",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "lapelOutset": {
+   "value": 0.011,
+   "unit": "m at the reference body; times height / referenceHeight, lapel lift off the shell",
+   "range": [
+    0,
+    0.02
+   ]
+  },
+  "buttonCount": {
+   "value": 2,
+   "unit": "count, buttons on the front centre line (0 none)",
+   "range": [
+    0,
+    6
+   ]
+  },
+  "buttonRadius": {
+   "value": 0.013,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0,
+    0.02
+   ]
+  },
+  "buttonTopY": {
+   "value": 0.5,
+   "unit": "fraction of torso height, top button",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "buttonBottomY": {
+   "value": 0.33,
+   "unit": "fraction of torso height, bottom button",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "flapHeight": {
+   "value": 0.04,
+   "unit": "m at the reference body; times height / referenceHeight, pocket flap height (0 none)",
+   "range": [
+    0,
+    0.05
+   ]
+  },
+  "flapOverhang": {
+   "value": 0.006,
+   "unit": "m at the reference body; times height / referenceHeight, how far the flap passes the pocket at the top and both sides",
+   "range": [
+    0,
+    0.02
+   ]
+  },
+  "sleeveLength": {
+   "value": 0.9,
+   "unit": "fraction of arm length, sleeve from the shoulder down (0 none)",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "sleeveFullness": {
+   "value": 1.3,
+   "unit": "ratio of arm radius; must exceed 1 whenever sleeveLength is above 0 (gate L2 sleeve row)",
+   "range": [
+    0,
+    2
+   ]
+  },
+  "cuffHeight": {
+   "value": 0.07,
+   "unit": "fraction of sleeve length, trim cuff band at the sleeve end",
+   "range": [
+    0,
+    0.3
+   ]
+  },
+  "seamTube": {
+   "value": 0,
+   "unit": "m at the reference body; times height / referenceHeight, shoulder seam thickness (0 none)",
+   "range": [
+    0,
+    0.008
+   ]
+  },
+  "foldCount": {
+   "value": 0,
+   "unit": "count, waist ripples above the hem rib (0 none)",
+   "range": [
+    0,
+    6
+   ]
+  },
+  "foldDepth": {
+   "value": 0,
+   "unit": "fraction of shell radius, how deep a ripple is pressed in (0 none)",
+   "range": [
+    0,
+    0.1
+   ]
+  },
+  "foldY": {
+   "value": 0.33,
+   "unit": "fraction of torso height, centre of the lowest ripple",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "foldWidth": {
+   "value": 0.04,
+   "unit": "fraction of torso height, width of one ripple",
+   "range": [
+    0,
+    0.1
+   ]
+  },
+  "foldSpacing": {
+   "value": 0.05,
+   "unit": "fraction of torso height, centre to centre distance between ripples; each ripple acts only inside its own width",
+   "range": [
+    0,
+    0.15
+   ]
+  },
+  "shirtCollar": {
+   "value": 0,
+   "unit": "fraction of the neck cut half width, reach of the shirt collar flap inside the V (0 none)",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "shirtCollarDrop": {
+   "value": 0.35,
+   "unit": "fraction of the neck cut depth, how far the collar tip drops into the V",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "shirtCollarRise": {
+   "value": 0.0,
+   "unit": "fraction of torso height, collar above the shoulder line",
+   "range": [
+    0,
+    0.05
+   ]
+  },
+  "breastSide": {
+   "value": 1,
+   "unit": "side of the chest, +1 wearer's left, -1 wearer's right",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  "breastX": {
+   "value": 0.62,
+   "unit": "fraction of body radius, pocket centre from the middle line",
+   "range": [
+    0.25,
+    0.8
+   ]
+  },
+  "breastY": {
+   "value": 0.62,
+   "unit": "fraction of torso height, pocket mouth",
+   "range": [
+    0.5,
+    0.95
+   ]
+  },
+  "breastTurn": {
+   "value": 0.8,
+   "unit": "ratio, how far the pocket turns with the chest curve",
+   "range": [
+    0.4,
+    1.2
+   ]
+  },
+  "weltOutset": {
+   "value": 0.012,
+   "unit": "m at the reference body; times height / referenceHeight, welt lift off the jacket shell",
+   "range": [
+    0.004,
+    0.03
+   ]
+  },
+  "weltWidth": {
+   "value": 0.085,
+   "unit": "m at the reference body; times height / referenceHeight, welt width",
+   "range": [
+    0.025,
+    0.1
+   ]
+  },
+  "weltHeight": {
+   "value": 0.02,
+   "unit": "m at the reference body; times height / referenceHeight, welt height",
+   "range": [
+    0.006,
+    0.024
+   ]
+  },
+  "weltDepth": {
+   "value": 0.012,
+   "unit": "m at the reference body; times height / referenceHeight, welt depth",
+   "range": [
+    0.006,
+    0.024
+   ]
+  },
+  "weltRound": {
+   "value": 0.005,
+   "unit": "m at the reference body; times height / referenceHeight, welt corner radius (under half the smallest welt side)",
+   "range": [
+    0.001,
+    0.006
+   ]
+  },
+  "ruleDx": {
+   "value": -0.008,
+   "unit": "m at the reference body; times height / referenceHeight, slide rule offset from the pocket centre, along the chest",
+   "range": [
+    -0.02,
+    0.02
+   ]
+  },
+  "ruleWidth": {
+   "value": 0.026,
+   "unit": "m at the reference body; times height / referenceHeight, slide rule width",
+   "range": [
+    0.007,
+    0.028
+   ]
+  },
+  "ruleLength": {
+   "value": 0.15,
+   "unit": "m at the reference body; times height / referenceHeight, slide rule length, bottom to top",
+   "range": [
+    0.04,
+    0.17
+   ]
+  },
+  "ruleDepth": {
+   "value": 0.006,
+   "unit": "m at the reference body; times height / referenceHeight, slide rule thickness",
+   "range": [
+    0.003,
+    0.012
+   ]
+  },
+  "ruleRound": {
+   "value": 0.002,
+   "unit": "m at the reference body; times height / referenceHeight, slide rule corner radius (under half the thickness)",
+   "range": [
+    0.0005,
+    0.003
+   ]
+  },
+  "ruleSink": {
+   "value": 0.03,
+   "unit": "m at the reference body; times height / referenceHeight, how far the rule end sits below the pocket mouth",
+   "range": [
+    0.01,
+    0.06
+   ]
+  },
+  "ruleLeanRad": {
+   "value": 0.14,
+   "unit": "rad, slide rule lean away from the chest middle (negative leans toward it)",
+   "range": [
+    -0.3,
+    0.3
+   ]
+  },
+  "ruleBehind": {
+   "value": 0.003,
+   "unit": "m at the reference body; times height / referenceHeight, slide rule depth behind the welt front face (0 flush)",
+   "range": [
+    0,
+    0.01
+   ]
+  },
+  "cursorWidthRatio": {
+   "value": 1.5,
+   "unit": "ratio, cursor width over the rule width",
+   "range": [
+    1,
+    2
+   ]
+  },
+  "cursorDepthRatio": {
+   "value": 1.7,
+   "unit": "ratio, cursor thickness over the rule thickness",
+   "range": [
+    1,
+    2.5
+   ]
+  },
+  "cursorHeight": {
+   "value": 0.018,
+   "unit": "m at the reference body; times height / referenceHeight, cursor height along the rule",
+   "range": [
+    0.006,
+    0.024
+   ]
+  },
+  "cursorRound": {
+   "value": 0.002,
+   "unit": "m at the reference body; times height / referenceHeight, cursor corner radius (under half the cursor thickness)",
+   "range": [
+    0.0005,
+    0.004
+   ]
+  },
+  "cursorY": {
+   "value": 0.78,
+   "unit": "fraction of rule length from the bottom, cursor centre",
+   "range": [
+    0.4,
+    0.95
+   ]
+  },
+  "pencilDx": {
+   "value": 0.028,
+   "unit": "m at the reference body; times height / referenceHeight, pencil offset from the pocket centre, along the chest",
+   "range": [
+    -0.03,
+    0.03
+   ]
+  },
+  "pencilLeanRad": {
+   "value": -0.12,
+   "unit": "rad, pencil lean (negative leans toward the chest middle)",
+   "range": [
+    -0.3,
+    0.3
+   ]
+  },
+  "pencilRadius": {
+   "value": 0.0095,
+   "unit": "m at the reference body; times height / referenceHeight, pencil radius",
+   "range": [
+    0.003,
+    0.011
+   ]
+  },
+  "pencilLength": {
+   "value": 0.15,
+   "unit": "m at the reference body; times height / referenceHeight, pencil length without the tip",
+   "range": [
+    0.04,
+    0.18
+   ]
+  },
+  "pencilTip": {
+   "value": 0.02,
+   "unit": "m at the reference body; times height / referenceHeight, sharpened tip length",
+   "range": [
+    0.006,
+    0.028
+   ]
+  },
+  "pencilSink": {
+   "value": 0.03,
+   "unit": "m at the reference body; times height / referenceHeight, how far the pencil end sits below the pocket mouth",
+   "range": [
+    0.01,
+    0.06
+   ]
+  },
+  "pencilBehind": {
+   "value": 0.004,
+   "unit": "m at the reference body; times height / referenceHeight, pencil depth behind the welt front face",
+   "range": [
+    0,
+    0.01
+   ]
+  },
+  "tickCount": {
+   "value": 9,
+   "unit": "count of scale ticks printed on the slide-rule face",
+   "range": [
+    0,
+    16
+   ]
+  },
+  "tickStart": {
+   "value": 0.12,
+   "unit": "fraction of rule length, first tick from the bottom",
+   "range": [
+    0.0,
+    0.5
+   ]
+  },
+  "tickGap": {
+   "value": 0.07,
+   "unit": "fraction of rule length between ticks",
+   "range": [
+    0.03,
+    0.14
+   ]
+  },
+  "tickHeight": {
+   "value": 0.002,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.0006,
+    0.0024
+   ]
+  },
+  "tickDepth": {
+   "value": 0.0012,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.0004,
+    0.0016
+   ]
+  },
+  "tickLongRatio": {
+   "value": 0.6,
+   "unit": "fraction of rule width, long tick",
+   "range": [
+    0.3,
+    0.9
+   ]
+  },
+  "tickShortRatio": {
+   "value": 0.35,
+   "unit": "fraction of rule width, short tick",
+   "range": [
+    0.15,
+    0.6
+   ]
+  },
+  "ferruleY": {
+   "value": 0.82,
+   "unit": "fraction of pencil length, brass band height",
+   "range": [
+    0.5,
+    0.95
+   ]
+  },
+  "ferruleHeight": {
+   "value": 0.008,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.004,
+    0.016
+   ]
+  },
+  "ferruleScale": {
+   "value": 1.12,
+   "unit": "ratio of pencil radius",
+   "range": [
+    1.0,
+    1.3
+   ]
+  },
+  "penDx": {
+   "value": -0.03,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    -0.03,
+    0.0
+   ]
+  },
+  "penLeanRad": {
+   "value": 0.05,
+   "unit": "radians, design maximum",
+   "range": [
+    -0.2,
+    0.2
+   ]
+  },
+  "penRadius": {
+   "value": 0.0085,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.004,
+    0.009
+   ]
+  },
+  "penLength": {
+   "value": 0.13,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.05,
+    0.14
+   ]
+  },
+  "penSink": {
+   "value": 0.035,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.015,
+    0.06
+   ]
+  },
+  "penBehind": {
+   "value": 0.006,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.0,
+    0.012
+   ]
+  },
+  "penBandScale": {
+   "value": 1.1,
+   "unit": "ratio of pen radius",
+   "range": [
+    1.0,
+    1.3
+   ]
+  },
+  "penBandHeight": {
+   "value": 0.004,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.002,
+    0.008
+   ]
+  },
+  "penBandFromTop": {
+   "value": 0.03,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.015,
+    0.06
+   ]
+  },
+  "penClipWidth": {
+   "value": 0.004,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.0015,
+    0.006
+   ]
+  },
+  "penClipLength": {
+   "value": 0.03,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.015,
+    0.06
+   ]
+  },
+  "penClipDepth": {
+   "value": 0.0015,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.0008,
+    0.003
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "modern"
+  ],
+  "setting": [
+   "city",
+   "office"
+  ]
+ }
+}

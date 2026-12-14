@@ -1,0 +1,33 @@
+"""Write a mutant copy of an object (object.json + cage.json) from one entry of object.checks.mutants.
+usage: python3 models/checks/mutate.py --object <object.json> --id <mutant id> --out <dir>
+ops: drop.patches / drop.prims (by name) / drop.parts (every patch and prim of a part), move {knot: [dx, dy, dz]}, params {name: value}, scale [sx, sy, sz] on every knot."""
+import sys, json, os
+
+a = dict(zip(sys.argv[1::2], sys.argv[2::2]))
+op = a['--object']; O = json.load(open(op))
+D = json.load(open(os.path.join(os.path.dirname(os.path.abspath(op)), O['cage'])))
+m = next(x for x in O['checks']['mutants'] if x['id'] == a['--id'])
+dp, dr = set(m.get('drop', {}).get('patches', [])), set(m.get('drop', {}).get('prims', []))
+for part in m.get('drop', {}).get('parts', []):
+    if part not in D['parts']:
+        raise SystemExit(f'mutant {m["id"]}: unknown part {part}')
+    dp |= {p['name'] for p in D['patches'] if p['part'] == part}; dr |= {p.get('name') for p in D.get('prims', []) if p['part'] == part}
+miss = (dp - {p['name'] for p in D['patches']}) | (dr - {p.get('name') for p in D.get('prims', [])})
+if miss:
+    raise SystemExit(f'mutant {m["id"]}: unknown names {sorted(miss)}')
+D['patches'] = [p for p in D['patches'] if p['name'] not in dp]
+D['prims'] = [p for p in D.get('prims', []) if p.get('name') not in dr]
+for g in D['points'].values():
+    for k, v in g['value'].items():
+        if k in m.get('move', {}):
+            g['value'][k] = [x + d for x, d in zip(v, m['move'][k])]
+        if 'scale' in m:
+            g['value'][k] = [x * s for x, s in zip(g['value'][k], m['scale'])]
+for k, v in m.get('params', {}).items():
+    D['params'][k]['value'] = v
+    for p in D['parts'].values():
+        p.get('params', {}).pop(k, None)
+os.makedirs(a['--out'], exist_ok=True)
+json.dump(dict(O, cage='cage.json', mutantOf=m['id']), open(f"{a['--out']}/object.json", 'w'), indent=1)
+json.dump(D, open(f"{a['--out']}/cage.json", 'w'))
+print('MUTANT', m['id'], m['kills'])

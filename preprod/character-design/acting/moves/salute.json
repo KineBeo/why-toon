@@ -1,0 +1,369 @@
+{
+ "about": "Move salute (Chào tay), authored. Heels click in (stance narrows), chest out, right hand snaps to the brow, holds, snaps back down.",
+ "units": {
+  "time": "seconds",
+  "position": "metres on the ground (x, z)",
+  "yaw, lean, roll, twist, chestLean, head, aim": "radians",
+  "handR, handL": "arm-relative offset from the shoulder, in arm lengths [side, up, forward]",
+  "stance": "[spread in hip widths, stagger as a fraction of the style step, hop in metres]"
+ },
+ "dur": 2.4,
+ "position": [
+  0.15,
+  3.4
+ ],
+ "tracks": {
+  "yaw": [
+   [
+    0,
+    0
+   ],
+   [
+    2.4,
+    0,
+    "eio"
+   ]
+  ],
+  "crouch": [
+   [
+    0,
+    0
+   ],
+   [
+    2.4,
+    0,
+    "eio"
+   ]
+  ],
+  "lean": [
+   [
+    0,
+    0
+   ],
+   [
+    2.4,
+    0,
+    "eio"
+   ]
+  ],
+  "roll": [
+   [
+    0,
+    0
+   ],
+   [
+    2.4,
+    0,
+    "eio"
+   ]
+  ],
+  "twist": [
+   [
+    0,
+    0
+   ],
+   [
+    2.4,
+    0,
+    "eio"
+   ]
+  ],
+  "chestLean": [
+   [
+    0,
+    0
+   ],
+   [
+    0.25,
+    -0.12,
+    "snap"
+   ],
+   [
+    1.9,
+    -0.12
+   ],
+   [
+    2.2,
+    0,
+    "eio"
+   ],
+   [
+    2.4,
+    0,
+    "eio"
+   ]
+  ],
+  "head": [
+   [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    0.25,
+    [
+     0,
+     -0.08,
+     0
+    ],
+    "snap"
+   ],
+   [
+    1.9,
+    [
+     0,
+     -0.08,
+     0
+    ]
+   ],
+   [
+    2.2,
+    [
+     0,
+     0,
+     0
+    ],
+    "eio"
+   ],
+   [
+    2.4,
+    [
+     0,
+     0,
+     0
+    ],
+    "eio"
+   ]
+  ],
+  "squash": [
+   [
+    0,
+    1
+   ],
+   [
+    0.25,
+    1.04,
+    "snap"
+   ],
+   [
+    1.9,
+    1.04
+   ],
+   [
+    2.2,
+    1,
+    "eio"
+   ],
+   [
+    2.4,
+    1,
+    "eio"
+   ]
+  ],
+  "bodySquash": [
+   [
+    0,
+    1
+   ],
+   [
+    2.4,
+    1,
+    "eio"
+   ]
+  ],
+  "stance": [
+   [
+    0,
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   [
+    0.25,
+    [
+     0.6,
+     0,
+     0
+    ],
+    "snap"
+   ],
+   [
+    1.9,
+    [
+     0.6,
+     0,
+     0
+    ]
+   ],
+   [
+    2.2,
+    [
+     1,
+     0,
+     0
+    ],
+    "eio"
+   ],
+   [
+    2.4,
+    [
+     1,
+     0,
+     0
+    ],
+    "eio"
+   ]
+  ],
+  "handR": [
+   [
+    0,
+    [
+     -0.12,
+     -0.92,
+     0.05
+    ]
+   ],
+   [
+    0.15,
+    [
+     -0.15,
+     -0.6,
+     0.15
+    ],
+    "eio"
+   ],
+   [
+    0.4,
+    [
+     -0.1,
+     0.15,
+     0.4
+    ],
+    "snap"
+   ],
+   [
+    1.7,
+    [
+     -0.1,
+     0.15,
+     0.4
+    ]
+   ],
+   [
+    1.95,
+    [
+     -0.15,
+     -0.9,
+     0.05
+    ],
+    "snap"
+   ],
+   [
+    2.3,
+    [
+     -0.12,
+     -0.92,
+     0.05
+    ],
+    "eo"
+   ],
+   [
+    2.4,
+    [
+     -0.12,
+     -0.92,
+     0.05
+    ],
+    "eio"
+   ]
+  ],
+  "aim": [
+   [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    2.4,
+    [
+     0,
+     0,
+     0
+    ],
+    "eio"
+   ]
+  ],
+  "handL": [
+   [
+    0,
+    [
+     0.12,
+     -0.92,
+     0.05
+    ]
+   ],
+   [
+    2.4,
+    [
+     0.12,
+     -0.92,
+     0.05
+    ],
+    "eio"
+   ]
+  ],
+  "face": [
+   [
+    0,
+    "R02"
+   ],
+   [
+    0.2,
+    "R18"
+   ],
+   [
+    2.1,
+    "R02"
+   ],
+   [
+    2.4,
+    "R02",
+    "eio"
+   ]
+  ],
+  "blinks": []
+ },
+ "events": [],
+ "intent": {
+  "contacts": [],
+  "plants": [
+   {
+    "foot": "R",
+    "from": 0,
+    "to": 2.4
+   },
+   {
+    "foot": "L",
+    "from": 0,
+    "to": 2.4
+   }
+  ],
+  "snapEvents": [],
+  "sync": [],
+  "sounds": []
+ },
+ "allowedArchetypes": [
+  "adult",
+  "child",
+  "baby",
+  "elder"
+ ]
+}

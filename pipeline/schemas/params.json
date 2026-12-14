@@ -1,0 +1,292 @@
+{
+  "version": 1,
+  "why": "Thresholds the signed oracle does not carry yet. Every value names its source; a check never types a number. Move each into the oracle when Kai signs it.",
+  "params": {
+    "G8_MOTION_MIN_PCT": {
+      "value": 8,
+      "unit": "% pixels changed per frame, mean over a shot (and over each second of a stretch)",
+      "source": "Kai 13/12 Màn 2 factor work: e2e-out/factors-m2/arena/c1/ours_by_shot.json, \"≥ 8 % per shot\" (motion_pct per shot)"
+    },
+    "G8_STILL_STRETCH_S": {
+      "value": 2,
+      "unit": "s",
+      "source": "Kai 13/12 Màn 2 factor work (brief to builder m2tools): a stretch of 2 s or more under G8_MOTION_MIN_PCT is a dead stretch"
+    },
+    "G8_PIXEL_DELTA": {
+      "value": 5,
+      "unit": "grey levels (0-255) between two frames that count a pixel as changed",
+      "source": "ước tính (m2tools 14/12): 5 reproduces ours_by_shot.json motion_pct within 1 point on S1-S10 of g18/run2 (S3 3.1 vs 2.72)"
+    },
+    "G8_MASK_Y0": { "value": 570, "unit": "px at 480x854", "source": "Kai 13/12 Màn 2 (brief to builder m2tools): subtitle band y 570-625 is masked" },
+    "G8_MASK_Y1": { "value": 625, "unit": "px at 480x854", "source": "Kai 13/12 Màn 2 (brief to builder m2tools): subtitle band y 570-625 is masked" },
+    "G8_MASK_REF_H": { "value": 854, "unit": "px: the frame height G8_MASK_Y0/Y1 are given at", "source": "the unit of G8_MASK_Y0/Y1 (px at 480x854); g8_measure.py scales the band by RES_FINAL_H / G8_MASK_REF_H" },
+    "LIGHT_SIG_DE": { "value": 5, "unit": "dE76 between a shot's preset signature and its reference", "source": "ước tính (B18): under COLOUR_DIFF 10; a wrong preset moves the key region by 15+ dE on the keyframes" },
+    "LOUD_I": {
+      "value": -14,
+      "unit": "LUFS integrated",
+      "source": "AC-11 v2 {LOUD}: YouTube -14 LUFS (Wikipedia Audio normalization)"
+    },
+    "LOUD_I_TOL": {
+      "value": 1,
+      "unit": "LU",
+      "source": "AC-11 v2 {LOUD} ±1; Edge-case G15 -15.5 to -12.5 is margin, not used here"
+    },
+    "LOUD_TP_MAX": {
+      "value": -1,
+      "unit": "dBTP",
+      "source": "AC-11 v2 {LOUD}: EBU R128 true peak -1 dBTP or lower"
+    },
+    "VOICE_OVER_MUSIC_DB": {
+      "value": 10,
+      "unit": "LU voice minus music",
+      "source": "AC-11 v2 G15 'music 10 dB or more under the voice'"
+    },
+    "STEM_NULL_WARN_DB": {
+      "value": -60,
+      "unit": "dB residue of stems sum minus mix",
+      "source": "AC-11 v2 {WARN} 'stem null -60 dB' (warning only, never fails)"
+    },
+    "CAPTION_CPS_MAX": {
+      "value": 20,
+      "unit": "characters per second",
+      "source": "AC-11 v2 {CAPTION}: Netflix Timed Text guides"
+    },
+    "CAPTION_LINE_MAX": {
+      "value": 42,
+      "unit": "characters per line",
+      "source": "AC-11 v2 {CAPTION}: Netflix Timed Text guides"
+    },
+    "CAPTION_LINES_MAX": {
+      "value": 2,
+      "unit": "lines per caption",
+      "source": "AC-11 v2 {CAPTION}: Netflix Timed Text guides"
+    },
+    "CAPTION_MIN_S": {
+      "value": 0.83,
+      "unit": "s on screen",
+      "source": "AC-11 v2 {CAPTION} 0.83 s (Netflix 20 frames); the swarm brief said 1.0 s, the signed AC wins"
+    },
+    "CAPTION_MAX_S": {
+      "value": 7,
+      "unit": "s on screen",
+      "source": "AC-11 v2 {CAPTION}: Netflix Timed Text guides"
+    },
+    "RES_FINAL_W": {
+      "value": 480,
+      "unit": "px",
+      "source": "AC-11 v2 {RES_FINAL} = 480 x 854, Kai 13/12 'B nhé'"
+    },
+    "RES_FINAL_H": {
+      "value": 854,
+      "unit": "px",
+      "source": "AC-11 v2 {RES_FINAL} = 480 x 854, Kai 13/12 'B nhé'"
+    },
+    "RENDER_QUALITY": {
+      "value": {
+        "ladder": {
+          "render_args": [],
+          "crf": 23
+        },
+        "final": {
+          "render_args": [
+            "--mb=1"
+          ],
+          "crf": 18
+        }
+      },
+      "unit": "runner render.mjs flags and libx264 CRF per production stage",
+      "source": "runner render.mjs: --mb=1 = the previs shutter (5-22 sub-frames of motion blur per frame, scene.js line 16), default one sample; ladder matches the locked reel (full.sh renders without --mb). CRF 23 = libx264 default, 18 = visually lossless (ffmpeg H.264 encoding guide). Size stays RES_FINAL 480x854 (render.mjs opens the page at 480x854). ước tính, Kai to sign"
+    },
+    "FPS": {
+      "value": "30/1",
+      "unit": "frames per second, constant",
+      "source": "AC-11 v2 {RES_REVIEW} and {HYGIENE} constant 30 fps"
+    },
+    "VCODEC": {
+      "value": "h264",
+      "unit": "codec",
+      "source": "AC-11 v2 {HYGIENE}: YouTube Help 10059070"
+    },
+    "PIX_FMT": {
+      "value": "yuv420p",
+      "unit": "pixel format",
+      "source": "AC-11 v2 {HYGIENE}"
+    },
+    "COLOR_TAG": {
+      "value": "bt709",
+      "unit": "colour primaries, transfer, matrix",
+      "source": "AC-11 v2 {HYGIENE} BT.709 tags"
+    },
+    "ACODEC": {
+      "value": "aac",
+      "unit": "codec",
+      "source": "AC-11 v2 {HYGIENE}"
+    },
+    "AUDIO_RATE": {
+      "value": 48000,
+      "unit": "Hz",
+      "source": "AC-11 v2 {HYGIENE} AAC 48 kHz"
+    },
+    "AUDIO_STREAMS": {
+      "value": 1,
+      "unit": "streams",
+      "source": "AC-11 v2 {HYGIENE} one audio stream"
+    },
+    "MAX_LEN_S": {
+      "value": 180,
+      "unit": "s",
+      "source": "AC-11 v2 {HYGIENE} under 180 s (YouTube Shorts)"
+    },
+    "LEN_TOL_FRAMES": {
+      "value": 1,
+      "unit": "frames",
+      "source": "AC-11 v2 G14 'length equals {LOCK} within 1 frame', cuts within 1 frame"
+    },
+    "PROXY_LEN_TOL_S": {
+      "value": 0.1,
+      "unit": "s",
+      "source": "AC-11 v2 G18 'length equals {LOCK} ±0.1 s'"
+    },
+    "BLACK_PIX_TH": {
+      "value": 0.1,
+      "unit": "ffmpeg blackdetect pix_th",
+      "source": "ffmpeg blackdetect default"
+    },
+    "BLACK_MIN_S": {
+      "value": 0.033,
+      "unit": "s (one frame at 30 fps)",
+      "source": "AC-11 v2 G14 '0 black frames' = one frame is an event"
+    },
+    "FREEZE_NOISE": {
+      "value": 0.001,
+      "unit": "ffmpeg freezedetect n (-60 dB)",
+      "source": "ffmpeg freezedetect default"
+    },
+    "FREEZE_MIN_S": {
+      "value": 2,
+      "unit": "s",
+      "source": "ffmpeg freezedetect default d=2; planned holds list not in the oracle yet"
+    },
+    "SCENE_CUT": {
+      "value": 0.3,
+      "unit": "ffmpeg scene score",
+      "source": "ffmpeg select scene doc example 0.3; ước tính",
+      "why": "extra scene changes above this score are listed, never failed"
+    },
+    "PROXY_TIME_MIN": {
+      "value": 120,
+      "unit": "minutes",
+      "source": "AC-11 v2 {PROXY_TIME} = 2 h, plan direction 13/12"
+    },
+    "PROXY_TIME_MARGIN": {
+      "value": 25,
+      "unit": "% over PROXY_TIME on the first proxy only",
+      "source": "AC-11 v2 Edge-case G18 (ước tính)"
+    },
+    "SELF_TEST_CASES": {
+      "value": 10,
+      "unit": "planted cases",
+      "source": "AC-11 v2 G2: planted skip, empty artifact, wrong input hash, old artifact, plus clean control and order (static before render); code-review 13/12: exit code control, step failed, step refused, row not run"
+    },
+    "LUMA_JUMP_WARN": {
+      "value": 8,
+      "unit": "% luma jump, last frame to first frame",
+      "source": "AC-11 v2 {WARN} 'cut luminance jump 8 %' (warning only, never fails)"
+    },
+    "CAPTIONS_MIN": {
+      "value": "lines of the words file",
+      "unit": "captions",
+      "source": "AC-11 v2 {N}: per row the sample count it expects; one caption or more per spoken line"
+    },
+    "CUT_PEAK_RATIO": {
+      "value": 10,
+      "unit": "scene score at the lock cut (±tol) over the median of its 1 s window",
+      "source": "ước tính; measured on the locked reel 13/12: smallest true lock cut ratio 30 (S7), so 10 leaves a 3x margin"
+    },
+    "G13_VOICE_LAG_MAX_S": {
+      "value": 0.5,
+      "unit": "s",
+      "source": "ước tính (B19 13/12, G13 measure): lag search window for the voice stem against the locked take"
+    },
+    "G13_VOICE_XCORR_MIN": {
+      "value": 0.5,
+      "unit": "normalised xcorr",
+      "source": "ước tính (B19 13/12, G13 measure): below this the voice stem is not the locked take (silence or other audio)"
+    },
+    "G13_HIT_SEARCH_S": {
+      "value": 0.25,
+      "unit": "s each side of the beat",
+      "source": "ước tính (B19 13/12, G13 measure): onset search window, wider than SOUND_HIT 0.1 s so a late hit is measured, not lost"
+    },
+    "G13_HIT_PRESENT_RATIO": {
+      "value": 2,
+      "unit": "peak / level just before",
+      "source": "ước tính (B19 13/12, G13 measure): a hit is present when its envelope peak is 2x the level just before it starts"
+    },
+    "G13_BANDS": {
+      "value": 24,
+      "unit": "log bands",
+      "source": "ước tính (B19 13/12, G13 measure): spectrogram bands for SOUND_CLASS_CORR; 24 bands x 10 ms keep every wrong class under 0.6 except paper vs whoosh (one family)"
+    },
+    "G13_BAND_HI_HZ": {
+      "value": 16000,
+      "unit": "Hz",
+      "source": "ước tính (B19 13/12, G13 measure): highest band edge"
+    },
+    "G13_ACCENT_LP_HZ": {
+      "value": 120,
+      "unit": "Hz",
+      "source": "ước tính (B19 13/12, G13 measure): music accents are low thumps; onsets measured under 120 Hz"
+    },
+    "G13_CUE_SEARCH_S": {
+      "value": 0.5,
+      "unit": "s each side of the cue",
+      "source": "ước tính (B19 13/12, G13 measure): accent search window, wider than the 0.3 s planted shift"
+    },
+    "G13_SILENT_DBFS": {
+      "value": -90,
+      "unit": "dBFS RMS over 10 ms",
+      "source": "ước tính (B19 13/12, G13 measure): digital silence (SILENT_GAP unit: s im lặng số), near the 16-bit floor"
+    },
+    "G13_GAP_MIN_REPORT_S": {
+      "value": 0.1,
+      "unit": "s",
+      "source": "ước tính (B19 13/12, G13 measure): gaps listed in the evidence from this length; SILENT_GAP judges them"
+    },
+    "G13_BAND_LO_HZ": {
+      "value": 40,
+      "unit": "Hz",
+      "source": "ước tính (B19 13/12, G13 measure): lowest band edge of the class spectrogram"
+    },
+    "G13_HIT_SPEC_S": {
+      "value": 0.6,
+      "unit": "s",
+      "source": "ước tính (B19 13/12, G13 measure): longest spectrogram span per hit (the class length, capped)"
+    },
+    "G13_HIT_PRE_S": {
+      "value": 0.05,
+      "unit": "s",
+      "source": "ước tính (B19 13/12, G13 measure): spectrogram starts this long before the onset"
+    },
+    "G13_SPEC_FLOOR_DB": {
+      "value": 40,
+      "unit": "dB under peak",
+      "source": "ước tính (B19 13/12, G13 measure): spectrogram floor; room tone under a hit sits below it"
+    },
+    "G13_HIT_BG_S": {
+      "value": 0.12,
+      "unit": "s",
+      "source": "ước tính (B19 13/12, G13 measure): room-tone level measured over this span just before the scripted hit starts"
+    },
+    "G13_HIT_SPEC_MIN_S": {
+      "value": 0.1,
+      "unit": "s",
+      "source": "ước tính (B19 13/12, G13 measure): shortest spectrogram span (a 50 ms tick still gets 10 frames)"
+    },
+    "G13_HIT_QUIET_RATIO": {
+      "value": 1.5,
+      "unit": "x level before the hit",
+      "source": "ước tính (B19 13/12, G13 measure): onset is searched after the last point this quiet, so a previous hit tail is not taken as the onset"
+    }
+  }
+}

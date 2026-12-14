@@ -1,0 +1,41 @@
+{
+ "id": "fatigues",
+ "kind": "pants",
+ "builder": "pants",
+ "socket": "torso",
+ "slots": {
+  "color": "fatigue-khaki"
+ },
+ "params": {
+  "seam": true,
+  "seamColor": "rgba(10,10,20,0.55)"
+ },
+ "sizesSrc": "trouser seam of char-ak/look/gunman.js and farmhand.js; fractions of the 1024 texture (px / 1024); range half to double: outside it the seam stops reading as a seam at 480x854",
+ "sizes": {
+  "seamWidth": {
+   "value": 0.00390625,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.001953125,
+    0.0078125
+   ]
+  },
+  "seamStart": {
+   "value": 0.029296875,
+   "unit": "fraction of the torso texture width or height",
+   "range": [
+    0.0146484375,
+    0.05859375
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "modern",
+   "1960s"
+  ],
+  "setting": [
+   "field"
+  ]
+ }
+}

@@ -1,0 +1,375 @@
+{
+ "about": "Move phone-call (Nghe điện thoại), authored. Hand to the ear (head tilts into it), listens, speaks in short bursts, nods, hand away.",
+ "units": {
+  "time": "seconds",
+  "position": "metres on the ground (x, z)",
+  "yaw, lean, roll, twist, chestLean, head, aim": "radians",
+  "handR, handL": "arm-relative offset from the shoulder, in arm lengths [side, up, forward]",
+  "stance": "[spread in hip widths, stagger as a fraction of the style step, hop in metres]"
+ },
+ "dur": 4.2,
+ "position": [
+  0.15,
+  3.4
+ ],
+ "tracks": {
+  "yaw": [
+   [
+    0,
+    0
+   ],
+   [
+    4.2,
+    0,
+    "eio"
+   ]
+  ],
+  "crouch": [
+   [
+    0,
+    0
+   ],
+   [
+    4.2,
+    0,
+    "eio"
+   ]
+  ],
+  "lean": [
+   [
+    0,
+    0
+   ],
+   [
+    4.2,
+    0,
+    "eio"
+   ]
+  ],
+  "roll": [
+   [
+    0,
+    0
+   ],
+   [
+    4.2,
+    0,
+    "eio"
+   ]
+  ],
+  "twist": [
+   [
+    0,
+    0
+   ],
+   [
+    4.2,
+    0,
+    "eio"
+   ]
+  ],
+  "chestLean": [
+   [
+    0,
+    0
+   ],
+   [
+    4.2,
+    0,
+    "eio"
+   ]
+  ],
+  "head": [
+   [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    0.8,
+    [
+     0,
+     0.02,
+     -0.18
+    ],
+    "eio"
+   ],
+   [
+    1.8,
+    [
+     0.05,
+     0.05,
+     -0.18
+    ],
+    "eio"
+   ],
+   [
+    2.4,
+    [
+     0.05,
+     -0.05,
+     -0.2
+    ],
+    "eio"
+   ],
+   [
+    3,
+    [
+     0.05,
+     0.1,
+     -0.16
+    ],
+    "eio"
+   ],
+   [
+    3.6,
+    [
+     0,
+     0.02,
+     -0.16
+    ]
+   ],
+   [
+    4.1,
+    [
+     0,
+     0,
+     0
+    ],
+    "eio"
+   ],
+   [
+    4.2,
+    [
+     0,
+     0,
+     0
+    ],
+    "eio"
+   ]
+  ],
+  "squash": [
+   [
+    0,
+    1
+   ],
+   [
+    4.2,
+    1,
+    "eio"
+   ]
+  ],
+  "bodySquash": [
+   [
+    0,
+    1
+   ],
+   [
+    4.2,
+    1,
+    "eio"
+   ]
+  ],
+  "stance": [
+   [
+    0,
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   [
+    4.2,
+    [
+     1,
+     0,
+     0
+    ],
+    "eio"
+   ]
+  ],
+  "handR": [
+   [
+    0,
+    [
+     -0.12,
+     -0.92,
+     0.05
+    ]
+   ],
+   [
+    0.3,
+    [
+     -0.3,
+     -0.5,
+     0.2
+    ],
+    "eio"
+   ],
+   [
+    0.8,
+    [
+     -0.28,
+     0.05,
+     0.1
+    ],
+    "back"
+   ],
+   [
+    3.6,
+    [
+     -0.28,
+     0.05,
+     0.1
+    ]
+   ],
+   [
+    4.1,
+    [
+     -0.12,
+     -0.92,
+     0.05
+    ],
+    "eio"
+   ],
+   [
+    4.2,
+    [
+     -0.12,
+     -0.92,
+     0.05
+    ],
+    "eio"
+   ]
+  ],
+  "aim": [
+   [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    4.2,
+    [
+     0,
+     0,
+     0
+    ],
+    "eio"
+   ]
+  ],
+  "handL": [
+   [
+    0,
+    [
+     0.12,
+     -0.92,
+     0.05
+    ]
+   ],
+   [
+    1.8,
+    [
+     0.15,
+     -0.7,
+     0.3
+    ],
+    "eio"
+   ],
+   [
+    3.6,
+    [
+     0.15,
+     -0.7,
+     0.3
+    ]
+   ],
+   [
+    4.1,
+    [
+     0.12,
+     -0.92,
+     0.05
+    ],
+    "eio"
+   ],
+   [
+    4.2,
+    [
+     0.12,
+     -0.92,
+     0.05
+    ],
+    "eio"
+   ]
+  ],
+  "face": [
+   [
+    0,
+    "R02"
+   ],
+   [
+    0.8,
+    "R15"
+   ],
+   [
+    1.6,
+    {
+     "cycle": [
+      "T01",
+      "T02"
+     ],
+     "every": 0.16
+    }
+   ],
+   [
+    2.6,
+    "R03"
+   ],
+   [
+    3.6,
+    "R02"
+   ],
+   [
+    4.2,
+    "R02",
+    "eio"
+   ]
+  ],
+  "blinks": [
+   2.9
+  ]
+ },
+ "events": [],
+ "intent": {
+  "contacts": [],
+  "plants": [
+   {
+    "foot": "R",
+    "from": 0,
+    "to": 4.2
+   },
+   {
+    "foot": "L",
+    "from": 0,
+    "to": 4.2
+   }
+  ],
+  "snapEvents": [],
+  "sync": [],
+  "sounds": []
+ },
+ "allowedArchetypes": [
+  "adult",
+  "child",
+  "baby",
+  "elder"
+ ]
+}

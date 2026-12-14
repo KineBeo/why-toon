@@ -1,0 +1,71 @@
+--- a/previs/v3/world-run/scene.js
++++ b/previs/v3/world-run/scene.js
+@@ -14,3 +14,2 @@
+ import { nearFor, makeAsserts } from './asserts.js';
+-import { makeCast } from './cast.js';
+ const QS = new URLSearchParams(location.search), MB = +(QS.get('mb') || 0), TEAL = QS.get('teal') || 'always';   // teal=always: the previs teal shortcut strip stays after it grows; pulse: only while it pulses   // mb=1: the previs shutter (5-22 sub-frames); default one sample per frame
+@@ -26,4 +25,4 @@
+ 
+-function box(w, h, d, m, x, y, z, parent = scene, o = {}) { const g = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); g.name = 'block'; g.position.set(x, y, z); g.castShadow = o.cast !== false; g.receiveShadow = true; parent.add(g); if (o.occ) occluders.push(g); return g; }
+-function cyl(r, h, m, x, y, z, parent = scene, seg = 10) { const g = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), m); g.name = 'block'; g.position.set(x, y, z); g.castShadow = true; g.receiveShadow = true; parent.add(g); return g; }
++function box(w, h, d, m, x, y, z, parent = scene, o = {}) { const g = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); g.position.set(x, y, z); g.castShadow = o.cast !== false; g.receiveShadow = true; parent.add(g); if (o.occ) occluders.push(g); return g; }
++function cyl(r, h, m, x, y, z, parent = scene, seg = 10) { const g = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), m); g.position.set(x, y, z); g.castShadow = true; g.receiveShadow = true; parent.add(g); return g; }
+ // ---------- world
+@@ -105,3 +104,3 @@
+ const mug = box(0.09, 0.1, 0.09, col(20, 0.45, 0.45), 24.45, 0.88, 36.05);
+-const DR0 = scene.children.length; const DRESS = dress(THREE, scene, D, (await (await fetch('../locked-1212-t23/dress-peds.json')).json()).peds); const PREV_N_DRESS = scene.children.length; // round 12 set dressing
++const DR0 = scene.children.length; const DRESS = dress(THREE, scene, D, (await (await fetch('../locked-1212-t23/dress-peds.json')).json()).peds); // round 12 set dressing
+ { const CXp = D.plan.CX, MAP = (x, z) => z >= 0 ? [x, z] : z >= -4 ? [x, z - 48] : z >= -76 ? [CXp + (x - CXp) * 48 / 38, -152 + (z + 76) * 100 / 72] : [Math.abs(x - CXp) < 14 ? CXp + (x - CXp) * 1.12 : x, z - 76];
+@@ -167,3 +166,3 @@
+   const aL = arm(1), aR = arm(-1), lL = leg(1), lR = leg(-1); scene.add(root);
+-  root.traverse(o => { if (o.isMesh) { occluders.push(o); o.name = 'previs-actor'; } });
++  root.traverse(o => { if (o.isMesh) occluders.push(o); });
+   return { id, hue, root, pelvis, chest, head, aL, aR, lL, lR };
+@@ -171,6 +170,2 @@
+ const ACT = {}; for (const id of Object.keys(D.actors)) ACT[id] = makeActor(id, D.hue[id]);
+-// real cast (13/12): why-toon characters retargeted from the hidden block solver (cast.js); S9 is Braess on the engineer's S9 motion (Kai 13/12)
+-const CASTR = await makeCast(scene, ACT, await (await fetch('../acting/acting.json')).json(), new THREE.Vector3(-34, 44, 8), () => P, () => { const c = cars.find(x => x.taxi && x.g.visible); if (c) c.g.updateMatrixWorld(true); return c ? c.g : null; });
+-const NEX = await CASTR.extras(scene.children.slice(DR0, PREV_N_DRESS));
+-const RECAST = CASTR.recast, srcOf = (id, f) => { const m = RECAST[VD.segIds[VD.segs[f]]]; return m && id in m ? m[id] : id; };
+ const JNAME = { chest: o => o.chest, head: o => o.head, shL: o => o.aL.sh, shR: o => o.aR.sh, elL: o => o.aL.el, elR: o => o.aR.el, hipL: o => o.lL.hp, hipR: o => o.lR.hp, knL: o => o.lL.kn, knR: o => o.lR.kn };
+@@ -290,4 +285,2 @@
+     const c = bb.getCenter(new THREE.Vector3()); tested++; ray.set(new THREE.Vector3(c.x, bb.max.y + 40, c.z), new THREE.Vector3(0, -1, 0)); ray.far = 200; if (ray.intersectObjects(roots, true).length) { HIDE.push(o); o.visible = false; } }
+-  // preprod-audit (13/12): a previs block that no world place covers (it survived the ray hide above) is background filler with no swap.json entry (ground, far skyline, street houses): renamed so tools/preprod-audit.mjs lists it apart; stand-ins (previs-actor, a place that failed to build) stay named block/previs-actor and fail the audit
+-  { const H0 = new Set(HIDE); for (const o of scene.children.slice(0, PREV_N)) if (!H0.has(o) && !o.isLight) o.traverse(q => { if (q.isMesh && q.name === 'block') q.name = 'filler-block'; }); }
+   // vehicles: one model per kind, cloned per car, centred on the previs box; previs box meshes hidden
+@@ -297,3 +290,3 @@
+   // props: wrapper group per id at the previs pose (setState drives P[id]); the real asset sits base/centre-matched inside
+-  const PR = { map: [R + 'props/road-map.js', R + 'props/road-map.json', [0, -0.745, 0]], clip: [R + 'props/clipboard-tally.js', R + 'props/clipboard-tally.json', [-0.115, 0, 0]], 'pen-e': [R + 'props/pen.js', R + 'props/pen.json', [0, 0, 0]], 'pen-b': [R + 'props/pen.js', R + 'props/pen.json', [0, 0, 0]],
++  const PR = { clip: [R + 'props/clipboard-tally.js', R + 'props/clipboard-tally.json', [-0.115, 0, 0]], 'pen-e': [R + 'props/pen.js', R + 'props/pen.json', [0, 0, 0]], 'pen-b': [R + 'props/pen.js', R + 'props/pen.json', [0, 0, 0]],
+     'barrier-1': [A + 'props/barrier.js', A + 'props/barrier.json', [0, -0.55, 0]], 'barrier-2': [A + 'props/barrier.js', A + 'props/barrier.json', [0, -0.55, 0]], paper: [A + 'props/paper.js', A + 'props/paper.json', [0, -0.005, 0]],
+@@ -301,4 +294,2 @@
+   const nProp = []; for (const [id, [js, json, off]] of Object.entries(PR)) { const g = await mk1(js, json, () => ({})), w = new THREE.Group(); g.position.set(...off); w.add(g); w.visible = false; scene.remove(P[id]); scene.add(w); P[id] = w; nProp.push(id); }
+-  { const w = P.map; w.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(w.children[0]), sz = bb.getSize(new THREE.Vector3()), lo = w.worldToLocal(bb.max.clone()); // the plan Kai saw in the previs: red X over the new road + BOOM, drawn on the real road-map sheet (lock 13/12: the audit swap had dropped it)
+-    const pl = new THREE.Mesh(new THREE.PlaneGeometry(sz.x * 0.97, sz.z * 0.97), new THREE.MeshBasicMaterial({ map: mapTex(), polygonOffset: true, polygonOffsetFactor: -2 })); pl.rotation.x = -Math.PI / 2; const c = w.worldToLocal(bb.getCenter(new THREE.Vector3())); pl.position.set(c.x, lo.y + 0.002, c.z); pl.name = 'prop-map-plan'; w.add(pl); }
+   for (let i = 1; i <= 5; i++) { scene.remove(P['tally' + i]); P['tally' + i] = new THREE.Group(); scene.add(P['tally' + i]); } // the tally marks are drawn on the clipboard-tally sheet
+@@ -327,3 +318,2 @@
+   window.SWPL = pl;
+-  if (QS.get('zmut') === '1') { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 72).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xd01c8b })); m.scale.set(40, 1, 46); m.position.set(D.plan.CX, 0.02, (D.plan.ZF + D.plan.ZM) / 2); m.name = 'mutant-coplanar'; scene.add(m); }   // tools/world-test.mjs flicker mutant: a 2nd plane exactly at the park lawn height (LAYERS.GRASS)
+   window.WORLDINFO = { asserts: ASR.log, fixed: FIXED, teal: TEAL, places: PINFO, tested, hidden: HIDE.length, cars: nCar, props: nProp, light: LIGHT_TABLE.map(r => ({ from: r[0], shot: r[1], preset: r[2], override: r[3], place: r[4], why: r[5] })) };
+@@ -350,7 +340,5 @@
+   for (const id of PROPIDS) { const a = D.props[id][fl], b = D.props[id][fh], r = lerpA(a, b, u), m = P[id]; m.position.set(r[0], r[1], r[2]); m.rotation.set(r[3], r[4], r[5]); m.visible = (u < 0.5 ? a[6] : b[6]) > 0.5; if (id.startsWith('cross')) { m.scale.z = Math.max(0.01, r[5]); m.rotation.set(0, r[4], 0); } if (id === 'clip' || id.startsWith('tally')) m.rotation.set(0, r[4], 0); }
+-  for (const [id, A] of Object.entries(ACT)) { const sid = srcOf(id, fl), src = D.actors[sid || id], a = src[fl], b = src[fh], r = lerpA(a, b, u); A.root.visible = sid !== null && (u < 0.5 ? a[a.length - 1] : b[b.length - 1]) > 0.5; A.root.position.set(r[0], 0, r[2]); A.root.rotation.y = r[3]; A.pelvis.position.y = 0.92 + r[1];
++  for (const [id, A] of Object.entries(ACT)) { const a = D.actors[id][fl], b = D.actors[id][fh], r = lerpA(a, b, u); A.root.visible = (u < 0.5 ? a[a.length - 1] : b[b.length - 1]) > 0.5; A.root.position.set(r[0], 0, r[2]); A.root.rotation.y = r[3]; A.pelvis.position.y = 0.92 + r[1];
+     D.JN.forEach((j, k) => { const o = JNAME[j](A); o.rotation.set(r[4 + k * 3] * d2r, r[5 + k * 3] * d2r, r[6 + k * 3] * d2r, 'XYZ'); }); A.root.updateMatrixWorld(true);
+-    ik(A, 1, r[34], r.slice(35, 38)); ik(A, -1, r[38], r.slice(39, 42)); A.root.updateMatrixWorld(true);
+-    CASTR.pose(id, A, fl, sid || id, { w: r[34], tg: r.slice(35, 38) }, { w: r[38], tg: r.slice(39, 42) }, x / FPS, VD.segIds[VD.segs[fl]]); }
+-  CASTR.poseExtras(x / FPS);
++    ik(A, 1, r[34], r.slice(35, 38)); ik(A, -1, r[38], r.slice(39, 42)); A.root.updateMatrixWorld(true); }
+   SW(x / FPS); scene.updateMatrixWorld(true); return { f: fl, pos, tg, mm };
+@@ -384,5 +372,3 @@
+   const bw = Math.max(...L.map(l => c.measureText(l).width)) + 28; c.fillStyle = 'rgba(0,0,0,0.78)'; c.beginPath(); c.roundRect((W - bw) / 2, by, bw, bh, 10); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; L.forEach((l, i) => c.fillText(l, W / 2, by + 9 + lh / 2 + i * lh)); c.restore(); }
+-// review label override (Kai 13/12, runner side; the locked data.json says "the engineer", S9 is Braess)
+-const S9_LABEL = 'Braess taps a paper with the same park plan';
+-function hud(f, st) { const c = rctx; c.drawImage(acc, 0, 0); const [sid, beat0, move] = VD.hud[f], t = f / FPS, beat = sid === 'S9' && /engineer taps a paper/.test(beat0) ? S9_LABEL : beat0;
++function hud(f, st) { const c = rctx; c.drawImage(acc, 0, 0); const [sid, beat, move] = VD.hud[f], t = f / FPS;
+   c.fillStyle = 'rgba(8,10,14,0.72)'; c.fillRect(0, 0, W, 62); c.fillRect(0, H - 40, W, 40); c.font = 'bold 20px sans-serif'; c.fillStyle = '#fff'; c.fillText(sid, 10, 24); c.font = '15px sans-serif'; c.fillStyle = '#ffd060'; c.fillText(beat, 66, 24);
+@@ -420,3 +406,2 @@
+   drawClocks(actx, f); drawRoof(actx, f); drawBoom(actx, f); const clean = acc.toDataURL('image/jpeg', 0.93).split(',')[1]; hud(f, st); caption(rctx, f); const review = rev.toDataURL('image/jpeg', 0.93).split(',')[1]; return { clean, review, tel }; };
+-window.DBG = { scene, camera, setState, THREE };
+-window.castProbe = f => { setState(f); return JSON.parse(JSON.stringify(CASTR.W)); }; window.READY = true;
++window.DBG = { scene, camera, setState, THREE }; window.READY = true;

@@ -1,0 +1,40 @@
+{
+ "id": "gold-ring",
+ "kind": "hands",
+ "builder": "hands",
+ "socket": "hand_R",
+ "slots": {
+  "color": "hand-bare",
+  "fingerless": "brass"
+ },
+ "params": {},
+ "sizesSrc": "AC-6 G8 new part on the existing hands builder: the wrap band shrunk to a thin brass ring on each hand; range half to double",
+ "sizes": {
+  "bandRadius": {
+   "value": 1.0,
+   "unit": "fraction of hand radius",
+   "range": [
+    0.45,
+    1.8
+   ]
+  },
+  "bandTube": {
+   "value": 0.22,
+   "unit": "fraction of hand radius",
+   "range": [
+    0.11,
+    0.44
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "modern",
+   "1960s"
+  ],
+  "setting": [
+   "field",
+   "city"
+  ]
+ }
+}

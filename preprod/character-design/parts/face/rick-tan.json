@@ -1,0 +1,24 @@
+{
+ "id": "rick-tan",
+ "kind": "face",
+ "builder": "rick",
+ "socket": "head",
+ "slots": {
+  "skin": "skin-tan"
+ },
+ "params": {
+  "decals": "faces/",
+  "defaultFace": "R02"
+ },
+ "facets": {
+  "era": [
+   "modern",
+   "1960s"
+  ],
+  "setting": [
+   "city",
+   "field",
+   "office"
+  ]
+ }
+}

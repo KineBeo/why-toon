@@ -1,0 +1,278 @@
+{
+ "about": "Move lean-out (Thò đầu ra cửa xe), extracted from acting/sb-L02.json, 0 to 7.15 s. Seated, shoulders twist and the head swings out of the window, a rumble, stays leaning out. Seated hold; the shot supplies the cab seat.",
+ "units": {
+  "time": "seconds",
+  "position": "metres on the ground (x, z)",
+  "yaw, lean, roll, twist, chestLean, head, aim": "radians",
+  "handR, handL": "arm-relative offset from the shoulder, in arm lengths [side, up, forward]",
+  "stance": "[spread in hip widths, stagger as a fraction of the style step, hop in metres]"
+ },
+ "dur": 7.15,
+ "position": [
+  0,
+  0
+ ],
+ "tracks": {
+  "yaw": [
+   [
+    0,
+    0
+   ]
+  ],
+  "crouch": [
+   [
+    0,
+    0
+   ]
+  ],
+  "lean": [
+   [
+    0,
+    0
+   ]
+  ],
+  "roll": [
+   [
+    0,
+    0
+   ],
+   [
+    5.6,
+    -0.04,
+    null
+   ],
+   [
+    6.3,
+    -0.32,
+    "eio"
+   ]
+  ],
+  "twist": [
+   [
+    0,
+    0
+   ],
+   [
+    5.6,
+    0.05,
+    null
+   ],
+   [
+    6.3,
+    0.45,
+    "eio"
+   ]
+  ],
+  "chestLean": [
+   [
+    0,
+    0.05
+   ],
+   [
+    6.3,
+    0.12,
+    "eio"
+   ]
+  ],
+  "head": [
+   [
+    0,
+    [
+     0,
+     0,
+     0.05
+    ]
+   ],
+   [
+    6,
+    [
+     0.1,
+     0,
+     0.05
+    ],
+    null
+   ],
+   [
+    6.5,
+    [
+     0.2,
+     -0.2,
+     -0.1
+    ],
+    "eio"
+   ],
+   [
+    6.72,
+    [
+     0.35,
+     -0.6,
+     -0.2
+    ],
+    "back"
+   ]
+  ],
+  "squash": [
+   [
+    0,
+    1
+   ]
+  ],
+  "bodySquash": [
+   [
+    0,
+    1
+   ],
+   [
+    6.65,
+    1,
+    null
+   ],
+   [
+    6.8,
+    1.03,
+    "eo"
+   ],
+   [
+    6.95,
+    0.98,
+    "eio"
+   ],
+   [
+    7.1,
+    1.03,
+    "eio"
+   ]
+  ],
+  "stance": [
+   [
+    0,
+    [
+     1,
+     0,
+     0
+    ]
+   ]
+  ],
+  "handR": [
+   [
+    0,
+    [
+     -0.2,
+     -0.55,
+     0.55
+    ]
+   ]
+  ],
+  "aim": [
+   [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  "handL": [
+   [
+    0,
+    [
+     0.2,
+     -0.6,
+     0.4
+    ]
+   ],
+   [
+    6.1,
+    [
+     0.2,
+     -0.6,
+     0.4
+    ],
+    null
+   ],
+   [
+    6.7,
+    [
+     0.85,
+     0.15,
+     0.4
+    ],
+    "eo"
+   ]
+  ],
+  "face": [
+   [
+    0,
+    "R15"
+   ],
+   [
+    6.45,
+    "R05",
+    null
+   ]
+  ],
+  "blinks": [
+   1
+  ],
+  "hipHeight": [
+   [
+    0,
+    0.64
+   ]
+  ],
+  "footR": [
+   [
+    0,
+    {
+     "height": 0,
+     "side": -0.06,
+     "forward": 0.5
+    }
+   ]
+  ],
+  "footL": [
+   [
+    0,
+    {
+     "height": 0,
+     "side": 0.06,
+     "forward": 0.5
+    }
+   ]
+  ]
+ },
+ "events": [],
+ "intent": {
+  "contacts": [],
+  "plants": [
+   {
+    "foot": "R",
+    "from": 0,
+    "to": 7.15
+   },
+   {
+    "foot": "L",
+    "from": 0,
+    "to": 7.15
+   }
+  ],
+  "snapEvents": [],
+  "sync": [],
+  "sounds": [],
+  "seats": [
+   {
+    "id": "cab-seat",
+    "from": 0,
+    "to": 7.15,
+    "height": 0.64
+   }
+  ]
+ },
+ "allowedArchetypes": [
+  "adult",
+  "child",
+  "baby",
+  "elder"
+ ]
+}

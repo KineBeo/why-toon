@@ -1,0 +1,121 @@
+{
+ "id": "bare-feet",
+ "kind": "feet",
+ "builder": "boots",
+ "socket": "feet",
+ "slots": {
+  "color": "skin-day",
+  "sole": "skin-tan"
+ },
+ "params": {},
+ "sizesSrc": "AC-7 step 1.1 (Kai 11/12, reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png): design values for the role identity at 480 px; tuned by eye on the front view",
+ "sizes": {
+  "bootHalfWidth": {
+   "value": 0.04,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.0225,
+    0.09
+   ]
+  },
+  "bootHalfHeight": {
+   "value": 0.032,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.025,
+    0.1
+   ]
+  },
+  "bootHalfLength": {
+   "value": 0.075,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.0425,
+    0.17
+   ]
+  },
+  "bootY": {
+   "value": 0.03,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.02,
+    0.08
+   ]
+  },
+  "bootZ": {
+   "value": 0.03,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.015,
+    0.06
+   ]
+  },
+  "soleWidth": {
+   "value": 0.07,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.045,
+    0.18
+   ]
+  },
+  "soleHeight": {
+   "value": 0.006,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.009,
+    0.036
+   ]
+  },
+  "soleLength": {
+   "value": 0.13,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.09,
+    0.36
+   ]
+  },
+  "soleRounding": {
+   "value": 0.008,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.004,
+    0.016
+   ]
+  },
+  "soleY": {
+   "value": 0.004,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.0045,
+    0.018
+   ]
+  },
+  "soleZ": {
+   "value": 0.03,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.015,
+    0.06
+   ]
+  },
+  "ankleSink": {
+   "value": 0.01,
+   "unit": "m at the reference body; times height / referenceHeight",
+   "range": [
+    0.005,
+    0.02
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "modern",
+   "1960s"
+  ],
+  "setting": [
+   "city",
+   "field",
+   "office"
+  ]
+ }
+}

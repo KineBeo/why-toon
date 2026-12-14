@@ -1,0 +1,559 @@
+{
+ "id": "ruler-crown-jewelled",
+ "kind": "headwear",
+ "builder": "kit",
+ "socket": "head",
+ "slots": {
+  "color": "gold-bright",
+  "gem": "kerchief-red",
+  "velvet": "velvet-red",
+  "gem2": "gem-blue",
+  "gem3": "gem-green",
+  "pearl": "ermine-white"
+ },
+ "params": {
+  "under": "crown",
+  "items": [
+   {
+    "on": "under",
+    "shape": "dome",
+    "at": [
+     0,
+     0.02,
+     0
+    ],
+    "size": [
+     0.882,
+     1.2
+    ],
+    "scale": [
+     1,
+     0.9,
+     1
+    ],
+    "c": "velvet"
+   },
+   {
+    "on": "under",
+    "shape": "torus",
+    "at": [
+     0,
+     0.0,
+     0
+    ],
+    "size": [
+     0.92,
+     0.06
+    ],
+    "rot": [
+     1.5707963267948966,
+     0,
+     0
+    ],
+    "c": "color"
+   },
+   {
+    "on": "under",
+    "shape": "torus",
+    "at": [
+     0,
+     0.24,
+     0
+    ],
+    "size": [
+     0.935,
+     0.05
+    ],
+    "rot": [
+     1.5707963267948966,
+     0,
+     0
+    ],
+    "c": "color"
+   },
+   {
+    "on": "under",
+    "shape": "torus",
+    "at": [
+     0,
+     0.3,
+     0
+    ],
+    "size": [
+     0.96,
+     0.06,
+     3.141592653589793
+    ],
+    "scale": [
+     1,
+     0.95,
+     1
+    ],
+    "c": "color"
+   },
+   {
+    "on": "under",
+    "shape": "torus",
+    "at": [
+     0,
+     0.3,
+     0
+    ],
+    "size": [
+     0.96,
+     0.06,
+     3.141592653589793
+    ],
+    "rot": [
+     0,
+     1.5707963267948966,
+     0
+    ],
+    "scale": [
+     1,
+     0.95,
+     1
+    ],
+    "c": "color"
+   },
+   {
+    "on": "under",
+    "shape": "sphere",
+    "at": [
+     0,
+     1.27,
+     0
+    ],
+    "size": [
+     0.15
+    ],
+    "c": "color"
+   },
+   {
+    "on": "under",
+    "shape": "box",
+    "at": [
+     0,
+     1.5,
+     0
+    ],
+    "size": [
+     0.08,
+     0.3,
+     0.08,
+     0.02
+    ],
+    "c": "color"
+   },
+   {
+    "on": "under",
+    "shape": "box",
+    "at": [
+     0,
+     1.53,
+     0
+    ],
+    "size": [
+     0.24,
+     0.08,
+     0.08,
+     0.02
+    ],
+    "c": "color"
+   },
+   {
+    "on": "under",
+    "shape": "sphere",
+    "at": [
+     0.0,
+     0.12,
+     0.96
+    ],
+    "size": [
+     0.085
+    ],
+    "scale": [
+     1,
+     1.2,
+     0.7
+    ],
+    "c": "gem"
+   },
+   {
+    "on": "under",
+    "shape": "sphere",
+    "at": [
+     0.5643,
+     0.12,
+     0.7767
+    ],
+    "size": [
+     0.06
+    ],
+    "scale": [
+     1,
+     1.2,
+     0.7
+    ],
+    "c": "pearl"
+   },
+   {
+    "on": "under",
+    "shape": "sphere",
+    "at": [
+     0.913,
+     0.12,
+     0.2967
+    ],
+    "size": [
+     0.085
+    ],
+    "scale": [
+     1,
+     1.2,
+     0.7
+    ],
+    "c": "gem3"
+   },
+   {
+    "on": "under",
+    "shape": "sphere",
+    "at": [
+     0.913,
+     0.12,
+     -0.2967
+    ],
+    "size": [
+     0.06
+    ],
+    "scale": [
+     1,
+     1.2,
+     0.7
+    ],
+    "c": "pearl"
+   },
+   {
+    "on": "under",
+    "shape": "sphere",
+    "at": [
+     0.5643,
+     0.12,
+     -0.7767
+    ],
+    "size": [
+     0.085
+    ],
+    "scale": [
+     1,
+     1.2,
+     0.7
+    ],
+    "c": "gem2"
+   },
+   {
+    "on": "under",
+    "shape": "sphere",
+    "at": [
+     0.0,
+     0.12,
+     -0.96
+    ],
+    "size": [
+     0.06
+    ],
+    "scale": [
+     1,
+     1.2,
+     0.7
+    ],
+    "c": "pearl"
+   },
+   {
+    "on": "under",
+    "shape": "sphere",
+    "at": [
+     -0.5643,
+     0.12,
+     -0.7767
+    ],
+    "size": [
+     0.085
+    ],
+    "scale": [
+     1,
+     1.2,
+     0.7
+    ],
+    "c": "gem"
+   },
+   {
+    "on": "under",
+    "shape": "sphere",
+    "at": [
+     -0.913,
+     0.12,
+     -0.2967
+    ],
+    "size": [
+     0.06
+    ],
+    "scale": [
+     1,
+     1.2,
+     0.7
+    ],
+    "c": "pearl"
+   },
+   {
+    "on": "under",
+    "shape": "sphere",
+    "at": [
+     -0.913,
+     0.12,
+     0.2967
+    ],
+    "size": [
+     0.085
+    ],
+    "scale": [
+     1,
+     1.2,
+     0.7
+    ],
+    "c": "gem3"
+   },
+   {
+    "on": "under",
+    "shape": "sphere",
+    "at": [
+     -0.5643,
+     0.12,
+     0.7767
+    ],
+    "size": [
+     0.06
+    ],
+    "scale": [
+     1,
+     1.2,
+     0.7
+    ],
+    "c": "pearl"
+   },
+   {
+    "on": "under",
+    "shape": "sphere",
+    "at": [
+     0.576,
+     0.33999999999999997,
+     0.7928
+    ],
+    "size": [
+     0.06
+    ],
+    "c": "pearl"
+   },
+   {
+    "on": "under",
+    "shape": "sphere",
+    "at": [
+     0.932,
+     0.33999999999999997,
+     -0.3028
+    ],
+    "size": [
+     0.06
+    ],
+    "c": "pearl"
+   },
+   {
+    "on": "under",
+    "shape": "sphere",
+    "at": [
+     0.0,
+     0.33999999999999997,
+     -0.98
+    ],
+    "size": [
+     0.06
+    ],
+    "c": "pearl"
+   },
+   {
+    "on": "under",
+    "shape": "sphere",
+    "at": [
+     -0.932,
+     0.33999999999999997,
+     -0.3028
+    ],
+    "size": [
+     0.06
+    ],
+    "c": "pearl"
+   },
+   {
+    "on": "under",
+    "shape": "sphere",
+    "at": [
+     -0.576,
+     0.33999999999999997,
+     0.7928
+    ],
+    "size": [
+     0.06
+    ],
+    "c": "pearl"
+   }
+  ]
+ },
+ "sizesSrc": "AC-7 step 1.1 (Kai 11/12, reference sheet <film design>/characters/ac7-refs/ai-sheet-8roles.png): design values for the role identity at 480 px; tuned by eye on the front view",
+ "sizes": {
+  "crownY": {
+   "value": 0.6,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0.3,
+    0.9
+   ]
+  },
+  "crownZ": {
+   "value": -0.02,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    -0.2,
+    0.2
+   ]
+  },
+  "crownTiltRad": {
+   "value": -0.1,
+   "unit": "radians",
+   "range": [
+    -0.4,
+    0.2
+   ]
+  },
+  "bandRadius": {
+   "value": 0.9,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0.6,
+    1.2
+   ]
+  },
+  "topRadius": {
+   "value": 1.06,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0.6,
+    1.5
+   ]
+  },
+  "bandHeight": {
+   "value": 0.24,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0.08,
+    0.5
+   ]
+  },
+  "pointHeight": {
+   "value": 0.5,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0.1,
+    0.9
+   ]
+  },
+  "pointCount": {
+   "value": 5,
+   "unit": "points around the crown (one at the front)",
+   "range": [
+    3,
+    9
+   ]
+  },
+  "pointWidth": {
+   "value": 0.8,
+   "unit": "fraction of the gap between two points that a point spans at its base",
+   "range": [
+    0.3,
+    1
+   ]
+  },
+  "pointSharpness": {
+   "value": 1,
+   "unit": "exponent of the point flank (1 straight, above 1 thinner tips)",
+   "range": [
+    0.5,
+    3
+   ]
+  },
+  "tipRadius": {
+   "value": 0.075,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0.03,
+    0.15
+   ]
+  },
+  "tipLift": {
+   "value": -0.8,
+   "unit": "tip radii above the point",
+   "range": [
+    -1,
+    1
+   ],
+   "note": "AC-7 G16 (12/12): at 0.5 (and at 0) the ball met the sharp point only at its needle end, which vanishes at 480 px, so the ball read as a loose piece (175 px walk 1.2, 164 px a210); -0.8 sinks the ball onto the point; range widened to -1"
+  },
+  "gemRadius": {
+   "value": 0.085,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0.03,
+    0.15
+   ]
+  },
+  "gemY": {
+   "value": 0.12,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0,
+    0.4
+   ]
+  },
+  "gemFlatten": {
+   "value": 0.55,
+   "unit": "ratio",
+   "range": [
+    0.2,
+    1
+   ]
+  },
+  "depthRatio": {
+   "value": 1,
+   "unit": "ratio of depth to width",
+   "range": [
+    0.8,
+    1.2
+   ]
+  },
+  "browGap": {
+   "value": 0.03,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0,
+    0.1
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "modern"
+  ],
+  "setting": [
+   "palace"
+  ]
+ }
+}

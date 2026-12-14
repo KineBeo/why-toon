@@ -1,9 +1,5 @@
-.DS_Store
-__pycache__/
-*.pyc
-node_modules/
-.venv/
-venv/
-.gate-tmp/
 out/
-*.log
+node_modules/
+.DS_Store
+.board-stage/
+__pycache__/

@@ -1,0 +1,247 @@
+{
+ "id": "wavy-detail",
+ "kind": "hair",
+ "builder": "hairShape",
+ "socket": "head",
+ "slots": {
+  "color": "hair-brown"
+ },
+ "params": {},
+ "sizesSrc": "film-local wardrobe (film design round 2): hair shell of the engine's hairShape builder, a cap on the head sphere from the crown pole to a hairline given per direction in degrees from the pole; head-relative; range half to double of the value (zero values: 0 to a design maximum), outside it the hair stops reading as that style Added details (film design round 4, Kai: no stripes, no knit ribs): design value, film design round 4; range half to double of the design value, zero values 0 to a design maximum; every new size is 0 (off) in the shared part and on in the -detail part of the same family. Hair details: separate locks (lockCount, lockDepth) and sideburns (sideburnLength, sideburnWidth, sideburnPhiRad, sideburnThickness, sideburnTaper). Round 4 fix: sideburnOverlap, taper to a point, deeper locks (lockDepth range to 0.08).",
+ "sizes": {
+  "frontDeg": {
+   "value": 44,
+   "unit": "degrees from the crown pole, hairline at the front",
+   "range": [
+    22.0,
+    88
+   ]
+  },
+  "backDeg": {
+   "value": 118,
+   "unit": "degrees from the crown pole, hairline at the back",
+   "range": [
+    59.0,
+    236
+   ]
+  },
+  "backExponent": {
+   "value": 0.9,
+   "unit": "ratio, how fast the hairline drops from front to back",
+   "range": [
+    0.45,
+    1.8
+   ]
+  },
+  "sideDeg": {
+   "value": 14,
+   "unit": "degrees added over the ears",
+   "range": [
+    0,
+    40
+   ]
+  },
+  "sideWidthRad": {
+   "value": 0.5,
+   "unit": "radians, width of the ear bump",
+   "range": [
+    0.25,
+    1.0
+   ]
+  },
+  "partDeg": {
+   "value": 0,
+   "unit": "degrees added on the parting side (signed)",
+   "range": [
+    -30,
+    30
+   ]
+  },
+  "partPhiRad": {
+   "value": 0.55,
+   "unit": "radians around the head from the front, where the parting sits",
+   "range": [
+    -1.2,
+    1.2
+   ]
+  },
+  "partWidthRad": {
+   "value": 0.35,
+   "unit": "radians, width of the parting area",
+   "range": [
+    0.17,
+    0.7
+   ]
+  },
+  "templeDeg": {
+   "value": 0,
+   "unit": "degrees added at each temple (receding hairline)",
+   "range": [
+    0,
+    50
+   ]
+  },
+  "templePhiRad": {
+   "value": 1.0,
+   "unit": "radians around the head from the front, where each temple sits",
+   "range": [
+    0.5,
+    1.5
+   ]
+  },
+  "templeWidthRad": {
+   "value": 0.3,
+   "unit": "radians, width of the temple area",
+   "range": [
+    0.15,
+    0.6
+   ]
+  },
+  "fringeLiftHead": {
+   "value": 0,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, extra thickness of the swept fringe",
+   "range": [
+    0,
+    0.2
+   ]
+  },
+  "fringeAtU": {
+   "value": 0.8,
+   "unit": "ratio of the way from crown pole to hairline, where the fringe is thickest",
+   "range": [
+    0.4,
+    1.0
+   ]
+  },
+  "fringeWidthU": {
+   "value": 0.3,
+   "unit": "ratio, width of the fringe band",
+   "range": [
+    0.15,
+    0.6
+   ]
+  },
+  "thicknessHead": {
+   "value": 0.2,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, hair thickness at the crown",
+   "range": [
+    0.1,
+    0.4
+   ]
+  },
+  "thicknessExponent": {
+   "value": 2.0,
+   "unit": "ratio, how fast the thickness falls to the hairline",
+   "range": [
+    2,
+    4
+   ]
+  },
+  "surfaceHead": {
+   "value": 0.012,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, gap that keeps the shell off the skull",
+   "range": [
+    0.006,
+    0.03
+   ]
+  },
+  "curlHead": {
+   "value": 0.1,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, height of the curls or waves",
+   "range": [
+    0,
+    0.2
+   ]
+  },
+  "curlsAround": {
+   "value": 9,
+   "unit": "count of curls around the head",
+   "range": [
+    2,
+    14
+   ]
+  },
+  "curlsUp": {
+   "value": 3,
+   "unit": "count of curl rows from crown to hairline",
+   "range": [
+    1,
+    5
+   ]
+  },
+  "lockCount": {
+   "value": 8,
+   "unit": "count of locks around the head (0 none)",
+   "range": [
+    0,
+    24
+   ]
+  },
+  "lockDepth": {
+   "value": 0.06,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, how deep the gaps between locks sink into the hair (0 none)",
+   "range": [
+    0,
+    0.08
+   ]
+  },
+  "sideburnLength": {
+   "value": 0.55,
+   "unit": "radians along the head, sideburn from the hairline down (0 none)",
+   "range": [
+    0,
+    0.9
+   ]
+  },
+  "sideburnWidth": {
+   "value": 0.3,
+   "unit": "radians round the head, sideburn width at the top",
+   "range": [
+    0,
+    0.5
+   ]
+  },
+  "sideburnPhiRad": {
+   "value": 1.25,
+   "unit": "radians round the head from the front, where the sideburn sits",
+   "range": [
+    0.8,
+    1.5
+   ]
+  },
+  "sideburnThickness": {
+   "value": 0.03,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, sideburn thickness over the skull",
+   "range": [
+    0.005,
+    0.06
+   ]
+  },
+  "sideburnTaper": {
+   "value": 1,
+   "unit": "ratio, how much the sideburn narrows toward its end",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "sideburnOverlap": {
+   "value": 0.12,
+   "unit": "radians along the head, how far the sideburn starts above the hairline so it joins the hair mass",
+   "range": [
+    0,
+    0.3
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "1960s"
+  ],
+  "setting": [
+   "city",
+   "field",
+   "office"
+  ]
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "id": "round-glasses",
+ "kind": "eyewear",
+ "builder": "glasses",
+ "socket": "head",
+ "slots": {
+  "color": "glasses-black",
+  "glint": "glint-white",
+  "lens": "skin-day",
+  "pad": "=color"
+ },
+ "params": {},
+ "sizesSrc": "film-local wardrobe (film design round 2): round wire spectacles as two torus rims over the decal eyes, a bridge and two arms along the head; head-relative; eye positions are read from the cast's face shape in style/face.json by engine/clearance.js faceLine (the trims are added to them), so the rims follow the face shape; range half to double of the value, outside it the glasses stop sitting on the eyes Added details (film design round 4, Kai: no stripes, no knit ribs): design value, film design round 4; range half to double of the design value, zero values 0 to a design maximum; every new size is 0 (off) in the shared part and on in the -detail part of the same family. Glasses details: a glint on each lens (glintSize, glintAspect, glintAlpha, glintAngle, glintReach, glintLift, slots glint and lens) and nose pads (nosePad, nosePadAngle). Round 4 fix: the glint is a crescent on the upper outer rim of each lens (glintSize thickness, glintSpanRad arc), nose pads in slot pad.",
+ "sizes": {
+  "ringRadius": {
+   "value": 0.19,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, radius of each round rim",
+   "range": [
+    0.095,
+    0.38
+   ]
+  },
+  "ringTube": {
+   "value": 0.022,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, rim thickness",
+   "range": [
+    0.011,
+    0.044
+   ]
+  },
+  "standoff": {
+   "value": 0.045,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, rims in front of the face shell",
+   "range": [
+    0.01,
+    0.1
+   ]
+  },
+  "armTube": {
+   "value": 0.014,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0.007,
+    0.028
+   ]
+  },
+  "armEndDeg": {
+   "value": 82,
+   "unit": "degrees round the head where each arm ends",
+   "range": [
+    60,
+    100
+   ]
+  },
+  "armDrop": {
+   "value": -0.02,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, how far the arm end sits below the eye line",
+   "range": [
+    -0.1,
+    0.1
+   ]
+  },
+  "bridgeTube": {
+   "value": 0.016,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height",
+   "range": [
+    0.008,
+    0.032
+   ]
+  },
+  "bridgeLift": {
+   "value": 0.02,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, bridge above the eye line",
+   "range": [
+    -0.05,
+    0.1
+   ]
+  },
+  "bridgeArch": {
+   "value": 0.05,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, arch of the bridge",
+   "range": [
+    0.0,
+    0.15
+   ]
+  },
+  "eyeXTrim": {
+   "value": 0.0,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, added to the eye spacing read from style/face.json (engine/clearance.js faceLine)",
+   "range": [
+    -0.08,
+    0.08
+   ]
+  },
+  "eyeYTrim": {
+   "value": 0.0,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, added to the eye height read from style/face.json; the range keeps the rims off the brow line",
+   "range": [
+    -0.06,
+    0.06
+   ]
+  },
+  "glintSize": {
+   "value": 0,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, thickest point of the crescent highlight (0 none)",
+   "range": [
+    0,
+    0.1
+   ]
+  },
+  "glintAlpha": {
+   "value": 0.85,
+   "unit": "ratio, how white the highlight is: 1 pure glint colour, lower mixes in the lens tint (colour mix, the material stays opaque so the ink pass is unchanged)",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "glintAngle": {
+   "value": 0.8,
+   "unit": "radians, direction of the highlight from the lens centre (0 right, counter-clockwise)",
+   "range": [
+    -3.2,
+    3.2
+   ]
+  },
+  "glintReach": {
+   "value": 0.62,
+   "unit": "ratio of the rim radius, how far from the lens centre the highlight sits",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "glintLift": {
+   "value": 0.004,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, highlight in front of the lens plane",
+   "range": [
+    0,
+    0.03
+   ]
+  },
+  "nosePad": {
+   "value": 0,
+   "unit": "head radii; the head is the unit, so it scales with headSize and height, radius of each nose pad (0 none)",
+   "range": [
+    0,
+    0.06
+   ]
+  },
+  "nosePadAngle": {
+   "value": 0.7,
+   "unit": "radians, where the pad touches the rim, below the horizontal toward the nose",
+   "range": [
+    0,
+    1.5
+   ]
+  },
+  "glintSpanRad": {
+   "value": 1.4,
+   "unit": "radians, arc the crescent highlight spans round the lens",
+   "range": [
+    0.3,
+    2.5
+   ]
+  }
+ },
+ "facets": {
+  "era": [
+   "modern",
+   "1960s"
+  ],
+  "setting": [
+   "city",
+   "field",
+   "office"
+  ]
+ }
+}

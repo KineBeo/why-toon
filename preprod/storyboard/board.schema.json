@@ -1,0 +1,586 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Why Toon storyboard board.json",
+ "type": "object",
+ "required": [
+  "film",
+  "script",
+  "render",
+  "stagePresets",
+  "panels"
+ ],
+ "properties": {
+  "film": {
+   "type": "string"
+  },
+  "script": {
+   "type": "string",
+   "description": "path of the approved script.json, relative to the film folder"
+  },
+  "about": {
+   "type": "string"
+  },
+  "render": {
+   "type": "object",
+   "required": [
+    "w",
+    "h",
+    "unit",
+    "src"
+   ],
+   "properties": {
+    "w": {
+     "type": "integer",
+     "minimum": 64
+    },
+    "h": {
+     "type": "integer",
+     "minimum": 64
+    },
+    "unit": {
+     "type": "string"
+    },
+    "src": {
+     "type": "string"
+    }
+   }
+  },
+  "stagePresets": {
+   "type": "object",
+   "description": "per place: sun, exposure, light window (copied from an existing shot of that place); every entry needs a src",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "sunDirection",
+     "exposure",
+     "lightOffWindow",
+     "shadowClose",
+     "lightDurationS",
+     "lightAtS",
+     "src"
+    ],
+    "properties": {
+     "sunDirection": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "exposure": {
+      "type": "number"
+     },
+     "lightOffWindow": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "shadowClose": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "lightDurationS": {
+      "type": "number"
+     },
+     "lightAtS": {
+      "type": "number"
+     },
+     "src": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "panels": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/definitions/panel"
+   }
+  }
+ },
+ "definitions": {
+  "vec3": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   },
+   "minItems": 3,
+   "maxItems": 3
+  },
+  "actor": {
+   "type": "object",
+   "required": [
+    "id",
+    "cast",
+    "acting",
+    "mark",
+    "facing"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "cast": {
+     "type": "string",
+     "description": "casts/<id>.json under characters/"
+    },
+    "acting": {
+     "type": "string",
+     "description": "acting/<id>.json: the pose or the performance"
+    },
+    "mark": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 2,
+     "maxItems": 2,
+     "description": "[x, z] in metres on the ground of the place"
+    },
+    "facing": {
+     "type": "number",
+     "description": "radians added to the acting file's yaw; 0 faces +z, the lens side"
+    },
+    "prop": {
+     "type": "string"
+    },
+    "held": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "prop",
+       "hand"
+      ],
+      "properties": {
+       "prop": {
+        "type": "string"
+       },
+       "hand": {
+        "type": "string",
+        "enum": [
+         "L",
+         "R"
+        ]
+       }
+      }
+     },
+     "description": "extra props in a hand (a pencil beside the clipboard)"
+    },
+    "taxi": {
+     "type": "object",
+     "required": [
+      "at",
+      "heading"
+     ],
+     "description": "the taxi the hero sits in (acting file has mount: seat): world position, heading (rad, 0 faces +z), window and door state 0-1",
+     "properties": {
+      "at": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      "heading": {
+       "type": "number"
+      },
+      "window": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "door": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     }
+    },
+    "headPos": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 3,
+     "maxItems": 3,
+     "description": "measured head centre in the world (m) for a seated actor; the standing model does not apply (src: measured.json headWorld of the last render)"
+    }
+   }
+  },
+  "cameraKey": {
+   "type": "object",
+   "required": [
+    "u",
+    "target",
+    "az",
+    "el",
+    "dist",
+    "fov"
+   ],
+   "properties": {
+    "u": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "description": "fraction of the line's seconds"
+    },
+    "target": {
+     "$ref": "#/definitions/vec3"
+    },
+    "az": {
+     "type": "number",
+     "description": "rad"
+    },
+    "el": {
+     "type": "number",
+     "description": "rad, positive looks down"
+    },
+    "dist": {
+     "type": "number",
+     "minimum": 0.1,
+     "description": "m"
+    },
+    "fov": {
+     "type": "number",
+     "minimum": 10,
+     "maximum": 90,
+     "description": "deg, vertical"
+    },
+    "ease": {
+     "type": "string",
+     "enum": [
+      "lin",
+      "eio",
+      "eo",
+      "snap"
+     ]
+    }
+   }
+  },
+  "panel": {
+   "type": "object",
+   "required": [
+    "id",
+    "line",
+    "at",
+    "place",
+    "actors",
+    "camera",
+    "move",
+    "transitionOut",
+    "note",
+    "light",
+    "beat",
+    "props",
+    "depth",
+    "insert",
+    "mood"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "line": {
+     "type": "string",
+     "pattern": "^L[0-9]+$"
+    },
+    "at": {
+     "description": "the moment the still shows, as a fraction of the line (0..1) or \"emph\" for the emphasis word",
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      {
+       "type": "string",
+       "enum": [
+        "emph"
+       ]
+      }
+     ]
+    },
+    "place": {
+     "type": "string"
+    },
+    "actors": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/definitions/actor"
+     }
+    },
+    "speaker": {
+     "type": "string"
+    },
+    "subject": {
+     "type": "object",
+     "required": [
+      "at",
+      "radiusM"
+     ],
+     "description": "an object focus instead of the speaking head",
+     "properties": {
+      "at": {
+       "$ref": "#/definitions/vec3"
+      },
+      "radiusM": {
+       "type": "number",
+       "minimum": 0.01
+      },
+      "label": {
+       "type": "string"
+      }
+     }
+    },
+    "camera": {
+     "type": "object",
+     "required": [
+      "keys"
+     ],
+     "properties": {
+      "keys": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "$ref": "#/definitions/cameraKey"
+       }
+      }
+     }
+    },
+    "move": {
+     "type": "string",
+     "enum": [
+      "static",
+      "push-in",
+      "flight",
+      "push-through",
+      "rise",
+      "pan"
+     ]
+    },
+    "transitionOut": {
+     "type": "string",
+     "description": "flight | push-through:<object> | effect-wipe | hard-cut | none"
+    },
+    "note": {
+     "type": "string",
+     "minLength": 12,
+     "description": "the action and the pose on the emphasis word (Vietnamese; the emphasis word stays in quotes)"
+    },
+    "axisReason": {
+     "type": "string",
+     "description": "why this panel crosses the 180 degree line"
+    },
+    "missing": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "what the engine or the place lacks for this panel (thi\u1ebfu)"
+    },
+    "light": {
+     "type": "string",
+     "enum": [
+      "dawn",
+      "morning",
+      "noon",
+      "afternoon",
+      "golden",
+      "dusk",
+      "night"
+     ],
+     "description": "a preset of world/engine/light-presets.js; the sun's elevation comes from the preset, its azimuth from the place"
+    },
+    "beat": {
+     "type": "object",
+     "required": [
+      "pose",
+      "key"
+     ],
+     "description": "the acting pose of the panel: its name and the key of the actor's acting file that lands on the emphasis word (key = word, or word-0.15 for 0.15 s early)",
+     "properties": {
+      "pose": {
+       "type": "string"
+      },
+      "key": {
+       "type": "string"
+      },
+      "actor": {
+       "type": "string"
+      }
+     }
+    },
+    "mood": {
+     "type": "string",
+     "description": "the mood word of the face code"
+    },
+    "props": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "object"
+      ],
+      "properties": {
+       "object": {
+        "type": "string"
+       },
+       "actor": {
+        "type": "string"
+       },
+       "hand": {
+        "type": "string"
+       },
+       "colour": {
+        "type": "string"
+       },
+       "colourKey": {
+        "type": "string"
+       }
+      }
+     },
+     "description": "objects in the panel; the hand comes from the acting file (propHand), the colour from the prop's COLOURS"
+    },
+    "propReason": {
+     "type": "string",
+     "description": "why a prop appears or vanishes against the previous panel"
+    },
+    "depth": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "name"
+      ],
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "at": {
+        "$ref": "#/definitions/vec3",
+        "description": "world position: its layer is measured from the camera depth against the place's depth bins"
+       },
+       "layer": {
+        "type": "string",
+        "enum": [
+         "FG",
+         "MG",
+         "BG"
+        ],
+        "description": "without `at`: the band of the place spec the name belongs to"
+       }
+      }
+     },
+     "description": "the named objects of the foreground, middle ground and background"
+    },
+    "insert": {
+     "type": "object",
+     "required": [
+      "is"
+     ],
+     "properties": {
+      "is": {
+       "type": "boolean"
+      },
+      "object": {
+       "type": "string"
+      },
+      "target": {
+       "type": "string",
+       "enum": [
+        "ak",
+        "point"
+       ],
+       "description": "how the insert's object is found for the fill measure: ak = the hero prop, point = the scene object around subject.at (default)"
+      },
+      "find": {
+       "type": "string",
+       "description": "a name fragment of the scene object the insert shows (the road map)"
+      }
+     }
+    },
+    "view": {
+     "type": "string",
+     "enum": [
+      "ots",
+      "3/4"
+     ],
+     "description": "declared for a two-person panel; the machine measures it from the facing of both"
+    },
+    "matchWith": {
+     "type": "string",
+     "description": "the panel this one rhymes with (match cut): the hook"
+    },
+    "worldProps": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "prop",
+       "at",
+       "yaw"
+      ],
+      "properties": {
+       "prop": {
+        "type": "string"
+       },
+       "at": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+       },
+       "yaw": {
+        "type": "number"
+       }
+      }
+     },
+     "description": "scenery props standing in the world (the road map on the desk)"
+    },
+    "overlay": {
+     "type": "object",
+     "required": [
+      "label",
+      "from",
+      "to"
+     ],
+     "description": "a 2D storyboard layer the engine cannot draw (L09 arrows and the red road), always labelled OVERLAY on the still",
+     "properties": {
+      "label": {
+       "type": "string"
+      },
+      "from": {
+       "type": "array",
+       "items": {
+        "$ref": "#/definitions/vec3"
+       }
+      },
+      "to": {
+       "$ref": "#/definitions/vec3"
+      },
+      "road": {
+       "type": "array",
+       "items": {
+        "$ref": "#/definitions/vec3"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
