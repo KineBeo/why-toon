@@ -9,7 +9,8 @@ while [ ! -f "$LIB/core/render/page.mjs" ] && [ "$LIB" != "/" ]; do LIB=$(dirnam
 export LEMO_LIB="$LIB"; cd "$LIB"; PY=.venv/bin/python; T="$HERE"; REL=$(echo "$WORLD" | sed "s#^$LIB/##"); P="$WORLD/out/proof"; mkdir -p "$P"
 node $T/test.mjs
 node $T/gate.mjs orchard --out $P/orchard; $PY $T/measure.py $P/orchard --json | tail -1
-FILM=${LEMO_FILM:-}; TF=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("test_films_dir",""))' "$FILM/topic.json" 2>/dev/null)
+[ -n "${LEMO_FILM:-}" ] && [ -f "$LEMO_FILM/topic.json" ] || { echo "FAIL LEMO_FILM is not a film folder (${LEMO_FILM:-unset}): run \"source <film>/pipeline/env.sh\" first"; exit 1; }
+FILM=$LEMO_FILM; TF=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("test_films_dir",""))' "$FILM/topic.json" 2>/dev/null)
 if [ -n "$TF" ] && [ -d "$TF/world10" ]; then
   node $T/legacy.mjs $TF/world10 $TF/world10/out/new.mp4 --out $P/v1 > /dev/null; $PY $T/measure.py $P/v1 --json | tail -1
   node $T/legacy.mjs $TF/world10/old $TF/world10/out/old.mp4 --out $P/test10 > /dev/null; $PY $T/measure.py $P/test10 --json | tail -1

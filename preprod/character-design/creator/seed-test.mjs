@@ -6,11 +6,12 @@
 // Silhouettes use the 3/4 sheet view (view=q, the turnaround view where peaks, brims and held props read); --view front to compare.
 // Images: <film design>/characters/ac6/ (silhouettes.png, silhouettes-blind.png, roles-colour.png), numbers: <film design>/characters/ac6/*.json.
 import fs from 'fs'; import path from 'path'; import os from 'os'; import { fileURLToPath } from 'url'; import { execFileSync, execFile } from 'child_process';
+import { filmRoot, topic } from '../tools/film.mjs';
 import * as M from './model.js';
 import { rolesCheck } from './roles-check.mjs';
 import { COSTUME_KINDS } from '../engine/costume.js';
-const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..'), FILM = path.resolve(process.env.LEMO_FILM || path.resolve(CHAR, '../..')); // the film root: same.mjs sets LEMO_FILM (the Creator moved under preprod/character-design, two levels no longer reach the film)
-const DESIGN = JSON.parse(fs.readFileSync(path.join(FILM, 'topic.json'), 'utf8')).design_dir; // the film's design folder, from its topic.json
+const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..'), FILM = filmRoot(); // the film root: same.mjs sets LEMO_FILM (the Creator moved under preprod/character-design, two levels no longer reach the film)
+const DESIGN = topic().design_dir; // the film's design folder, from its topic.json
 const LIB = (() => { let d = CHAR; while (!fs.existsSync(path.join(d, 'core/render/still.mjs'))) d = path.dirname(d); return d; })();
 const PY = fs.existsSync(path.join(LIB, '.venv/bin/python')) ? path.join(LIB, '.venv/bin/python') : 'python3';
 const OUT = path.join(FILM, DESIGN, 'characters/ac6'); fs.mkdirSync(OUT, { recursive: true });

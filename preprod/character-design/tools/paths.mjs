@@ -9,8 +9,9 @@ export const libRoot = (from = HERE) => {
   if (path.dirname(from) === from) throw new Error(`no library root above ${HERE}`);
   return libRoot(path.dirname(from));
 };
-const TOPIC = process.env.LEMO_FILM ? path.join(process.env.LEMO_FILM, 'topic.json') : '';   // the film is an input (LEMO_FILM), the core never climbs to find it
-const topicOut = () => { try { return JSON.parse(fs.readFileSync(TOPIC, 'utf8'))[CONFIG.outDir.topic_key]; } catch { return undefined; } };
+import { filmRoot } from './film.mjs';
+const TOPIC = () => path.join(filmRoot(), 'topic.json');   // the film is an input (LEMO_FILM); unset = a loud error, never a silent other folder
+const topicOut = () => JSON.parse(fs.readFileSync(TOPIC(), 'utf8'))[CONFIG.outDir.topic_key];
 export const outDir = (env = process.env, lib = libRoot()) => path.resolve(lib, env[CONFIG.env] || topicOut() || CONFIG.outDir.fallback);
 export const OUT_DIR = outDir();
 

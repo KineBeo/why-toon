@@ -11,8 +11,9 @@
 // --mutant serves a player.js whose gait-off branch still leans the hips (a planted bug, restored after) and must be caught.
 // Results stream to <film design>/characters/ac6/gait-<tag>.json. Test casts and shots live in creator/out-gait, outside casts/ and shots/.
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
-const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..'), FILM = path.resolve(process.env.LEMO_FILM || path.resolve(CHAR, '../..')); // the film root: same.mjs sets LEMO_FILM (the Creator moved under preprod/character-design, two levels no longer reach the film)
-const DESIGN = JSON.parse(fs.readFileSync(path.join(FILM, 'topic.json'), 'utf8')).design_dir; // the film's design folder, from its topic.json
+import { filmRoot, topic } from '../tools/film.mjs';
+const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..'), FILM = filmRoot(); // the film root: same.mjs sets LEMO_FILM (the Creator moved under preprod/character-design, two levels no longer reach the film)
+const DESIGN = topic().design_dir; // the film's design folder, from its topic.json
 const LIB = (() => { let d = CHAR; while (!fs.existsSync(path.join(d, 'core/render/still.mjs'))) d = path.dirname(d); return d; })();
 const { openDemo, closeServer } = await import(path.join(LIB, 'core/render/page.mjs'));
 const args = process.argv.slice(2), has = k => args.includes(k);
