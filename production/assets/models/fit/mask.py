@@ -1,16 +1,20 @@
 """Object mask from one photo: python3 models/fit/mask.py --photo build/<stem>.jpg --seeds build/seeds-<stem>.json --out build
-  [--ref <hand mask png>] [--preview <png>] [--method auto|grabcut|graphcut] [--iters 4] [--work 640]
+  [--ref <hand mask png>] [--preview <png>] [--method grabcut|graphcut] [--iters 4] [--work 640]
 Writes <out>/mask-<stem>.png (white = object) and <out>/ignore-<stem>.png (white = pixels no check scores).
 seeds-<stem>.json, in photo pixels:
   {"rect": [x0, y0, x1, y1],          the object lies inside; every pixel outside is background
    "fg": [[[x, y], ...], ...],        optional polylines (one point is a dot) surely on the object: tyres, dark trim, windows
-   "bg": [[[x, y], ...], ...],        optional polylines surely not on the object: road shadow, a car behind
+   "fg_areas": [[[x, y], ...], ...],  optional filled polygons surely on the object: each tyre, a dark bumper, a black grille
+   "bg": [[[x, y], ...], ...],        optional polylines surely not on the object: a car behind, a hedge line
+   "bg_areas": [[[x, y], ...], ...],  optional filled polygons surely not on the object: the road shadow under the body and
+                                      between the wheels (dark like the tyres, so a line is not enough), white wall behind white paint
    "ignore": [[[x, y], ...], ...]}    optional polygons scored by no check: a sign the model lacks, a person in front
 Method: GrabCut (Rother et al. 2004, "GrabCut: interactive foreground extraction using iterated graph cuts", SIGGRAPH).
---method grabcut uses OpenCV's cv2.grabCut; graphcut is the same loop in numpy and scipy (5-component colour GMMs per side,
-8-neighbour contrast edges, min cut by scipy.sparse.csgraph.maximum_flow); auto takes OpenCV when it is installed.
-After the cut, holes inside the object are filled (windows that show the sky stay object) and only the parts that touch an fg seed,
-or else the largest part, are kept. --ref prints the IoU against a hand mask, ignore pixels excluded."""
+--method grabcut (default) uses OpenCV's cv2.grabCut and stops with the install line when OpenCV is missing;
+graphcut is the same loop in numpy and scipy (5-component colour GMMs per side, 8-neighbour contrast edges, min cut by
+scipy.sparse.csgraph.maximum_flow), kept only for a machine without OpenCV: it loses dark lower bodies more often.
+After the cut, holes inside the object are filled (windows that show the sky stay object), the bg seeds are applied again
+(so a hole fill never swallows them), and only the parts that touch an fg seed, or else the largest part, are kept. --ref prints the IoU against a hand mask, ignore pixels excluded."""
 import json, os, sys, numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage, sparse
@@ -41,12 +45,13 @@ k = min(1.0, float(a.get('--work', 640)) / max(W, H)); w, h = max(1, round(W * k
 img = np.asarray(im.resize((w, h), Image.BILINEAR)).astype(float)
 x0, y0, x1, y1 = [v * k for v in S['rect']]
 inrect = np.zeros((h, w), bool); inrect[max(0, int(y0)):int(np.ceil(y1)), max(0, int(x0)):int(np.ceil(x1))] = True
-fg = draw(S.get('fg', []), False, (w, h), k, 3) & inrect
-bg = draw(S.get('bg', []), False, (w, h), k, 3) | ~inrect
-method = a.get('--method', 'auto'); iters = int(a.get('--iters', 4))
-if method == 'auto':
-    try: import cv2; method = 'grabcut'
-    except ImportError: method = 'graphcut'
+fg = (draw(S.get('fg', []), False, (w, h), k, 3) | draw(S.get('fg_areas', []), True, (w, h), k)) & inrect
+bg = draw(S.get('bg', []), False, (w, h), k, 3) | draw(S.get('bg_areas', []), True, (w, h), k) | ~inrect
+fg &= ~bg
+method = a.get('--method', 'grabcut'); iters = int(a.get('--iters', 4))
+if method == 'grabcut':
+    try: import cv2
+    except ImportError: raise SystemExit('mask.py: OpenCV missing. Install it: uv pip install --python <venv python> opencv-python-headless')
 
 if method == 'grabcut':
     import cv2
@@ -102,7 +107,7 @@ else:
         print(f'graphcut iter {it + 1}: object {lab.mean():.3f} of the frame, changed {changed:.4f}')
         if changed < 0.001: break
 
-lab = ndimage.binary_fill_holes(lab)
+lab = ndimage.binary_fill_holes(lab) & ~bg
 cc, n = ndimage.label(lab)
 if n > 1:
     hit = set(np.unique(cc[fg & lab])) - {0}
