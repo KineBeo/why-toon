@@ -1,5 +1,5 @@
 // AC-13 G3 MOVE-ONLY: node move-only.mjs --core DIR --film DIR [--e2e DIR] [--tag pre-move]
-// Judges `git diff -M100% --raw <tag>..HEAD` of the core and the film together, by content (git blob ids):
+// Judges each first-parent commit since <tag> (`git diff -M100% --raw c^1 c`) of the core and the film together, by content (git blob ids):
 //   R100                     a pure rename: ok
 //   A symlink (120000)       a path shim: ok only with a LEGACY.md row (`path` | ... | removal condition)
 //   A under pipeline/        gate code and records: ok
@@ -18,30 +18,36 @@ const allow = fs.existsSync(allowFile) ? JSON.parse(fs.readFileSync(allowFile, '
 for (const e of allow) if (!e.reason || !e.repo || !e.path) { console.log(`MOVE-ONLY FAIL move-allow.json entry without repo/path/reason: ${JSON.stringify(e)}`); process.exit(1); }
 const allowed = (repo, p) => allow.find(e => e.repo === repo && (e.path.endsWith('/**') ? p.startsWith(e.path.slice(0, -2)) : e.path === p));
 const legacy = ['LEGACY.md'].flatMap(f => [path.join(FILM, f), path.join(CORE, f)]).filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n').split('\n');
-const hasRow = keys => legacy.some(l => keys.some(k => l.startsWith(`| \`${k}\` |`)) && !/\|\s*\|\s*$/.test(l));
+const ups = k => k.split('/').map((_, i, a) => a.slice(0, i + 1).join('/'));   // a shim row may name the path or a folder above it
+const hasRow = keys => legacy.some(l => keys.flatMap(ups).some(k => l.startsWith(`| \`${k}\` |`)) && !/\|\s*\|\s*$/.test(l));
 const FN = path.basename(path.resolve(CORE)); let bad = 0; const rows = {};
 for (const [name, R] of [['core', CORE], ['film', FILM]]) {
   if (!hasTag(R)) { console.log(`  FAIL ${R} has no tag ${TAG}`); bad++; continue; }
-  rows[name] = git(R, 'diff', '-M100%', '--raw', '--no-abbrev', `${TAG}..HEAD`).split('\n').filter(Boolean).map(l => {
-    const [meta, ...ps] = l.split('\t'); const m = meta.split(' '); return { R, name, mode: m[1], blob: m[3], old: m[2], st: m[4], p: ps[ps.length - 1] }; });
+  // one commit at a time on the branch (--first-parent): a "move:" commit must be a pure move; any other commit is a fix,
+  // its edits are listed and judged by G1 SAME (behaviour), never hidden inside a move
+  rows[name] = git(R, 'rev-list', '--first-parent', '--reverse', `${TAG}..HEAD`).split('\n').filter(Boolean).flatMap(c => {
+    const move = /^move:/.test(git(R, 'log', '-1', '--format=%s', c)), short = c.slice(0, 7);
+    return git(R, 'diff', '-M100%', '--raw', '--no-abbrev', `${c}^1`, c).split('\n').filter(Boolean).map(l => {
+      const [meta, ...ps] = l.split('\t'); const m = meta.split(' '); return { R, name, c: short, move, mode: m[1], blob: m[3], old: m[2], st: m[4], p: ps[ps.length - 1] }; }); });
 }
-const all = Object.values(rows).flat(), gone = new Set(all.filter(r => r.st === 'D').map(r => r.old));
+const all = Object.values(rows).flat(), gone = new Set(all.filter(r => r.st === 'D' || (r.st === 'T' && r.mode === '120000')).map(r => r.old));   // T to a symlink = the content left, a shim stays
 const now = new Set([...all.filter(r => r.st !== 'D').map(r => r.blob), ...[CORE, FILM].flatMap(R => [...blobs(R, 'HEAD')])]);
 const e2e = E2E && fs.existsSync(E2E) && hasTag(E2E) ? blobs(E2E, TAG) : new Set();
 for (const [name, rs] of Object.entries(rows)) {
-  const why = { R100: 0, symlink: 0, gate: 0, moved: 0, allow: 0 }, out = [];
+  const why = { R100: 0, symlink: 0, gate: 0, moved: 0, allow: 0, fix: 0 }, out = [], fixc = new Set();
   for (const r of rs) {
     if (r.st === 'R100') { why.R100++; continue; }
-    if (r.st === 'A' && r.mode === '120000') { const k = name === 'core' ? [`${FN}/${r.p}`, r.p] : [r.p];
+    if ((r.st === 'A' || r.st === 'T') && r.mode === '120000') { const k = name === 'core' ? [`${FN}/${r.p}`, r.p] : [r.p];
       if (hasRow(k)) { why.symlink++; continue; } out.push(`symlink without a LEGACY.md row: ${r.p}`); continue; }
     if (r.st === 'A' && r.p.startsWith('pipeline/')) { why.gate++; continue; }
+    if (!r.move) { why.fix++; fixc.add(r.c); continue; }
     if (r.st === 'A' && (gone.has(r.blob) || e2e.has(r.blob))) { why.moved++; continue; }
     if (r.st === 'D' && now.has(r.old)) { why.moved++; continue; }
     if (r.st !== 'D' && allowed(name, r.p)) { why.allow++; continue; }
-    out.push(`not a pure move: ${r.st}\t${r.p}`);
+    out.push(`not a pure move in move commit ${r.c}: ${r.st}\t${r.p}`);
   }
   out.slice(0, +(process.env.MOVE_ONLY_SHOW || 25)).forEach(l => console.log(`  ${l}`)); if (out.length > 25) console.log(`  ... ${out.length - 25} more`);
-  console.log(`  ${path.basename(path.resolve(rs[0]?.R || name))}: ${rs.length} changes since ${TAG}: ${why.R100} R100, ${why.moved} moved by content, ${why.symlink} shims with a LEGACY row, ${why.gate} gate files, ${why.allow} allowlisted edits, ${out.length} findings`);
+  console.log(`  ${path.basename(path.resolve(rs[0]?.R || name))}: ${rs.length} changes since ${TAG}: ${why.R100} R100, ${why.moved} moved by content, ${why.symlink} shims with a LEGACY row, ${why.gate} gate files, ${why.allow} allowlisted edits, ${why.fix} fix-commit changes in ${fixc.size} commits (judged by G1), ${out.length} findings`);
   bad += out.length;
 }
 console.log(`BAD ${bad}`);
