@@ -6,7 +6,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url)), CORE_DIR = path.resol
 import crypto from 'crypto';
 const arg = k => (process.argv.find(a => a.startsWith('--' + k + '=')) || '').split('=')[1];
 const has = k => process.argv.includes('--' + k);
-const CORE_TOP = ['why-toon', 'preprod', 'production', 'post', '_legacy', 'AGENTS.md', 'LEGACY.md', '.gitignore', '.git'];
+const CORE_TOP = ['why-toon', 'pipeline', 'topic.json', 'preprod', 'production', 'post', '_legacy', 'AGENTS.md', 'LEGACY.md', '.gitignore', '.git'];
 const LAYERS = ['preprod', 'production', 'post', 'why-toon/preprod', 'why-toon/production', 'why-toon/post', 'why-toon/tools'];
 const COPY = /-(v\d+|fix[a-z0-9]*|copy|merged\d*|backup|old|new|tmp)$/i;           // {COPY_SUFFIX}; version folders are v001 (no dash)
 const MEDIA = /\.(jpe?g|png|mp4|mov|wav|mp3|exr|hdr|webm|gif)$/i;
