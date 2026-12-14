@@ -1,6 +1,8 @@
 """Write a mutant copy of an object (object.json + cage.json) from one entry of object.checks.mutants.
 usage: python3 models/checks/mutate.py --object <object.json> --id <mutant id> --out <dir>
-ops: drop.patches / drop.prims (by name) / drop.parts (every patch and prim of a part), move {knot: [dx, dy, dz]}, params {name: value}, scale [sx, sy, sz] on every knot."""
+ops: drop.patches / drop.prims (by name) / drop.parts (every patch and prim of a part), move {knot: [dx, dy, dz]}, params {name: value}, scale [sx, sy, sz] on the whole object: every knot, every prim
+(its centre "at" and its "half" sizes) and every cylinder centre in object.json (wheels move with the body; a radius stays,
+since a stretched body keeps its tyres). Writes object.json with "mutant_of" = the mutant id."""
 import sys, json, os
 
 a = dict(zip(sys.argv[1::2], sys.argv[2::2]))
@@ -23,11 +25,18 @@ for g in D['points'].values():
             g['value'][k] = [x + d for x, d in zip(v, m['move'][k])]
         if 'scale' in m:
             g['value'][k] = [x * s for x, s in zip(g['value'][k], m['scale'])]
+if 'scale' in m:
+    sc = m['scale']
+    for pr in D.get('prims', []):
+        for key in ('at', 'half'):
+            if key in pr: pr[key] = [x * s for x, s in zip(pr[key], sc)]
+    for c in O.get('cylinders', {}).get('items', []):
+        c['at'] = [x * s for x, s in zip(c['at'], sc)]
 for k, v in m.get('params', {}).items():
     D['params'][k]['value'] = v
     for p in D['parts'].values():
         p.get('params', {}).pop(k, None)
 os.makedirs(a['--out'], exist_ok=True)
-json.dump(dict(O, cage='cage.json', mutantOf=m['id']), open(f"{a['--out']}/object.json", 'w'), indent=1)
+json.dump(dict(O, cage='cage.json', mutant_of=m['id']), open(f"{a['--out']}/object.json", 'w'), indent=1)
 json.dump(D, open(f"{a['--out']}/cage.json", 'w'))
 print('MUTANT', m['id'], m['kills'])
