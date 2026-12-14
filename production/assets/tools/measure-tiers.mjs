@@ -63,19 +63,23 @@ function projectBox(cam, b) { // clipped screen bbox area fraction of the frame,
 }
 
 // ---- id mask: one ray per grid cell against every box on screen; the nearest hit owns the cell. A box that holds the camera is skipped
-// (a room seen from inside is not counted as covering the frame).
+// (a room seen from inside is not counted as covering the frame). Hits within TIE of each other: the smaller box wins.
 const GW = +(args['grid-w'] || 48), GH = Math.round(GW * H / W);
+const TIE = 0.05; // m: hits closer than this count as the same surface; the smaller box wins
 function idMask(cam, boxes) { // boxes: [{b, k}] -> Map k -> cells owned
   const live = boxes.filter(({ b }) => !(cam.pos[0] > b[0] && cam.pos[0] < b[3] && cam.pos[1] > b[1] && cam.pos[1] < b[4] && cam.pos[2] > b[2] && cam.pos[2] < b[5]));
   const own = new Map();
   for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
     const sx = ((i + 0.5) / GW) * 2 - 1, sy = 1 - ((j + 0.5) / GH) * 2;
     const d = [0, 1, 2].map((a) => cam.fw[a] + cam.rt[a] * sx * cam.tx + cam.up[a] * sy * cam.ty);
-    let best = Infinity, who = null;
+    let best = Infinity, bestVol = Infinity, who = null;
     for (const { b, k } of live) {
-      let t0 = NEAR, t1 = best;
+      let t0 = NEAR, t1 = best + TIE;
       for (let a = 0; a < 3 && t0 <= t1; a++) { const inv = 1 / d[a]; let ta = (b[a] - cam.pos[a]) * inv, tb = (b[a + 3] - cam.pos[a]) * inv; if (ta > tb) [ta, tb] = [tb, ta]; if (ta > t0) t0 = ta; if (tb < t1) t1 = tb; }
-      if (t0 <= t1 && t0 < best) { best = t0; who = k; }
+      if (t0 > t1) continue;
+      const vol = (b[3] - b[0]) * (b[4] - b[1]) * (b[5] - b[2]);
+      // coplanar tie (a section or decal lying on a road at the same height): the smaller box owns the cell
+      if (t0 < best - TIE || (t0 <= best + TIE && vol < bestVol)) { best = Math.min(best, t0); bestVol = vol; who = k; }
     }
     if (who !== null) own.set(who, (own.get(who) || 0) + 1);
   }
@@ -121,7 +125,7 @@ const objDist = rows.filter((r) => r.kind === 'object' && r.min_camera_distance_
 const nearScan = [3, 5, 8, 10, 15, 20, 30].map((m) => ({ near_m: m, objects_within: objDist.filter((d) => d <= m).length, of: objDist.length }));
 const result = {
   ...out,
-  method: `id mask of boxes: each object's world box (roads: one box per polyline segment) is ray-cast through the locked camera on a ${GW}x${GH} grid every ${step} frames (${(FPS / step).toFixed(1)} fps); the nearest box owns each cell, so closer boxes hide farther ones; a box that holds the camera is skipped for that frame; visible area = cells owned / grid. Kinds: place (sets), character (out_of_lane, Character Creator), object; places are tiered on their own and do not count as object heroes; VO match is whole words on the object's name or a listed synonym (vo_word). Rule: hero if named in the voice-over or visible area >= area_pct for >= secs; secondary if within near_m of the camera while visible; otherwise background. Superseded: bbox approximation: each object's world bounding box projected through the locked camera (vfov 2*atan(${sensorHalf}/focalMm)) every ${step} frames (${(FPS / step).toFixed(1)} fps), clipped to the near plane and the ${W}x${H} frame; area = clipped screen bbox / frame area; no occlusion; instances of a group (vehicles, extra objects) are measured one by one and the largest counts. Rule: hero if named in the voice-over or area >= area_pct for >= secs; secondary if within near_m of the camera while on screen; otherwise background.`,
+  method: `id mask of boxes: each object's world box (roads: one box per polyline segment) is ray-cast through the locked camera on a ${GW}x${GH} grid every ${step} frames (${(FPS / step).toFixed(1)} fps); the nearest box owns each cell, so closer boxes hide farther ones; hits within ${TIE} m of each other (coplanar boxes) go to the smaller box; a box that holds the camera is skipped for that frame; visible area = cells owned / grid. Kinds: place (sets), character (out_of_lane, Character Creator), object; places are tiered on their own and do not count as object heroes; VO match is whole words on the object's name or a listed synonym (vo_word). Rule: hero if named in the voice-over or visible area >= area_pct for >= secs; secondary if within near_m of the camera while visible; otherwise background. Superseded: bbox approximation: each object's world bounding box projected through the locked camera (vfov 2*atan(${sensorHalf}/focalMm)) every ${step} frames (${(FPS / step).toFixed(1)} fps), clipped to the near plane and the ${W}x${H} frame; area = clipped screen bbox / frame area; no occlusion; instances of a group (vehicles, extra objects) are measured one by one and the largest counts. Rule: hero if named in the voice-over or area >= area_pct for >= secs; secondary if within near_m of the camera while on screen; otherwise background.`,
   inputs: { data: args.data, catalog: args.catalog, vo: args.vo, params: args.params },
   thresholds: { area_pct: areaPct, secs, near_m: nearM },
   counts: { objects: { hero: count('hero', 'object'), secondary: count('secondary', 'object'), background: count('background', 'object') }, places: { hero: count('hero', 'place'), secondary: count('secondary', 'place'), background: count('background', 'place') }, characters_out_of_lane: count('out_of_lane', 'character'), total: rows.length },
