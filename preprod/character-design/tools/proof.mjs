@@ -15,8 +15,8 @@ function freshCopy(name) {
   const dir = path.join(TMP, name);
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
-  for (const name of fs.readdirSync(STAGING)) if (!SKIP.has(name)) fs.cpSync(path.join(STAGING, name), path.join(dir, name), { recursive: true, filter: src => !/\.(mp4|jpg)$/.test(src) && !SKIP_PATH.test(src) });
-  if (!fs.existsSync(path.join(TMP, 'world'))) fs.symlinkSync(path.resolve(STAGING, '../world'), path.join(TMP, 'world'));
+  for (const name of fs.readdirSync(STAGING)) if (!SKIP.has(name)) fs.cpSync(path.join(STAGING, name), path.join(dir, name), { recursive: true, dereference: true, filter: src => !/\.(mp4|jpg)$/.test(src) && !SKIP_PATH.test(src) });
+  if (!fs.existsSync(path.join(TMP, 'world'))) fs.symlinkSync(path.resolve(STAGING, '../../world'), path.join(TMP, 'world'));   // AC-13: the copy holds real files (film files are symlinks since move B: a mutant must never write through one); world is the core's world shim (the Creator moved to preprod/, so ../world no longer exists)
   return dir;
 }
 const venvRoot = dir => (fs.existsSync(path.join(dir, '.venv')) || dir === path.dirname(dir) ? dir : venvRoot(path.dirname(dir)));
