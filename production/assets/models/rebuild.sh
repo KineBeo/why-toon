@@ -1,7 +1,7 @@
 #!/bin/sh
 # Held-out rebuild: sh models/rebuild.sh <pool id | photo folder | draw> <out dir>   (draw = pool[HEAD commit hash mod pool size])     (env: LIB, ORACLE, PY, HELDOUT_PHOTOS)
 # A photo folder holds: views.json (>= the oracle's view count, the held-out ones marked "heldout": true, "started_at" = ISO time the
-# rebuild started from these photos; optional "rebuild": {"started_at", "prior_min"} = a later rebuild's start and the minutes the earlier builds took), the photos, mask-*.png, ignore-*.png, cams.json (fitted cameras: models/fit/fitcam.py on the
+# rebuild started from these photos; optional "rebuild": {"started_at", "prior_min"} = a later rebuild's start and the minutes the earlier builds took), the photos, mask-*.png, ignore-*.png, cams.json (fitted cameras: models/fit/ba.py on the
 # non-held-out views), lines.json (traced crease lines of the held-out views) and object.json + its cage (authored from the
 # non-held-out views only). The held-out views are scored only here, never seen by the fit.
 # Exit 0 PASS, 1 FAIL, 2 BLOCKED (no photos).

@@ -9,7 +9,7 @@ The golden example of both is `../golden/aventador/`.
 | Key | Meaning |
 |---|---|
 | `name` | object id, English kebab-case; the LOD nodes are `<name>-lod-0/1/2` |
-| `cage`, `cage_src` | the cage file next to this one, and the command that wrote it (`fit/slab.py` or `fit/loft.py`) |
+| `cage`, `cage_src` | the cage file next to this one, and the command that wrote it (`fit/patches.py` for a hero, `fit/slab.py` for a flat object) |
 | `core.lo`, `core.hi` | a box inside the object, in the object frame; build.py flips each patch so its normal points away from the nearest point of this box |
 | `cylinders` | round parts built exactly (wheels): `items[]` of `name`, `radius`, `depth`, `at`; `axis` of the cylinder; `vertices` round the rim |
 | `lod.levels` | LOD 0, 1, 2 for `build/lods.sh`: cage `level` to include, `subsurf_drop` = subdivision levels below the cage's `subsurf` (at least 1 is kept) |
@@ -30,4 +30,4 @@ The golden example of both is `../golden/aventador/`.
 | `patches` | Coons patches: `name`, `part`, `n` = [rows, columns] of quads, `sides` = 4 knot lists going round, `crease` = one weight per side (0 smooth, 1 sharp), optional `facing` and `level` |
 | `prims` | boxes and other simple solids: `name`, `type`, `part`, `at`, `half`, optional `centre` (not mirrored) |
 
-`fit/slab.py` and `fit/loft.py` write this format; never hand-edit a generated cage, edit its input and rerun the tool.
+`fit/patches.py` (hero: Coons patches bounded by triangulated landmarks and curves, with a `provenance` entry per knot) and `fit/slab.py` (flat plates) write this format; never hand-edit a generated cage, edit its input and rerun the tool.
