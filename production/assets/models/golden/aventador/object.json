@@ -1,0 +1,195 @@
+{
+ "about": "Candidate golden: the round-3 Aventador cage with the zebra fault fixed by moving 41 knots of the side and tail patches by <= 2 cm (models/fit/zebra_fit.py, log inside cage.json zebraFit). Not the golden until Kai approves its glb hash.",
+ "name": "aventador",
+ "cage": "cage.json",
+ "cageSrc": "models/fit/zebra_fit.py (commit 880d42e; removed from core 13/12 as an authoring tool the chain does not run) on ../aventador/cage.json, 5 rounds, step 5 mm, max move 2 cm",
+ "core": {
+  "lo": [
+   0,
+   0.5,
+   -1.8
+  ],
+  "hi": [
+   0,
+   0.5,
+   1.9
+  ],
+  "unit": "m, car frame",
+  "src": "build_aventador.py core(): the point inside the body a patch normal must point away from = this box's nearest point"
+ },
+ "cylinders": {
+  "src": "props/aventador.json dims (wheelbase 2.7, trackFront 1.72, trackRear 1.70) and tyres (255/35 R19 front, 335/30 R20 rear): radius = rim/2 + width x aspect, centre at hub height",
+  "axis": "x",
+  "vertices": 48,
+  "items": [
+   {
+    "name": "wheelFL",
+    "radius": 0.33055,
+    "depth": 0.255,
+    "at": [
+     0.86,
+     0.33055,
+     1.35
+    ]
+   },
+   {
+    "name": "wheelFR",
+    "radius": 0.33055,
+    "depth": 0.255,
+    "at": [
+     -0.86,
+     0.33055,
+     1.35
+    ]
+   },
+   {
+    "name": "wheelRL",
+    "radius": 0.35450000000000004,
+    "depth": 0.335,
+    "at": [
+     0.85,
+     0.35450000000000004,
+     -1.35
+    ]
+   },
+   {
+    "name": "wheelRR",
+    "radius": 0.35450000000000004,
+    "depth": 0.335,
+    "at": [
+     -0.85,
+     0.35450000000000004,
+     -1.35
+    ]
+   }
+  ]
+ },
+ "golden": {
+  "glb": "",
+  "glbSha256": "2b2785f9074700c0e5dbb8b5f698215f3e7a2f5364e8306bf2edbf0ebcdd3e38",
+  "level": "tertiary",
+  "src": "see golden.json; the glb itself stays with the film that built it (no binaries or photos in this repo)"
+ },
+ "checks": {
+  "zebra": {
+   "src": "round3/fit/fair-regions.json: the B5 regions; box lo/hi in car frame (x left, y up, z forward); an edge counts when both ends are inside and its dihedral angle is under creaseDeg (a real crease is not wobble)",
+   "creaseDeg": 8,
+   "minEdges": 200,
+   "regions": {
+    "door": {
+     "part": "side",
+     "lo": [
+      0.85,
+      0.35,
+      -0.3
+     ],
+     "hi": [
+      1.1,
+      0.95,
+      0.85
+     ]
+    },
+    "quarter": {
+     "part": "side",
+     "lo": [
+      0.8,
+      0.4,
+      -1.9
+     ],
+     "hi": [
+      1.1,
+      1.0,
+      -0.85
+     ]
+    },
+    "tail": {
+     "part": "tail",
+     "lo": [
+      0.0,
+      0.2,
+      -2.4
+     ],
+     "hi": [
+      1.1,
+      0.95,
+      -1.9
+     ]
+    }
+   }
+  },
+  "size": {
+   "tolPct": 1,
+   "tolSrc": "films/why-toon-characters/plan/BRIEF-blender-2.md B7: sizes within 1 % of the cited values (no oracle number for size)",
+   "dims": {
+    "length": {
+     "value": 4.78,
+     "axis": 2,
+     "src": "props/aventador.json dims.length"
+    },
+    "width": {
+     "value": 2.03,
+     "axis": 0,
+     "exclude": [
+      "mirror",
+      "Cylinder",
+      "wheel"
+     ],
+     "src": "props/aventador.json dims.width (without mirrors)"
+    },
+    "widthMirrors": {
+     "value": 2.265,
+     "axis": 0,
+     "src": "props/aventador.json dims.widthMirrors"
+    },
+    "height": {
+     "value": 1.136,
+     "axis": 1,
+     "src": "props/aventador.json dims.height"
+    }
+   }
+  },
+  "mutants": [
+   {
+    "id": "no-wheel-arch",
+    "drop": {
+     "patches": [
+      "arch front",
+      "rear fender"
+     ],
+     "prims": [
+      "front well",
+      "rear well"
+     ]
+    },
+    "kills": "silhouette",
+    "why": "AC-11 G9: a planted missing wheel arch must drop IoU; the arch panels around both wheels and their liners are removed"
+   },
+   {
+    "id": "faceted",
+    "params": {
+     "subsurf": 1
+    },
+    "kills": "zebra",
+    "why": "one subdivision level instead of 2-3 leaves facets; the zebra stripes break at every facet edge (a cage dent alone is healed by the part's postSmooth, measured: beltM +3 cm moved door p95 2.15 -> 2.14)"
+   },
+   {
+    "id": "over-budget",
+    "params": {
+     "subsurf": 4
+    },
+    "kills": "budget",
+    "why": "one more subdivision level must break the triangle budget"
+   },
+   {
+    "id": "stretched",
+    "scale": [
+     1,
+     1,
+     1.03
+    ],
+    "kills": "budget",
+    "why": "a 3 % longer body must fail the size check"
+   }
+  ]
+ }
+}
