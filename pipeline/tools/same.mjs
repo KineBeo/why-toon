@@ -26,13 +26,17 @@ const git = d => (sh('git', ['-C', d, 'rev-parse', '--short', 'HEAD']).stdout ||
 const norm = s => s.replace(/\x1b\[[0-9;]*m/g, '').replace(/\d+(\.\d+)?\s?(ms|s|sec|seconds|min)\b/g, '<t>').replace(/\d+(\.\d+)? without/g, '<t> without')
   .replace(/\/(private\/)?(var\/folders|tmp)\/[^\s'"]*/g, '<tmp>').replace(/\d{4}-\d\d-\d\dT[\d:.]+Z?/g, '<date>');
 
-function walkFiles(dir, out = []) {
+// Files under dir, by their path through dir. A symlinked dir (a move shim) is walked through; realpaths already on the
+// current branch are skipped, so a link loop ends. Dangling links are left out (nothing to hash).
+function walkFiles(dir, out = [], seen = new Set()) {
   if (!fs.existsSync(dir)) return out;
+  const real = fs.realpathSync(dir); if (seen.has(real)) return out; seen.add(real);
   for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
     if (e.name === '.DS_Store') continue; const p = path.join(dir, e.name);
-    if (e.isDirectory()) walkFiles(p, out); else if (e.isFile() || e.isSymbolicLink()) out.push(p);
+    let st; try { st = fs.statSync(p); } catch { continue; }
+    if (st.isDirectory()) walkFiles(p, out, seen); else if (st.isFile()) out.push(p);
   }
-  return out;
+  seen.delete(real); return out;
 }
 // locked list: one glob per line relative to the film ("*" = one path part, "**" = any depth), "@lock <file>" = that lock.json and every file it names
 function lockedFiles() {
