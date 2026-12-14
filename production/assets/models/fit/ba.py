@@ -49,7 +49,12 @@ def main():
     views = {k: v for k, v in L['views'].items() if v['pts']}
     fitv = [k for k in views if not VW[k].get('heldout')]; held = [k for k in views if VW[k].get('heldout')]
     size = {k: Image.open(f"{b}/{VW[k]['img']}").size for k in views}
-    names = sorted({base(n) for k in fitv for n in views[k]['pts']} - set(fixed))
+    seen = {}
+    for k in fitv:
+        for n in views[k]['pts']: seen.setdefault(base(n), set()).add(k)
+    one = sorted(n for n, ks in seen.items() if len(ks) < 2 and n not in fixed)
+    if one: print(f'MODEL.ba left out (on fewer than 2 fit photos, depth unknown): {one}')
+    names = sorted(n for n, ks in seen.items() if len(ks) >= 2 and n not in fixed)
     init = json.load(open(a['--init-from']))['cams'] if a.get('--init-from') else {}
 
     def cam0(k):
