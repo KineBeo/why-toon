@@ -8,6 +8,9 @@ import { fileURLToPath } from 'node:url';
 
 export const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const readJSON = f => JSON.parse(fs.readFileSync(f, 'utf8'));
+// The topic's signed oracle additions: <topics>/<slug>/ beside a core topics/<slug>.json, or the film's pipeline/topic/ beside its topic.json (AC-13 move A).
+export const additionsFile = (topicFile, topic) => { const d = path.dirname(path.resolve(topicFile));
+  return [path.join(d, topic.topic), path.join(d, 'pipeline', 'topic')].map(x => path.join(x, 'oracle.additions.json')).find(f => fs.existsSync(f)) || path.join(d, topic.topic, 'oracle.additions.json'); };
 export const writeJSON = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(v, null, 1) + '\n'); return f; };
 export const sha256 = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 export const nowISO = () => new Date().toISOString();

@@ -9,7 +9,7 @@
 // reader are not built.
 import fs from 'node:fs';
 import path from 'node:path';
-import { readJSON, writeJSON, rowResult, evDir, A, nonEmpty, sh, python, REPO } from '../lib/core.mjs';
+import { readJSON, writeJSON, rowResult, evDir, A, nonEmpty, sh, python, REPO, additionsFile } from '../lib/core.mjs';
 
 const ts = s => { const m = /(\d+):(\d+):(\d+)[,.](\d+)/.exec(s); return m ? +m[1] * 3600 + +m[2] * 60 + +m[3] + +m[4] / 1000 : NaN; };
 function parseSrt(text) {
@@ -24,7 +24,7 @@ const words = s => s.toLowerCase().replace(/[^\p{L}\p{N}' ]+/gu, ' ').split(/\s+
 // the signed golden caption rows, by the names post/params.json captions.oracle_rows gives them
 function golden(ctx) {
   const PP = readJSON(path.join(REPO, 'post/params.json')), names = PP.captions.oracle_rows.value;
-  const add = readJSON(path.join(path.dirname(ctx.topicFile), ctx.topic.topic, 'oracle.additions.json')).thresholds;
+  const add = readJSON(additionsFile(ctx.topicFile, ctx.topic)).thresholds;
   const G = {};
   for (const [k, id] of Object.entries(names)) { const r = add.find(t => t.id === id); if (!r || !r.source) throw new Error(`${id} missing or unsourced in oracle additions`); G[k] = r.value; }
   return { G, PP };

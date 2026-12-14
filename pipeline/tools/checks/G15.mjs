@@ -7,7 +7,7 @@
 //   music +10 dB, SFX -20 dB, voice clipped, a click planted at a cut: each must FAIL its assert.
 import fs from 'node:fs';
 import path from 'node:path';
-import { sh, writeJSON, rowResult, evDir, A, param, lockReel, nonEmpty, python, REPO } from '../lib/core.mjs';
+import { sh, writeJSON, rowResult, evDir, A, param, lockReel, nonEmpty, python, REPO, additionsFile } from '../lib/core.mjs';
 import { loudness } from '../lib/media.mjs';
 
 function nullResidue(stems, mix, d) {
@@ -18,7 +18,7 @@ function nullResidue(stems, mix, d) {
   return +(/max_volume: (-?[\d.]+|-inf) dB/.exec(r.stderr)?.[1] ?? NaN);
 }
 
-const additionsPath = (topicFile, topic) => path.join(path.dirname(topicFile), topic.topic, 'oracle.additions.json');
+const additionsPath = additionsFile;
 
 // stem peaks, bands, cut jumps on one set of stems + mix (post/measure.py, the definition sound.py aims with)
 export function levels(py, s, mix, beats, addPath) {

@@ -18,7 +18,10 @@ def load(topic_file, params_file):
     P = json.load(open(params_file))
     C = {k: (x['value'] if isinstance(x, dict) and 'value' in x else x) for k, x in P['captions'].items()}
     T = json.load(open(topic_file))
-    add = os.path.join(os.path.dirname(os.path.abspath(topic_file)), T['topic'], 'oracle.additions.json')
+    # topic data folder: <topics>/<slug>/ beside a core topics/<slug>.json, or the film's pipeline/topic/ beside its topic.json (AC-13 move A)
+    base = os.path.dirname(os.path.abspath(topic_file))
+    add = next((f for f in (os.path.join(base, *d, 'oracle.additions.json') for d in ([T['topic']], ['pipeline', 'topic'])) if os.path.exists(f)),
+               os.path.join(base, T['topic'], 'oracle.additions.json'))
     rows = {r['id']: r for r in json.load(open(add))['thresholds']}
     G = {}
     for k, rid in C['oracle_rows'].items():

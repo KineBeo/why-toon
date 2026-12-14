@@ -32,7 +32,9 @@ SR = S.SR
 N = int(round(A.dur * SR))
 db = lambda x: 10 ** (x / 20)
 T = json.load(open(A.topic))
-ADD = os.path.join(os.path.dirname(A.topic), T['topic'], 'oracle.additions.json')
+# topic data folder: <topics>/<slug>/ beside a core topics/<slug>.json, or the film's pipeline/topic/ beside its topic.json (AC-13 move A)
+ADD = next((f for f in (os.path.join(os.path.dirname(os.path.abspath(A.topic)), *d, 'oracle.additions.json') for d in ([T['topic']], ['pipeline', 'topic'])) if os.path.exists(f)),
+           os.path.join(os.path.dirname(os.path.abspath(A.topic)), T['topic'], 'oracle.additions.json'))
 fp = lambda k: os.path.join(A.film, T[P['inputs'][k]['value']])  # film paths live in the topic file
 PLAN = json.load(open(os.path.join(A.film, T['sound_plan']))) if T.get('sound_plan') else {}  # optional timed sound plan (post/sound_plan.py)
 
