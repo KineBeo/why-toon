@@ -1,0 +1,20 @@
+{
+ "about": "",
+ "name": "",
+ "cage": "cage.json",
+ "cageSrc": "",
+ "core": {"lo": [0, 0, 0], "hi": [0, 0, 0], "unit": "m, object frame", "src": ""},
+ "cylinders": {"src": "", "axis": "x", "vertices": 48, "items": []},
+ "lod": {"levels": [{"level": "tertiary", "subsurfDrop": 0}, {"level": "secondary", "subsurfDrop": 1}, {"level": "primary", "subsurfDrop": 1}], "src": ""},
+ "golden": {"glb": "", "glbSha256": "", "level": "tertiary", "src": ""},
+ "checks": {
+  "zebra": {"src": "", "creaseDeg": 8, "minEdges": 200, "regions": {}},
+  "size": {"tolPct": 1, "tolSrc": "", "dims": {"length": {"value": 0, "axis": 2, "src": ""}, "width": {"value": 0, "axis": 0, "exclude": [], "src": ""}, "height": {"value": 0, "axis": 1, "src": ""}}},
+  "mutants": [
+   {"id": "missing-panel", "drop": {"patches": [], "prims": [], "parts": []}, "kills": "silhouette", "why": ""},
+   {"id": "faceted", "params": {"subsurf": 1}, "kills": "zebra", "why": ""},
+   {"id": "over-budget", "params": {"subsurf": 4}, "kills": "budget", "why": ""},
+   {"id": "stretched", "scale": [1, 1, 1.03], "kills": "budget", "why": ""}
+  ]
+ }
+}
