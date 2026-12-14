@@ -1,0 +1,19 @@
+{
+ "about": "golden picks views: s = front-straight.png, l = front-34-low.png (the golden photos stay in the film, never here)",
+ "views": {
+  "s": {
+   "stem": "view-s",
+   "img": "view-s.png",
+   "mask": "mask-view-s.png",
+   "heldout": false,
+   "photo": "front-straight.png"
+  },
+  "l": {
+   "stem": "view-l",
+   "img": "view-l.png",
+   "mask": "mask-view-l.png",
+   "heldout": false,
+   "photo": "front-34-low.png"
+  }
+ }
+}

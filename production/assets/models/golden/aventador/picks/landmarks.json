@@ -1,0 +1,296 @@
+{
+ "about": "Golden picks: 2D landmarks on the golden front photos (copied from the golden run landmarks-ba2.json, names in snake_case). Pixels, origin top left. name_m = mirror point (-x).",
+ "src": "P3-blender/fit/landmarks-ba2.json (read only)",
+ "centre": [
+  "badge",
+  "bon_c"
+ ],
+ "fixed3d": {
+  "wheel_hub": {
+   "value": [
+    0.89,
+    0.3306,
+    1.35
+   ],
+   "unit": "m",
+   "src": "front wheel centre: trackFront/2 0.86 + rim face inset 0.03; tyre radius 0.3306; wheelbase/2 1.35 (props/aventador.json)"
+  }
+ },
+ "priors": {
+  "blade_t.y": {
+   "value": 0.13,
+   "sigma": 0.01,
+   "unit": "m",
+   "src": "blueprint sideBottom 0.131 m at z 2.31 (props/aventador.json profiles)"
+  },
+  "blade_o.x": {
+   "value": 0.91,
+   "sigma": 0.015,
+   "unit": "m",
+   "src": "front-straight.png: blade outer corner 443 px from the centre line, body side 488 px; body half width 1.015 m"
+  },
+  "badge.z": {
+   "value": 2.45,
+   "sigma": 0.02,
+   "unit": "m",
+   "src": "blueprint front-most point z 2.49 (props/aventador.json profiles.sideTop); the badge sits on the nose face 4 cm behind it"
+  }
+ },
+ "regions": {
+  "nose": {
+   "points": [
+    "badge",
+    "bon_c",
+    "bon_k"
+   ],
+   "dir": [
+    0,
+    0.3,
+    1
+   ]
+  },
+  "lamp": {
+   "points": [
+    "lamp_in",
+    "lamp_ti",
+    "lamp_to",
+    "lamp_b"
+   ],
+   "dir": [
+    0.5,
+    0.3,
+    1
+   ]
+  },
+  "intake": {
+   "points": [
+    "int_ui",
+    "int_uo"
+   ],
+   "dir": [
+    0.3,
+    0,
+    1
+   ]
+  },
+  "blade": {
+   "points": [
+    "blade_o",
+    "blade_bo",
+    "blade_t",
+    "blade_i"
+   ],
+   "dir": [
+    0.5,
+    -0.2,
+    1
+   ]
+  }
+ },
+ "views": {
+  "s": {
+   "pts": {
+    "badge": [
+     541.5,
+     372
+    ],
+    "bon_c": [
+     541.5,
+     322
+    ],
+    "bon_k": [
+     589.5,
+     333.5
+    ],
+    "bon_k_m": [
+     493.5,
+     333.5
+    ],
+    "lamp_in": [
+     834,
+     292
+    ],
+    "lamp_in_m": [
+     249,
+     292
+    ],
+    "lamp_ti": [
+     867,
+     245
+    ],
+    "lamp_ti_m": [
+     215,
+     240
+    ],
+    "lamp_to": [
+     969,
+     191
+    ],
+    "lamp_to_m": [
+     110,
+     185
+    ],
+    "lamp_b": [
+     900,
+     329
+    ],
+    "lamp_b_m": [
+     182,
+     329
+    ],
+    "int_ui": [
+     755,
+     420
+    ],
+    "int_ui_m": [
+     317,
+     415
+    ],
+    "int_uo": [
+     935,
+     375
+    ],
+    "int_uo_m": [
+     140,
+     370
+    ],
+    "blade_o": [
+     985,
+     445
+    ],
+    "blade_o_m": [
+     92,
+     437
+    ],
+    "blade_bo": [
+     925,
+     522
+    ],
+    "blade_bo_m": [
+     150,
+     517
+    ],
+    "blade_t": [
+     780,
+     560
+    ],
+    "blade_t_m": [
+     300,
+     557
+    ],
+    "blade_i": [
+     722,
+     472
+    ],
+    "blade_i_m": [
+     352,
+     472
+    ]
+   },
+   "init": [
+    [
+     0,
+     4.0,
+     14.0
+    ],
+    [
+     0,
+     0.4,
+     1.8
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    3000.0
+   ]
+  },
+  "l": {
+   "pts": {
+    "badge": [
+     205,
+     325
+    ],
+    "bon_c": [
+     235,
+     282
+    ],
+    "bon_k": [
+     262,
+     300
+    ],
+    "bon_k_m": [
+     202,
+     285
+    ],
+    "lamp_in": [
+     480,
+     307.5
+    ],
+    "lamp_in_m": [
+     95,
+     207
+    ],
+    "lamp_ti": [
+     550,
+     270
+    ],
+    "lamp_to": [
+     700,
+     237.5
+    ],
+    "lamp_b": [
+     512,
+     356
+    ],
+    "int_ui": [
+     395,
+     420
+    ],
+    "int_uo": [
+     562,
+     405
+    ],
+    "blade_o": [
+     645,
+     482
+    ],
+    "blade_bo": [
+     550,
+     540
+    ],
+    "blade_t": [
+     375,
+     540
+    ],
+    "blade_i": [
+     360,
+     447
+    ],
+    "wheel_hub": [
+     870,
+     340
+    ]
+   },
+   "init": [
+    [
+     4,
+     1.2,
+     9.0
+    ],
+    [
+     0.5,
+     0.4,
+     1.8
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    2500.0
+   ]
+  }
+ }
+}
