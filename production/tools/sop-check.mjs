@@ -22,7 +22,7 @@ for (const f of steps) {
   const t = fs.readFileSync(path.join(dir, f), 'utf8'); let n = 0;
   for (const l of t.matchAll(/^\s*- Reframe term:\s*(.+)$/gm)) { n++; l[1].split(/[;,]/).map(norm).filter(Boolean).forEach(x => covered.add(x)); }
   if (!n) noTerm.push(f);
-  for (const s of t.matchAll(/^\s*- Source:.*?\]\((https?:[^)\s]+)\)[,\s]*["“](.+?)["”]\s*$/gm)) sources.push({ step: f, url: s[1], quote: s[2] });
+  for (const s of t.matchAll(/^\s*- Source:.*?\]\((https?:[^)\s]+)\)(.*)$/gm)) { const q = s[2].match(/["“](.+)["”]/); sources.push({ step: f, url: s[1], quote: q ? q[1] : null }); }
 }
 const missing = terms.filter(x => !covered.has(x));
 
@@ -33,7 +33,7 @@ if (fetchOn) {
   for (const [url, list] of byUrl) {
     let page = null;
     try { const r = await fetch(url, { headers: { 'user-agent': 'sop-check' }, signal: AbortSignal.timeout(20000) }); page = r.ok ? norm((await r.text()).replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ')) : null; } catch { page = null; }
-    for (const s of list) if (!page || !page.includes(norm(s.quote).replace(/[.…]+$/, ''))) bad.push({ ...s, why: page ? 'quote not found' : 'page not opened' });
+    for (const s of list) if (!s.quote || !page || !page.includes(norm(s.quote).replace(/[.…]+$/, ''))) bad.push({ ...s, why: !s.quote ? 'no quote on the line' : page ? 'quote not found' : 'page not opened' });
   }
   rep.sources_bad = bad;
 }
