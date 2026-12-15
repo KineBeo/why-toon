@@ -45,7 +45,9 @@ function apply(filmRoot, steps, logPath) {
     fs.mkdirSync(path.dirname(s.to), { recursive: true });
     fs.copyFileSync(s.from, s.to, fs.constants.COPYFILE_EXCL);
     if (sha256(s.to) !== s.sha256) throw new Error(`copy of ${s.from} changed bytes`);
-    entries.push({ from: s.from, to: s.to, sha256: s.sha256 });
+    // copy_verbatim: a legacy file carried into the lane as it was (G39 exempts it while its bytes match); a file authored in the lane's work/ folder is not
+    const verbatim = !path.relative(path.resolve(filmRoot), s.from).startsWith('production/animation/work/');
+    entries.push({ from: s.from, to: s.to, sha256: s.sha256, copy_verbatim: verbatim });
   }
   fs.writeFileSync(logPath, `${JSON.stringify({ film_root: path.resolve(filmRoot), copied: entries, made_folders: madeDirs }, null, 1)}\n`);
   console.log(`APPLY copied ${entries.length} files; log ${logPath}`);
