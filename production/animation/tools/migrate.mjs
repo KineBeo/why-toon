@@ -2,7 +2,7 @@
 // Copy existing files into the tree.json layout: plan -> apply -> undo. Originals are never moved or deleted.
 // node migrate.mjs <film-root> <map.json> --dry-run
 // node migrate.mjs <film-root> <map.json> --apply [--log <log.json>]   (default log: <map>-log.json beside the map)
-// node migrate.mjs <film-root> --undo <log.json>
+// node migrate.mjs <film-root> --undo <log.json> [--dry-run]   (dry run: say what would go, change nothing)
 // map.json: [{"from": "<path, film-relative or absolute>", "to_template": "<tree.json key>", "vars": {...}}]
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -52,25 +52,32 @@ function apply(filmRoot, steps, logPath) {
   return 0;
 }
 
-function undo(logPath) {
+function undo(logPath, dry) {
   const log = JSON.parse(fs.readFileSync(logPath, 'utf8'));
+  const copies = new Set(log.copied.map((e) => e.to));
   let kept = 0;
   let removed = 0;
   for (const e of log.copied) {
-    if (!fs.existsSync(e.to)) { console.log(`GONE  ${e.to}`); continue; }
-    if (sha256(e.to) !== e.sha256) { console.log(`KEPT  ${e.to} (sha256 changed since apply)`); kept++; continue; }
-    fs.unlinkSync(e.to);
+    if (!fs.existsSync(e.to)) { console.log(`GONE   ${e.to}`); continue; }
+    if (sha256(e.to) !== e.sha256) { console.log(`KEPT   ${e.to} (sha256 changed since apply)`); kept++; continue; }
+    if (dry) console.log(`REMOVE ${e.to}`); else fs.unlinkSync(e.to);
     removed++;
   }
-  for (const d of [...log.made_dirs].reverse()) if (fs.existsSync(d) && !fs.readdirSync(d).length) fs.rmdirSync(d);
-  console.log(`UNDO removed ${removed} copies, kept ${kept} changed files`);
+  const others = log.made_dirs.flatMap((d) => (fs.existsSync(d) ? fs.readdirSync(d).map((f) => path.join(d, f)) : []))
+    .filter((f) => fs.statSync(f).isFile() && !copies.has(f));
+  for (const d of [...log.made_dirs].reverse()) {
+    if (dry) console.log(`RMDIR  ${d}${others.some((f) => f.startsWith(`${d}/`)) ? ' (kept: holds other files)' : ''}`);
+    else if (fs.existsSync(d) && !fs.readdirSync(d).length) fs.rmdirSync(d);
+  }
+  const originals = log.copied.filter((e) => fs.existsSync(e.from)).length;
+  console.log(`UNDO${dry ? ' DRY RUN would remove' : ' removed'} ${removed} copies, kept ${kept} changed files; other files in made folders ${others.length}; originals present ${originals}/${log.copied.length}`);
   return kept ? 1 : 0;
 }
 
 const args = process.argv.slice(2);
 const filmRoot = args[0];
 if (!filmRoot) { console.error('usage: see the head of migrate.mjs'); process.exit(2); }
-if (args[1] === '--undo') process.exit(undo(args[2]));
+if (args[1] === '--undo') process.exit(undo(args[2], args[3] === '--dry-run'));
 const mapPath = args[1];
 const mode = args[2];
 const steps = plan(filmRoot, JSON.parse(fs.readFileSync(mapPath, 'utf8')));
