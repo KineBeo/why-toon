@@ -7,7 +7,7 @@
 import fs from 'fs'; import path from 'path'; import os from 'os'; import { fileURLToPath } from 'url'; import { execFileSync } from 'child_process';
 import * as M from './model.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..');
-const LIB = (() => { let d = CHAR; while (!fs.existsSync(path.join(d, 'core/render/still.mjs'))) d = path.dirname(d); return d; })();
+const LIB = process.env.LEMO_LIB ? path.resolve(process.env.LEMO_LIB) : (() => { let d = CHAR; while (!fs.existsSync(path.join(d, 'core/render/still.mjs'))) { if (d === path.dirname(d)) throw new Error('no library root: set LEMO_LIB'); d = path.dirname(d); } return d; })();
 const PY = fs.existsSync(path.join(LIB, '.venv/bin/python')) ? path.join(LIB, '.venv/bin/python') : 'python3';
 const { index } = await import('./serve.mjs');
 const args = process.argv.slice(2), has = k => args.includes(k), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };

@@ -112,6 +112,16 @@ details.adv>.in{padding:16px 12px 0}
  #panel{grid-row:3;border:0}
  #bar{bottom:8px}#badge{left:16px;top:56px}#ms{top:56px;right:16px}
 }
+/* film picker (picker.js): a sheet over the stage, same panel tokens */
+#films{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#0e0f11cc;backdrop-filter:blur(6px)}#films[hidden]{display:none}
+.fp{width:min(560px,92vw);max-height:80vh;display:flex;flex-direction:column;gap:8px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.fp-h{display:flex;align-items:center;gap:8px;font-size:15px}.fp-h b{flex:1}.fp-m{margin:0;color:var(--dim);line-height:1.5}.fp-d{margin:0;padding-left:18px;color:var(--dim)}.fp code{font:12px ui-monospace,Menlo,monospace;color:var(--acc-t)}
+.fp-q{width:100%;padding:8px 10px;background:var(--panel2);border:1px solid var(--line2);border-radius:var(--r);color:var(--txt);font:inherit}.fp-q:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.fp-n{font-size:12px;color:var(--dim)}.fp-l{list-style:none;margin:0;padding:0;overflow:auto;display:flex;flex-direction:column;gap:4px}.fp-e{color:var(--dim);padding:8px}
+.fp-i{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:left;padding:8px 10px;background:var(--panel2);border:1px solid transparent;border-radius:var(--r);color:var(--txt);font:inherit;cursor:pointer}
+.fp-i:hover{border-color:var(--line2);background:var(--panel3)}.fp-i.on{border-color:var(--acc);background:var(--acc-bg)}.fp-i.bad{opacity:.75;cursor:not-allowed}.fp-i.bad .fp-s{color:var(--bad)}
+.fp-t{font-weight:600}.fp-s{font-size:12px;color:var(--dim);text-align:right}.fp-p{grid-column:1/-1;font-size:11px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fp-err{padding:8px 10px;border:1px solid var(--bad);border-radius:var(--r);color:var(--txt);background:#ff636914}.fchip{background:var(--glass);border:1px solid var(--line);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></symbol>
