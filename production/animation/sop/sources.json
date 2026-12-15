@@ -1,1032 +1,1032 @@
 [
-  {
-    "url": "https://disneyanimation.com/process/layout/",
-    "title": "Disney Animation, Layout",
-    "quote": "After a shot leaves Layout, it goes to Animation to be animated",
-    "step": "00-input",
-    "keyword": "K1 Layout-to-animation turnover (handoff)",
-    "verified": true
-  },
-  {
-    "url": "https://fwdlabs.com/blog/?p=3420",
-    "title": "FWD:labs",
-    "quote": "acts as a visual guideline for downstream departments",
-    "step": "00-input",
-    "keyword": "K2 Rough layout as guideline",
-    "verified": true
-  },
-  {
-    "url": "https://disneyanimation.com/process/layout/",
-    "title": "Disney Animation, Layout",
-    "quote": "Cinematography, staging, and rough character animation are key elements",
-    "step": "00-input",
-    "keyword": "K3 Locked camera and lens",
-    "verified": true
-  },
-  {
-    "url": "https://openusd.org/release/glossary.html",
-    "title": "OpenUSD glossary, AssetInfo",
-    "quote": "Provides the version of the asset that was/would-be targeted",
-    "step": "00-input",
-    "keyword": "K4 Versioned character publishes (asset pinning)",
-    "verified": true
-  },
-  {
-    "url": null,
-    "title": null,
-    "quote": null,
-    "step": "00-input",
-    "keyword": "K5 Contact set / contact sheet",
-    "house_rule": true,
-    "note": "house rule (this pipeline; no external source confirmed)."
-  },
-  {
-    "url": null,
-    "title": null,
-    "quote": null,
-    "step": "00-input",
-    "keyword": "K6 Cast list with screen roles",
-    "house_rule": true,
-    "note": "house rule (this pipeline; no external source confirmed)."
-  },
-  {
-    "url": "https://developers.shotgridsoftware.com/b867b4b0/",
-    "title": "ShotGrid dev FAQ, Version vs PublishedFile",
-    "quote": "a Publish \"represents a file (or an image sequence) or data on disk",
-    "step": "00-input",
-    "keyword": "K7 Work area vs publish area",
-    "verified": true
-  },
-  {
-    "url": null,
-    "title": null,
-    "quote": null,
-    "step": "00-input",
-    "keyword": "K8 Shot length and cut points from edit",
-    "house_rule": true,
-    "note": "house rule (this pipeline; no external source confirmed)."
-  },
-  {
-    "url": null,
-    "title": null,
-    "quote": null,
-    "step": "00-input",
-    "keyword": "K9 Audio locked at turnover",
-    "house_rule": true,
-    "note": "house rule (this pipeline; no external source confirmed)."
-  },
-  {
-    "url": "https://fwdlabs.com/blog/?p=3420",
-    "title": "FWD:labs",
-    "quote": "swaps out all the rough temporary assets with final assets",
-    "step": "00-input",
-    "keyword": "K10 Stand-ins and final assets",
-    "verified": true
-  },
-  {
-    "url": "https://help.autodesk.com/cloudhelp/ENU/SG-Tutorials/files/SG_Tutorials_tu_tracking_statuses_html.html",
-    "title": "Autodesk, tracking statuses",
-    "quote": "The Version has been reviewed and approved by the director",
-    "step": "00-input",
-    "keyword": "K11 Status gating (wip/review/approved/stale)",
-    "verified": true
-  },
-  {
-    "url": "https://thegnomonworkshop.com/workshops/character-animation-and-video-reference",
-    "title": "Gnomon Workshop",
-    "quote": "Video reference is the secret ingredient to great animation",
-    "step": "01-reference",
-    "keyword": "K1 Video reference (shoot yourself)",
-    "verified": true
-  },
-  {
-    "url": "https://www.pluralsight.com/resources/blog/software-development/dos-donts-using-reference-animation",
-    "title": "Pluralsight",
-    "quote": "copying from a source, frame-by-frame, can be a hindrance",
-    "step": "01-reference",
-    "keyword": "K2 Reference is a guide, not a trace",
-    "verified": true
-  },
-  {
-    "url": "https://thegnomonworkshop.com/workshops/character-animation-and-video-reference",
-    "title": "Gnomon Workshop",
-    "quote": "you must sacrifice visually appealing movements if they don't support the core message",
-    "step": "01-reference",
-    "keyword": "K3 Edit your reference to the core message",
-    "verified": true
-  },
-  {
-    "url": "https://people.willamette.edu/~gorr/classes/ids252/labs/lab6/poseToPose.htm",
-    "title": "Willamette pose-to-pose lab",
-    "quote": "Sketch out on paper your blocking (story-telling) key poses",
-    "step": "01-reference",
-    "keyword": "K4 Thumbnails",
-    "verified": true
-  },
-  {
-    "url": "https://thegnomonworkshop.com/workshops/character-animation-and-video-reference",
-    "title": "Gnomon Workshop",
-    "quote": "the vast majority of communication happens through body language and tone",
-    "step": "01-reference",
-    "keyword": "K5 Subtext and character psychology",
-    "verified": true
-  },
-  {
-    "url": null,
-    "title": null,
-    "quote": null,
-    "step": "01-reference",
-    "keyword": "K6 Beat sheet / dialogue breakdown",
-    "house_rule": true,
-    "note": "house rule (this pipeline; no external source confirmed)."
-  },
-  {
-    "url": "https://thegnomonworkshop.com/workshops/character-animation-and-video-reference",
-    "title": "Gnomon Workshop",
-    "quote": "It's really important not to rush into the animation",
-    "step": "01-reference",
-    "keyword": "K7 Planning before animation",
-    "verified": true
-  },
-  {
-    "url": null,
-    "title": null,
-    "quote": null,
-    "step": "01-reference",
-    "keyword": "K8 Acting choices (alternatives)",
-    "house_rule": true,
-    "note": "house rule (this pipeline; no external source confirmed)."
-  },
-  {
-    "url": "https://www.pluralsight.com/resources/blog/software-development/dos-donts-using-reference-animation",
-    "title": "Pluralsight",
-    "quote": "Try using a good mixture of reference and your own creativity",
-    "step": "01-reference",
-    "keyword": "K9 Mixing reference with invention",
-    "verified": true
-  },
-  {
-    "url": "https://www.pluralsight.com/resources/blog/software-development/dos-donts-using-reference-animation",
-    "title": "Pluralsight",
-    "quote": "try to use your reference to pinpoint the problem",
-    "step": "01-reference",
-    "keyword": "K10 Use reference to diagnose",
-    "verified": true
-  },
-  {
-    "url": null,
-    "title": null,
-    "quote": null,
-    "step": "01-reference",
-    "keyword": "K11 Golden reference / contrast pair",
-    "house_rule": true,
-    "note": "house rule (this pipeline; no external source confirmed)."
-  },
-  {
-    "url": "https://en.wikipedia.org/wiki/Blocking_(animation",
-    "title": "Wikipedia, Blocking",
-    "quote": ") \"Blocking is often the first step in the pose-to-pose style of animating",
-    "step": "02-blocking",
-    "keyword": "K1 Pose-to-pose blocking",
-    "verified": true
-  },
-  {
-    "url": "https://www.pluralsight.com/resources/blog/software-development/stepped-vs-spline-curves-blocking-animation",
-    "title": "Pluralsight, stepped vs spline",
-    "quote": "it's very easy to get distracted by the interpolation of the keyframes",
-    "step": "02-blocking",
-    "keyword": "K2 Stepped keys",
-    "verified": true
-  },
-  {
-    "url": "https://people.willamette.edu/~gorr/classes/ids252/labs/lab6/poseToPose.htm",
-    "title": "Willamette pose-to-pose lab",
-    "quote": "Sketch out on paper your blocking (story-telling) key poses",
-    "step": "02-blocking",
-    "keyword": "K3 Golden / storytelling poses",
-    "verified": true
-  },
-  {
-    "url": "https://en.wikipedia.org/wiki/Blocking_(animation",
-    "title": "Wikipedia, Blocking",
-    "quote": ") \"may also include important in-betweens, extremes, and breakdowns",
-    "step": "02-blocking",
-    "keyword": "K4 Extremes and breakdowns",
-    "verified": true
-  },
-  {
-    "url": "https://cursa.app/en/page/character-animation-starter-kit-readable-poses-silhouettes-and-line-of-action",
-    "title": "Cursa, readable poses",
-    "quote": "Silhouette checking is the fastest way to diagnose readability problems",
-    "step": "02-blocking",
-    "keyword": "K5 Silhouette",
-    "verified": true
-  },
-  {
-    "url": "https://cursa.app/en/page/character-animation-starter-kit-readable-poses-silhouettes-and-line-of-action",
-    "title": "Cursa, readable poses",
-    "quote": "Establish the main line of action (a single clear curve or angle through the body)",
-    "step": "02-blocking",
-    "keyword": "K6 Line of action",
-    "verified": true
-  },
-  {
-    "url": "https://disneyanimation.com/process/layout/",
-    "title": "Disney Animation, Layout",
-    "quote": "Cinematography, staging, and rough character animation are key elements",
-    "step": "02-blocking",
-    "keyword": "K7 Staging to camera",
-    "verified": true
-  },
-  {
-    "url": "https://blog.animschool.edu/?p=858",
-    "title": "AnimSchool, moving holds",
-    "quote": "they provide the breathing space between high energy motions",
-    "step": "02-blocking",
-    "keyword": "K8 Holds (moving holds later)",
-    "verified": true
-  },
-  {
-    "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation",
-    "title": "Wikipedia, 12 principles",
-    "quote": "Timing refers to the number of drawings or frames for a given action",
-    "step": "02-blocking",
-    "keyword": "K9 Timing in frames",
-    "verified": true
-  },
-  {
-    "url": "https://people.willamette.edu/~gorr/classes/ids252/labs/lab6/poseToPose.htm",
-    "title": "Willamette pose-to-pose lab",
-    "quote": "You may prefer to set tangents to linear (in) and stepped (out)",
-    "step": "02-blocking",
-    "keyword": "K10 Linear in / stepped out tangents",
-    "verified": true
-  },
-  {
-    "url": "https://www.pluralsight.com/resources/blog/software-development/stepped-vs-spline-curves-blocking-animation",
-    "title": "Pluralsight, stepped vs spline",
-    "quote": "it doesn't have the same snappiness as before",
-    "step": "02-blocking",
-    "keyword": "K11 Snappiness kept into spline",
-    "verified": true
-  },
-  {
-    "url": "https://help.autodesk.com/cloudhelp/ENU/SG-Tutorials/files/SG_Tutorials_tu_tracking_statuses_html.html",
-    "title": "Autodesk, tracking statuses",
-    "quote": "The Version has been reviewed and approved by the director",
-    "step": "02-blocking",
-    "keyword": "K12 Blocking review point",
-    "verified": true
-  },
-  {
-    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/fix-foot-sliding-with-ik-retargeter-in-unreal-engine",
-    "title": "Unreal, Speed Planting",
-    "quote": "pin IK Goals in place when they should not be moving",
-    "step": "03-body-physics",
-    "keyword": "K1 Foot planting / foot lock",
-    "verified": true
-  },
-  {
-    "url": "https://cursa.app/en/page/character-animation-starter-kit-balance-center-of-gravity-and-ground-contact",
-    "title": "Cursa, balance",
-    "quote": "Watch for “micro-slips”: tiny frame-to-frame drifts are very visible",
-    "step": "03-body-physics",
-    "keyword": "K2 Micro-slips",
-    "verified": true
-  },
-  {
-    "url": "https://cursa.app/en/page/character-animation-starter-kit-balance-center-of-gravity-and-ground-contact",
-    "title": "Cursa, balance",
-    "quote": "If that vertical line lands inside the BoS, the pose reads stable",
-    "step": "03-body-physics",
-    "keyword": "K3 Center of gravity over base of support",
-    "verified": true
-  },
-  {
-    "url": "https://cursa.app/en/page/character-animation-starter-kit-balance-center-of-gravity-and-ground-contact",
-    "title": "Cursa, balance",
-    "quote": "Move the hips/root instead to create the weight shift",
-    "step": "03-body-physics",
-    "keyword": "K4 Weight shift from the root",
-    "verified": true
-  },
-  {
-    "url": "https://docs.vulkan.org/tutorial/latest/Advanced_glTF/Procedural_Animation_IK/04_foot_placement.html",
-    "title": "Vulkan tutorial, foot placement",
-    "quote": "A weight of 1.0 uses full IK; 0.0 uses animation",
-    "step": "03-body-physics",
-    "keyword": "K5 IK/FK blend (plant weight)",
-    "verified": true
-  },
-  {
-    "url": "https://docs.vulkan.org/tutorial/latest/Advanced_glTF/Procedural_Animation_IK/04_foot_placement.html",
-    "title": "Vulkan tutorial, foot placement",
-    "quote": "rotate the foot joint to align with the smoothed terrain normal",
-    "step": "03-body-physics",
-    "keyword": "K6 Surface alignment",
-    "verified": true
-  },
-  {
-    "url": "https://arxiv.org/abs/2212.02500",
-    "title": "PhysDiff, arXiv 2212.02500",
-    "quote": "pronounced artifacts such as floating, foot sliding, and ground penetration",
-    "step": "03-body-physics",
-    "keyword": "K7 Penetration / floating / foot sliding (physics artifacts)",
-    "verified": true
-  },
-  {
-    "url": "https://en.wikipedia.org/wiki/Inverse_kinematics",
-    "title": "Wikipedia, Inverse kinematics",
-    "quote": "move the hand of a 3D human model to a desired position and orientation",
-    "step": "03-body-physics",
-    "keyword": "K8 Grip contact and prop aim",
-    "verified": true
-  },
-  {
-    "url": null,
-    "title": null,
-    "quote": null,
-    "step": "03-body-physics",
-    "keyword": "K9 Constraint / space switching for props",
-    "house_rule": true,
-    "note": "house rule (this pipeline; no external source confirmed)."
-  },
-  {
-    "url": null,
-    "title": null,
-    "quote": null,
-    "step": "03-body-physics",
-    "keyword": "K10 Seated plausibility (vehicle and chair)",
-    "house_rule": true,
-    "note": "house rule (this pipeline; no external source confirmed)."
-  },
-  {
-    "url": null,
-    "title": null,
-    "quote": null,
-    "step": "03-body-physics",
-    "keyword": "K11 Self- and body-body penetration",
-    "house_rule": true,
-    "note": "house rule (this pipeline; no external source confirmed)."
-  },
-  {
-    "url": "https://en.wikipedia.org/wiki/Inverse_kinematics",
-    "title": "Wikipedia, Inverse kinematics",
-    "quote": "move within reasonable anthropomorphic limits",
-    "step": "03-body-physics",
-    "keyword": "K12 Joint limits and limb length",
-    "verified": true
-  },
-  {
-    "url": "https://en.wikipedia.org/wiki/Mutation_testing",
-    "title": "Wikipedia, Mutation testing",
-    "quote": "Mutation testing involves making small changes to the program being tested",
-    "step": "03-body-physics",
-    "keyword": "K13 Checker validation (mutation test)",
-    "verified": true
-  },
-  {
-    "url": "https://blog.animschool.edu/tag/animation-blocking-tips/",
-    "title": "animation blocking tips, AnimSchool Blog (Breakdowns and Arcs posts)",
-    "quote": ", \"By the time the shot hits spline, the hard decisions have already been made",
-    "step": "04-spline",
-    "keyword": "K1 Blocking plus (breakdowns before spline)",
-    "verified": true
-  },
-  {
-    "url": "https://blog.animschool.edu/2025/08/22/blocking-plus-workflow-breakdowns/",
-    "title": "Blocking Plus Workflow: Breakdowns (AnimSchool)",
-    "quote": ", \"A transition between two strong poses might only need three frames",
-    "step": "04-spline",
-    "keyword": "K2 Breakdown that favors and shapes the in-between",
-    "verified": true
-  },
-  {
-    "url": "https://www.pluralsight.com/resources/blog/software-development/stepped-vs-spline-curves-blocking-animation",
-    "title": "Stepped Vs. Spline Curves When Blocking an Animation (Pluralsight)",
-    "quote": ", \"stepped means that there is no animation created between two key poses",
-    "step": "04-spline",
-    "keyword": "K3 Stepped versus spline review",
-    "verified": true
-  },
-  {
-    "url": "https://www.pluralsight.com/resources/blog/software-development/stepped-vs-spline-curves-blocking-animation",
-    "title": "Stepped Vs. Spline Curves When Blocking an Animation (Pluralsight)",
-    "quote": ", \"the animation becomes like mush, and it doesn't have the same snappiness as before",
-    "step": "04-spline",
-    "keyword": "K4 The mush problem",
-    "verified": true
-  },
-  {
-    "url": "https://blog.animschool.edu/?p=750",
-    "title": "Cleaning Up Curves: Splining 101 (AnimSchool)",
-    "quote": ", \"switch them to auto tangents",
-    "step": "04-spline",
-    "keyword": "K5 Tangents (auto first, then flat/clamped where needed)",
-    "verified": true
-  },
-  {
-    "url": "https://blog.animschool.edu/?p=750",
-    "title": "Cleaning Up Curves: Splining 101 (AnimSchool)",
-    "quote": ", \"In the Graph Editor, the key is to look for smooth curves",
-    "step": "04-spline",
-    "keyword": "K6 Graph editor, one channel at a time",
-    "verified": true
-  },
-  {
-    "url": "https://blog.animschool.edu/tag/animation-blocking-tips/",
-    "title": "animation blocking tips, AnimSchool Blog (Breakdowns and Arcs posts)",
-    "quote": ", \"If something feels off, it's often a broken arc waiting to be cleaned up",
-    "step": "04-spline",
-    "keyword": "K7 Arcs",
-    "verified": true
-  },
-  {
-    "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation",
-    "title": "Twelve basic principles of animation (Wikipedia)",
-    "quote": ", \"more pictures are drawn near the beginning and end of an action",
-    "step": "04-spline",
-    "keyword": "K8 Spacing (ease in and ease out)",
-    "verified": true
-  },
-  {
-    "url": "https://animationapprentice.blogspot.com/2019/04/what-is-successive-breaking-of-joints.html",
-    "title": "Art Babbitt and \"Successive Breaking of Joints\" (Animation Apprentice)",
-    "quote": ", \"The body parts are flexible, and overlap one another",
-    "step": "04-spline",
-    "keyword": "K9 Overlap and follow-through",
-    "verified": true
-  },
-  {
-    "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation",
-    "title": "Twelve basic principles of animation (Wikipedia)",
-    "quote": ", \"parts of them take a few frames to catch up",
-    "step": "04-spline",
-    "keyword": "K10 Offsetting keys",
-    "verified": true
-  },
-  {
-    "url": "https://blog.animschool.edu/tag/animation-blocking-tips/",
-    "title": "animation blocking tips, AnimSchool Blog (Breakdowns and Arcs posts)",
-    "quote": ", \"pay attention to the shape of the moving hold",
-    "step": "04-spline",
-    "keyword": "K11 Moving holds",
-    "verified": true
-  },
-  {
-    "url": "https://www.figma.com/resource-library/lip-sync-animation/",
-    "title": "Lip Sync Animation: Matching Mouths to Dialogue (Figma)",
-    "quote": ", \"a face that moves with the dialog sells the audio better than a mouth alone",
-    "step": "05-face",
-    "keyword": "K1 Acting first, mouth second",
-    "verified": true
-  },
-  {
-    "url": "https://www.figma.com/resource-library/lip-sync-animation/",
-    "title": "Lip Sync Animation: Matching Mouths to Dialogue (Figma)",
-    "quote": ", \"a smaller group of mouth shapes called visemes",
-    "step": "05-face",
-    "keyword": "K2 Visemes, not phonemes",
-    "verified": true
-  },
-  {
-    "url": "https://developers.meta.com/horizon/documentation/unreal/audio-ovrlipsync-viseme-reference/",
-    "title": "Viseme Reference (Meta)",
-    "quote": ", \"Over time these visemes are interpolated to simulate natural mouth motion",
-    "step": "05-face",
-    "keyword": "K3 Viseme set size and blending",
-    "verified": true
-  },
-  {
-    "url": "https://www.pluralsight.com/resources/blog/software-development/proven-tips-animating-believable-lip-sync",
-    "title": "Lip Sync Animation Tips (Pluralsight)",
-    "quote": ", \"Don't animate every syllable",
-    "step": "05-face",
-    "keyword": "K4 Do not animate every syllable",
-    "verified": true
-  },
-  {
-    "url": "https://www.pluralsight.com/resources/blog/software-development/proven-tips-animating-believable-lip-sync",
-    "title": "Lip Sync Animation Tips (Pluralsight)",
-    "quote": ", \"hold them for a couple frames, and pop open to the next mouth shape",
-    "step": "05-face",
-    "keyword": "K5 Closed-mouth shapes (M, B, P) held",
-    "verified": true
-  },
-  {
-    "url": "https://www.pluralsight.com/resources/blog/software-development/proven-tips-animating-believable-lip-sync",
-    "title": "Lip Sync Animation Tips (Pluralsight)",
-    "quote": ", \"offset the jaw opening one to two frames before the audio is actually heard",
-    "step": "05-face",
-    "keyword": "K6 Lead the audio by 1 to 2 frames",
-    "verified": true
-  },
-  {
-    "url": "https://www.pluralsight.com/resources/blog/software-development/proven-tips-animating-believable-lip-sync",
-    "title": "Lip Sync Animation Tips (Pluralsight)",
-    "quote": ", \"you'll be surprised how little the jaw actually moves",
-    "step": "05-face",
-    "keyword": "K7 Small jaw, mirror reference",
-    "verified": true
-  },
-  {
-    "url": "https://developers.meta.com/horizon/documentation/unreal/audio-ovrlipsync-viseme-reference/",
-    "title": "Viseme Reference (Meta)",
-    "quote": "as the nearest verified; our project: C3 golden",
-    "step": "05-face",
-    "keyword": "K8 Face in-betweens for texture swaps",
-    "verified": true
-  },
-  {
-    "url": "https://www.gamedeveloper.com/programming/flex-your-facial-animation-muscles",
-    "title": "Flex Your Facial Animation Muscles (Game Developer)",
-    "quote": ", \"add some eye blinks, perhaps some eye shifts",
-    "step": "05-face",
-    "keyword": "K9 Blinks",
-    "verified": true
-  },
-  {
-    "url": "https://www.gamedeveloper.com/programming/flex-your-facial-animation-muscles",
-    "title": "Flex Your Facial Animation Muscles (Game Developer)",
-    "quote": ", \"add some eye blinks, perhaps some eye shifts",
-    "step": "05-face",
-    "keyword": "K10 Eye darts (eye shifts)",
-    "verified": true
-  },
-  {
-    "url": "https://www.gamedeveloper.com/programming/flex-your-facial-animation-muscles",
-    "title": "Flex Your Facial Animation Muscles (Game Developer)",
-    "quote": ", \"Brows raise up and arch, upper eyelids raise, jaw drops",
-    "step": "05-face",
-    "keyword": "K11 Brows carry emotion",
-    "verified": true
-  },
-  {
-    "url": null,
-    "title": null,
-    "quote": null,
-    "step": "06-polish",
-    "keyword": "K1 Polish only after spline is approved",
-    "house_rule": true,
-    "note": "house rule (project experience; no external source confirmed)."
-  },
-  {
-    "url": "https://blog.animschool.edu/tag/animation-blocking-tips/",
-    "title": "animation blocking tips, AnimSchool Blog (Arcs post)",
-    "quote": ", \"During polish, refining arcs should be as important as refining timing or easing",
-    "step": "06-polish",
-    "keyword": "K2 Arcs re-check",
-    "verified": true
-  },
-  {
-    "url": "https://animationapprentice.blogspot.com/2019/04/what-is-successive-breaking-of-joints.html",
-    "title": "Art Babbitt and \"Successive Breaking of Joints\" (Animation Apprentice)",
-    "quote": ", \"another way of talking about flexibility and overlapping action",
-    "step": "06-polish",
-    "keyword": "K3 Successive breaking of joints",
-    "verified": true
-  },
-  {
-    "url": "https://animationapprentice.blogspot.com/2024/04/how-to-avoid-zombie-eyes.html",
-    "title": "How to Avoid \"Zombie Eyes\" (Animation Apprentice)",
-    "quote": ", \"always add a blink on a head turn",
-    "step": "06-polish",
-    "keyword": "K4 Eyes lead the head",
-    "verified": true
-  },
-  {
-    "url": "https://ecopeland.myblog.arts.ac.uk/?p=158",
-    "title": "Body Mechanics: Polish Pass (ECopeland, UAL blog)",
-    "quote": ", \"I also deleted any keyframes which I deemed unnecessary",
-    "step": "06-polish",
-    "keyword": "K5 Curve cleanup and deleting unneeded keys",
-    "verified": true
-  },
-  {
-    "url": "https://ecopeland.myblog.arts.ac.uk/?p=158",
-    "title": "Body Mechanics: Polish Pass (ECopeland, UAL blog)",
-    "quote": ", \"I focused on smoothness and weight",
-    "step": "06-polish",
-    "keyword": "K6 Weight and smoothness",
-    "verified": true
-  },
-  {
-    "url": null,
-    "title": null,
-    "quote": null,
-    "step": "06-polish",
-    "keyword": "K7 Contact polish",
-    "house_rule": true,
-    "note": "house rule (project experience; no external source confirmed)."
-  },
-  {
-    "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation",
-    "title": "Twelve basic principles of animation (Wikipedia)",
-    "quote": ", describes subtle motion \"such as breathing\" in still characters",
-    "step": "06-polish",
-    "keyword": "K8 Micro-movement and breath",
-    "verified": true
-  },
-  {
-    "url": null,
-    "title": null,
-    "quote": null,
-    "step": "06-polish",
-    "keyword": "K9 Finger detail",
-    "house_rule": true,
-    "note": "house rule (no page found that confirms finger-detail practice)."
-  },
-  {
-    "url": null,
-    "title": null,
-    "quote": null,
-    "step": "06-polish",
-    "keyword": "K10 Camera-only polish budget",
-    "house_rule": true,
-    "note": "house rule (project experience; no external source confirmed)."
-  },
-  {
-    "url": "https://animationguildblog.blogspot.com/2008/06/",
-    "title": "Buffing Animation to a High Sheen (The Animation Guild Blog)",
-    "quote": ", \"Set yourself a time limit for how long you'll polish a shot",
-    "step": "06-polish",
-    "keyword": "K11 Knowing when to stop",
-    "verified": true
-  },
-  {
-    "url": "https://developers.shotgridsoftware.com/tk-core/core.html",
-    "title": "tk-core API docs",
-    "quote": ", \"sequences/{Sequence}/{Shot}/{Step}/publish/{name}.v{version}.ma\" next to a separate .../work path",
-    "step": "07-publish",
-    "keyword": "K1 Work area vs publish area",
-    "verified": true
-  },
-  {
-    "url": "https://www.sidefx.com/forum/topic/74506/",
-    "title": "SideFX forum, versioned assets",
-    "quote": ", \"Once a version is published it is never modified",
-    "step": "07-publish",
-    "keyword": "K2 Immutable versions",
-    "verified": true
-  },
-  {
-    "url": "https://developers.shotgridsoftware.com/tk-core/core.html",
-    "title": "tk-core API docs",
-    "quote": ", \"as defined in the configuration's `templates.yml`",
-    "step": "07-publish",
-    "keyword": "K3 Path templates",
-    "verified": true
-  },
-  {
-    "url": "https://pyblish.com/",
-    "title": "Pyblish",
-    "quote": ", \"prevent bad content from slipping through",
-    "step": "07-publish",
-    "keyword": "K4 Pre-publish validation (collect, validate, extract, integrate)",
-    "verified": true
-  },
-  {
-    "url": "https://www.sidefx.com/forum/topic/74506/",
-    "title": "SideFX forum, versioned assets",
-    "quote": ", consumers \"would be reading older versions\" (pinned, not latest)",
-    "step": "07-publish",
-    "keyword": "K5 Dependency tracking (deps.json)",
-    "verified": true
-  },
-  {
-    "url": "https://developers.shotgridsoftware.com/tk-core/core.html",
-    "title": "tk-core API docs",
-    "quote": ", \"One common pattern is when you are dealing with versions",
-    "step": "07-publish",
-    "keyword": "K6 Version numbering",
-    "verified": true
-  },
-  {
-    "url": "https://developers.shotgridsoftware.com/tk-core/core.html",
-    "title": "tk-core API docs",
-    "quote": ", \"maya_work: sequences/{Sequence}/{Shot}/work/{name}.v{version}.ma",
-    "step": "07-publish",
-    "keyword": "K7 Naming conventions",
-    "verified": true
-  },
-  {
-    "url": "https://mindbender-studio.github.io/journal/p/week-17",
-    "title": "Mindbender journal, week 17",
-    "quote": ", \"guaranteeing that the source file remains true to the published file\" (needs source path in meta)",
-    "step": "07-publish",
-    "keyword": "K8 Publish metadata",
-    "verified": true
-  },
-  {
-    "url": null,
-    "title": null,
-    "quote": null,
-    "step": "07-publish",
-    "keyword": "K9 Atomic publish",
-    "house_rule": true,
-    "note": "house rule (no verified source)."
-  },
-  {
-    "url": null,
-    "title": null,
-    "quote": null,
-    "step": "07-publish",
-    "keyword": "K10 Ownership scope",
-    "house_rule": true,
-    "note": "house rule (project experience; no external source confirmed)."
-  },
-  {
-    "url": "https://mindbender-studio.github.io/journal/p/week-17",
-    "title": "Mindbender journal, week 17",
-    "quote": ", \"Once a scene is published a lock is placed on it, preventing accidental overwrites",
-    "step": "07-publish",
-    "keyword": "K11 Review media with the publish",
-    "verified": true
-  },
-  {
-    "url": "https://help.ayon.app/articles/8669165-review-sessions",
-    "title": "AYON, Review sessions",
-    "quote": ", \"A review session is a playlist of versions you want to review",
-    "step": "08-dailies",
-    "keyword": "K1 Review session / playlist",
-    "verified": true
-  },
-  {
-    "url": "https://lifeart.github.io/openrv-web/docs/advanced/review-workflow.html",
-    "title": "OpenRV Web, Review Workflow",
-    "quote": ", \"Notes with frame ranges can be created by setting a start and end frame",
-    "step": "08-dailies",
-    "keyword": "K2 Frame-accurate notes",
-    "verified": true
-  },
-  {
-    "url": "https://help.ayon.app/articles/8669165-review-sessions",
-    "title": "AYON, Review sessions",
-    "quote": ", \"A single comment can have multiple annotations linked to it",
-    "step": "08-dailies",
-    "keyword": "K3 Annotations (draw-overs)",
-    "verified": true
-  },
-  {
-    "url": "https://lifeart.github.io/openrv-web/docs/advanced/review-workflow.html",
-    "title": "OpenRV Web, Review Workflow",
-    "quote": ", \"wipe, split screen, difference matte, flicker",
-    "step": "08-dailies",
-    "keyword": "K4 A/B compare (wipe, split, difference, flicker)",
-    "verified": true
-  },
-  {
-    "url": "https://help.autodesk.com/cloudhelp/2023/ENU/Maya-Animation/files/GUID-2656574F-FBC6-457B-B0C1-5C1249DA89EF.htm",
-    "title": "Maya, Ghosting Editor",
-    "quote": ", \"visualize movement and position of animated objects over time",
-    "step": "08-dailies",
-    "keyword": "K5 Ghosting / onion skin in review",
-    "verified": true
-  },
-  {
-    "url": "https://blog.cg-wire.com/manage-dailies",
-    "title": "CG Wire, Animation Dailies Best Practices",
-    "quote": ", \"Closing the loop requires treating a note as unresolved until someone marks it done",
-    "step": "08-dailies",
-    "keyword": "K6 Note tracking to closure",
-    "verified": true
-  },
-  {
-    "url": "https://blog.cg-wire.com/manage-dailies",
-    "title": "CG Wire, Animation Dailies Best Practices",
-    "quote": ", \"moving a shot from waiting for approval to retake",
-    "step": "08-dailies",
-    "keyword": "K7 Status change with a note",
-    "verified": true
-  },
-  {
-    "url": null,
-    "title": null,
-    "quote": null,
-    "step": "08-dailies",
-    "keyword": "K8 Independent reviewer",
-    "house_rule": true,
-    "note": "house rule (project experience; no external source confirmed)."
-  },
-  {
-    "url": "https://help.autodesk.com/cloudhelp/ENU/SG-Tutorials/files/SG_Tutorials_tu_tracking_statuses_html.html",
-    "title": "ShotGrid, Tracking statuses",
-    "quote": ", \"The Version has been reviewed, but needs to be reviewed by the director",
-    "step": "08-dailies",
-    "keyword": "K9 Director's buy-off",
-    "verified": true
-  },
-  {
-    "url": "https://lifeart.github.io/openrv-web/docs/advanced/review-workflow.html",
-    "title": "OpenRV Web, Review Workflow",
-    "quote": ", \"Shot-by-shot summary with status, version number, and all notes",
-    "step": "08-dailies",
-    "keyword": "K10 Dailies report",
-    "verified": true
-  },
-  {
-    "url": null,
-    "title": null,
-    "quote": null,
-    "step": "08-dailies",
-    "keyword": "K11 Review in stages (blocking before polish)",
-    "house_rule": true,
-    "note": "house rule (project experience; no external source confirmed)."
-  },
-  {
-    "url": "https://blog.cg-wire.com/manage-dailies",
-    "title": "CG Wire, Animation Dailies Best Practices",
-    "quote": ", \"A dailies session works best as an active conversation",
-    "step": "08-dailies",
-    "keyword": "K12 Watch at speed, then frame by frame",
-    "verified": true
-  },
-  {
-    "url": "https://help.autodesk.com/cloudhelp/ENU/SG-Tutorials/files/SG_Tutorials_tu_tracking_statuses_html.html",
-    "title": "ShotGrid, Tracking statuses",
-    "quote": ", \"The Version has not yet been reviewed by anyone",
-    "step": "09-approve",
-    "keyword": "K1 Status list (state machine)",
-    "verified": true
-  },
-  {
-    "url": "https://help.autodesk.com/cloudhelp/ENU/SG-Tutorials/files/SG_Tutorials_tu_tracking_statuses_html.html",
-    "title": "ShotGrid, Tracking statuses",
-    "quote": ", \"The Version has been reviewed and approved by the director",
-    "step": "09-approve",
-    "keyword": "K2 Approve a version, not a shot",
-    "verified": true
-  },
-  {
-    "url": "https://help.ayon.app/articles/8669165-review-sessions",
-    "title": "AYON, Review sessions",
-    "quote": ", \"Guests can formally submit an Approve status or Request Changes",
-    "step": "09-approve",
-    "keyword": "K3 Sign-off record",
-    "verified": true
-  },
-  {
-    "url": "https://help.autodesk.com/cloudhelp/ENU/SG-Tutorials/files/SG_Tutorials_tu_tracking_statuses_html.html",
-    "title": "ShotGrid, Tracking statuses",
-    "quote": ", \"needs to be reviewed by the director",
-    "step": "09-approve",
-    "keyword": "K4 Two-level approval (supervisor then director)",
-    "verified": true
-  },
-  {
-    "url": "https://help.autodesk.com/cloudhelp/ENU/SG-Tutorials/files/SG_Tutorials_tu_retakes_html.html",
-    "title": "ShotGrid, Tracking retakes",
-    "quote": ", \"Create a Note that describes the issue and give it a \\\"retake\\\" status",
-    "step": "09-approve",
-    "keyword": "K5 Retake status",
-    "verified": true
-  },
-  {
-    "url": "https://help.autodesk.com/cloudhelp/ENU/SG-Tutorials/files/SG_Tutorials_tu_retakes_html.html",
-    "title": "ShotGrid, Tracking retakes",
-    "quote": ", \"reuses the existing Animation Task by updating the status to \\\"retake\\",
-    "step": "09-approve",
-    "keyword": "K6 Change request after approval",
-    "verified": true
-  },
-  {
-    "url": "https://www.sidefx.com/forum/topic/74506/",
-    "title": "SideFX forum, versioned assets",
-    "quote": ", \"would be reading older versions",
-    "step": "09-approve",
-    "keyword": "K7 Stale detection",
-    "verified": true
-  },
-  {
-    "url": "https://lifeart.github.io/openrv-web/docs/advanced/review-workflow.html",
-    "title": "OpenRV Web, Review Workflow",
-    "quote": ", \"Work paused, awaiting decision",
-    "step": "09-approve",
-    "keyword": "K8 On hold",
-    "verified": true
-  },
-  {
-    "url": "https://pyblish.com/",
-    "title": "Pyblish",
-    "quote": ", \"prevent bad content from slipping through",
-    "step": "09-approve",
-    "keyword": "K9 Approval gates require green checks",
-    "verified": true
-  },
-  {
-    "url": null,
-    "title": null,
-    "quote": null,
-    "step": "09-approve",
-    "keyword": "K10 Single writer of status",
-    "house_rule": true,
-    "note": "house rule (no verified source)."
-  },
-  {
-    "url": null,
-    "title": null,
-    "quote": null,
-    "step": "09-approve",
-    "keyword": "K11 Final version link",
-    "house_rule": true,
-    "note": "house rule (no verified quote)."
-  },
-  {
-    "url": "https://openusd.org/release/glossary.html",
-    "title": "OpenUSD Glossary",
-    "quote": ", \"The ordered set of layers resulting from the recursive gathering of all SubLayers",
-    "step": "10-assembly",
-    "keyword": "K1 Layer stack with strength order",
-    "verified": true
-  },
-  {
-    "url": "https://docs.omniverse.nvidia.com/extensions/latest/ext_core/ext_layers.html",
-    "title": "NVIDIA Omniverse, Layers",
-    "quote": ", \"This is where you override the Layout opinions by animating your assets",
-    "step": "10-assembly",
-    "keyword": "K2 Animation layer over layout layer",
-    "verified": true
-  },
-  {
-    "url": "https://openusd.org/release/glossary.html",
-    "title": "OpenUSD Glossary",
-    "quote": ", \"LIVERPS is an acronym for Local, Inherits, VariantSets, Relocates, References, Payload, Specializes",
-    "step": "10-assembly",
-    "keyword": "K3 Composition arcs (LIVRPS)",
-    "verified": true
-  },
-  {
-    "url": "https://openusd.org/release/glossary.html",
-    "title": "OpenUSD Glossary",
-    "quote": ", \"an asset path is translated into the location of a consumable resource",
-    "step": "10-assembly",
-    "keyword": "K4 \"Latest approved\" resolver",
-    "verified": true
-  },
-  {
-    "url": "https://www.sidefx.com/forum/topic/74506/",
-    "title": "SideFX forum, versioned assets",
-    "quote": ", \"Once a version is published it is never modified",
-    "step": "10-assembly",
-    "keyword": "K5 Pinned manifest",
-    "verified": true
-  },
-  {
-    "url": "https://download.autodesk.com/global/docs/maya2014/en_US/files/GUID-CD0043F7-8B7E-4DEA-81DD-7A9569D3AA48.htm",
-    "title": "Maya, Pipeline caching overview",
-    "quote": ", \"such as between animation and simulation or animation and lighting",
-    "step": "10-assembly",
-    "keyword": "K6 Point caches (Alembic / USD)",
-    "verified": true
-  },
-  {
-    "url": "https://help.autodesk.com/cloudhelp/2016/ENU/Maya/files/GUID-9D272E39-9279-4146-8449-928DDA865C9D.htm",
-    "title": "Maya, Alembic Caching",
-    "quote": ", \"pass complex scene data to various areas of your production pipeline",
-    "step": "10-assembly",
-    "keyword": "K7 Handoff to FX and lighting",
-    "verified": true
-  },
-  {
-    "url": "https://openusd.org/release/glossary.html",
-    "title": "OpenUSD Glossary",
-    "quote": ", \"allows one to partition varying attribute TimeSample overrides into multiple files",
-    "step": "10-assembly",
-    "keyword": "K8 Value clips / per-frame cache files",
-    "verified": true
-  },
-  {
-    "url": "https://openusd.org/release/glossary.html",
-    "title": "OpenUSD Glossary",
-    "quote": ", \"SubLayers can specify Layer Offsets to offset and scale time-varying data",
-    "step": "10-assembly",
-    "keyword": "K9 Time offsets per layer",
-    "verified": true
-  },
-  {
-    "url": null,
-    "title": null,
-    "quote": null,
-    "step": "10-assembly",
-    "keyword": "K10 Rollback",
-    "house_rule": true,
-    "note": "house rule (no verified source)."
-  },
-  {
-    "url": null,
-    "title": null,
-    "quote": null,
-    "step": "10-assembly",
-    "keyword": "K11 Cross-character checks after assembly",
-    "house_rule": true,
-    "note": "house rule (project experience; no external source confirmed)."
-  },
-  {
-    "url": "https://developers.shotgridsoftware.com/tk-core/core.html",
-    "title": "tk-core API docs",
-    "quote": ", \"Template system and path resolution APIs",
-    "step": "10-assembly",
-    "keyword": "K12 Template-built assembly paths",
-    "verified": true
-  }
+ {
+  "url": "https://disneyanimation.com/process/layout/",
+  "title": "Disney Animation, Layout",
+  "quote": "After a shot leaves Layout, it goes to Animation to be animated",
+  "step": "00-input",
+  "keyword": "K1 Layout-to-animation turnover (handoff)",
+  "verified": true
+ },
+ {
+  "url": "https://fwdlabs.com/blog/?p=3420",
+  "title": "FWD:labs",
+  "quote": "acts as a visual guideline for downstream departments",
+  "step": "00-input",
+  "keyword": "K2 Rough layout as guideline",
+  "verified": true
+ },
+ {
+  "url": "https://disneyanimation.com/process/layout/",
+  "title": "Disney Animation, Layout",
+  "quote": "Cinematography, staging, and rough character animation are key elements",
+  "step": "00-input",
+  "keyword": "K3 Locked camera and lens",
+  "verified": true
+ },
+ {
+  "url": "https://openusd.org/release/glossary.html",
+  "title": "OpenUSD glossary, AssetInfo",
+  "quote": "Provides the version of the asset that was/would-be targeted",
+  "step": "00-input",
+  "keyword": "K4 Versioned character publishes (asset pinning)",
+  "verified": true
+ },
+ {
+  "url": null,
+  "title": null,
+  "quote": null,
+  "step": "00-input",
+  "keyword": "K5 Contact set / contact sheet",
+  "house_rule": true,
+  "note": "house rule (this pipeline; no external source confirmed)."
+ },
+ {
+  "url": null,
+  "title": null,
+  "quote": null,
+  "step": "00-input",
+  "keyword": "K6 Cast list with screen roles",
+  "house_rule": true,
+  "note": "house rule (this pipeline; no external source confirmed)."
+ },
+ {
+  "url": "https://developers.shotgridsoftware.com/b867b4b0/",
+  "title": "ShotGrid dev FAQ, Version vs PublishedFile",
+  "quote": "a Publish \"represents a file (or an image sequence) or data on disk",
+  "step": "00-input",
+  "keyword": "K7 Work area vs publish area",
+  "verified": true
+ },
+ {
+  "url": null,
+  "title": null,
+  "quote": null,
+  "step": "00-input",
+  "keyword": "K8 Shot length and cut points from edit",
+  "house_rule": true,
+  "note": "house rule (this pipeline; no external source confirmed)."
+ },
+ {
+  "url": null,
+  "title": null,
+  "quote": null,
+  "step": "00-input",
+  "keyword": "K9 Audio locked at turnover",
+  "house_rule": true,
+  "note": "house rule (this pipeline; no external source confirmed)."
+ },
+ {
+  "url": "https://fwdlabs.com/blog/?p=3420",
+  "title": "FWD:labs",
+  "quote": "swaps out all the rough temporary assets with final assets",
+  "step": "00-input",
+  "keyword": "K10 Stand-ins and final assets",
+  "verified": true
+ },
+ {
+  "url": "https://help.autodesk.com/cloudhelp/ENU/SG-Tutorials/files/SG_Tutorials_tu_tracking_statuses_html.html",
+  "title": "Autodesk, tracking statuses",
+  "quote": "The Version has been reviewed and approved by the director",
+  "step": "00-input",
+  "keyword": "K11 Status gating (wip/review/approved/stale)",
+  "verified": true
+ },
+ {
+  "url": "https://thegnomonworkshop.com/workshops/character-animation-and-video-reference",
+  "title": "Gnomon Workshop",
+  "quote": "Video reference is the secret ingredient to great animation",
+  "step": "01-reference",
+  "keyword": "K1 Video reference (shoot yourself)",
+  "verified": true
+ },
+ {
+  "url": "https://www.pluralsight.com/resources/blog/software-development/dos-donts-using-reference-animation",
+  "title": "Pluralsight",
+  "quote": "copying from a source, frame-by-frame, can be a hindrance",
+  "step": "01-reference",
+  "keyword": "K2 Reference is a guide, not a trace",
+  "verified": true
+ },
+ {
+  "url": "https://thegnomonworkshop.com/workshops/character-animation-and-video-reference",
+  "title": "Gnomon Workshop",
+  "quote": "you must sacrifice visually appealing movements if they don't support the core message",
+  "step": "01-reference",
+  "keyword": "K3 Edit your reference to the core message",
+  "verified": true
+ },
+ {
+  "url": "https://people.willamette.edu/~gorr/classes/ids252/labs/lab6/poseToPose.htm",
+  "title": "Willamette pose-to-pose lab",
+  "quote": "Sketch out on paper your blocking (story-telling) key poses",
+  "step": "01-reference",
+  "keyword": "K4 Thumbnails",
+  "verified": true
+ },
+ {
+  "url": "https://thegnomonworkshop.com/workshops/character-animation-and-video-reference",
+  "title": "Gnomon Workshop",
+  "quote": "the vast majority of communication happens through body language and tone",
+  "step": "01-reference",
+  "keyword": "K5 Subtext and character psychology",
+  "verified": true
+ },
+ {
+  "url": null,
+  "title": null,
+  "quote": null,
+  "step": "01-reference",
+  "keyword": "K6 Beat sheet / dialogue breakdown",
+  "house_rule": true,
+  "note": "house rule (this pipeline; no external source confirmed)."
+ },
+ {
+  "url": "https://thegnomonworkshop.com/workshops/character-animation-and-video-reference",
+  "title": "Gnomon Workshop",
+  "quote": "It's really important not to rush into the animation",
+  "step": "01-reference",
+  "keyword": "K7 Planning before animation",
+  "verified": true
+ },
+ {
+  "url": null,
+  "title": null,
+  "quote": null,
+  "step": "01-reference",
+  "keyword": "K8 Acting choices (alternatives)",
+  "house_rule": true,
+  "note": "house rule (this pipeline; no external source confirmed)."
+ },
+ {
+  "url": "https://www.pluralsight.com/resources/blog/software-development/dos-donts-using-reference-animation",
+  "title": "Pluralsight",
+  "quote": "Try using a good mixture of reference and your own creativity",
+  "step": "01-reference",
+  "keyword": "K9 Mixing reference with invention",
+  "verified": true
+ },
+ {
+  "url": "https://www.pluralsight.com/resources/blog/software-development/dos-donts-using-reference-animation",
+  "title": "Pluralsight",
+  "quote": "try to use your reference to pinpoint the problem",
+  "step": "01-reference",
+  "keyword": "K10 Use reference to diagnose",
+  "verified": true
+ },
+ {
+  "url": null,
+  "title": null,
+  "quote": null,
+  "step": "01-reference",
+  "keyword": "K11 Golden reference / contrast pair",
+  "house_rule": true,
+  "note": "house rule (this pipeline; no external source confirmed)."
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Blocking_(animation",
+  "title": "Wikipedia, Blocking",
+  "quote": ") \"Blocking is often the first step in the pose-to-pose style of animating",
+  "step": "02-blocking",
+  "keyword": "K1 Pose-to-pose blocking",
+  "verified": true
+ },
+ {
+  "url": "https://www.pluralsight.com/resources/blog/software-development/stepped-vs-spline-curves-blocking-animation",
+  "title": "Pluralsight, stepped vs spline",
+  "quote": "it's very easy to get distracted by the interpolation of the keyframes",
+  "step": "02-blocking",
+  "keyword": "K2 Stepped keys",
+  "verified": true
+ },
+ {
+  "url": "https://people.willamette.edu/~gorr/classes/ids252/labs/lab6/poseToPose.htm",
+  "title": "Willamette pose-to-pose lab",
+  "quote": "Sketch out on paper your blocking (story-telling) key poses",
+  "step": "02-blocking",
+  "keyword": "K3 Golden / storytelling poses",
+  "verified": true
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Blocking_(animation",
+  "title": "Wikipedia, Blocking",
+  "quote": ") \"may also include important in-betweens, extremes, and breakdowns",
+  "step": "02-blocking",
+  "keyword": "K4 Extremes and breakdowns",
+  "verified": true
+ },
+ {
+  "url": "https://cursa.app/en/page/character-animation-starter-kit-readable-poses-silhouettes-and-line-of-action",
+  "title": "Cursa, readable poses",
+  "quote": "Silhouette checking is the fastest way to diagnose readability problems",
+  "step": "02-blocking",
+  "keyword": "K5 Silhouette",
+  "verified": true
+ },
+ {
+  "url": "https://cursa.app/en/page/character-animation-starter-kit-readable-poses-silhouettes-and-line-of-action",
+  "title": "Cursa, readable poses",
+  "quote": "Establish the main line of action (a single clear curve or angle through the body)",
+  "step": "02-blocking",
+  "keyword": "K6 Line of action",
+  "verified": true
+ },
+ {
+  "url": "https://disneyanimation.com/process/layout/",
+  "title": "Disney Animation, Layout",
+  "quote": "Cinematography, staging, and rough character animation are key elements",
+  "step": "02-blocking",
+  "keyword": "K7 Staging to camera",
+  "verified": true
+ },
+ {
+  "url": "https://blog.animschool.edu/?p=858",
+  "title": "AnimSchool, moving holds",
+  "quote": "they provide the breathing space between high energy motions",
+  "step": "02-blocking",
+  "keyword": "K8 Holds (moving holds later)",
+  "verified": true
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation",
+  "title": "Wikipedia, 12 principles",
+  "quote": "Timing refers to the number of drawings or frames for a given action",
+  "step": "02-blocking",
+  "keyword": "K9 Timing in frames",
+  "verified": true
+ },
+ {
+  "url": "https://people.willamette.edu/~gorr/classes/ids252/labs/lab6/poseToPose.htm",
+  "title": "Willamette pose-to-pose lab",
+  "quote": "You may prefer to set tangents to linear (in) and stepped (out)",
+  "step": "02-blocking",
+  "keyword": "K10 Linear in / stepped out tangents",
+  "verified": true
+ },
+ {
+  "url": "https://www.pluralsight.com/resources/blog/software-development/stepped-vs-spline-curves-blocking-animation",
+  "title": "Pluralsight, stepped vs spline",
+  "quote": "it doesn't have the same snappiness as before",
+  "step": "02-blocking",
+  "keyword": "K11 Snappiness kept into spline",
+  "verified": true
+ },
+ {
+  "url": "https://help.autodesk.com/cloudhelp/ENU/SG-Tutorials/files/SG_Tutorials_tu_tracking_statuses_html.html",
+  "title": "Autodesk, tracking statuses",
+  "quote": "The Version has been reviewed and approved by the director",
+  "step": "02-blocking",
+  "keyword": "K12 Blocking review point",
+  "verified": true
+ },
+ {
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/fix-foot-sliding-with-ik-retargeter-in-unreal-engine",
+  "title": "Unreal, Speed Planting",
+  "quote": "pin IK Goals in place when they should not be moving",
+  "step": "03-body-physics",
+  "keyword": "K1 Foot planting / foot lock",
+  "verified": true
+ },
+ {
+  "url": "https://cursa.app/en/page/character-animation-starter-kit-balance-center-of-gravity-and-ground-contact",
+  "title": "Cursa, balance",
+  "quote": "Watch for “micro-slips”: tiny frame-to-frame drifts are very visible",
+  "step": "03-body-physics",
+  "keyword": "K2 Micro-slips",
+  "verified": true
+ },
+ {
+  "url": "https://cursa.app/en/page/character-animation-starter-kit-balance-center-of-gravity-and-ground-contact",
+  "title": "Cursa, balance",
+  "quote": "If that vertical line lands inside the BoS, the pose reads stable",
+  "step": "03-body-physics",
+  "keyword": "K3 Center of gravity over base of support",
+  "verified": true
+ },
+ {
+  "url": "https://cursa.app/en/page/character-animation-starter-kit-balance-center-of-gravity-and-ground-contact",
+  "title": "Cursa, balance",
+  "quote": "Move the hips/root instead to create the weight shift",
+  "step": "03-body-physics",
+  "keyword": "K4 Weight shift from the root",
+  "verified": true
+ },
+ {
+  "url": "https://docs.vulkan.org/tutorial/latest/Advanced_glTF/Procedural_Animation_IK/04_foot_placement.html",
+  "title": "Vulkan tutorial, foot placement",
+  "quote": "A weight of 1.0 uses full IK; 0.0 uses animation",
+  "step": "03-body-physics",
+  "keyword": "K5 IK/FK blend (plant weight)",
+  "verified": true
+ },
+ {
+  "url": "https://docs.vulkan.org/tutorial/latest/Advanced_glTF/Procedural_Animation_IK/04_foot_placement.html",
+  "title": "Vulkan tutorial, foot placement",
+  "quote": "rotate the foot joint to align with the smoothed terrain normal",
+  "step": "03-body-physics",
+  "keyword": "K6 Surface alignment",
+  "verified": true
+ },
+ {
+  "url": "https://arxiv.org/abs/2212.02500",
+  "title": "PhysDiff, arXiv 2212.02500",
+  "quote": "pronounced artifacts such as floating, foot sliding, and ground penetration",
+  "step": "03-body-physics",
+  "keyword": "K7 Penetration / floating / foot sliding (physics artifacts)",
+  "verified": true
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Inverse_kinematics",
+  "title": "Wikipedia, Inverse kinematics",
+  "quote": "move the hand of a 3D human model to a desired position and orientation",
+  "step": "03-body-physics",
+  "keyword": "K8 Grip contact and prop aim",
+  "verified": true
+ },
+ {
+  "url": null,
+  "title": null,
+  "quote": null,
+  "step": "03-body-physics",
+  "keyword": "K9 Constraint / space switching for props",
+  "house_rule": true,
+  "note": "house rule (this pipeline; no external source confirmed)."
+ },
+ {
+  "url": null,
+  "title": null,
+  "quote": null,
+  "step": "03-body-physics",
+  "keyword": "K10 Seated plausibility (vehicle and chair)",
+  "house_rule": true,
+  "note": "house rule (this pipeline; no external source confirmed)."
+ },
+ {
+  "url": null,
+  "title": null,
+  "quote": null,
+  "step": "03-body-physics",
+  "keyword": "K11 Self- and body-body penetration",
+  "house_rule": true,
+  "note": "house rule (this pipeline; no external source confirmed)."
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Inverse_kinematics",
+  "title": "Wikipedia, Inverse kinematics",
+  "quote": "move within reasonable anthropomorphic limits",
+  "step": "03-body-physics",
+  "keyword": "K12 Joint limits and limb length",
+  "verified": true
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Mutation_testing",
+  "title": "Wikipedia, Mutation testing",
+  "quote": "Mutation testing involves making small changes to the program being tested",
+  "step": "03-body-physics",
+  "keyword": "K13 Checker validation (mutation test)",
+  "verified": true
+ },
+ {
+  "url": "https://blog.animschool.edu/tag/animation-blocking-tips/",
+  "title": "animation blocking tips, AnimSchool Blog (Breakdowns and Arcs posts)",
+  "quote": "By the time the shot hits spline, the hard decisions have already been made",
+  "step": "04-spline",
+  "keyword": "K1 Blocking plus (breakdowns before spline)",
+  "verified": true
+ },
+ {
+  "url": "https://blog.animschool.edu/2025/08/22/blocking-plus-workflow-breakdowns/",
+  "title": "Blocking Plus Workflow: Breakdowns (AnimSchool)",
+  "quote": "A transition between two strong poses might only need three frames",
+  "step": "04-spline",
+  "keyword": "K2 Breakdown that favors and shapes the in-between",
+  "verified": true
+ },
+ {
+  "url": "https://www.pluralsight.com/resources/blog/software-development/stepped-vs-spline-curves-blocking-animation",
+  "title": "Stepped Vs. Spline Curves When Blocking an Animation (Pluralsight)",
+  "quote": "stepped means that there is no animation created between two key poses",
+  "step": "04-spline",
+  "keyword": "K3 Stepped versus spline review",
+  "verified": true
+ },
+ {
+  "url": "https://www.pluralsight.com/resources/blog/software-development/stepped-vs-spline-curves-blocking-animation",
+  "title": "Stepped Vs. Spline Curves When Blocking an Animation (Pluralsight)",
+  "quote": "the animation becomes like mush, and it doesn't have the same snappiness as before",
+  "step": "04-spline",
+  "keyword": "K4 The mush problem",
+  "verified": true
+ },
+ {
+  "url": "https://blog.animschool.edu/?p=750",
+  "title": "Cleaning Up Curves: Splining 101 (AnimSchool)",
+  "quote": "switch them to auto tangents",
+  "step": "04-spline",
+  "keyword": "K5 Tangents (auto first, then flat/clamped where needed)",
+  "verified": true
+ },
+ {
+  "url": "https://blog.animschool.edu/?p=750",
+  "title": "Cleaning Up Curves: Splining 101 (AnimSchool)",
+  "quote": "In the Graph Editor, the key is to look for smooth curves",
+  "step": "04-spline",
+  "keyword": "K6 Graph editor, one channel at a time",
+  "verified": true
+ },
+ {
+  "url": "https://blog.animschool.edu/tag/animation-blocking-tips/",
+  "title": "animation blocking tips, AnimSchool Blog (Breakdowns and Arcs posts)",
+  "quote": "If something feels off, it's often a broken arc waiting to be cleaned up",
+  "step": "04-spline",
+  "keyword": "K7 Arcs",
+  "verified": true
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation",
+  "title": "Twelve basic principles of animation (Wikipedia)",
+  "quote": "more pictures are drawn near the beginning and end of an action",
+  "step": "04-spline",
+  "keyword": "K8 Spacing (ease in and ease out)",
+  "verified": true
+ },
+ {
+  "url": "https://animationapprentice.blogspot.com/2019/04/what-is-successive-breaking-of-joints.html",
+  "title": "Art Babbitt and \"Successive Breaking of Joints\" (Animation Apprentice)",
+  "quote": "The body parts are flexible, and overlap one another",
+  "step": "04-spline",
+  "keyword": "K9 Overlap and follow-through",
+  "verified": true
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation",
+  "title": "Twelve basic principles of animation (Wikipedia)",
+  "quote": "parts of them take a few frames to catch up",
+  "step": "04-spline",
+  "keyword": "K10 Offsetting keys",
+  "verified": true
+ },
+ {
+  "url": "https://blog.animschool.edu/tag/animation-blocking-tips/",
+  "title": "animation blocking tips, AnimSchool Blog (Breakdowns and Arcs posts)",
+  "quote": "pay attention to the shape of the moving hold",
+  "step": "04-spline",
+  "keyword": "K11 Moving holds",
+  "verified": true
+ },
+ {
+  "url": "https://www.figma.com/resource-library/lip-sync-animation/",
+  "title": "Lip Sync Animation: Matching Mouths to Dialogue (Figma)",
+  "quote": "a face that moves with the dialog sells the audio better than a mouth alone",
+  "step": "05-face",
+  "keyword": "K1 Acting first, mouth second",
+  "verified": true
+ },
+ {
+  "url": "https://www.figma.com/resource-library/lip-sync-animation/",
+  "title": "Lip Sync Animation: Matching Mouths to Dialogue (Figma)",
+  "quote": "a smaller group of mouth shapes called visemes",
+  "step": "05-face",
+  "keyword": "K2 Visemes, not phonemes",
+  "verified": true
+ },
+ {
+  "url": "https://developers.meta.com/horizon/documentation/unreal/audio-ovrlipsync-viseme-reference/",
+  "title": "Viseme Reference (Meta)",
+  "quote": "Over time these visemes are interpolated to simulate natural mouth motion",
+  "step": "05-face",
+  "keyword": "K3 Viseme set size and blending",
+  "verified": true
+ },
+ {
+  "url": "https://www.pluralsight.com/resources/blog/software-development/proven-tips-animating-believable-lip-sync",
+  "title": "Lip Sync Animation Tips (Pluralsight)",
+  "quote": "Don't animate every syllable",
+  "step": "05-face",
+  "keyword": "K4 Do not animate every syllable",
+  "verified": true
+ },
+ {
+  "url": "https://www.pluralsight.com/resources/blog/software-development/proven-tips-animating-believable-lip-sync",
+  "title": "Lip Sync Animation Tips (Pluralsight)",
+  "quote": "hold them for a couple frames, and pop open to the next mouth shape",
+  "step": "05-face",
+  "keyword": "K5 Closed-mouth shapes (M, B, P) held",
+  "verified": true
+ },
+ {
+  "url": "https://www.pluralsight.com/resources/blog/software-development/proven-tips-animating-believable-lip-sync",
+  "title": "Lip Sync Animation Tips (Pluralsight)",
+  "quote": "offset the jaw opening one to two frames before the audio is actually heard",
+  "step": "05-face",
+  "keyword": "K6 Lead the audio by 1 to 2 frames",
+  "verified": true
+ },
+ {
+  "url": "https://www.pluralsight.com/resources/blog/software-development/proven-tips-animating-believable-lip-sync",
+  "title": "Lip Sync Animation Tips (Pluralsight)",
+  "quote": "you'll be surprised how little the jaw actually moves",
+  "step": "05-face",
+  "keyword": "K7 Small jaw, mirror reference",
+  "verified": true
+ },
+ {
+  "url": "https://developers.meta.com/horizon/documentation/unreal/audio-ovrlipsync-viseme-reference/",
+  "title": "Viseme Reference (Meta)",
+  "quote": "as the nearest verified; our project: C3 golden",
+  "step": "05-face",
+  "keyword": "K8 Face in-betweens for texture swaps",
+  "verified": true
+ },
+ {
+  "url": "https://www.gamedeveloper.com/programming/flex-your-facial-animation-muscles",
+  "title": "Flex Your Facial Animation Muscles (Game Developer)",
+  "quote": "add some eye blinks, perhaps some eye shifts",
+  "step": "05-face",
+  "keyword": "K9 Blinks",
+  "verified": true
+ },
+ {
+  "url": "https://www.gamedeveloper.com/programming/flex-your-facial-animation-muscles",
+  "title": "Flex Your Facial Animation Muscles (Game Developer)",
+  "quote": "add some eye blinks, perhaps some eye shifts",
+  "step": "05-face",
+  "keyword": "K10 Eye darts (eye shifts)",
+  "verified": true
+ },
+ {
+  "url": "https://www.gamedeveloper.com/programming/flex-your-facial-animation-muscles",
+  "title": "Flex Your Facial Animation Muscles (Game Developer)",
+  "quote": "Brows raise up and arch, upper eyelids raise, jaw drops",
+  "step": "05-face",
+  "keyword": "K11 Brows carry emotion",
+  "verified": true
+ },
+ {
+  "url": null,
+  "title": null,
+  "quote": null,
+  "step": "06-polish",
+  "keyword": "K1 Polish only after spline is approved",
+  "house_rule": true,
+  "note": "house rule (project experience; no external source confirmed)."
+ },
+ {
+  "url": "https://blog.animschool.edu/tag/animation-blocking-tips/",
+  "title": "animation blocking tips, AnimSchool Blog (Arcs post)",
+  "quote": "During polish, refining arcs should be as important as refining timing or easing",
+  "step": "06-polish",
+  "keyword": "K2 Arcs re-check",
+  "verified": true
+ },
+ {
+  "url": "https://animationapprentice.blogspot.com/2019/04/what-is-successive-breaking-of-joints.html",
+  "title": "Art Babbitt and \"Successive Breaking of Joints\" (Animation Apprentice)",
+  "quote": "another way of talking about flexibility and overlapping action",
+  "step": "06-polish",
+  "keyword": "K3 Successive breaking of joints",
+  "verified": true
+ },
+ {
+  "url": "https://animationapprentice.blogspot.com/2024/04/how-to-avoid-zombie-eyes.html",
+  "title": "How to Avoid \"Zombie Eyes\" (Animation Apprentice)",
+  "quote": "always add a blink on a head turn",
+  "step": "06-polish",
+  "keyword": "K4 Eyes lead the head",
+  "verified": true
+ },
+ {
+  "url": "https://ecopeland.myblog.arts.ac.uk/?p=158",
+  "title": "Body Mechanics: Polish Pass (ECopeland, UAL blog)",
+  "quote": "I also deleted any keyframes which I deemed unnecessary",
+  "step": "06-polish",
+  "keyword": "K5 Curve cleanup and deleting unneeded keys",
+  "verified": true
+ },
+ {
+  "url": "https://ecopeland.myblog.arts.ac.uk/?p=158",
+  "title": "Body Mechanics: Polish Pass (ECopeland, UAL blog)",
+  "quote": "I focused on smoothness and weight",
+  "step": "06-polish",
+  "keyword": "K6 Weight and smoothness",
+  "verified": true
+ },
+ {
+  "url": null,
+  "title": null,
+  "quote": null,
+  "step": "06-polish",
+  "keyword": "K7 Contact polish",
+  "house_rule": true,
+  "note": "house rule (project experience; no external source confirmed)."
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation",
+  "title": "Twelve basic principles of animation (Wikipedia)",
+  "quote": "describes subtle motion \"such as breathing\" in still characters",
+  "step": "06-polish",
+  "keyword": "K8 Micro-movement and breath",
+  "verified": true
+ },
+ {
+  "url": null,
+  "title": null,
+  "quote": null,
+  "step": "06-polish",
+  "keyword": "K9 Finger detail",
+  "house_rule": true,
+  "note": "house rule (no page found that confirms finger-detail practice)."
+ },
+ {
+  "url": null,
+  "title": null,
+  "quote": null,
+  "step": "06-polish",
+  "keyword": "K10 Camera-only polish budget",
+  "house_rule": true,
+  "note": "house rule (project experience; no external source confirmed)."
+ },
+ {
+  "url": "https://animationguildblog.blogspot.com/2008/06/",
+  "title": "Buffing Animation to a High Sheen (The Animation Guild Blog)",
+  "quote": "Set yourself a time limit for how long you'll polish a shot",
+  "step": "06-polish",
+  "keyword": "K11 Knowing when to stop",
+  "verified": true
+ },
+ {
+  "url": "https://developers.shotgridsoftware.com/tk-core/core.html",
+  "title": "tk-core API docs",
+  "quote": "sequences/{Sequence}/{Shot}/{Step}/publish/{name}.v{version}.ma\" next to a separate .../work path",
+  "step": "07-publish",
+  "keyword": "K1 Work area vs publish area",
+  "verified": true
+ },
+ {
+  "url": "https://www.sidefx.com/forum/topic/74506/",
+  "title": "SideFX forum, versioned assets",
+  "quote": "Once a version is published it is never modified",
+  "step": "07-publish",
+  "keyword": "K2 Immutable versions",
+  "verified": true
+ },
+ {
+  "url": "https://developers.shotgridsoftware.com/tk-core/core.html",
+  "title": "tk-core API docs",
+  "quote": "as defined in the configuration's `templates.yml`",
+  "step": "07-publish",
+  "keyword": "K3 Path templates",
+  "verified": true
+ },
+ {
+  "url": "https://pyblish.com/",
+  "title": "Pyblish",
+  "quote": "prevent bad content from slipping through",
+  "step": "07-publish",
+  "keyword": "K4 Pre-publish validation (collect, validate, extract, integrate)",
+  "verified": true
+ },
+ {
+  "url": "https://www.sidefx.com/forum/topic/74506/",
+  "title": "SideFX forum, versioned assets",
+  "quote": "consumers \"would be reading older versions\" (pinned, not latest)",
+  "step": "07-publish",
+  "keyword": "K5 Dependency tracking (deps.json)",
+  "verified": true
+ },
+ {
+  "url": "https://developers.shotgridsoftware.com/tk-core/core.html",
+  "title": "tk-core API docs",
+  "quote": "One common pattern is when you are dealing with versions",
+  "step": "07-publish",
+  "keyword": "K6 Version numbering",
+  "verified": true
+ },
+ {
+  "url": "https://developers.shotgridsoftware.com/tk-core/core.html",
+  "title": "tk-core API docs",
+  "quote": "maya_work: sequences/{Sequence}/{Shot}/work/{name}.v{version}.ma",
+  "step": "07-publish",
+  "keyword": "K7 Naming conventions",
+  "verified": true
+ },
+ {
+  "url": "https://mindbender-studio.github.io/journal/p/week-17",
+  "title": "Mindbender journal, week 17",
+  "quote": "guaranteeing that the source file remains true to the published file\"",
+  "step": "07-publish",
+  "keyword": "K8 Publish metadata",
+  "verified": true
+ },
+ {
+  "url": null,
+  "title": null,
+  "quote": null,
+  "step": "07-publish",
+  "keyword": "K9 Atomic publish",
+  "house_rule": true,
+  "note": "house rule (no verified source)."
+ },
+ {
+  "url": null,
+  "title": null,
+  "quote": null,
+  "step": "07-publish",
+  "keyword": "K10 Ownership scope",
+  "house_rule": true,
+  "note": "house rule (project experience; no external source confirmed)."
+ },
+ {
+  "url": "https://mindbender-studio.github.io/journal/p/week-17",
+  "title": "Mindbender journal, week 17",
+  "quote": "Once a scene is published a lock is placed on it, preventing accidental overwrites",
+  "step": "07-publish",
+  "keyword": "K11 Review media with the publish",
+  "verified": true
+ },
+ {
+  "url": "https://help.ayon.app/articles/8669165-review-sessions",
+  "title": "AYON, Review sessions",
+  "quote": "A review session is a playlist of versions you want to review",
+  "step": "08-dailies",
+  "keyword": "K1 Review session / playlist",
+  "verified": true
+ },
+ {
+  "url": "https://lifeart.github.io/openrv-web/docs/advanced/review-workflow.html",
+  "title": "OpenRV Web, Review Workflow",
+  "quote": "Notes with frame ranges can be created by setting a start and end frame",
+  "step": "08-dailies",
+  "keyword": "K2 Frame-accurate notes",
+  "verified": true
+ },
+ {
+  "url": "https://help.ayon.app/articles/8669165-review-sessions",
+  "title": "AYON, Review sessions",
+  "quote": "A single comment can have multiple annotations linked to it",
+  "step": "08-dailies",
+  "keyword": "K3 Annotations (draw-overs)",
+  "verified": true
+ },
+ {
+  "url": "https://lifeart.github.io/openrv-web/docs/advanced/review-workflow.html",
+  "title": "OpenRV Web, Review Workflow",
+  "quote": "wipe, split screen, difference matte, flicker",
+  "step": "08-dailies",
+  "keyword": "K4 A/B compare (wipe, split, difference, flicker)",
+  "verified": true
+ },
+ {
+  "url": "https://help.autodesk.com/cloudhelp/2023/ENU/Maya-Animation/files/GUID-2656574F-FBC6-457B-B0C1-5C1249DA89EF.htm",
+  "title": "Maya, Ghosting Editor",
+  "quote": "visualize movement and position of animated objects over time",
+  "step": "08-dailies",
+  "keyword": "K5 Ghosting / onion skin in review",
+  "verified": true
+ },
+ {
+  "url": "https://blog.cg-wire.com/manage-dailies",
+  "title": "CG Wire, Animation Dailies Best Practices",
+  "quote": "Closing the loop requires treating a note as unresolved until someone marks it done",
+  "step": "08-dailies",
+  "keyword": "K6 Note tracking to closure",
+  "verified": true
+ },
+ {
+  "url": "https://blog.cg-wire.com/manage-dailies",
+  "title": "CG Wire, Animation Dailies Best Practices",
+  "quote": "moving a shot from waiting for approval to retake",
+  "step": "08-dailies",
+  "keyword": "K7 Status change with a note",
+  "verified": true
+ },
+ {
+  "url": null,
+  "title": null,
+  "quote": null,
+  "step": "08-dailies",
+  "keyword": "K8 Independent reviewer",
+  "house_rule": true,
+  "note": "house rule (project experience; no external source confirmed)."
+ },
+ {
+  "url": "https://help.autodesk.com/cloudhelp/ENU/SG-Tutorials/files/SG_Tutorials_tu_tracking_statuses_html.html",
+  "title": "ShotGrid, Tracking statuses",
+  "quote": "The Version has been reviewed, but needs to be reviewed by the director",
+  "step": "08-dailies",
+  "keyword": "K9 Director's buy-off",
+  "verified": true
+ },
+ {
+  "url": "https://lifeart.github.io/openrv-web/docs/advanced/review-workflow.html",
+  "title": "OpenRV Web, Review Workflow",
+  "quote": "Shot-by-shot summary with status, version number, and all notes",
+  "step": "08-dailies",
+  "keyword": "K10 Dailies report",
+  "verified": true
+ },
+ {
+  "url": null,
+  "title": null,
+  "quote": null,
+  "step": "08-dailies",
+  "keyword": "K11 Review in stages (blocking before polish)",
+  "house_rule": true,
+  "note": "house rule (project experience; no external source confirmed)."
+ },
+ {
+  "url": "https://blog.cg-wire.com/manage-dailies",
+  "title": "CG Wire, Animation Dailies Best Practices",
+  "quote": "A dailies session works best as an active conversation",
+  "step": "08-dailies",
+  "keyword": "K12 Watch at speed, then frame by frame",
+  "verified": true
+ },
+ {
+  "url": "https://help.autodesk.com/cloudhelp/ENU/SG-Tutorials/files/SG_Tutorials_tu_tracking_statuses_html.html",
+  "title": "ShotGrid, Tracking statuses",
+  "quote": "The Version has not yet been reviewed by anyone",
+  "step": "09-approve",
+  "keyword": "K1 Status list (state machine)",
+  "verified": true
+ },
+ {
+  "url": "https://help.autodesk.com/cloudhelp/ENU/SG-Tutorials/files/SG_Tutorials_tu_tracking_statuses_html.html",
+  "title": "ShotGrid, Tracking statuses",
+  "quote": "The Version has been reviewed and approved by the director",
+  "step": "09-approve",
+  "keyword": "K2 Approve a version, not a shot",
+  "verified": true
+ },
+ {
+  "url": "https://help.ayon.app/articles/8669165-review-sessions",
+  "title": "AYON, Review sessions",
+  "quote": "Guests can formally submit an Approve status or Request Changes",
+  "step": "09-approve",
+  "keyword": "K3 Sign-off record",
+  "verified": true
+ },
+ {
+  "url": "https://help.autodesk.com/cloudhelp/ENU/SG-Tutorials/files/SG_Tutorials_tu_tracking_statuses_html.html",
+  "title": "ShotGrid, Tracking statuses",
+  "quote": "needs to be reviewed by the director",
+  "step": "09-approve",
+  "keyword": "K4 Two-level approval (supervisor then director)",
+  "verified": true
+ },
+ {
+  "url": "https://help.autodesk.com/cloudhelp/ENU/SG-Tutorials/files/SG_Tutorials_tu_retakes_html.html",
+  "title": "ShotGrid, Tracking retakes",
+  "quote": "Create a Note that describes the issue and give it a \\\"retake\\\" status",
+  "step": "09-approve",
+  "keyword": "K5 Retake status",
+  "verified": true
+ },
+ {
+  "url": "https://help.autodesk.com/cloudhelp/ENU/SG-Tutorials/files/SG_Tutorials_tu_retakes_html.html",
+  "title": "ShotGrid, Tracking retakes",
+  "quote": "reuses the existing Animation Task by updating the status to \\\"retake\\",
+  "step": "09-approve",
+  "keyword": "K6 Change request after approval",
+  "verified": true
+ },
+ {
+  "url": "https://www.sidefx.com/forum/topic/74506/",
+  "title": "SideFX forum, versioned assets",
+  "quote": "would be reading older versions",
+  "step": "09-approve",
+  "keyword": "K7 Stale detection",
+  "verified": true
+ },
+ {
+  "url": "https://lifeart.github.io/openrv-web/docs/advanced/review-workflow.html",
+  "title": "OpenRV Web, Review Workflow",
+  "quote": "Work paused, awaiting decision",
+  "step": "09-approve",
+  "keyword": "K8 On hold",
+  "verified": true
+ },
+ {
+  "url": "https://pyblish.com/",
+  "title": "Pyblish",
+  "quote": "prevent bad content from slipping through",
+  "step": "09-approve",
+  "keyword": "K9 Approval gates require green checks",
+  "verified": true
+ },
+ {
+  "url": null,
+  "title": null,
+  "quote": null,
+  "step": "09-approve",
+  "keyword": "K10 Single writer of status",
+  "house_rule": true,
+  "note": "house rule (no verified source)."
+ },
+ {
+  "url": null,
+  "title": null,
+  "quote": null,
+  "step": "09-approve",
+  "keyword": "K11 Final version link",
+  "house_rule": true,
+  "note": "house rule (no verified quote)."
+ },
+ {
+  "url": "https://openusd.org/release/glossary.html",
+  "title": "OpenUSD Glossary",
+  "quote": "The ordered set of layers resulting from the recursive gathering of all SubLayers",
+  "step": "10-assembly",
+  "keyword": "K1 Layer stack with strength order",
+  "verified": true
+ },
+ {
+  "url": "https://docs.omniverse.nvidia.com/extensions/latest/ext_core/ext_layers.html",
+  "title": "NVIDIA Omniverse, Layers",
+  "quote": "This is where you override the Layout opinions by animating your assets",
+  "step": "10-assembly",
+  "keyword": "K2 Animation layer over layout layer",
+  "verified": true
+ },
+ {
+  "url": "https://openusd.org/release/glossary.html",
+  "title": "OpenUSD Glossary",
+  "quote": "LIVERPS is an acronym for Local, Inherits, VariantSets, Relocates, References, Payload, Specializes",
+  "step": "10-assembly",
+  "keyword": "K3 Composition arcs (LIVRPS)",
+  "verified": true
+ },
+ {
+  "url": "https://openusd.org/release/glossary.html",
+  "title": "OpenUSD Glossary",
+  "quote": "an asset path is translated into the location of a consumable resource",
+  "step": "10-assembly",
+  "keyword": "K4 \"Latest approved\" resolver",
+  "verified": true
+ },
+ {
+  "url": "https://www.sidefx.com/forum/topic/74506/",
+  "title": "SideFX forum, versioned assets",
+  "quote": "Once a version is published it is never modified",
+  "step": "10-assembly",
+  "keyword": "K5 Pinned manifest",
+  "verified": true
+ },
+ {
+  "url": "https://download.autodesk.com/global/docs/maya2014/en_US/files/GUID-CD0043F7-8B7E-4DEA-81DD-7A9569D3AA48.htm",
+  "title": "Maya, Pipeline caching overview",
+  "quote": "such as between animation and simulation or animation and lighting",
+  "step": "10-assembly",
+  "keyword": "K6 Point caches (Alembic / USD)",
+  "verified": true
+ },
+ {
+  "url": "https://help.autodesk.com/cloudhelp/2016/ENU/Maya/files/GUID-9D272E39-9279-4146-8449-928DDA865C9D.htm",
+  "title": "Maya, Alembic Caching",
+  "quote": "pass complex scene data to various areas of your production pipeline",
+  "step": "10-assembly",
+  "keyword": "K7 Handoff to FX and lighting",
+  "verified": true
+ },
+ {
+  "url": "https://openusd.org/release/glossary.html",
+  "title": "OpenUSD Glossary",
+  "quote": "allows one to partition varying attribute TimeSample overrides into multiple files",
+  "step": "10-assembly",
+  "keyword": "K8 Value clips / per-frame cache files",
+  "verified": true
+ },
+ {
+  "url": "https://openusd.org/release/glossary.html",
+  "title": "OpenUSD Glossary",
+  "quote": "SubLayers can specify Layer Offsets to offset and scale time-varying data",
+  "step": "10-assembly",
+  "keyword": "K9 Time offsets per layer",
+  "verified": true
+ },
+ {
+  "url": null,
+  "title": null,
+  "quote": null,
+  "step": "10-assembly",
+  "keyword": "K10 Rollback",
+  "house_rule": true,
+  "note": "house rule (no verified source)."
+ },
+ {
+  "url": null,
+  "title": null,
+  "quote": null,
+  "step": "10-assembly",
+  "keyword": "K11 Cross-character checks after assembly",
+  "house_rule": true,
+  "note": "house rule (project experience; no external source confirmed)."
+ },
+ {
+  "url": "https://developers.shotgridsoftware.com/tk-core/core.html",
+  "title": "tk-core API docs",
+  "quote": "Template system and path resolution APIs",
+  "step": "10-assembly",
+  "keyword": "K12 Template-built assembly paths",
+  "verified": true
+ }
 ]
