@@ -40,6 +40,7 @@ export async function pickFilm() {
     return stop();
   }
   const ok = list.filter(x => !x.error);
+  if (!list.length && !r.dirs.length) { window.CREATOR_FILMS.state = 'core'; return { id: null, root: null }; }   // no film folders at all (a test server): the core alone, as before the picker
   if (!list.length) { window.CREATOR_FILMS.state = 'none'; sheet(`<div class="fp-h"><svg class="ic"><use href="#i-film"/></svg><b>Chưa có phim nào</b></div>${howTo(r.dirs)}`); return stop(); }
   if (ok.length === 1 && list.length === 1) { window.CREATOR_FILMS.state = 'one'; const q = new URLSearchParams(location.search); q.set('film', ok[0].id); history.replaceState(null, '', `?${q}`); chip(ok[0], list); return ok[0]; }
   window.CREATOR_FILMS.state = 'many'; listView(list, { title: 'Chọn phim để mở nhân vật' }); return stop();

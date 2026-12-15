@@ -9,10 +9,6 @@ import { loadEngine, simulate } from './sim.mjs';
 import { capsules, boxSd, solidLive, hatCapsules } from './measure.mjs';
 import fs from 'fs';
 import { resolveRules } from '../../engine/resolve.js';
-import { filmFromArgs } from '../../creator/films.mjs';
-// casts and takes of the film live in the film (--film <dir> or LEMO_FILM), not in the core: a name the core copy lacks is read from the film
-const inRoot = (root, rel) => { const p = path.join(root, rel); if (fs.existsSync(p)) return p; const F = filmFromArgs(), m = rel.match(/^(casts|acting)\/(.+)$/); return F && m ? path.join(m[1] === 'casts' ? F.casts : F.acting, m[2]) : p; };
-const filmActing = () => { const F = filmFromArgs(); return F && fs.existsSync(F.acting) ? fs.readdirSync(F.acting) : []; };
 
 const f = x => (typeof x === 'number' ? (Math.abs(x) >= 100 ? x.toFixed(0) : x.toFixed(4)) : String(x));
 const row = (check, num, bar, pass, detail = '') => ({ layer: 'TAXI', check, num, value: f(num), bar, pass, detail });
@@ -249,17 +245,17 @@ async function cabinClearance(C, S, acting, voice, body) {
 }
 
 export async function cabinClipRows(C, T, S) {
-  const { resolveBody } = await C.imp('engine/resolve.js'), L = C.spec.occupants[0].bodyLimits, cast = readJson(inRoot(C.root, 'casts/taxidriver.json'));
+  const { resolveBody } = await C.imp('engine/resolve.js'), L = C.spec.occupants[0].bodyLimits, cast = readJson(path.join(C.root, 'casts/taxidriver.json'));
   const pr = S.body.params.proportions.headRadius, ranges = S.body.tree?.scales?.headSize?.range;
   const bodies = [['cast body', S.body.params]];
   for (const [h, r] of [[L.heightM.value[1], L.headRadiusM.value[1]], [L.heightM.value[0], L.headRadiusM.value[0]]]) {
     const hs = r / (pr * h); if (ranges && (hs < ranges[0] || hs > ranges[1])) continue;
     bodies.push([`${h} m, head ${r} m`, resolveBody(S.style, { ...cast, id: 'limit', body: { ...cast.body, height: h, headSize: hs } }).params]);
   }
-  const files = [...new Set(['acting/drive-drift.json', 'acting/taxi-seated-probe.json', ...[...fs.readdirSync(path.join(C.root, 'acting')), ...filmActing()].filter(f => /^sb-.*taxi.*\.json$/.test(f)).map(f => `acting/${f}`)])].filter(f => fs.existsSync(inRoot(C.root, f)));
+  const files = ['acting/drive-drift.json', 'acting/taxi-seated-probe.json', ...fs.readdirSync(path.join(C.root, 'acting')).filter(f => /^sb-.*taxi.*\.json$/.test(f)).map(f => `acting/${f}`)].filter(f => fs.existsSync(path.join(C.root, f)));
   let worst = { value: Infinity, where: '' }, runs = 0;
   for (const f of files) {
-    const acting = readJson(inRoot(C.root, f)); if (acting.mount !== 'seat') continue;
+    const acting = readJson(path.join(C.root, f)); if (acting.mount !== 'seat') continue;
     const stem = path.basename(f, '.json'), voiceFile = [stem, stem.replace(/-(driver-)?taxi$/, ''), 'drive-drift'].map(n => `voice/${n}.json`).find(n => fs.existsSync(path.join(C.root, n))), voice = readJson(path.join(C.root, voiceFile));
     for (const [label, body] of bodies) { const w = await cabinClearance(C, S, acting, voice, body); runs++; if (w.value < worst.value) worst = { value: w.value, where: `${path.basename(f)}, ${label}: ${w.where}` }; }
   }

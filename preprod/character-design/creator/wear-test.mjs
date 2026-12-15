@@ -9,7 +9,6 @@
 // Proof: the worker and farmer roles in clean | dust | torn, 3/4 view, to <film design>/characters/ac6/4c-wear-ba.jpg.
 // Results stream to <film design>/characters/ac6/wear-<tag>.json.
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
-import { linkFilm } from './films.mjs'; linkFilm();   // the film's casts, takes, parts and overlays (--film <dir> or LEMO_FILM) as core paths for this run
 import { filmRoot, topic } from '../tools/film.mjs';
 import * as M from './model.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..'), FILM = filmRoot();

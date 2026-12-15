@@ -36,14 +36,14 @@
    "id": "talk",
    "label": "Nói, giải thích",
    "source": "extract",
-   "from": "film:moveset-from.json",
+   "from": "acting/sb-L09.json",
    "clip": "acting/moves/talk.json"
   },
   {
    "id": "point",
    "label": "Chỉ tay",
    "source": "extract",
-   "from": "film:moveset-from.json",
+   "from": "acting/sb-L07-engineer.json",
    "clip": "acting/moves/point.json"
   },
   {
@@ -92,7 +92,7 @@
    "id": "sit",
    "label": "Ngồi",
    "source": "extract",
-   "from": "film:moveset-from.json",
+   "from": "acting/sb-L11.json",
    "clip": "acting/moves/sit.json"
   }
  ],
@@ -156,7 +156,7 @@
      "id": "push-barrier",
      "label": "Đẩy rào chắn",
      "source": "extract",
-     "from": "film:moveset-from.json",
+     "from": "acting/sb-L07.json",
      "clip": "acting/moves/push-barrier.json"
     },
     {
@@ -196,7 +196,7 @@
      "id": "lean-out",
      "label": "Thò đầu ra cửa xe",
      "source": "extract",
-     "from": "film:moveset-from.json",
+     "from": "acting/sb-L02.json",
      "clip": "acting/moves/lean-out.json"
     }
    ]
@@ -208,7 +208,7 @@
      "id": "clipboard",
      "label": "Xem bảng kẹp",
      "source": "extract",
-     "from": "film:moveset-from.json",
+     "from": "acting/sb-L02-engineer.json",
      "clip": "acting/moves/clipboard.json"
     },
     {
@@ -222,7 +222,7 @@
      "id": "point-map",
      "label": "Chỉ lên bản đồ",
      "source": "extract",
-     "from": "film:moveset-from.json",
+     "from": "acting/sb-L01.json",
      "clip": "acting/moves/point-map.json"
     }
    ]
@@ -241,7 +241,7 @@
      "id": "tap-pen",
      "label": "Gõ bút trên bàn",
      "source": "extract",
-     "from": "film:moveset-from.json",
+     "from": "acting/sb-L10.json",
      "clip": "acting/moves/tap-pen.json"
     },
     {

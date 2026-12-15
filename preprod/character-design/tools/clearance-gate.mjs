@@ -2,7 +2,6 @@
 //   node films/.../why-toon/characters/tools/clearance-gate.mjs [--mutants] [castId ...]
 // Casts default to the list in style/clearance.json castList. Mutants: a costume that sits on the brows must FAIL the row.
 import path from 'path';
-import { linkFilm } from '../creator/films.mjs'; linkFilm();   // the film's casts, takes, parts and overlays (--film <dir> or LEMO_FILM) as core paths for this run
 import { execFileSync } from 'child_process';
 import { readJson, loadStyle } from './lib/specs.mjs';
 import { browVisibility, clearanceRow, idleShotOf, cleanup, mutantCast, skinOf, skinRow } from './lib/clearance.mjs';

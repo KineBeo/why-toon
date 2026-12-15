@@ -108,4 +108,5 @@ function main(argv) {
   return 2;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(main(process.argv.slice(2)));
+// imported (process.argv[1] unset under node -e or a REPL, or another script): never run main; run directly: main's usage error for a missing argument
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(main(process.argv.slice(2)));

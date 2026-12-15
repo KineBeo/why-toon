@@ -6,7 +6,6 @@
 // Silhouettes use the 3/4 sheet view (view=q, the turnaround view where peaks, brims and held props read); --view front to compare.
 // Images: <film design>/characters/ac6/ (silhouettes.png, silhouettes-blind.png, roles-colour.png), numbers: <film design>/characters/ac6/*.json.
 import fs from 'fs'; import path from 'path'; import os from 'os'; import { fileURLToPath } from 'url'; import { execFileSync, execFile } from 'child_process';
-import { linkFilm } from './films.mjs'; linkFilm();   // the film's casts, takes, parts and overlays (--film <dir> or LEMO_FILM) as core paths for this run
 import { filmRoot, topic } from '../tools/film.mjs';
 import * as M from './model.js';
 import { rolesCheck } from './roles-check.mjs';

@@ -17,7 +17,8 @@ const { resolveRequest } = await import(path.join(LIB, 'core/render/serve.mjs'))
 const inLib = !path.relative(LIB, CORE).startsWith('..'), CORE_URL = inLib ? '/' + path.relative(LIB, CORE).split(path.sep).join('/') : '/why-toon';
 // the page is served through <core>/characters (a link to preprod/character-design) when there is one: app.js imports ../../world, which is <core>/world
 const CHAR_REL = (() => { const l = path.join(CORE, 'characters'); try { if (fs.realpathSync(l) === fs.realpathSync(CHAR)) return 'characters'; } catch {} return path.relative(CORE, CHAR).split(path.sep).join('/'); })();
-let filmDirs = argOf('--films') ? argOf('--films').split(',').map(d => path.resolve(d)) : FILMS.defaultFilmDirs();
+const MAIN = process.argv[1] === fileURLToPath(import.meta.url);   // imported by a test: no film folders unless --films, so the page opens the core as before
+let filmDirs = argOf('--films') ? argOf('--films').split(',').map(d => path.resolve(d)) : MAIN ? FILMS.defaultFilmDirs() : [];
 export const setFilmDirs = dirs => { filmDirs = dirs.map(d => path.resolve(d)); };
 export const films = () => FILMS.listFilms(filmDirs);
 const filmOf = id => { const f = films().find(x => x.id === id); if (!f) throw Object.assign(new Error(`film "${id}" not found`), { code: 404 }); if (f.error) throw Object.assign(new Error(`film "${id}" is broken: ${f.error}`), { code: 422 }); return f; };
@@ -25,13 +26,16 @@ const filmUrl = (f, abs) => `/creator-film/${encodeURIComponent(f.id)}/${path.re
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.svg': 'image/svg+xml' };
 const readJson = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const jsonIn = dir => fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json') && fs.existsSync(path.join(dir, f))).sort() : [];   // a link whose target is gone is skipped
-export function index(filmId) {   // filmId: the picker's film; none = the film of --film / LEMO_FILM; neither = core only (no casts, no film takes)
-  const F = filmId != null ? filmOf(filmId) : FILMS.filmFromArgs() || { id: null, root: CORE, overlays: '', parts: '', casts: '', acting: '', exportDir: '' };
+export function index(filmId) {   // filmId: the picker's film; none = core only, exactly as before the picker
+  const F = filmId ? filmOf(filmId) : { id: null, root: CORE, overlays: '', parts: '', casts: '', acting: '', exportDir: '' };
   const parts = {};
   for (const kind of fs.readdirSync(path.join(CHAR, 'parts')).sort()) for (const f of jsonIn(path.join(CHAR, 'parts', kind))) parts[`${kind}/${f.slice(0, -5)}`] = readJson(path.join(CHAR, 'parts', kind, f));
   const url = {};   // film part files (a costume made for this film) join the core parts under the same kind/name keys
   if (F.parts && fs.existsSync(F.parts)) for (const kind of fs.readdirSync(F.parts).sort()) for (const f of jsonIn(path.join(F.parts, kind))) { parts[`${kind}/${f.slice(0, -5)}`] = readJson(path.join(F.parts, kind, f)); url[`parts/${kind}/${f}`] = filmUrl(F, path.join(F.parts, kind, f)); }
-  const casts = {};   // casts: the film's own (key = file name), then its Creator exports; url: where the page fetches a film file
+  const casts = {};   // core casts first; a film cast of the same name takes the key and the core one moves to core/<name>
+  for (const f of jsonIn(path.join(CHAR, 'casts'))) casts[f.slice(0, -5)] = { file: `casts/${f}`, text: fs.readFileSync(path.join(CHAR, 'casts', f), 'utf8') };
+  for (const f of jsonIn(path.join(CHAR, 'casts/creator'))) casts[`creator/${f.slice(0, -5)}`] = { file: `casts/creator/${f}`, text: fs.readFileSync(path.join(CHAR, 'casts/creator', f), 'utf8'), exported: true };
+  if (F.id) for (const k of Object.keys(casts)) if (fs.existsSync(path.join(k.startsWith('creator/') ? F.exportDir : F.casts, `${k.replace(/^creator\//, '')}.json`))) { casts[`core/${k}`] = casts[k]; delete casts[k]; }
   for (const f of jsonIn(F.casts)) casts[f.slice(0, -5)] = { file: path.relative(F.root, path.join(F.casts, f)), url: filmUrl(F, path.join(F.casts, f)), text: fs.readFileSync(path.join(F.casts, f), 'utf8') };
   for (const f of jsonIn(F.exportDir)) casts[`creator/${f.slice(0, -5)}`] = { file: path.relative(F.root, path.join(F.exportDir, f)), url: filmUrl(F, path.join(F.exportDir, f)), text: fs.readFileSync(path.join(F.exportDir, f), 'utf8'), exported: true };
   const roles = {};
@@ -47,17 +51,19 @@ export function index(filmId) {   // filmId: the picker's film; none = the film 
   const ms = readJson(path.join(CHAR, 'style/moveset.json')), has = c => !!c && fs.existsSync(path.join(CHAR, c));
   const moves = [...ms.shared.map(m => ({ ...m, role: null, has: has(m.clip) })), ...Object.entries(ms.roles).flatMap(([role, r]) => r.moves.map(m => ({ ...m, role, has: has(m.clip) })))];
   const views = {};
+  for (const f of jsonIn(path.join(HERE, 'views'))) views[`creator/${f.slice(0, -5)}`] = readJson(path.join(HERE, 'views', f));
   if (F.exportDir) for (const f of jsonIn(path.join(F.exportDir, 'views'))) views[`creator/${f.slice(0, -5)}`] = readJson(path.join(F.exportDir, 'views', f));
   const has2 = m => m.has || (!!m.clip && !!url[m.clip]);
   return { film: F.id && { id: F.id, root: F.root, characters: F.characters }, parts, casts, roles, overlays, acting, url, voiceOf, props, moves: moves.map(m => ({ ...m, has: has2(m) })), views, charRoot: `${CORE_URL}/${CHAR_REL}/` };
 }
-export function exportCast(filmId, cast, base, view = null) {
-  const F = filmOf(filmId), dir = F.exportDir; fs.mkdirSync(dir, { recursive: true });
+export function exportCast(filmId, cast, base, view = null) {   // filmId: the selected film; none = the core's casts/creator as before the picker
+  const F = filmId ? filmOf(filmId) : null, dir = F ? F.exportDir : path.join(CHAR, 'casts/creator'), viewDir = F ? path.join(dir, 'views') : path.join(HERE, 'views'); fs.mkdirSync(dir, { recursive: true });
   const stem = String(base || cast.id || 'cast').replace(/^creator\//, '').replace(/-r\d+$/, '').replace(/[^a-z0-9-]/gi, '-');
   let n = 1; while (fs.existsSync(path.join(dir, `${stem}-r${String(n).padStart(2, '0')}.json`))) n++;
   const name = `${stem}-r${String(n).padStart(2, '0')}`, file = path.join(dir, `${name}.json`);
   fs.writeFileSync(file, JSON.stringify({ ...cast, id: name }, null, 1), { flag: 'wx' });
-  if (view) { fs.mkdirSync(path.join(dir, 'views'), { recursive: true }); fs.writeFileSync(path.join(dir, 'views', `${name}.json`), JSON.stringify(view, null, 1)); }   // preview layers the cast schema has no field for (C3, C17, C21, C24)
+  if (view) { fs.mkdirSync(viewDir, { recursive: true }); fs.writeFileSync(path.join(viewDir, `${name}.json`), JSON.stringify(view, null, 1)); }   // preview layers the cast schema has no field for (C3, C17, C21, C24)
+  if (!F) return { file: path.relative(CHAR, file), id: name };
   return { file: path.relative(F.root, file), abs: file, url: filmUrl(F, file), film: F.id, id: name };
 }
 export function start(port = 0) {

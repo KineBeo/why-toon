@@ -19,12 +19,12 @@ import { pickFilm } from './picker.js';
 THREE.Cache.enabled = true;   // dress() loads the face textures on every rebuild: keep the decoded images instead of fetching them again
 // ---- data: every option of every layer comes from these files (creator/layers.json names the source of each layer) ----
 const $ = id => document.getElementById(id), json = u => fetch(new URL(u, import.meta.url)).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
-const FILM = await pickFilm();   // the film whose casts and acting load (?film=<id>); core holds no film data
+const FILM = await pickFilm(), FQ = FILM.id ? `?film=${encodeURIComponent(FILM.id)}` : '';   // the film whose casts load first (?film=<id>); id null = core only
 const STYLE = Object.fromEntries(await Promise.all(['body', 'face', 'look', 'camera', 'audio', 'acting', 'palette', 'clearance', 'wear', 'gait', 'skin', 'layering'].map(async n => [n, await json(`../style/${n}.json`)])));
 const EXPRESSIONS = await json('../style/expressions.json'), LAYERS = await json('./layers.json');
 M.useHatRules(LAYERS, STYLE.layering);   // hats carry their hat-chop params when the user picks them (model.js setPart)
 const RL = resolveRules(STYLE, 'look').params, RA = resolveRules(STYLE, 'acting').params;
-const IDX = await (await fetch(`/creator-api/index?film=${encodeURIComponent(FILM.id)}`)).json(), PARTS = IDX.parts, BYKIND = M.partsByKind(PARTS), COLORS = Object.keys(STYLE.palette.colors).sort();
+const IDX = await (await fetch(`/creator-api/index${FQ}`)).json(), PARTS = IDX.parts, BYKIND = M.partsByKind(PARTS), COLORS = Object.keys(STYLE.palette.colors).sort();
 const D = { STYLE, EXPRESSIONS, IDX }, opts = (L, cast) => M.layerOptions(L, D, cast);
 const Q = new URLSearchParams(location.search), POSE = await json(`../shots/${Q.get('pose') || 'idle-archetype-adult'}.json`);
 const actor = actorsOf(POSE)[0], POSE_MARKS = (await json(`../${POSE.voice}`)).marks, AT = +(Q.get('at') || RL.studio.defaultAtS);
@@ -124,7 +124,7 @@ const frontView = () => {   // main.js studio camera, view=front, with its sheet
 };
 
 // ---- state: one history of { cast, view }. cast = what export writes; view = preview layers the cast schema has no field for ----
-const LS = `why-toon-creator-v2:${FILM.id}`, CASTS = Object.fromEntries(Object.entries(IDX.casts).map(([k, v]) => [k, { ...v, cast: JSON.parse(v.text) }]));
+const LS = FILM.id ? `why-toon-creator-v2:${FILM.id}` : 'why-toon-creator-v2', CASTS = Object.fromEntries(Object.entries(IDX.casts).map(([k, v]) => [k, { ...v, cast: JSON.parse(v.text) }]));
 const GOLD = new Set(LAYERS.goldCasts), VIEW0 = { expression: null, hide: [], acting: null, prop: null, move: null, mirror: false };
 const saved = Q.has('fresh') ? null : JSON.parse(localStorage.getItem(LS) || 'null');
 let preset = saved?.preset || Q.get('cast') || LAYERS.defaultCast;
@@ -494,9 +494,9 @@ const actions = {
   export: async () => {
     const f = M.findings(STYLE, PARTS, H.now); if (f.length) return toast(`CHƯA XUẤT · ${f[0]}`, true);
     const view = Object.fromEntries(Object.entries(V()).filter(([k, x]) => k !== 'mirror' && x != null && !(Array.isArray(x) && !x.length)));
-    const r = await (await fetch(`/creator-api/export?film=${encodeURIComponent(FILM.id)}`, { method: 'POST', body: JSON.stringify({ cast: H.now, base: preset, view: Object.keys(view).length ? view : null }) })).json();
+    const r = await (await fetch(`/creator-api/export${FQ}`, { method: 'POST', body: JSON.stringify({ cast: H.now, base: preset, view: Object.keys(view).length ? view : null }) })).json();
     const key = `creator/${r.id}`; CASTS[key] = { file: r.file, cast: { ...H.now, id: r.id } }; IDX.casts[key] = { file: r.file, text: JSON.stringify(CASTS[key].cast) }; if (Object.keys(view).length) IDX.views[key] = view;
-    toast(`ĐÃ LƯU · ${FILM.id}/${r.file}`); bubble('💾', 'Lưu rồi!'); window.CREATOR.lastExport = { ...r, key }; ui(); return r;
+    toast(`ĐÃ LƯU · ${FILM.id ? FILM.id + '/' : ''}${r.file}`); bubble('💾', 'Lưu rồi!'); window.CREATOR.lastExport = { ...r, key }; ui(); return r;
   },
   open: () => { tab = LAYERS.layers.find(L => L.control === 'files').tab; persist(); ui(); },
 };

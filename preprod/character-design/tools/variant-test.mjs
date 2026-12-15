@@ -1,5 +1,4 @@
 import fs from 'fs';
-import { linkFilm } from '../creator/films.mjs'; linkFilm();   // the film's casts, takes, parts and overlays (--film <dir> or LEMO_FILM) as core paths for this run
 import path from 'path';
 import { GATE_DIR, readJson } from './lib/specs.mjs';
 import { runGate } from './gate.mjs';

@@ -6,7 +6,6 @@
 // --mutant plants a mole into every no-field cast (a default leaking into casts that never asked for one) and must be caught.
 // Proof: casual with scar, mole, wrinkles, tattoo; soldier helmet cloth | metal; mechanic gloves cloth | leather (3/4) to <film design>/characters/ac6/5-skin-material-ba.jpg.
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
-import { linkFilm } from './films.mjs'; linkFilm();   // the film's casts, takes, parts and overlays (--film <dir> or LEMO_FILM) as core paths for this run
 import { filmRoot, topic } from '../tools/film.mjs';
 import * as M from './model.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..'), FILM = filmRoot();

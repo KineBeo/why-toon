@@ -2,7 +2,6 @@
 // One check per rule of creator/BACKGROUND-CAST-RULES.md (rules 1-5, 6 skin L*, 7, 8, 9). Rule 6 render part is not checked here.
 // Default = passer-*.json (background casts: rules 1-9). Second section "all casts": rules 5, 6 on every cast in casts/ (heroes keep part defaults, Kai-approved, so rule 1 is background-only).
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
-import { linkFilm } from './films.mjs'; linkFilm();   // the film's casts, takes, parts and overlays (--film <dir> or LEMO_FILM) as core paths for this run
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CH = path.resolve(HERE, '..');
 const args = process.argv.slice(2), flag = n => args.find(a => a.startsWith(`--${n}=`))?.split('=')[1];
 const DIR = flag('dir') ? path.resolve(flag('dir')) : path.join(CH, 'casts'), ids = args.filter(a => !a.startsWith('--'));
