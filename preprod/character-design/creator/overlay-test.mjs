@@ -15,7 +15,8 @@ const line = (ok, msg) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${msg}`); retu
 const text = c => JSON.stringify(c, null, 1) + '\n';
 const I = index(), list = M.overlayList(I.overlays);
 // same JSON: the approved file parsed and printed the same way, key order kept (the files' own whitespace, a final newline and 1.0 vs 1 are not data)
-const approved = id => fs.readFileSync(path.join(CHAR, `casts/${id}.json`), 'utf8');
+const { filmFromArgs, charPath } = await import('./films.mjs');
+const approved = id => fs.readFileSync(charPath(`casts/${id}.json`, filmFromArgs()), 'utf8');   // approved casts live in the film (--film or LEMO_FILM)
 const same = o => { try { return text(M.overlayCast(I.roles, o)) === text(JSON.parse(approved(o.id))); } catch { return false; } };
 const bytes = o => text(M.overlayCast(I.roles, o)) === approved(o.id);
 

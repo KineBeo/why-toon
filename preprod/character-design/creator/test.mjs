@@ -2,18 +2,20 @@
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import { execFileSync } from 'child_process';
 import { filmRoot, topic } from '../tools/film.mjs';
 import * as M from './model.js';
+import { filmFromArgs, charPath } from './films.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..');
 const LIB = () => process.env.LEMO_LIB || (() => { throw new Error('LEMO_LIB not set: the caller passes the library root (node_modules/playwright-core, core/render)'); })();
-const rj = f => JSON.parse(fs.readFileSync(path.join(CHAR, f), 'utf8'));
+const FILM = filmFromArgs() || (() => { throw new Error('no film: pass --film <dir> or set LEMO_FILM (casts and takes live in the film)'); })();
+const rj = f => JSON.parse(fs.readFileSync(charPath(f, FILM), 'utf8'));
 const STYLE = Object.fromEntries(['body', 'face', 'look', 'palette', 'clearance'].map(n => [n, rj(`style/${n}.json`)]));
-const { index } = await import('./serve.mjs'); const IDX = index(), PARTS = IDX.parts;
+const { index, setFilmDirs } = await import('./serve.mjs'); setFilmDirs([FILM.root]); const IDX = index(FILM.id), PARTS = IDX.parts;
 const { validate } = await import(path.join(CHAR, 'tools/lib/schema.mjs')); const SCHEMA = rj('style/schemas/cast.schema.json');
 const schemaCheck = c => validate(SCHEMA, c);
 const GOLD = ['engineer', 'taxidriver'];
 const args = process.argv.slice(2), cmd = args[0], opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? +args[i + 1] : d; };
 const line = (ok, msg) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${msg}`); return ok; };
 const T = {
-  roundtrip() { let ok = true; for (const id of GOLD) { const text = fs.readFileSync(path.join(CHAR, `casts/${id}.json`), 'utf8'), H = M.makeHistory(JSON.parse(text)); const out = M.exportText(H.now); ok = line(out === text.replace(/\n$/, ''), `G1 roundtrip ${id}: ${out.length} bytes, byte-equal ${out === text.replace(/\n$/, '')}`) && ok; } return ok; },
+  roundtrip() { let ok = true; for (const id of GOLD) { const text = fs.readFileSync(charPath(`casts/${id}.json`, FILM), 'utf8'), H = M.makeHistory(JSON.parse(text)); const out = M.exportText(H.now); ok = line(out === text.replace(/\n$/, ''), `G1 roundtrip ${id}: ${out.length} bytes, byte-equal ${out === text.replace(/\n$/, '')}`) && ok; } return ok; },
   'export-gate'(casts = GOLD.map(id => rj(`casts/${id}.json`))) { let bad = 0; for (const c of casts) { const f = M.findings(STYLE, PARTS, c, schemaCheck); if (f.length) { bad++; console.log(`  ${c.id}: ${f[0]}`); } } return line(!bad, `G2 export-gate: ${casts.length - bad}/${casts.length} casts pass schema + costume + range`); },
   clamp() { let n = 0, bad = 0; const c0 = rj('casts/taxidriver.json');
     for (const c of M.bodyControls(STYLE, c0)) for (const v of [c.range[0] - 1, c.range[1] + 1, 1e9, -1e9, 'abc']) { n++; const r = M.setBody(STYLE, c0, c.group, c.name, v), x = r.cast[c.group === 'scales' ? 'body' : 'proportions'][c.name]; if (!(x >= c.range[0] && x <= c.range[1] && r.blocked)) bad++; }
@@ -63,7 +65,7 @@ async function mutants() {   // one planted fault per row; each must turn its ro
 }
 // ---- AC-7 creator layers (G8, G20, G21, G24, G25, G26) ----
 const LAYERS = JSON.parse(fs.readFileSync(path.join(HERE, 'layers.json'), 'utf8'));
-const AC = fs.readFileSync(path.resolve(CHAR, '../../review/ac/AC-7-roles-creator.md'), 'utf8');
+const AC = fs.readFileSync([path.join(FILM.root, 'pipeline/review/ac/AC-7-roles-creator.md'), path.resolve(CHAR, '../../review/ac/AC-7-roles-creator.md')].find(f => fs.existsSync(f)), 'utf8');   // the AC is the film's
 const AC_IDS = [...AC.matchAll(/^\| (C\d+) \|/gm)].map(m => m[1]);
 T.coverage = () => {
   const STY = { ...STYLE, ...Object.fromEntries(['wear', 'gait', 'skin', 'layering'].map(n => [n, rj(`style/${n}.json`)])) }, D = { STYLE: STY, EXPRESSIONS: rj('style/expressions.json'), IDX };
@@ -85,10 +87,10 @@ T.coverage = () => {
 async function page() {
   const { chromium } = await import(path.join(LIB(), 'node_modules/playwright-core/index.mjs'));
   const { EXE, ARGS } = await import(path.join(LIB(), 'core/render/browser.mjs'));
-  const { start } = await import('./serve.mjs'), { server, url } = await start(0);
+  const { start } = await import('./serve.mjs'), { server, url: url0 } = await start(0), url = `${url0}?film=${encodeURIComponent(FILM.id)}`;
   const b = await chromium.launch({ executablePath: EXE, args: ARGS }), p = await b.newPage({ viewport: { width: 1440, height: 900 } });
   p.on('pageerror', e => console.log('  page error:', e.message));
-  await p.goto(url + '?fresh=1'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForFunction(() => window.READY, null, { timeout: 90000 });
+  await p.goto(url + '&fresh=1'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForFunction(() => window.READY, null, { timeout: 90000 });
   return { p, close: async () => { await b.close(); server.close(); } };
 }
 // one change per layer, by clicking the page as a person would: clicks from the opening screen, label, pixels changed, undo restores the state
@@ -149,15 +151,15 @@ async function exportLoad(p) {
     await C.settle(); C.stopPlay(); await C.settle(); await rest(); C.snap('pre');
     await C.rebuild(C.SH.now); await C.settle(); await rest(); C.snap('pre2'); const noise = C.diff('pre', 'pre2');
     const r = await C.actions.export(); await fake('load', C.lastExport.key); await C.settle(); C.stopPlay(); await C.settle(); await rest(); C.snap('post');
-    return { file: r.file, px: C.diff('pre', 'post'), noise, same: JSON.stringify({ ...C.SH.now.cast, id: 0 }) === JSON.stringify({ ...JSON.parse(JSON.stringify(C.SH.past.at(-1).cast)), id: 0 }) && JSON.stringify(C.SH.now.view) === JSON.stringify({ ...C.SH.past.at(-1).cast && C.SH.past.at(-1).view, mirror: C.SH.now.view.mirror }) };
+    return { file: r.file, abs: r.abs, px: C.diff('pre', 'post'), noise, same: JSON.stringify({ ...C.SH.now.cast, id: 0 }) === JSON.stringify({ ...JSON.parse(JSON.stringify(C.SH.past.at(-1).cast)), id: 0 }) && JSON.stringify(C.SH.now.view) === JSON.stringify({ ...C.SH.past.at(-1).cast && C.SH.past.at(-1).view, mirror: C.SH.now.view.mirror }) };
   });
 }
 async function browser(kind) {
   const { chromium } = await import(path.join(LIB(), 'node_modules/playwright-core/index.mjs'));
   const { EXE, ARGS } = await import(path.join(LIB(), 'core/render/browser.mjs'));
-  const { start } = await import('./serve.mjs'), { server, url } = await start(0);
+  const { start } = await import('./serve.mjs'), { server, url: url0 } = await start(0), url = `${url0}?film=${encodeURIComponent(FILM.id)}`;
   const b = await chromium.launch({ executablePath: EXE, args: ARGS }), p = await b.newPage({ viewport: { width: 1440, height: 900 } });
-  await p.goto(url + '?fresh=1'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForFunction(() => window.READY, null, { timeout: 90000 });
+  await p.goto(url + '&fresh=1'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForFunction(() => window.READY, null, { timeout: 90000 });
   let ok;
   if (kind === 'latency') {
     const load = (await import('os')).loadavg().map(x => x.toFixed(2)).join(' ');
@@ -183,7 +185,7 @@ async function browserAC7(kind) {
   try {
     if (kind === 'live' || kind === 'reach' || kind === 'controls') {
       const R = await walkLayers(p);
-      if (kind === 'live') { const el = await exportLoad(p); for (const f of [path.join(CHAR, el.file), path.join(HERE, 'views', path.basename(el.file))]) fs.rmSync(f, { force: true });   // the test's own export
+      if (kind === 'live') { const el = await exportLoad(p); for (const f of [el.abs, path.join(path.dirname(el.abs), 'views', path.basename(el.abs))]) fs.rmSync(f, { force: true });   // the test's own export
         const ch = R.filter(r => r.changed > 0);
         ok = line(ch.length === 28 && el.px === 0, `G21 live: ${ch.length}/28 controls changed the preview (${R.filter(r => !(r.changed > 0)).map(r => r.id).join(', ') || 'none'} did not); export then load (${el.file}) differs by ${el.px} px (same state rebuilt: ${el.noise} px)`); }
       else if (kind === 'reach') { const far = R.filter(r => !(r.clicks <= 2) || !r.found), nl = R.filter(r => !r.label), nu = R.filter(r => !r.undone);
@@ -214,7 +216,7 @@ async function browserAC7(kind) {
 async function sequence() {
   const { chromium } = await import(path.join(LIB(), 'node_modules/playwright-core/index.mjs'));
   const { EXE, ARGS } = await import(path.join(LIB(), 'core/render/browser.mjs'));
-  const { start } = await import('./serve.mjs'), { server, url } = await start(0);
+  const { start } = await import('./serve.mjs'), { server, url: url0 } = await start(0), url = `${url0}?film=${encodeURIComponent(FILM.id)}`;
   const b = await chromium.launch({ executablePath: EXE, args: ARGS }), p = await b.newPage({ viewport: { width: 1440, height: 900 } });
   let errs = []; p.on('pageerror', e => errs.push(e.message));
   const ready = () => p.waitForFunction(() => window.READY, null, { timeout: 90000 });
@@ -239,7 +241,7 @@ async function sequence() {
     await el.click({ timeout: 4000 }).catch(e => console.log(`  click ${name}: ${e.message.split('\n')[0]}`)); await p.waitForTimeout(ms); await check(name);
   };
   try {
-    await p.goto(url + '?fresh=1'); await p.evaluate(() => localStorage.clear()); await p.goto(url + '?fresh=1'); await ready(); await check('open ?fresh');
+    await p.goto(url + '&fresh=1'); await p.evaluate(() => localStorage.clear()); await p.goto(url + '&fresh=1'); await ready(); await check('open ?fresh');
     for (let i = 1; i <= 5; i++) { await p.keyboard.press('r'); await p.waitForTimeout(500); await check(`r #${i}`); }
     await p.keyboard.press('m'); await p.waitForTimeout(500); await check('m mirror');
     await p.keyboard.press('9'); await p.waitForTimeout(300);
@@ -269,13 +271,13 @@ const MOTION_MUT = [   // [name, motion.js text to replace, planted text, the ch
 async function motionRun(mut) {
   const { chromium } = await import(path.join(LIB(), 'node_modules/playwright-core/index.mjs'));
   const { EXE, ARGS } = await import(path.join(LIB(), 'core/render/browser.mjs'));
-  const { start } = await import('./serve.mjs'), { server, url } = await start(0);
+  const { start } = await import('./serve.mjs'), { server, url: url0 } = await start(0), url = `${url0}?film=${encodeURIComponent(FILM.id)}`;
   const b = await chromium.launch({ executablePath: EXE, args: ARGS }), p = await b.newPage({ viewport: { width: 1280, height: 800 } }), errs = [], fails = [], res = [];
   p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   if (mut) await p.route('**/creator/motion.js', async r => { const t = await (await r.fetch()).text(); if (!t.includes(mut[1])) throw new Error(`mutant anchor not found: ${mut[0]}`); await r.fulfill({ contentType: 'text/javascript', body: t.replace(mut[1], mut[2]) }); });
   const check = (id, ok, msg) => { res.push(`${ok ? 'PASS' : 'FAIL'}  ${id} ${msg}`); if (!ok) fails.push(id); };
   try {
-    await p.goto(url + '?fresh=1'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForFunction(() => window.READY, null, { timeout: 90000 });
+    await p.goto(url + '&fresh=1'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForFunction(() => window.READY, null, { timeout: 90000 });
     const cam = () => p.evaluate(() => ({ p: window.CREATOR.cam.position.toArray(), t: window.CREATOR.controls.target.toArray(), f: window.CREATOR.cam.fov }));
     const pg0 = await p.evaluate(() => window.CREATOR.progs()), c0 = await cam(), h0 = await p.evaluate(() => window.CREATOR.H.past.length);
     await p.click('#mv'); await p.waitForFunction(() => window.CREATOR_MOTION?.built, null, { timeout: 120000 });

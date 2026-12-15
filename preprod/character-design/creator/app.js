@@ -14,19 +14,21 @@ import { actorsOf, actorActing } from '../engine/actors.js';
 import { hold } from '../engine/hold.js';
 import * as KIT from '../../world/kit/craft/index.js';
 import * as M from './model.js';
+import { pickFilm } from './picker.js';
 
 THREE.Cache.enabled = true;   // dress() loads the face textures on every rebuild: keep the decoded images instead of fetching them again
 // ---- data: every option of every layer comes from these files (creator/layers.json names the source of each layer) ----
 const $ = id => document.getElementById(id), json = u => fetch(new URL(u, import.meta.url)).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
+const FILM = await pickFilm();   // the film whose casts and acting load (?film=<id>); core holds no film data
 const STYLE = Object.fromEntries(await Promise.all(['body', 'face', 'look', 'camera', 'audio', 'acting', 'palette', 'clearance', 'wear', 'gait', 'skin', 'layering'].map(async n => [n, await json(`../style/${n}.json`)])));
 const EXPRESSIONS = await json('../style/expressions.json'), LAYERS = await json('./layers.json');
 M.useHatRules(LAYERS, STYLE.layering);   // hats carry their hat-chop params when the user picks them (model.js setPart)
 const RL = resolveRules(STYLE, 'look').params, RA = resolveRules(STYLE, 'acting').params;
-const IDX = await (await fetch('/creator-api/index')).json(), PARTS = IDX.parts, BYKIND = M.partsByKind(PARTS), COLORS = Object.keys(STYLE.palette.colors).sort();
+const IDX = await (await fetch(`/creator-api/index?film=${encodeURIComponent(FILM.id)}`)).json(), PARTS = IDX.parts, BYKIND = M.partsByKind(PARTS), COLORS = Object.keys(STYLE.palette.colors).sort();
 const D = { STYLE, EXPRESSIONS, IDX }, opts = (L, cast) => M.layerOptions(L, D, cast);
 const Q = new URLSearchParams(location.search), POSE = await json(`../shots/${Q.get('pose') || 'idle-archetype-adult'}.json`);
 const actor = actorsOf(POSE)[0], POSE_MARKS = (await json(`../${POSE.voice}`)).marks, AT = +(Q.get('at') || RL.studio.defaultAtS);
-const cache = new Map(), read = f => { if (!cache.has(f)) cache.set(f, json(`../${f}`)); return cache.get(f); };
+const cache = new Map(), read = f => { if (!cache.has(f)) cache.set(f, json(IDX.url[f] || `../${f}`)); return cache.get(f); };
 
 // ---- stage: the film's own studio (makeLook post chain, makeLight, dressStudio), an orbit camera ----
 const FLAG = 'bare'; if (Q.has(FLAG)) document.body.classList.add(FLAG);   // ?bare: stage only, for side-by-side checks with the film page
@@ -122,12 +124,13 @@ const frontView = () => {   // main.js studio camera, view=front, with its sheet
 };
 
 // ---- state: one history of { cast, view }. cast = what export writes; view = preview layers the cast schema has no field for ----
-const LS = 'why-toon-creator-v2', CASTS = Object.fromEntries(Object.entries(IDX.casts).map(([k, v]) => [k, { ...v, cast: JSON.parse(v.text) }]));
+const LS = `why-toon-creator-v2:${FILM.id}`, CASTS = Object.fromEntries(Object.entries(IDX.casts).map(([k, v]) => [k, { ...v, cast: JSON.parse(v.text) }]));
 const GOLD = new Set(LAYERS.goldCasts), VIEW0 = { expression: null, hide: [], acting: null, prop: null, move: null, mirror: false };
 const saved = Q.has('fresh') ? null : JSON.parse(localStorage.getItem(LS) || 'null');
 let preset = saved?.preset || Q.get('cast') || LAYERS.defaultCast;
 if (saved?.state?.view) saved.state.view = { ...saved.state.view, move: null, acting: null };   // opening never shows a clip pose: a clip plays only after a click
-const SH = M.makeHistory(saved?.state || { cast: M.clone(CASTS[preset].cast), view: { ...VIEW0 } });
+if (!saved?.state && !CASTS[preset]) preset = Object.keys(CASTS).find(k => !k.startsWith('creator/')) || Object.keys(CASTS)[0] || 'role:casual';   // a film without the default cast opens its own first character
+const SH = M.makeHistory(saved?.state || { cast: CASTS[preset] ? M.clone(CASTS[preset].cast) : M.roleCast(IDX.roles.casual), view: { ...VIEW0 } });
 const H = {   // the cast side of the history (test.mjs latency, ac7 rows read C.H.now as a cast)
   get now() { return SH.now.cast; }, get past() { return SH.past; }, get future() { return SH.future; },
   push: (c, label) => SH.push({ cast: c, view: SH.now.view }, label), undo: () => SH.undo(), redo: () => SH.redo(), reset: c => SH.reset({ cast: c, view: SH.now.view }),
@@ -491,9 +494,9 @@ const actions = {
   export: async () => {
     const f = M.findings(STYLE, PARTS, H.now); if (f.length) return toast(`CHƯA XUẤT · ${f[0]}`, true);
     const view = Object.fromEntries(Object.entries(V()).filter(([k, x]) => k !== 'mirror' && x != null && !(Array.isArray(x) && !x.length)));
-    const r = await (await fetch('/creator-api/export', { method: 'POST', body: JSON.stringify({ cast: H.now, base: preset, view: Object.keys(view).length ? view : null }) })).json();
+    const r = await (await fetch(`/creator-api/export?film=${encodeURIComponent(FILM.id)}`, { method: 'POST', body: JSON.stringify({ cast: H.now, base: preset, view: Object.keys(view).length ? view : null }) })).json();
     const key = `creator/${r.id}`; CASTS[key] = { file: r.file, cast: { ...H.now, id: r.id } }; IDX.casts[key] = { file: r.file, text: JSON.stringify(CASTS[key].cast) }; if (Object.keys(view).length) IDX.views[key] = view;
-    toast(`ĐÃ LƯU · ${r.file}`); bubble('💾', 'Lưu rồi!'); window.CREATOR.lastExport = { ...r, key }; ui(); return r;
+    toast(`ĐÃ LƯU · ${FILM.id}/${r.file}`); bubble('💾', 'Lưu rồi!'); window.CREATOR.lastExport = { ...r, key }; ui(); return r;
   },
   open: () => { tab = LAYERS.layers.find(L => L.control === 'files').tab; persist(); ui(); },
 };

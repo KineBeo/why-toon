@@ -5,6 +5,7 @@ import { GATE_DIR, readJson } from './lib/specs.mjs';
 import { runGate } from './gate.mjs';
 import { MUTANTS as CAR_MUTANTS } from './mutants-aventador.mjs';
 import { MUTANTS as TAXI_MUTANTS } from './mutants-taxi.mjs';
+import { filmFromArgs } from '../creator/films.mjs';
 
 const STAGING = path.resolve(GATE_DIR, '..');
 const TMP = path.join(STAGING, '.gate-tmp');
@@ -16,6 +17,8 @@ function freshCopy(name) {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   for (const name of fs.readdirSync(STAGING)) if (!SKIP.has(name)) fs.cpSync(path.join(STAGING, name), path.join(dir, name), { recursive: true, dereference: true, filter: src => !/\.(mp4|jpg)$/.test(src) && !SKIP_PATH.test(src) });
+  const F = filmFromArgs();   // the film's casts and takes (--film <dir> or LEMO_FILM) join the copy: the core keeps none since Part 2 step 7
+  if (F) for (const [src, sub] of [[F.casts, 'casts'], [F.acting, 'acting']]) if (fs.existsSync(src)) fs.cpSync(src, path.join(dir, sub), { recursive: true, dereference: true, force: false, errorOnExist: false });
   if (!fs.existsSync(path.join(TMP, 'world'))) fs.symlinkSync(path.resolve(STAGING, '../../world'), path.join(TMP, 'world'));   // AC-13: the copy holds real files (film files are symlinks since move B: a mutant must never write through one); world is the core's world shim (the Creator moved to preprod/, so ../world no longer exists)
   return dir;
 }
