@@ -18,5 +18,5 @@ const files = [...film, ...core].map((p) => {
   return { path: p, sha256: crypto.createHash('sha256').update(fs.readFileSync(abs)).digest('hex') };
 });
 const target = out ?? path.join(filmRoot, LANE, 'pins-unsigned.json');
-fs.writeFileSync(target, `${JSON.stringify({ status: 'unsigned draft; Kai signs through the KAI_STEP', tools, files, signoff_sha256: null }, null, 1)}\n`);
+fs.writeFileSync(target, `${JSON.stringify({ status: 'unsigned draft; Kai signs through the KAI_STEP', tools, files, sign_off_sha256: null }, null, 1)}\n`);
 console.log(`PINS draft ${files.length} files, ${tools.length} tools: ${target}`);
