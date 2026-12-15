@@ -8,7 +8,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const TREE_REL = 'production/animation/tree.json';
-const SKIP = new Set(['.DS_Store']);
+const SKIP = new Set(['.git', '.DS_Store']);
 
 export function loadTree(filmRoot) {
   return JSON.parse(fs.readFileSync(path.join(filmRoot, TREE_REL), 'utf8'));
@@ -68,6 +68,7 @@ export function parse(tree, p) {
 
 function walk(dir, out) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (e.name === '.git') continue; // the lane's own history is not lane content
     if (SKIP.has(e.name)) continue;
     const full = path.join(dir, e.name);
     if (e.isDirectory()) walk(full, out);
