@@ -11,6 +11,7 @@
 // --mutant: copies style/layering.json with the hat-over-hair rule removed, serves that copy (CHAR.layeringFile query) and must find pokes.
 // Results stream to --out (default <film design>/characters/ac6/layering-<tag>.json) after every combo.
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+import { linkFilm } from './films.mjs'; linkFilm();   // the film's casts, takes, parts and overlays (--film <dir> or LEMO_FILM) as core paths for this run
 import { filmRoot, topic } from '../tools/film.mjs';
 import * as M from './model.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..'), FILM = filmRoot(); // the film root: same.mjs sets LEMO_FILM (the Creator moved under preprod/character-design, two levels no longer reach the film)

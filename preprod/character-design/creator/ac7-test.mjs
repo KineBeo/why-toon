@@ -11,6 +11,7 @@
 // Why hatgap once read 2930 px twice: the row printed no hash, so a run on an unchanged cast (the edit was not in any file the cast names) could not be told
 // from a run on the edited one. Now each row prints both hashes; `trust` proves a part edit moves the parts hash.
 import fs from 'fs'; import path from 'path'; import crypto from 'crypto'; import { fileURLToPath } from 'url';
+import { linkFilm } from './films.mjs'; linkFilm();   // the film's casts, takes, parts and overlays (--film <dir> or LEMO_FILM) as core paths for this run
 import { filmRoot, topic } from '../tools/film.mjs';
 import * as M from './model.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..'), FILM = filmRoot();

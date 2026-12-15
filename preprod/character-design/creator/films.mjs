@@ -55,3 +55,32 @@ export function charPath(rel, film) {
   const m = rel.match(/^(casts|acting)\/(.+)$/); if (!m) return core;
   return path.join(m[1] === 'casts' ? film.casts : film.acting, m[2]);
 }
+// The renderer and the core tools name character files the core way (casts/x.json, acting/x.json, parts/<slot>/x.json,
+// roles/overlays/x.json) and the page fetches them from the core folder. linkFilm() puts a symlink in the core for each film
+// file the core lacks, for the life of the process, and removes them when the last user exits; .film-links.json lists the
+// links and the live users, so a crashed run's links are removed by the next run. Untracked: never commit a link it made.
+const LINKS = path.join(CHAR, '.film-links.json');
+const alive = pid => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
+const readLinks = () => { try { return JSON.parse(fs.readFileSync(LINKS, 'utf8')); } catch { return { film: null, links: [], pids: [] }; } };
+const dropLinks = st => { for (const l of st.links) { const p = path.join(CHAR, l); try { if (fs.lstatSync(p).isSymbolicLink()) fs.unlinkSync(p); } catch {} } fs.rmSync(LINKS, { force: true }); };
+export function linkFilm(film = filmFromArgs()) {
+  if (!film) return null;
+  let st = readLinks(); st.pids = st.pids.filter(alive);
+  if (st.links.length && (!st.pids.length || st.film !== film.root)) { if (st.pids.length) throw new Error(`film links for ${st.film} are in use by pid ${st.pids.join(', ')}`); dropLinks(st); st = { film: null, links: [], pids: [] }; }
+  if (!st.links.length) {
+    const pairs = [[film.casts, 'casts'], [film.acting, 'acting'], [film.overlays, 'roles/overlays'], ...(fs.existsSync(film.parts) ? fs.readdirSync(film.parts).map(s => [path.join(film.parts, s), `parts/${s}`]) : [])];
+    for (const [src, sub] of pairs) {
+      if (!fs.existsSync(src) || !fs.statSync(src).isDirectory()) continue;
+      for (const n of fs.readdirSync(src)) {
+        const rel = `${sub}/${n}`, dst = path.join(CHAR, rel);
+        if (fs.existsSync(dst) || (() => { try { fs.lstatSync(dst); return true; } catch { return false; } })()) continue;   // the core's own file wins
+        fs.mkdirSync(path.dirname(dst), { recursive: true }); fs.symlinkSync(path.join(src, n), dst); st.links.push(rel);
+      }
+    }
+    st.film = film.root;
+  }
+  st.pids.push(process.pid); fs.writeFileSync(LINKS, JSON.stringify(st, null, 1));
+  const release = () => { const s = readLinks(); s.pids = s.pids.filter(p => p !== process.pid && alive(p)); if (s.pids.length) fs.writeFileSync(LINKS, JSON.stringify(s, null, 1)); else dropLinks(s); };
+  process.once('exit', release); for (const sig of ['SIGINT', 'SIGTERM']) process.once(sig, () => { release(); process.exit(130); });
+  return film;
+}

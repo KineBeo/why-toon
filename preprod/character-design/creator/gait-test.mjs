@@ -11,6 +11,7 @@
 // --mutant serves a player.js whose gait-off branch still leans the hips (a planted bug, restored after) and must be caught.
 // Results stream to <film design>/characters/ac6/gait-<tag>.json. Test casts and shots live in creator/out-gait, outside casts/ and shots/.
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+import { linkFilm } from './films.mjs'; linkFilm();   // the film's casts, takes, parts and overlays (--film <dir> or LEMO_FILM) as core paths for this run
 import { filmRoot, topic } from '../tools/film.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..'), FILM = filmRoot(); // the film root: same.mjs sets LEMO_FILM (the Creator moved under preprod/character-design, two levels no longer reach the film)
 const DESIGN = topic().design_dir; // the film's design folder, from its topic.json

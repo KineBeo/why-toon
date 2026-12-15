@@ -5,9 +5,10 @@
 // (written to casts/overlays/<hero>.json, shot shots/ac6/overlay-<hero>.json) and counts differing pixels: the bar is 0.
 // Planted faults: a changed replaced slot, a dropped inherited slot and a wrong base role must each fail the byte check.
 import fs from 'fs'; import path from 'path'; import os from 'os'; import { fileURLToPath } from 'url'; import { execFileSync } from 'child_process';
+import { linkFilm } from './films.mjs'; linkFilm();   // the film's casts, takes, parts and overlays (--film <dir> or LEMO_FILM) as core paths for this run
 import * as M from './model.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..');
-const LIB = (() => { let d = CHAR; while (!fs.existsSync(path.join(d, 'core/render/still.mjs'))) d = path.dirname(d); return d; })();
+const LIB = process.env.LEMO_LIB ? path.resolve(process.env.LEMO_LIB) : (() => { let d = CHAR; while (!fs.existsSync(path.join(d, 'core/render/still.mjs'))) { if (d === path.dirname(d)) throw new Error('no library root: set LEMO_LIB'); d = path.dirname(d); } return d; })();
 const PY = fs.existsSync(path.join(LIB, '.venv/bin/python')) ? path.join(LIB, '.venv/bin/python') : 'python3';
 const { index } = await import('./serve.mjs');
 const args = process.argv.slice(2), has = k => args.includes(k), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -37,12 +38,14 @@ ok = line(caught === mutants.length, `G4 mutants: ${caught}/${mutants.length} pl
 
 if (has('--diff')) {
   const view = opt('--view', 'front'), dir = path.join(os.tmpdir(), 'ac6-overlay'); fs.rmSync(dir, { recursive: true, force: true });
-  fs.mkdirSync(path.join(CHAR, 'casts/overlays'), { recursive: true }); fs.mkdirSync(path.join(CHAR, 'shots/ac6'), { recursive: true });
+  const F = filmFromArgs(), OV = F ? path.join(F.casts, 'overlays') : path.join(CHAR, 'casts/overlays');   // the resolved overlays are the film's files (--film or LEMO_FILM), never the core's
+  if (F && !fs.existsSync(path.join(CHAR, 'casts/overlays'))) throw new Error(`no casts/overlays link to ${OV}: create the folder in the film, then rerun`);
+  fs.mkdirSync(OV, { recursive: true }); fs.mkdirSync(path.join(CHAR, 'shots/ac6'), { recursive: true });
   const still = (shot, out) => { execFileSync(process.execPath, [path.join(LIB, 'core/render/still.mjs'), path.relative(LIB, CHAR), '1', '--size', '480x854', '--out', out, '--prefix', 'o_', '--q', `mode=sheet&view=${view}&shot=${shot}&at=1`], { cwd: LIB, stdio: 'pipe' }); return path.join(out, 'o_1.jpg'); };
   const pairs = [];
   for (const o of list) {
     const shot = JSON.parse(fs.readFileSync(path.join(CHAR, `shots/idle-${o.id}.json`), 'utf8'));
-    fs.writeFileSync(path.join(CHAR, `casts/overlays/${o.id}.json`), text(M.overlayCast(I.roles, o)));
+    fs.writeFileSync(path.join(OV, `${o.id}.json`), text(M.overlayCast(I.roles, o)));
     fs.writeFileSync(path.join(CHAR, `shots/ac6/overlay-${o.id}.json`), JSON.stringify({ ...shot, cast: `casts/overlays/${o.id}.json` }, null, 1) + '\n');
     pairs.push([o.id, still(`idle-${o.id}`, path.join(dir, `${o.id}-approved`)), still(`ac6/overlay-${o.id}`, path.join(dir, `${o.id}-overlay`))]);
   }

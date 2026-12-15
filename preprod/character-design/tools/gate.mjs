@@ -1,4 +1,5 @@
 import path from 'path';
+import { linkFilm } from '../creator/films.mjs'; linkFilm();   // the film's casts, takes, parts and overlays (--film <dir> or LEMO_FILM) as core paths for this run
 import { pathToFileURL } from 'url';
 import { loadShot, thresholds, GATE_DIR } from './lib/specs.mjs';
 import { l0Rows, actorRows } from './lib/l0.mjs';

@@ -1,5 +1,6 @@
 // Creator tests, AC-5 G1-G11. Run from the library root: node <core>/preprod/character-design/creator/test.mjs <cmd>
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import { execFileSync } from 'child_process';
+import { linkFilm } from './films.mjs'; linkFilm();   // the film's casts, takes, parts and overlays (--film <dir> or LEMO_FILM) as core paths for this run
 import { filmRoot, topic } from '../tools/film.mjs';
 import * as M from './model.js';
 import { filmFromArgs, charPath } from './films.mjs';
