@@ -3,7 +3,7 @@
 // node migrate.mjs <film-root> <map.json> --dry-run
 // node migrate.mjs <film-root> <map.json> --apply [--log <log.json>]   (default log: <map>-log.json beside the map)
 // node migrate.mjs <film-root> --undo <log.json> [--dry-run]   (dry run: say what would go, change nothing)
-// map.json: [{"from": "<path, film-relative or absolute>", "to_template": "<tree.json key>", "vars": {...}}]
+// map.json: [{"from": "<path, film-relative or absolute>", "to_template": "<tree.json key>", "variables": {...}}]
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,7 +16,7 @@ function plan(filmRoot, map) {
   return map.map((m) => {
     const from = path.resolve(filmRoot, m.from);
     let to;
-    try { to = path.join(filmRoot, resolve(tree, m.to_template, m.vars ?? {})); } catch (e) { return { from, action: 'error', why: e.message }; }
+    try { to = path.join(filmRoot, resolve(tree, m.to_template, m.variables ?? {})); } catch (e) { return { from, action: 'error', why: e.message }; }
     if (!fs.existsSync(from) || !fs.statSync(from).isFile()) return { from, to, action: 'error', why: 'source file missing' };
     const sha = sha256(from);
     if (!fs.existsSync(to)) return { from, to, sha256: sha, action: 'copy' };
@@ -47,7 +47,7 @@ function apply(filmRoot, steps, logPath) {
     if (sha256(s.to) !== s.sha256) throw new Error(`copy of ${s.from} changed bytes`);
     entries.push({ from: s.from, to: s.to, sha256: s.sha256 });
   }
-  fs.writeFileSync(logPath, `${JSON.stringify({ film_root: path.resolve(filmRoot), copied: entries, made_dirs: madeDirs }, null, 1)}\n`);
+  fs.writeFileSync(logPath, `${JSON.stringify({ film_root: path.resolve(filmRoot), copied: entries, made_folders: madeDirs }, null, 1)}\n`);
   console.log(`APPLY copied ${entries.length} files; log ${logPath}`);
   return 0;
 }
@@ -63,9 +63,9 @@ function undo(logPath, dry) {
     if (dry) console.log(`REMOVE ${e.to}`); else fs.unlinkSync(e.to);
     removed++;
   }
-  const others = log.made_dirs.flatMap((d) => (fs.existsSync(d) ? fs.readdirSync(d).map((f) => path.join(d, f)) : []))
+  const others = log.made_folders.flatMap((d) => (fs.existsSync(d) ? fs.readdirSync(d).map((f) => path.join(d, f)) : []))
     .filter((f) => fs.statSync(f).isFile() && !copies.has(f));
-  for (const d of [...log.made_dirs].reverse()) {
+  for (const d of [...log.made_folders].reverse()) {
     if (dry) console.log(`RMDIR  ${d}${others.some((f) => f.startsWith(`${d}/`)) ? ' (kept: holds other files)' : ''}`);
     else if (fs.existsSync(d) && !fs.readdirSync(d).length) fs.rmdirSync(d);
   }
