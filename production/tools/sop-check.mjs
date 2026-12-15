@@ -22,7 +22,7 @@ for (const f of steps) {
   const t = fs.readFileSync(path.join(dir, f), 'utf8'); let n = 0;
   for (const l of t.matchAll(/^\s*- Reframe term:\s*(.+)$/gm)) { n++; l[1].split(/[;,]/).map(norm).filter(Boolean).forEach(x => covered.add(x)); }
   if (!n) noTerm.push(f);
-  for (const s of t.matchAll(/^\s*- Source:.*?\]\((https?:(?:[^()\s]|\([^()\s]*\))+)\)(.*)$/gm)) { const q = s[2].match(/["“](.+)["”]/); sources.push({ step: f, url: s[1], quote: q ? q[1] : null }); }
+  for (const s of t.matchAll(/^\s*- Source:(?!\s*house rule)\s*(.*?)\]\((https?:(?:[^()\s]|\([^()\s]*\))+)\)(.*)$/gm)) { const q = s[3].match(/["“](.+?)["”](?=[\s.;,)]|$)/); sources.push({ step: f, url: s[2], quote: q ? q[1] : null }); }
 }
 const missing = terms.filter(x => !covered.has(x));
 
