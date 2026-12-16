@@ -67,7 +67,7 @@ function create(film) {
     on: (e, fn) => { (listeners[e] ||= []).push(fn); },
     setInsets(o) { Object.assign(insets, o); if (fr) { fr.style.top = `${insets.top}px`; fr.style.bottom = `${insets.bottom}px`; fr.style.height = `calc(100% - ${insets.top + insets.bottom}px)`; } },
     setView: v => api()?.setView?.(v), setLoop: on => api()?.setLoop?.(on), setGhost: on => api()?.setGhost?.(on), setTurntable: on => api()?.setTurntable?.(on),
-    snapshot: w => { try { return api()?.snapshot?.(w) || null; } catch { return null; } },
+    snapshot: w => api()?.snapshot?.(w) || null,
     async openActing(id, item) {
       const tok = begin(id, 'acting');
       try {

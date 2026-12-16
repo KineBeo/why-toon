@@ -233,7 +233,6 @@ export async function boot() {
   }
   function closeCard({ push = true } = {}) {
     if (!S.open) return; C.transport.pause(); C.closeStage(); S.open = null; S.queue = []; setUrl(push); render();
-    requestAnimationFrame(() => root.querySelector('.rv-card:focus-visible, .rv-card')?.blur());
   }
 
   function renderViewer() {
@@ -304,7 +303,7 @@ export async function boot() {
     C.transport.speed = S.speed; C.setLoop(S.loop); if (S.ghost) C.setGhost(true); if (S.turntable) C.setTurntable(true);
     renderViewer();
     const it = find(S.open.id), id = it.id;
-    setTimeout(() => { if (S.open?.id !== id) return; const d = C.snapshot(192); if (d) { store.set(posterKey(it), d); } }, 400);
+    setTimeout(() => { if (S.open?.id !== id) return; const d = C.snapshot(192); if (d) store.set(posterKey(it), d); }, 400);
   });
   C.on('error', () => { if (S.open) renderViewer(); });
   setInterval(() => { if (S.open && C.stageState.status === 'loading' && bar.elapsed) bar.elapsed.textContent = `${((performance.now() - C.stageState.since) / 1000).toFixed(1)} s`; }, 200);
