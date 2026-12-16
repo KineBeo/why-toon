@@ -99,6 +99,14 @@ async function hero(list) {   // list: [{ kind, glb, cars: [car index] }]
   S.dirty = true; return out;
 }
 
+
+function freezeStatic(f0, f1) {
+  const kids = G.scene.children, samples = [f0, Math.round((f0 + f1) / 2), f1 - 1, f0 + 7], sig = new Array(kids.length).fill(null).map(() => []);
+  for (const f of samples) { const st = G.setState(f); window.WFRAME = f; WR(f / S.fps, st); kids.forEach((c, i) => { const a = []; c.traverse(o => { const e = o.matrixWorld.elements; for (let k = 0; k < 16; k++) a.push(e[k]); }); sig[i].push(a); }); }
+  let n = 0;
+  kids.forEach((c, i) => { const a = sig[i][0]; if (c.isLight || c.isCamera || !sig[i].every(b => b.length === a.length && b.every((v, k) => v === a[k]))) return; c.traverse(o => { if (o !== c) o.matrixWorldAutoUpdate = false; }); c.matrixWorldAutoUpdate = true; n++; });
+  return n;
+}
 // ---- the frame step and the clock ----
 let frames = 0, fpsT = 0, msAcc = 0;
 function draw(x) {
@@ -129,7 +137,7 @@ function tick(now) {
 // ---- API for shot-player.js ----
 SP.api = {
   info: () => ({ chars: Object.keys(CHARS), extras: EXTRAS.length, cars: CARS.length, glbs: GLBS.map(g => g.url.replace(/^.*\/production\//, 'production/')), w: R.domElement.width, h: R.domElement.height, pixelRatio: R.getPixelRatio() }),
-  setShot(f0, f1, fps) { S.f0 = f0; S.f1 = f1; S.fps = fps || 30; S.x = f0; S.dirty = true; if (S.cam === 'orbit') S.resetOrbit = true; },
+  setShot(f0, f1, fps) { S.f0 = f0; S.f1 = f1; S.fps = fps || 30; if (!S.frozen) { S.frozen = true; SP.frozen = freezeStatic(f0, f1); } S.x = f0; S.dirty = true; if (S.cam === 'orbit') S.resetOrbit = true; },
   seek(x) { S.x = Math.max(S.f0, Math.min(S.f1 - 1, x)); S.dirty = true; },
   step(d) { S.playing = false; this.seek(Math.round(S.x) + d); },
   play(on) { S.playing = on; if (on && S.x >= S.f1 - 1.01) S.x = S.f0; tick.t = performance.now(); },
