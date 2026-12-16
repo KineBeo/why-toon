@@ -37,8 +37,8 @@ function collect() {
   const props = new Set(Object.values(G.P || {}));
   // car roots: top-level groups with the previs car's four 0.33 m wheel cylinders (scene.js builds them in data.json car order, then motion-cars.json add)
   CARS = G.scene.children.filter(o => o.isGroup && !props.has(o) && o.children.filter(m => m.isMesh && m.geometry?.type === 'CylinderGeometry' && Math.abs((m.geometry.parameters?.radiusTop ?? 0) - 0.33) < 1e-6).length >= 4);
-  CHARS = Object.fromEntries(Object.entries(G.CASTR.C || {}).map(([id, c]) => [id, { root: c.rig.root, loose: c.body?.parts?.loose || [] }]));
-  EXTRAS = (G.CASTR.EX || []).map(E => E.d?.rig?.root).filter(Boolean);
+  CHARS = Object.fromEntries(Object.entries(G.CASTR?.C || {}).map(([id, c]) => [id, { root: c.rig.root, loose: c.body?.parts?.loose || [] }]));
+  EXTRAS = (G.CASTR?.EX || []).map(E => E.d?.rig?.root).filter(Boolean);
 }
 function applyHide() {
   for (const [id, c] of Object.entries(CHARS)) if (S.hidden.has('char:' + id)) { c.root.visible = false; for (const o of c.loose) o.visible = false; }
@@ -161,7 +161,7 @@ function tick(now) {
 // ---- API for shot-player.js ----
 SP.api = {
   info: () => ({ chars: Object.keys(CHARS), extras: EXTRAS.length, cars: CARS.length, glbs: GLBS.map(g => g.url.replace(/^.*\/production\//, 'production/')), w: R.domElement.width, h: R.domElement.height, pixelRatio: R.getPixelRatio() }),
-  setShot(f0, f1, fps) { S.f0 = f0; S.f1 = f1; S.fps = fps || 30; if (S.frozen !== f0 + '-' + f1) { S.frozen = f0 + '-' + f1; SP.frozen = freezeStatic(f0, f1); } S.x = f0; S.dirty = true; if (S.cam === 'orbit') S.resetOrbit = true; },
+  setShot(f0, f1, fps) { S.f0 = f0; S.f1 = f1; S.fps = fps || 30; if (S.frozen !== f0 + '-' + f1 && new URLSearchParams(location.search).get('nofreeze') !== '1') { S.frozen = f0 + '-' + f1; SP.frozen = freezeStatic(f0, f1); } S.x = f0; S.dirty = true; if (S.cam === 'orbit') S.resetOrbit = true; },
   seek(x) { S.x = Math.max(S.f0, Math.min(S.f1 - 1, x)); S.dirty = true; },
   step(d) { S.playing = false; this.seek(Math.round(S.x) + d); },
   play(on) { S.playing = on; if (on && S.x >= S.f1 - 1.01) S.x = S.f0; tick.t = performance.now(); },
