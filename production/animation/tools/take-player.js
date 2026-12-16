@@ -44,14 +44,16 @@ export function makeTakePlayer({ THREE, anchor = () => null, sockets = () => nul
     if (typeof v[0] === 'string') { const S = sockets(take.anchor.object) || {}, s = S[v[0].slice(1)]; if (!s) throw new Error(`take: no socket ${v[0]} on ${take.anchor.object}`);
       return [k[0], [s.p[0] + v[1], s.p[1] + v[2], s.p[2] + v[3]], k[2]]; }
     return [k[0], [v[0] + take._base[0], v[1] + take._base[1], v[2] + take._base[2]], k[2]]; });
-  function add(take) {
-    if (take.format !== TAKE_FORMAT) throw new Error(`take: format ${take.format} is not ${TAKE_FORMAT}`);
-    const a = take.anchor || { object: 'world' }; take.anchor = a;
-    const S = a.object !== 'world' ? sockets(a.object) : null, sp = a.socket ? (S && S[a.socket]) : null;
+  // sockets are read when a take first plays (the vehicle may load after the takes)
+  function prep(take) { if (take._pts) return take;
+    const a = take.anchor, S = a.object !== 'world' ? sockets(a.object) : null, sp = a.socket ? (S && S[a.socket]) : null;
     if (a.socket && !sp) throw new Error(`take ${take.character} ${take.shot}: socket ${a.socket} not found on ${a.object}`);
     take._base = sp ? sp.p : [0, 0, 0];
-    take.tracks ||= {};
     take._pts = Object.fromEntries(POINT_TRACKS.filter(k => take.tracks[k]).map(k => [k, k === 'root' ? take.tracks.root.map(q => [q[0], [q[1][0] + take._base[0], q[1][1] + take._base[1], q[1][2] + take._base[2]], q[2]]) : pointKeys(take, take.tracks[k])]));
+    return take; }
+  function add(take) {
+    if (take.format !== TAKE_FORMAT) throw new Error(`take: format ${take.format} is not ${TAKE_FORMAT}`);
+    take.anchor ||= { object: 'world' }; take.tracks ||= {};
     const L = takes.get(take.character) || []; L.push(take); L.sort((x, y) => x.frame_range[0] - y.frame_range[0]); takes.set(take.character, L);
     return take;
   }
@@ -61,6 +63,7 @@ export function makeTakePlayer({ THREE, anchor = () => null, sockets = () => nul
     const fw = V(0, 0, 1).transformDirection(g.matrixWorld); return { M: g.matrixWorld, yaw: Math.atan2(fw.x, fw.z) }; };
   // sample a take at scene frame f: plain numbers in world space (for a pose, a probe or a cache)
   function sample(take, f) {
+    prep(take);
     const tf = retimeFrame(take.retime, f), T = take.tracks, ip = take.interp || 'linear', { M, yaw } = frameOf(take);
     const W = k => { const v = evalKeys(take._pts[k], tf, ip); return v ? V(...v).applyMatrix4(M) : null; };
     const body = evalKeys(T.body, tf, ip) || [0, 0, 0, 0, 0, 1, 1], head = evalKeys(T.head, tf, ip) || [0, 0, 0];
