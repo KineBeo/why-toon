@@ -100,14 +100,27 @@ async function hero(list) {   // list: [{ kind, glb, cars: [car index] }]
 }
 
 
+const FROZEN = [];
+function unfreeze() { for (const o of FROZEN) delete o.updateMatrixWorld; FROZEN.length = 0; }
+const noUpdate = function () {};
 function freezeStatic(f0, f1) {
-  const kids = G.scene.children, samples = [f0, Math.round((f0 + f1) / 2), f1 - 1, f0 + 7], sig = new Array(kids.length).fill(null).map(() => []);
-  for (const f of samples) { const st = G.setState(f); window.WFRAME = f; WR(f / S.fps, st); kids.forEach((c, i) => { const a = []; c.traverse(o => { const e = o.matrixWorld.elements; for (let k = 0; k < 16; k++) a.push(e[k]); }); sig[i].push(a); }); }
-  let n = 0;
-  kids.forEach((c, i) => { const a = sig[i][0]; if (c.isLight || c.isCamera || !sig[i].every(b => b.length === a.length && b.every((v, k) => v === a[k]))) return; c.traverse(o => { if (o !== c) o.matrixWorldAutoUpdate = false; }); c.matrixWorldAutoUpdate = true; n++; });
-  return n;
+  unfreeze();
+  const nodes = []; G.scene.traverse(o => nodes.push(o));
+  const n = nodes.length, first = new Float64Array(n * 16), moved = new Uint8Array(n);
+  const samples = []; for (let f = f0; f < f1; f += 4) samples.push(f); samples.push(f1 - 1);
+  samples.forEach((f, si) => {
+    const st = G.setState(f); window.WFRAME = f; WR(f / S.fps, st);
+    let i = 0; G.scene.traverse(o => { if (i >= n) return; const e = o.matrixWorld.elements, k = i * 16; if (!si) { for (let j = 0; j < 16; j++) first[k + j] = e[j]; } else if (!moved[i]) { for (let j = 0; j < 16; j++) if (e[j] !== first[k + j]) { moved[i] = 1; break; } } i++; });
+  });
+  const idx = new Map(); nodes.forEach((o, i) => idx.set(o, i));
+  const dyn = new Map();
+  const walk = o => { let d = moved[idx.get(o)] === 1 || o.isLight || o.isCamera; for (const c of o.children) if (walk(c)) d = true; dyn.set(o, d); return d; };
+  walk(G.scene);
+  let cnt = 0;
+  const mark = o => { for (const c of o.children) { if (!dyn.get(c)) { c.updateMatrixWorld = noUpdate; FROZEN.push(c); cnt += 1; } else mark(c); } };
+  mark(G.scene);
+  return { nodes: n, frozenRoots: cnt, dynamic: [...dyn.values()].filter(Boolean).length };
 }
-
 function cacheDownRays() {
   const o = THREE.Raycaster.prototype.intersectObjects, cache = new Map();
   THREE.Raycaster.prototype.intersectObjects = function (objs, rec, out) {
@@ -148,7 +161,7 @@ function tick(now) {
 // ---- API for shot-player.js ----
 SP.api = {
   info: () => ({ chars: Object.keys(CHARS), extras: EXTRAS.length, cars: CARS.length, glbs: GLBS.map(g => g.url.replace(/^.*\/production\//, 'production/')), w: R.domElement.width, h: R.domElement.height, pixelRatio: R.getPixelRatio() }),
-  setShot(f0, f1, fps) { S.f0 = f0; S.f1 = f1; S.fps = fps || 30; if (!S.frozen) { S.frozen = true; SP.frozen = freezeStatic(f0, f1); } S.x = f0; S.dirty = true; if (S.cam === 'orbit') S.resetOrbit = true; },
+  setShot(f0, f1, fps) { S.f0 = f0; S.f1 = f1; S.fps = fps || 30; if (S.frozen !== f0 + '-' + f1) { S.frozen = f0 + '-' + f1; SP.frozen = freezeStatic(f0, f1); } S.x = f0; S.dirty = true; if (S.cam === 'orbit') S.resetOrbit = true; },
   seek(x) { S.x = Math.max(S.f0, Math.min(S.f1 - 1, x)); S.dirty = true; },
   step(d) { S.playing = false; this.seek(Math.round(S.x) + d); },
   play(on) { S.playing = on; if (on && S.x >= S.f1 - 1.01) S.x = S.f0; tick.t = performance.now(); },
