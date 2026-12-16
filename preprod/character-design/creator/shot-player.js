@@ -41,13 +41,13 @@ const css = `
 #sp .btn:disabled{opacity:.35}
 `;
 let el = null, data = null, film = null, frameWin = null, sceneUrl = null, cur = null, uiT = 0;
-const U = { veh: {}, playing: false, speed: 1, loop: true, cam: 'shot', light: true, onion: false, n: 3, ghostOf: null, hidden: new Set() };
+const U = { acting: true, veh: {}, playing: false, speed: 1, loop: true, cam: 'shot', light: true, onion: false, n: 3, ghostOf: null, hidden: new Set() };
 const $ = s => el.querySelector(s), api = () => frameWin?.SP?.ready ? frameWin.SP.api : null;
 
 function build() {
   const st = document.createElement('style'); st.textContent = css; document.head.append(st);
   el = document.createElement('div'); el.id = 'sp'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Phát shot');
-  el.innerHTML = `<div class="hd">${ic('cam')}<b>Phát shot</b><span class="lab" id="spfilm" style="margin:0 0 0 8px"></span><span class="lab" id="spscene" style="margin:0 0 0 12px" title="Cảnh previs dùng để xem diễn xuất, không phải bộ cảnh Stuttgart của bản dựng"></span><span class="grow"></span><span class="lab" id="spmsg" style="margin:0"></span><button class="ibtn" id="spx" title="Đóng (Esc)" aria-label="Đóng">${ic('x')}</button></div>
+  el.innerHTML = `<div class="hd">${ic('cam')}<b>Phát shot</b><span class="lab" id="spfilm" style="margin:0 0 0 8px"></span><span class="lab" id="spscene" style="margin:0 0 0 12px" title="Cảnh previs dùng để xem diễn xuất, không phải bộ cảnh Stuttgart của bản dựng"></span><span class="grow"></span><button class="btn chip on" id="spmode" title="Chỉ diễn xuất: không có bối cảnh, giữ đồ cầm và xe của nhân vật">Chỉ diễn xuất</button><span class="lab" id="spmsg" style="margin:0"></span><button class="ibtn" id="spx" title="Đóng (Esc)" aria-label="Đóng">${ic('x')}</button></div>
   <div class="col l" id="spshots" aria-label="Danh sách shot"></div>
   <div class="view"><iframe id="spf" title="Cảnh của shot"></iframe><div class="ld" id="spld">Chọn một shot bên trái</div><div class="fps" id="spfps" title="Số khung vẽ mỗi giây · thời gian vẽ một khung">FPS –</div></div>
   <div class="col r">
@@ -64,6 +64,7 @@ function build() {
    <button class="btn" data-spd="0.25">0.25×</button><button class="btn" data-spd="0.5">0.5×</button><button class="btn on" data-spd="1">1×</button><span class="sep"></span><button class="btn on" id="sploop">${ic('loop')}Lặp</button></div>`;
   document.body.append(el);
   $('#spx').onclick = () => toggle(false);
+  $('#spmode').onclick = () => { U.acting = !U.acting; sceneUrl = null; sync(); if (cur) pick(cur.id); };
   $('#spshots').onclick = e => { const b = e.target.closest('[data-shot]'); if (b) pick(b.dataset.shot); };
   $('#spplay').onclick = () => { U.playing = !U.playing; api()?.play(U.playing); sync(); };
   $('#spprev').onclick = () => { U.playing = false; api()?.step(-1); };
@@ -123,7 +124,7 @@ function lists() {
 }
 function sync() {
   if (!el) return;
-  $('#spplay').innerHTML = ic(U.playing ? 'pause' : 'play');
+  $('#spplay').innerHTML = ic(U.playing ? 'pause' : 'play'); $('#spmode').classList.toggle('on', U.acting); $('#spmode').textContent = U.acting ? 'Chỉ diễn xuất' : 'Cả cảnh';
   for (const b of el.querySelectorAll('[data-spd]')) b.classList.toggle('on', +b.dataset.spd === U.speed);
   $('#sploop').classList.toggle('on', U.loop); $('#spcs').classList.toggle('on', U.cam === 'shot'); $('#spco').classList.toggle('on', U.cam === 'orbit'); $('#spcr').disabled = U.cam !== 'orbit';
   $('#splight').classList.toggle('on', U.light); $('#spfull').classList.toggle('on', !U.light);
@@ -147,11 +148,12 @@ function waitFrame() {
 }
 async function pick(id) {
   const s = data.shots.find(x => x.id === id); if (!s) return;
-  if (!s.sceneUrl) return loading('Phim nằm ngoài thư viện: cảnh previs chưa phát được (xem INTEGRATE-player.md).', true);
+  if (!U.acting && !s.sceneUrl) return loading('Phim nằm ngoài thư viện: cảnh previs chưa phát được (xem INTEGRATE-player.md).', true);
   cur = s; U.playing = false; shotList(); sync(); $('#spscene').innerHTML = `Cảnh previs diễn xuất: <b>${esc(s.scene.split('/').pop())}</b>`;
-  if (sceneUrl !== s.sceneUrl) {
-    sceneUrl = s.sceneUrl; frameWin = null; sync(); loading(`ĐANG TẢI CẢNH ${s.scene.split('/').pop()}…`);
-    $('#spf').src = `${new URL('shot-frame.html', import.meta.url).href}#scene=${encodeURIComponent(new URL(s.sceneUrl, location.origin).href)}`;
+  const key = U.acting ? 'acting:' + s.id : s.sceneUrl;
+  if (sceneUrl !== key) {
+    sceneUrl = key; frameWin = null; sync(); loading(`ĐANG TẢI CẢNH ${s.scene.split('/').pop()}…`);
+    $('#spf').src = U.acting ? `${new URL('acting-frame.html', import.meta.url).href}?r=${Date.now()}#film=${encodeURIComponent(film)}&shot=${s.id}&f0=${s.f0}&f1=${s.f1}&fps=${data.fps}` : `${new URL('shot-frame.html', import.meta.url).href}#scene=${encodeURIComponent(new URL(s.sceneUrl, location.origin).href)}`;
     try { frameWin = await waitFrame(); } catch (e) { frameWin = null; sceneUrl = null; return loading('Lỗi tải cảnh:\n' + e.message, true); }
     if (cur !== s) return;
     const A = frameWin.SP.api; frameWin.SP.onFrame = onFrame;
