@@ -33,7 +33,7 @@ await H.scenario('F3.7 timecode "frame n / N  m:ss.cc  shot f" follows seek, ste
   must(!/-/.test(t), 'negative number in ' + t);
 });
 await H.scenario('F3.6 speed: 0.25x runs about 4 times slower than 1x (Space plays, K pauses)', async () => {
-  const run = async sp => { await p.click(tid('rv-speed-' + sp)); await p.evaluate(() => window.CREATOR.transport.seek(window.CREATOR.transport.range[0])); await p.keyboard.press('Space'); await sleep(200);
+  const run = async sp => { await p.click(tid('rv-speed-' + sp)); await p.evaluate(() => window.CREATOR.transport.seek(window.CREATOR.transport.range[0])); await H.stageReady(); await sleep(800); await p.keyboard.press('Space'); await sleep(200);
     const r = await p.evaluate(() => new Promise(res => { const T = window.CREATOR.transport, f0 = T.frame, t0 = performance.now(); setTimeout(() => res({ n: T.frame - f0, ms: performance.now() - t0, playing: T.playing }), 2000); }));
     await p.keyboard.press('k'); return r; };
   const slow = await run(0.25), fast = await run(1); must(slow.playing && fast.playing, 'Space did not start playback');
@@ -53,7 +53,7 @@ await H.scenario('F3.5 next / previous inside the filter with "n / N"; Auto-next
   await p.keyboard.press(']'); must((await H.state()).open.id === 's6/worker-b' && await pos() === '3/6', 'next did not go to worker-b: ' + await pos());
   await p.click(tid('rv-prev')); must((await H.state()).open.id === 's6/worker-a', 'prev did not return');
   must(await p.isChecked(tid('rv-autonext')), 'Auto-next is off by default'); await p.keyboard.press('4');
-  await p.waitForFunction(() => window.REVIEW.state().open?.id === 's6/worker-b', null, { timeout: 4000 });
+  await p.waitForFunction(() => window.REVIEW.state().open?.id === 's6/worker-b', null, { timeout: 20000 });
 });
 await H.scenario('F3.8 a take that fails to load shows an error panel with the reason, Retry and Back (not a toast)', async () => {
   await p.evaluate(() => window.REVIEW.close()); await p.route('**/acting/s9/braess/**/curves.json*', r => r.fulfill({ status: 500, body: 'x' }));

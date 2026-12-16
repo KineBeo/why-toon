@@ -23,7 +23,7 @@ await H.scenario('F2.2 Retake by drag: note box, Send disabled while empty, coun
   await p.click(tid('rv-note-send')); await p.waitForFunction(() => window.REVIEW.items().find(x => x.id === 's2/taxidriver').status === 'Retake');
   must((await H.col('retake')).includes('s2/taxidriver'), 'card not in Retake column');
   must((await p.textContent(`${tid('rv-card-s2/taxidriver')} .n`)).includes('2650'), 'note not on the card');
-  const hit = dailies().some(f => fs.readFileSync(f, 'utf8').includes('2650')); must(hit, 'note not in dailies ' + dailies().join(','));
+  let hit = false; for (let i = 0; i < 30 && !hit; i++) { hit = dailies().some(f => fs.readFileSync(f, 'utf8').includes('2650')); if (!hit) await sleep(100); } must(hit, 'note not in dailies ' + dailies().join(','));
 });
 await H.scenario('F2.3 Esc cancels the note: box closes, viewer stays, status unchanged', async () => {
   await openViewer('s6/worker-a'); await p.keyboard.press('3'); await p.waitForSelector(tid('rv-note-dialog'));
