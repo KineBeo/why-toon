@@ -3,3 +3,4 @@ node_modules/
 .DS_Store
 .board-stage/
 __pycache__/
+.worktrees/

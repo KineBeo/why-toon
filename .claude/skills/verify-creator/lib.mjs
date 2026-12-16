@@ -2,15 +2,16 @@
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import { createRequire } from 'module';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CREATOR = fs.realpathSync(path.resolve(HERE, '../../../preprod/character-design/creator'));
-const LIB_REAL = fs.realpathSync(path.resolve(CREATOR, '../../../../../../..'));
-export const FILM = process.env.VC_FILM || path.basename(fs.realpathSync(path.resolve(CREATOR, '../../../../..')));
+const FILM_ROOT = fs.realpathSync(process.env.FILM_ROOT || process.env.FILM || (() => { throw new Error('set FILM_ROOT, or source the film pipeline/env.sh'); })());
+const LIB_REAL = fs.realpathSync(path.resolve(FILM_ROOT, '../..'));
+export const FILM = process.env.VC_FILM || path.basename(FILM_ROOT);
 export const PORT = process.env.VC_PORT || '5195';
 if (PORT === '5179') throw new Error('port 5179 is Kai\'s');
 export const BASE = `http://127.0.0.1:${PORT}`;
 export const SCRATCH = process.env.VC_SCRATCH || path.join(process.env.TMPDIR || '/tmp', 'verify-creator');
 export const FILM_SCRATCH = path.join(SCRATCH, 'lib/films', FILM);
 export const OUT = process.env.VC_OUT || path.join(HERE, 'evidence');
-export const PAGE = "/" + path.relative(LIB_REAL, path.resolve(CREATOR, "../../..")) + "/characters/creator/index.html";
+export const PAGE = "/why-toon/characters/creator/index.html";   // serve.mjs mounts the core at /why-toon when it is outside the scratch library
 const req = createRequire(path.join(LIB_REAL, 'package.json'));
 export const { chromium } = req(process.env.PW_CORE || 'playwright-core');
 export const tid = id => `[data-testid="${id}"]`;
