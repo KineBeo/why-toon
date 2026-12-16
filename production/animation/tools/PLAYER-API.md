@@ -14,7 +14,7 @@ const TP = makeTakePlayer({
   THREE,
   anchor:  name => name === 'truck' ? truckGroup : name === 'taxi' ? taxiGroup : null,   // vehicle root groups (route transform)
   sockets: name => name === 'truck' ? truckSockets : null,                               // the vehicle's sockets.json
-  prop:    id   => props[id] || null,                                                    // 'barrier-1', 'cup-d', 'pen-b', 'clip', 'pen-e'
+  prop:    id   => props[id] || null,                                                    // scene prop ids; take keys are snake_case (barrier_1 -> 'barrier-1' is tried too)
   node:    (anchorName, nodeName) => truckModel.getObjectByName(nodeName),               // door pivots: 'pivot-door-l', 'pivot-door-r'
 });
 for (const L of man.layers) if (L.format === 'take-v1') TP.add(await J(L.path));

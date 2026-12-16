@@ -9,7 +9,7 @@ One character, one shot, one `curves.json`. Played by `tools/take-player.js` (on
 | `format` | `"take-v1"` |
 | `shot`, `character` | `"s6"`, `"worker-a"` |
 | `frame_range` | `[first, last]` scene frames the take owns (inclusive) |
-| `fps` | 30 |
+| `frame_rate` | 30 |
 | `retime` | `null`, or `[[scene_frame, take_frame], ...]`: piecewise linear map from scene time to key time |
 | `anchor` | the frame the points live in: `{"object": "world"}`, `{"object": "taxi"}` or `{"object": "truck", "socket": "socket-seat-driver"}` |
 | `interp` | default interpolation of every track: `linear`, `spline` (Catmull-Rom) or `step` |
@@ -42,11 +42,11 @@ A point is `[x, y, z]` in the anchor's frame, measured from the anchor socket (t
 
 ## Props
 
-`props.<id>` is either
+`props.<id>` is either (ids are snake_case, `barrier_1`; the player also finds the scene prop `barrier-1`)
 - a prop path: `{"keys": [[frame, [x, y, z, qx, qy, qz, qw]], ...], "visible": [[frame, 0/1], ...]}`, a position and a quaternion in the take's anchor frame (a barrier, a pen, a cup); or
 - a node track: `{"node": "pivot-door-l", "keys": [[frame, [qx, qy, qz, qw]], ...]}`, the local rotation of a named node of the anchor object (a door).
 
-One prop or door belongs to one take per frame range (barrier-1: worker-c; left door: worker-a; right door: worker-d).
+One prop or door belongs to one take per frame range (`barrier_1`: worker-c; `door_left`: worker-a; `door_right`: worker-d).
 
 ## Baked and authored takes
 

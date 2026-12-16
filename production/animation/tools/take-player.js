@@ -75,7 +75,7 @@ export function makeTakePlayer({ THREE, anchor = () => null, sockets = () => nul
   function pose(character, cast, f, shot) {
     const take = takeAt(character, f, shot); if (!take) return null;
     const s = sample(take, f), rig = cast.rig, b = s.body;
-    const P = { x: s.root.x, y: s.root.y, z: s.root.z, yaw: s.yaw, crouch: b[0], lean: b[1], twist: b[2], roll: b[3], chestLean: b[4], bodySquash: b[5], squash: b[6], head: s.head.slice(), t: f / (take.fps || 30) };
+    const P = { x: s.root.x, y: s.root.y, z: s.root.z, yaw: s.yaw, crouch: b[0], lean: b[1], twist: b[2], roll: b[3], chestLean: b[4], bodySquash: b[5], squash: b[6], head: s.head.slice(), t: f / (take.frame_rate || 30) };
     P.travel = [P.x, P.z];
     rig.setBody(P);
     P.hands = s.hands.map((h, i) => ({ pos: h || rig.P[`wrist_${'RL'[i]}`].clone() }));
@@ -96,7 +96,7 @@ export function makeTakePlayer({ THREE, anchor = () => null, sockets = () => nul
       const tf = retimeFrame(take.retime, f);
       for (const [id, pr] of Object.entries(take.props)) {
         if (pr.node) { const o = node(pr.anchor || take.anchor.object, pr.node); if (!o) continue; const q = evalKeys(pr.keys, tf, 'linear'); o.quaternion.set(q[0], q[1], q[2], q[3]).normalize(); o.updateMatrixWorld(true); done.push(id); continue; }
-        const o = prop(id); if (!o) continue; const v = evalKeys(pr.keys, tf, 'linear'); if (!v) continue;
+        const o = prop(id) || prop(id.replace(/_/g, '-')); if (!o) continue;   // keys are snake_case (G39): barrier_1 plays the scene prop barrier-1 const v = evalKeys(pr.keys, tf, 'linear'); if (!v) continue;
         const an = pr.anchor || take.anchor.object, { M } = an === 'world' ? { M: M0 } : frameOf({ anchor: { object: an } });
         const m = new THREE.Matrix4().compose(V(v[0], v[1], v[2]), new THREE.Quaternion(v[3], v[4], v[5], v[6]).normalize(), V(1, 1, 1)).premultiply(M);
         if (o.parent) { o.parent.updateMatrixWorld(true); m.premultiply(new THREE.Matrix4().copy(o.parent.matrixWorld).invert()); }
