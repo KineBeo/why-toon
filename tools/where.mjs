@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const run = (cmd, args, cwd) => { try { return execFileSync(cmd, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 5000 }).trim(); } catch { return ''; } };
 const here = path.dirname(fileURLToPath(import.meta.url));
-const core = fs.realpathSync(process.env.CORE_DIR || path.dirname(path.resolve(run('git', ['rev-parse', '--git-common-dir'], here), '')));
+const core = fs.realpathSync(process.env.CORE_DIR || path.dirname(path.resolve(here, run('git', ['rev-parse', '--git-common-dir'], here))));
 const lib = path.resolve(core, '..', '..');
 const DAY = 86400e3, problems = [];
 const git = (...a) => run('git', ['-C', core, ...a]);
