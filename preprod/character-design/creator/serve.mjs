@@ -92,7 +92,8 @@ export function shotsOf(filmId, sceneOverride = null) {   // scene folder per sh
     const vers = fs.readdirSync(path.join(hd, name)).filter(v => /^v\d+$/.test(v)).sort(), st = v => { const f = path.join(hd, name, v, 'status.json'); try { return fs.existsSync(f) ? readJson(f) : null; } catch { return { status: 'unreadable' }; } };
     if (!vers.some(v => st(v))) continue;   // only assets that go through the tester (a status.json somewhere)
     const ok = [...vers].reverse().find(v => passed(st(v))), newest = vers[vers.length - 1], file = (v, f) => fs.existsSync(path.join(hd, name, v, f)) ? `production/assets/hero/${name}/${v}/${f}` : null;
-    vehicles[name] = { newest, newestStatus: st(newest)?.status || null, passed: ok ? { ver: ok, glb: file(ok, 'model.glb'), lod2: file(ok, 'lod-2.glb'), sockets: file(ok, 'sockets.json') } : null };
+    const versions = vers.filter(v => file(v, 'model.glb') && file(v, 'lod-1.glb')).map(v => ({ ver: v, status: st(v)?.status || null, passed: passed(st(v)), lod1: file(v, 'lod-1.glb'), sockets: file(v, 'sockets.json') }));
+    vehicles[name] = { versions, newest, newestStatus: st(newest)?.status || null, passed: ok ? { ver: ok, glb: file(ok, 'model.glb'), lod2: file(ok, 'lod-2.glb'), sockets: file(ok, 'sockets.json') } : null };
   }
   const shots = [];
   for (const [id, scene] of Object.keys(sceneCars(F, MAP.data, MAP.fallback).ranges).map(id => [id, sceneOf(id)])) {

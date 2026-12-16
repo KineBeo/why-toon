@@ -45,7 +45,7 @@ const css = `
 #sp .btn:disabled{opacity:.35}
 `;
 let el = null, data = null, film = null, frameWin = null, sceneUrl = null, cur = null, uiT = 0;
-const U = { playing: false, speed: 1, loop: true, cam: 'shot', light: true, onion: false, n: 3, ghostOf: null, hidden: new Set() };
+const U = { veh: {}, playing: false, speed: 1, loop: true, cam: 'shot', light: true, onion: false, n: 3, ghostOf: null, hidden: new Set() };
 const $ = s => el.querySelector(s), api = () => frameWin?.SP?.ready ? frameWin.SP.api : null;
 
 function build() {
@@ -99,13 +99,17 @@ function shotList() {
   $('#spshots').innerHTML = data.shots.map(s => `<button class="sh${cur?.id === s.id ? ' on' : ''}" data-shot="${s.id}"><b>${s.id}</b><span>${((s.f1 - s.f0) / data.fps).toFixed(1)}s</span>
     <small>khung ${s.f0}–${s.f1 - 1} · ${s.chars.length} người${s.cars.length ? ` · ${s.cars.length} xe` : ''}${s.scene !== data.shots[0].scene && s.scene ? ' · ' + esc(s.scene.split('/').pop()) : ''}</small></button>`).join('');
 }
+const carsOf = (s, k) => [...new Set(data.shots.filter(x => x.sceneUrl === s.sceneUrl).flatMap(x => x.cars.filter(c => c.kind === k).map(c => c.i)))];
+const vehPick = k => { const v = data.vehicles[k]; return U.veh[k] ?? v?.passed?.ver ?? 'previs'; };
+async function applyVeh(k) { const v = data.vehicles[k], ver = vehPick(k), m = v?.versions?.find(x => x.ver === ver); await frameWin?.SP.api.heroPick(k, m ? `${data.url}${m.lod1}` : null, carsOf(cur, k)); }
 function vehLabel(s) {   // which model each vehicle kind of the shot uses: a hero version that passed its tester, else the scene's own
   const kinds = [...new Set(s.cars.map(c => c.kind))];
   return kinds.map(k => {
     const v = data.vehicles[k], inScene = s.hero[k], n = s.cars.filter(c => c.kind === k).length;
     const use = v?.passed ? `<b>hero ${v.passed.ver}</b> (qua tester)` : inScene ? `<b>bản trong cảnh</b> (hero ${inScene})` : '<b>bản previs của cảnh</b>';
     const why = v && !v.passed ? ` · mới nhất ${v.newest}: ${v.newestStatus ? esc(v.newestStatus) : 'chưa có status'}, chưa qua tester` : '';
-    return `<div class="lab">${KIND[k] || esc(k)} ×${n}: ${use}${why}</div>`;
+    const sel = `<select data-veh="${esc(k)}" aria-label="Bản xe ${esc(k)}"><option value="previs">previs (khối của cảnh)</option>${(v?.versions || []).slice().reverse().map(x => `<option value="${x.ver}"${vehPick(k) === x.ver ? ' selected' : ''}>${x.ver} · ${x.passed ? 'đã qua' : 'đang soát'}</option>`).join('')}</select>`;
+    return `<div class="lab">${KIND[k] || esc(k)} ×${n}: ${use}${why}<br>${sel}</div>`;
   }).join('') || '<div class="lab">Shot này không có xe.</div>';
 }
 function lists() {
@@ -116,6 +120,7 @@ function lists() {
     return `<div class="it${U.hidden.has(k) ? ' off' : ''}" data-hide="${k}" role="button" title="${t ? esc(t.path) : 'không có take trong lane'}">${ic('eye')}<b>${esc(c.id)}</b><small class="${newer ? 'new' : ''}">${t ? `${esc(t.step)} ${t.ver}${newer ? ` · có ${t.newestOnDisk}` : ''}` : 'không có take'}</small></div>`; }).join('')
     + (s.extras ? `<div class="it${U.hidden.has('extras') ? ' off' : ''}" data-hide="extras" role="button">${ic('eye')}<b>Người qua đường</b><small>${s.extras} bộ đồ</small></div>` : '');
   $('#spveh').innerHTML = vehLabel(s);
+  const vs = $('#spveh').querySelectorAll('[data-veh]'); for (const e of vs) { if (vehPick(e.dataset.veh) === 'previs') e.value = 'previs'; e.onchange = async () => { U.veh[e.dataset.veh] = e.value; await applyVeh(e.dataset.veh); }; }
   $('#spcars').innerHTML = s.cars.length > 40 ? `<div class="lab">${s.cars.length} xe: dùng "Ẩn hết" / "Hiện hết".</div>` : `<div class="row">${s.cars.map(c => `<button class="btn chip${U.hidden.has('car:' + c.i) ? ' off' : ' on'}" data-hide="car:${c.i}" title="${esc(KIND[c.kind] || c.kind)}">${esc(c.id)}</button>`).join('')}</div>`;
   const g = $('#spgof'); g.innerHTML = chars.filter(c => live.includes(c.id)).map(c => `<option value="${esc(c.id)}"${c.id === U.ghostOf ? ' selected' : ''}>${esc(c.id)}</option>`).join('');
   if (!chars.some(c => c.id === U.ghostOf)) { U.ghostOf = g.value || null; api()?.onion({ id: U.ghostOf }); }
@@ -156,6 +161,7 @@ async function pick(id) {
     const A = frameWin.SP.api; frameWin.SP.onFrame = onFrame;
     A.loop(U.loop); A.speed(U.speed); A.cam(U.cam); await A.light(U.light); for (const k of U.hidden) A.hide(k, true);
     const heroes = Object.entries(data.vehicles).filter(([, v]) => v.passed?.glb).map(([kind, v]) => ({ kind, glb: `${data.url}${v.passed.glb}`, cars: [...new Set(data.shots.filter(x => x.sceneUrl === s.sceneUrl).flatMap(x => x.cars.filter(c => c.kind === kind).map(c => c.i)))] }));
+    for (const k of Object.keys(U.veh)) await applyVeh(k);
     if (heroes.length) $('#spmsg').textContent = 'xe hero: ' + JSON.stringify(await A.hero(heroes));
     const info = A.info(), maxI = Math.max(-1, ...data.shots.flatMap(x => x.cars.map(c => c.i)));
     if (info.cars <= maxI) $('#spmsg').textContent = `cảnh có ${info.cars} xe, danh sách cần ${maxI + 1}: nút ẩn xe có thể lệch`;

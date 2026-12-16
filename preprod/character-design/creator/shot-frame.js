@@ -82,6 +82,20 @@ async function setLod(on) {
   }
 }
 // ---- hero vehicles that passed their tester: geometry swap by mesh name when the car already carries a GLB of that asset, else the model replaces the previs body ----
+function attachHero(g, model) {
+  const hid = g.children.filter(ch => ch.visible); for (const ch of hid) ch.visible = false;
+  const m = model.clone(); m.userData.spHero = true; m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); g.add(m); g.userData.spHid = hid;
+}
+function detachHero(g) {
+  for (const m of g.children.filter(c => c.userData.spHero)) g.remove(m);
+  for (const ch of g.userData.spHid || []) ch.visible = true; g.userData.spHid = null;
+  g.traverse(o => { if (o.isMesh && o.userData.spPrevis) { o.geometry = o.userData.spFull = o.userData.spPrevis; o.userData.spPrevis = null; } });
+}
+async function heroPick(kind, glb, cars) {
+  let model = null; if (glb) { try { model = await loadRaw(new URL(glb, document.baseURI).href); } catch (e) { return { kind, error: String(e.message || e) }; } }
+  let n = 0; for (const i of cars) { const g = CARS[i]; if (!g) continue; detachHero(g); if (model) attachHero(g, model); n++; }
+  S.dirty = true; return { kind, glb, cars: n };
+}
 async function hero(list) {   // list: [{ kind, glb, cars: [car index] }]
   const out = [];
   for (const h of list) {
@@ -90,8 +104,8 @@ async function hero(list) {   // list: [{ kind, glb, cars: [car index] }]
     let n = 0;
     for (const i of h.cars) {
       const g = CARS[i]; if (!g) continue; const own = GLBS.find(r => { let p = r.root; while (p && p !== g) p = p.parent; return p === g; });
-      if (own) { own.root.traverse(o => { if (o.isMesh && by[meshKey(o)]) { o.userData.spFull = by[meshKey(o)]; o.geometry = by[meshKey(o)]; } }); }
-      else { for (const ch of g.children) ch.visible = false; const m = model.clone(); m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); g.add(m); }
+      if (own) { own.root.traverse(o => { if (o.isMesh && by[meshKey(o)]) { o.userData.spPrevis ??= o.geometry; o.userData.spFull = by[meshKey(o)]; o.geometry = by[meshKey(o)]; } }); }
+      else attachHero(g, model);
       n++;
     }
     out.push({ kind: h.kind, cars: n });
@@ -172,7 +186,7 @@ SP.api = {
   resetCam() { if (S.cam === 'orbit') S.resetOrbit = true; S.dirty = true; },
   onion(o) { Object.assign(S.onion, o); S.dirty = true; },
   async light(on) { S.light = on; await setLod(on); S.dirty = true; },
-  hero,
+  hero, heroPick,
   get state() { return { ...S, hidden: [...S.hidden] }; },
 };
 
