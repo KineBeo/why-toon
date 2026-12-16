@@ -122,7 +122,7 @@ details.adv>.in{padding:16px 12px 0}
 .fp-i:hover{border-color:var(--line2);background:var(--panel3)}.fp-i.on{border-color:var(--acc);background:var(--acc-bg)}.fp-i.bad{opacity:.75;cursor:not-allowed}.fp-i.bad .fp-s{color:var(--bad)}
 .fp-t{font-weight:600}.fp-s{font-size:12px;color:var(--dim);text-align:right}.fp-p{grid-column:1/-1;font-size:11px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fp-err{padding:8px 10px;border:1px solid var(--bad);border-radius:var(--r);color:var(--txt);background:#ff636914}.fchip{background:var(--glass);border:1px solid var(--line);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-</style></head><body>
+body[data-rv=viewer] #panel,body[data-rv=viewer] #lcol,body[data-rv=viewer] #hl,body[data-rv=viewer] #hr,body[data-rv=viewer] #bar,body[data-rv=viewer] #tools,body[data-rv=viewer] #plate,body[data-rv=viewer] #badge,body[data-rv=viewer] #ms{display:none!important}body[data-rv=viewer] #app{display:block!important}body[data-rv=viewer] #stage{position:fixed!important;inset:0!important;width:auto!important}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></symbol>
 <symbol id="i-clap" viewBox="0 0 24 24"><path d="M4 11v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8H4z"/><path d="m4 11-.88-2.87a2 2 0 0 1 1.33-2.5l11.48-3.5a2 2 0 0 1 2.5 1.32l.87 2.87L4 11.01z"/><path d="m6.6 4.99 3.38 4.2M11.86 3.38l3.38 4.2"/></symbol>
@@ -170,4 +170,4 @@ details.adv>.in{padding:16px 12px 0}
  <div class="h" id="hl" role="separator" aria-orientation="vertical" aria-label="Kéo để đổi độ rộng thanh trái" tabindex="0" title="Kéo để đổi độ rộng, bấm đúp để đặt lại"></div>
  <div class="h" id="hr" role="separator" aria-orientation="vertical" aria-label="Kéo để đổi độ rộng thanh phải" tabindex="0" title="Kéo để đổi độ rộng, bấm đúp để đặt lại"></div>
 </div><div id="toast"></div>
-<script type="module" src="app.js"></script></body></html>
+<script type="module" src="app.js"></script><script type="module">import { boot } from "./review.js"; boot();</script></body></html>
