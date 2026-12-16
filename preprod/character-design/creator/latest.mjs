@@ -185,8 +185,8 @@ export async function setStatus(filmRoot, item, status, note, by) {
   by = String(by || "").trim().slice(0, 40);
   if (!by) throw Object.assign(new Error("by is required: who made this decision"), { code: 400 });
   const at = new Date().toISOString();
-  const record = { status, version: item.version, by, at, note };
   const file = path.join(filmRoot, item.statusFile);
+  const record = { ...((await readJson(file)) || {}), status, version: item.version, by, at, note };
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(file, JSON.stringify(record, null, 2) + "\n");
   if (status === "Retake") {
