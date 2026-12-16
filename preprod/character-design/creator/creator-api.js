@@ -24,14 +24,15 @@ function create(film) {
   function mount(tok, query) {
     const warm = stageWin();
     let mine = fr;
-    if (warm) { fr.style.visibility = ''; warm.STAGE.load(query); }
+    if (warm) { fr.style.visibility = ''; warm.STAGE.load(`film=${encodeURIComponent(film)}&${query}`); }
     else { mine = frame(`stage.html?film=${encodeURIComponent(film)}&${query}`, '#2b2e33'); mine.dataset.kind = 'stage'; }
-    timer = setInterval(() => {
-      if (tok !== seq) return clearInterval(timer);
+    clearInterval(timer);
+    const mt = timer = setInterval(() => {
+      if (tok !== seq) return clearInterval(mt);
       const S = mine.contentWindow?.STAGE; if (!S) return;
       if (S.error) return fail(tok, S.error);
       if (!S.ready) return;
-      clearInterval(timer); S.setSpeed?.(speed); S.on('frame', f => emit('frame', f));
+      clearInterval(mt); S.setSpeed?.(speed); S.on('frame', f => emit('frame', f));
       setState('ready', { info: S.info }); emit('frame', S.frame);
     }, 50);
   }

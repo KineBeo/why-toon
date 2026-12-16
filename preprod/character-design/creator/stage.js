@@ -7,7 +7,9 @@ import { resolveRules } from '../engine/resolve.js';
 import * as KIT from '../../world/kit/craft/index.js';
 import { makeTakePlayer } from '../../production/animation/tools/take-player.js';
 
-const FILM = new URLSearchParams(location.search).get('film'), FQ = `?film=${encodeURIComponent(FILM)}`;
+let FILM, FQ;
+const setFilm = f => { FILM = f; FQ = `?film=${encodeURIComponent(f)}`; };
+setFilm(new URLSearchParams(location.search).get('film'));
 const filmUrl = p => `/creator-film/${encodeURIComponent(FILM)}/${p}`;
 const json = u => fetch(new URL(u, import.meta.url)).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
 const fj = p => fetch(filmUrl(p)).then(r => { if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); });
@@ -152,6 +154,7 @@ function clearTake() {
 async function run(query, my) {
   clearTake();
   const Q = new URLSearchParams(query);
+  if (Q.get('film')) setFilm(Q.get('film'));
   try {
     if (Q.get('model')) await openModel(Q.get('model'), Q.get('version'));
     else if (Q.get('acting')) await openActing(Q.get('acting').split(','));
