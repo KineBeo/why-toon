@@ -12,7 +12,7 @@ const out = opt('--out');
 if (!dir) { console.error('usage: sop-check.mjs <sop-dir> [--fetch] [--out file]'); process.exit(2); }
 const readme = path.join(dir, 'README.md');
 if (!fs.existsSync(readme)) { console.log(`SOP-CHECK FAIL no README.md in ${dir}`); process.exit(1); }
-const norm = s => s.toLowerCase().replace(/[‘’“”"']/g, '').replace(/\s+/g, ' ').trim();
+const norm = s => s.toLowerCase().replace(/[\u2018\u2019\u201c\u201d"'`*_]/g, '').replace(/\s+/g, ' ').replace(/ ([,.;:!?)])/g, '$1').replace(/\( /g, '(').trim();
 const R = fs.readFileSync(readme, 'utf8'), m = R.match(/^## Reframe terms[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/m);
 const terms = (m ? m[1] : '').split('\n').map(l => l.replace(/^[-*]\s*/, '').trim()).filter(Boolean).map(norm);
 const steps = fs.readdirSync(dir).filter(f => /^\d\d-.*\.md$/.test(f)).sort();
