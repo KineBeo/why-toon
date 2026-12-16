@@ -40,7 +40,7 @@ requestAnimationFrame(loop);
 
 let poseFn = null;
 function setFrame(f, fromLoop) { f = Math.max(ST.range[0], Math.min(ST.range[1], f)); if (!fromLoop) ST.x = f; if (f === ST.frame && fromLoop && !dirty) return; ST.frame = f; dirty = false; poseFn?.(f); emit('frame', f); }
-Object.assign(ST, { x: 0,
+Object.assign(ST, { x: 0, scene, cam, controls,
   play() { if (ST.x >= ST.range[1]) ST.x = ST.range[0]; ST.playing = true; }, pause() { ST.playing = false; },
   seek(f) { ST.playing = false; setFrame(Math.round(f)); }, step(d) { ST.playing = false; setFrame(Math.round(ST.x) + d); } });
 
