@@ -35,7 +35,7 @@ function mockCreator() {
     seek(f) { this.frame = Math.max(this.range[0], Math.min(this.range[1], f)); emit('frame', this.frame); },
     step(d) { this.seek(this.frame + d); } };
   const emit = (e, v) => (ls[e] || []).forEach(f => f(v));
-  const stage = () => { let c = document.getElementById('rv-mockstage'); if (!c) { c = el('div', { id: 'rv-mockstage', style: 'position:absolute;inset:0;display:grid;place-items:center;font-size:28px;color:var(--dim);pointer-events:none' }); document.getElementById('stage').append(c); } return c; };
+  const stage = () => { const l = document.getElementById('load'); if (l) l.style.display = 'none'; let c = document.getElementById('rv-mockstage'); if (!c) { c = el('div', { id: 'rv-mockstage', style: 'position:absolute;inset:0;display:grid;place-items:center;font-size:28px;color:var(--dim);pointer-events:none' }); document.getElementById('stage').append(c); } return c; };
   const open = (label, range) => { T.range = range; T.seek(range[0]); stage().textContent = label; setTimeout(() => emit('loaded', label), 50); };
   return { transport: T, on: (e, f) => (ls[e] = ls[e] || []).push(f),
     openActing: id => open(`acting ${id} (mock)`, [2600, 2870]), openShot: id => open(`shot ${id} (mock)`, [2600, 2870]),
@@ -185,4 +185,6 @@ export async function boot() {
   }
   window.REVIEW = { state: S, open: id => { const it = items().find(i => i.id === id); if (it) openCard(it); }, render };
   render();
+  if (Q.get('rvopen')) window.REVIEW.open(Q.get('rvopen'));
+  if (Q.get('rvtheme')) document.documentElement.dataset.theme = Q.get('rvtheme');
 }
