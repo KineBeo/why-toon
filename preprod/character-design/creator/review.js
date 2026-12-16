@@ -14,7 +14,7 @@ const SPEEDS = [0.1, 0.25, 0.5, 1, 2];
 const VIEWS = [['front', 'Front'], ['side', 'Side'], ['3/4', '3/4'], ['top', 'Top']];
 const NOTE_MAX = 2000, UNDO_MS = 5000, HEAD_H = 52, BAR_H = 96;
 const natural = (a, b) => String(a).localeCompare(String(b), undefined, { numeric: true });
-const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } } };
+const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const ago = iso => { if (!iso) return ''; const s = (Date.now() - Date.parse(iso)) / 1000; return s < 60 ? 'just now' : s < 3600 ? `${Math.round(s / 60)} min ago` : s < 86400 ? `${Math.round(s / 3600)} h ago` : new Date(iso).toLocaleDateString(); };
 const hue = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
 
