@@ -1,6 +1,6 @@
 let shared = null;
 
-function create(film) {
+function create(filmOf) {
   const listeners = {}, emit = (e, d) => { for (const f of listeners[e] || []) f(d); };
   const state = { status: 'idle', id: null, kind: null, error: null, since: 0 };
   const insets = { top: 0, bottom: 0 };
@@ -8,7 +8,7 @@ function create(film) {
   const host = () => document.getElementById('stage') || document.body;
   const api = () => legacy || (fr?.contentWindow?.STAGE?.ready ? fr.contentWindow.STAGE : null);
   const getJson = async u => { const r = await fetch(u); const j = await r.json().catch(() => null); if (!r.ok) throw new Error(j?.error || `${u}: HTTP ${r.status}`); return j; };
-  const catalog = () => getJson(`/creator-api/catalog?film=${encodeURIComponent(film)}`);
+  const catalog = () => getJson(`/creator-api/catalog?film=${encodeURIComponent(filmOf())}`);
 
   function setState(status, extra = {}) { Object.assign(state, { status, error: null }, extra); emit(status === 'ready' ? 'loaded' : status, status === 'ready' ? state.info : status === 'error' ? state.error : state); }
   function fail(tok, err) { if (tok !== seq) return; clearInterval(timer); setState('error', { error: String(err?.message || err) }); }
@@ -24,8 +24,8 @@ function create(film) {
   function mount(tok, query) {
     const warm = stageWin();
     let mine = fr;
-    if (warm) { fr.style.visibility = ''; warm.STAGE.load(`film=${encodeURIComponent(film)}&${query}`); }
-    else { mine = frame(`stage.html?film=${encodeURIComponent(film)}&${query}`, '#2b2e33'); mine.dataset.kind = 'stage'; }
+    if (warm) { fr.style.visibility = ''; warm.STAGE.load(`film=${encodeURIComponent(filmOf())}&${query}`); }
+    else { mine = frame(`stage.html?film=${encodeURIComponent(filmOf())}&${query}`, '#2b2e33'); mine.dataset.kind = 'stage'; }
     clearInterval(timer);
     const mt = timer = setInterval(() => {
       if (tok !== seq) return clearInterval(mt);
@@ -38,7 +38,7 @@ function create(film) {
   }
 
   async function mountLegacy(tok, item) {
-    const shots = await getJson(`/creator-api/shots?film=${encodeURIComponent(film)}`), sh = shots.shots.find(x => x.id.toLowerCase() === item.shot);
+    const shots = await getJson(`/creator-api/shots?film=${encodeURIComponent(filmOf())}`), sh = shots.shots.find(x => x.id.toLowerCase() === item.shot);
     if (tok !== seq) return;
     if (!sh?.sceneUrl) throw new Error(`No scene data for shot ${item.shot}: /creator-api/shots has no sceneUrl for it, so this legacy take cannot be shown.`);
     const mine = frame(`shot-frame.html#scene=${encodeURIComponent(new URL(sh.sceneUrl, location.origin).href)}&acting=1`, '#2b2e33');
@@ -95,6 +95,6 @@ function create(film) {
 }
 
 export function install(C) {
-  shared ||= create(new URLSearchParams(location.search).get('film') || C.filmId || '');
+  shared ||= create(() => new URLSearchParams(location.search).get('film') || C.filmId || '');
   return Object.assign(C, shared);
 }
