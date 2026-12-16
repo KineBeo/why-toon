@@ -48,6 +48,6 @@ if (ex(bf)) { const fr = J(bf).frame_range; if (JSON.stringify(fr) !== JSON.stri
 const er = pin('edit_range')?.[shot]; if (er && JSON.stringify(er) !== JSON.stringify(meta.frame_range)) bad.push(`frame range != pinned edit range ${JSON.stringify(er)}`);
 for (const [k, v] of ents) if (/prop/.test(k) && v.bbox && v.final_bbox) { const d = Math.max(...v.bbox.map((x, i) => Math.abs(x - v.final_bbox[i]))); if (d > P('prop_bbox_tol_m')) bad.push(`prop ${k} bbox off by ${d}`); }
 const stf = path.join(path.dirname(take), 'status.json');
-const approved = pin('states')?.dep_states || {};
+const approved = (J(PINF).states || {}).dep_states || {};
 for (const [k] of ents) if (approved[k] && approved[k] !== 'approved') bad.push(`dep ${k} is ${approved[k]}, not approved`);
 out(!bad.length, `${ents.length} deps checked${bad.length ? `, ${bad.length} faults; first offender ${bad[0]}` : ', all explicit and equal their sha256'}`);

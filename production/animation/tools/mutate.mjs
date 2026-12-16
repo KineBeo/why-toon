@@ -75,10 +75,10 @@ async function main() {
     const ctx = { film: base.root, lane: baseLane, shot, character, step, version, take: path.join(baseLane, 'acting', shot, character, step, version), tools, params };
     let env = {}; try { if (prepare) env = (await prepare(base.root, ctx)) || {}; } catch (e) { results.push({ name: m.name, ok: false, why: `prepare threw ${e.message}` }); continue; }
     const clean = runGate(tools, g.tool, m.gate, g.n, base.root, baseLane, core, target, env);
-    if (!clean.pass) { results.push({ name: m.name, ok: false, why: `clean copy already FAIL (${clean.line.slice(0, 90)})` }); continue; }
+    if (!clean.pass) { results.push({ name: m.name, ok: false, why: `clean copy already FAIL (${clean.line.slice(0, 260)})` }); continue; }
     try { await m.plant(base.root, ctx); } catch (e) { results.push({ name: m.name, ok: false, why: `plant threw ${e.message}` }); continue; }
     const hit = runGate(tools, g.tool, m.gate, g.n, base.root, baseLane, core, target, env);
-    results.push({ name: m.name, ok: !hit.pass, why: hit.pass ? 'gate still PASS' : hit.line.slice(0, 90) });
+    results.push({ name: m.name, ok: !hit.pass, why: hit.pass ? 'gate still PASS' : hit.line.slice(0, 260) });
   }
   for (const t of tmpRoots) fs.rmSync(t, { recursive: true, force: true });
   const caught = results.filter((r) => r.ok).length, rate = caught / results.length, miss = results.find((r) => !r.ok);

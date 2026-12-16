@@ -6,12 +6,13 @@ const sha = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest
 const rj = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const wj = (p, o) => { if (fs.existsSync(p)) fs.chmodSync(p, 0o644); fs.writeFileSync(p, JSON.stringify(o, null, 1)); };
 export async function prepare(dir, ctx) {
-  const { lane, shot, character, take } = ctx;
+  const { lane, shot, character, take } = ctx; ctx.core ??= path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../..');
   const cs = path.join(lane, 'contact-fixture.json');
   wj(cs, { entries: [{ surface: 'ground', type: 'sole on ground', owner: 'scene', added_by: 'layout' }, { surface: 'clipboard', type: 'hand on clipboard', owner: 'prop', added_by: 'layout' }, { surface: 'own hair', type: 'hair on shoulder', owner: 'self', added_by: 'layout' }] });
   const deps = rj(path.join(take, 'deps.json'));
   deps.contact_set = { side: 'film', path: path.relative(dir, cs), sha256: sha(cs) };
   deps.prop_clipboard = { side: 'film', path: deps.creator_cast.path, sha256: deps.creator_cast.sha256 };
+  for (const d of Object.values(deps)) if (d && d.path && d.sha256) { const f = path.join(d.side === 'core' ? ctx.core : dir, d.path); if (fs.existsSync(f)) d.sha256 = sha(f); }
   wj(path.join(take, 'deps.json'), deps);
   const cl = path.join(lane, 'cast-list', shot); const v = fs.readdirSync(cl).filter((x) => /^v\d{3}$/.test(x)).sort().at(-1);
   const list = rj(path.join(cl, v || '', 'cast-list.json'));

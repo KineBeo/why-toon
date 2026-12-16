@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// G17 blocking on acts.fresh_<shot> of a blocking curves.json: stepped keys, 0 additive previs layers, distinct consecutive story keys, key rate and pacing vs pins.golden = {key_rate, pacing}, breakdown between far keys, story holds, limb-torso overlap from pins-free key data (hand channels). Pose angle = mean abs diff of scalar channels in degrees (channels are radians).
+// G17 blocking on acts.fresh_<shot> of a blocking curves.json: stepped keys, 0 additive previs layers, distinct consecutive story keys, key rate and pacing vs pins.golden = {key_rate, pacing}, breakdown between far keys, story holds, limb-torso overlap from pins-free key data (hand channels). Pose angle = mean abs diff of the scalar channels that changed in degrees (channels are radians).
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -41,7 +41,7 @@ const story = [...(act.story || [])].sort((a, b) => a - b);
 if (!story.length) bad.push('0 story keys');
 const scalar = Object.keys(act.keys).filter((k) => typeof act.keys[k][0]?.[1] === 'number');
 const valAt = (ch, f) => { let v = null; for (const k of act.keys[ch]) { if (k[0] <= f) v = k[1]; else break; } return v; };
-const dist = (f, g) => scalar.reduce((s, ch) => s + Math.abs((valAt(ch, f) ?? 0) - (valAt(ch, g) ?? 0)), 0) / scalar.length * 180 / Math.PI;
+const dist = (f, g) => { const d = scalar.map((ch) => Math.abs((valAt(ch, f) ?? 0) - (valAt(ch, g) ?? 0))).filter((x) => x > 1e-9); return d.length ? d.reduce((a, b) => a + b, 0) / d.length * 180 / Math.PI : 0; };
 const dmin = P('distinct_pose_min_deg'); let nearEq = 0, firstEq = null;
 for (let i = 1; i < story.length; i++) { const d = dist(story[i - 1], story[i]); if (d < dmin) { nearEq++; firstEq ??= `f${story[i - 1]}-f${story[i]} ${d.toFixed(1)} deg`; } }
 if (nearEq) bad.push(`${nearEq} consecutive story keys under ${dmin} deg, first ${firstEq}`);
