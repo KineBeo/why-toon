@@ -160,7 +160,7 @@ export async function boot() {
   }
 
   function poster(it) {
-    const src = it.kind === 'model' ? (it.poster ? `/creator-film/${encodeURIComponent(FILM)}/${it.poster}` : null) : store.get(posterKey(it), null);
+    const src = it.kind === 'model' ? (it.poster ? `/creator-film/${encodeURIComponent(FILM)}/${it.poster}?v=${it.stamp || 0}` : null) : store.get(posterKey(it), null);
     if (src) return el('img', { class: 'rv-poster', src, alt: '', loading: 'lazy' });
     const label = it.kind === 'model' ? it.name.replace(/^car-seed-/, 'seed ').slice(0, 8) : it.character.replace(/[-_]/g, ' ').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
     return el('div', { class: 'rv-poster ph', style: `--h:${hue(it.kind === 'model' ? it.name : it.character)}` }, label);
