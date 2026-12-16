@@ -124,7 +124,7 @@ async function openActing(ids) {
   facing = () => new THREE.Vector3(0, 0, 1).applyQuaternion((roots.find(r => r.visible) || roots[0]).getWorldQuaternion(new THREE.Quaternion()));
   const one = subject, whole = new THREE.Box3(), n = 12;
   for (let k = 0; k <= n; k++) { poseFn(Math.round(f0 + (f1 - f0) * k / n)); whole.union(one()); }
-  await renderer.compileAsync(scene, cam);   // compile the take's shaders in parallel instead of blocking the main thread on the first render
+  await renderer.compileAsync(scene, cam);
   poseFn(f0); const r1 = one().getBoundingSphere(new THREE.Sphere()).radius, rAll = whole.getBoundingSphere(new THREE.Sphere()).radius;
   if (rAll <= r1 * 2.2) subject = () => whole.clone();
   fit('3/4'); subject = one;
@@ -145,7 +145,7 @@ async function openModel(id, version) {
 
 let loadSeq = 0, chain = Promise.resolve();
 function clearTake() {
-  for (const o of [...scene.children]) if (!KEEP.has(o)) { o.traverse(n => n.geometry?.dispose()); scene.remove(o); }   // materials stay undisposed: the renderer keeps their compiled programs for the next take
+  for (const o of [...scene.children]) if (!KEEP.has(o)) { o.traverse(n => n.geometry?.dispose()); scene.remove(o); }
   Object.assign(ST, { ready: false, error: null, playing: false, loop: true, speed: 1, ghost: false, turntable: false, gaps: [], vehicles: null, info: null, frame: 0, x: 0, range: [0, 1], view: '3/4', listeners: {} });
   touched = false; tick = () => false; poseFn = null; subject = null; facing = () => new THREE.Vector3(0, 0, 1); dirty = true;
 }

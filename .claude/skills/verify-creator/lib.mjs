@@ -10,8 +10,8 @@ export const BASE = `http://127.0.0.1:${PORT}`;
 export const SCRATCH = process.env.VC_SCRATCH || path.join(process.env.TMPDIR || '/tmp', 'verify-creator');
 export const FILM_SCRATCH = path.join(SCRATCH, 'lib/films', FILM);
 export const OUT = process.env.VC_OUT || path.join(HERE, 'evidence');
-export const PAGE = "/" + path.relative(LIB_REAL, path.resolve(CREATOR, "../../..")) + "/characters/creator/index.html";   // via <worktree>/characters (a link): the page imports ../../world and ../../production
-const req = createRequire(path.join(LIB_REAL, "package.json"));
+export const PAGE = "/" + path.relative(LIB_REAL, path.resolve(CREATOR, "../../..")) + "/characters/creator/index.html";
+const req = createRequire(path.join(LIB_REAL, 'package.json'));
 export const { chromium } = req(process.env.PW_CORE || 'playwright-core');
 export const tid = id => `[data-testid="${id}"]`;
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
