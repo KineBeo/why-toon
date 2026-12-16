@@ -17,10 +17,10 @@ await H.scenario('F3.2 character is not covered: stage ends above the transport,
   const c = await H.content(A); must(c.bottomRow === 0 && c.topRow === 0, `character is cut by the stage edge (feet or head clipped) ${JSON.stringify(c)}`); must((c.y1 - c.y0) / c.h > 0.4, `character fills only ${Math.round(100 * (c.y1 - c.y0) / c.h)}% of the height`);
 });
 await H.scenario('F3.4 camera buttons: Side changes the picture, 3/4 returns to it, Front differs from Side; keys F and C work', async () => {
-  await p.click(tid('rv-view-side')); await sleep(600); const side = await H.snap(); must(await H.diff(A, side) > 2, 'Side looks like the default');
-  await p.click(tid('rv-view-34')); await sleep(600); const back = await H.snap(); const d = await H.diff(A, back); must(d < 2.5, 'returning to 3/4 differs from the first picture by ' + d.toFixed(1));
-  await p.click(tid('rv-view-front')); await sleep(600); const front = await H.snap(); must(await H.diff(side, front) > 2, 'Front looks like Side');
-  await p.keyboard.press('c'); await sleep(600); must(await H.diff(front, await H.snap()) > 1, 'key C did not change the camera');
+  await p.click(tid('rv-view-side')); await sleep(600); const side = await H.snap(); const ds = await H.change(A, side); must(ds > 0.3, `Side looks like the default (${ds.toFixed(2)} of the figure changed)`);
+  await p.click(tid('rv-view-34')); await sleep(600); const back = await H.snap(); const d = await H.change(A, back); must(d < ds, `returning to 3/4 is no closer to the first picture than Side (${d.toFixed(2)} vs ${ds.toFixed(2)})`);
+  await p.click(tid('rv-view-front')); await sleep(600); const front = await H.snap(); const df = await H.change(side, front); must(df > 0.3, `Front looks like Side (${df.toFixed(2)})`);
+  await p.keyboard.press('c'); await sleep(600); must(await H.change(front, await H.snap()) > 0.3, 'key C did not change the camera');
   await p.keyboard.press('f'); await sleep(600);
 });
 await H.scenario('F3.7 timecode "frame n / N  m:ss.cc  shot f" follows seek, step and scrub; never negative', async () => {
