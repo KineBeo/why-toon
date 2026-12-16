@@ -41,18 +41,23 @@ function walkFiles(dir, out = [], seen = new Set()) {
   seen.delete(real); return out;
 }
 // locked list: one glob per line relative to the film ("*" = one path part, "**" = any depth), "@lock <file>" = that lock.json and every file it names
+const CORE_PREFIX = /^(\$CORE_DIR|why-toon)\//;
+const LOCK_ROOT = f => { if (!CORE_PREFIX.test(f)) return path.join(FILM, f);
+  const rest = f.replace(CORE_PREFIX, ''), inCore = path.join(CORE, rest);
+  return fs.existsSync(inCore) ? inCore : path.join(FILM, 'production', 'assets', rest); };   // a core link to a film file (casts) reads the film's copy
 function lockedFiles() {
   const list = P(CFG.locked_list); if (!fs.existsSync(list)) die('locked list missing: ' + list);
   const files = new Set(), missing = [];
   for (let line of fs.readFileSync(list, 'utf8').split('\n')) {
     line = line.replace(/#.*/, '').trim(); if (!line) continue;
-    if (line.startsWith('@lock ')) { const lf = line.slice(6).trim(); if (!fs.existsSync(path.join(FILM, lf))) { missing.push(lf); continue; }
-      files.add(lf); for (const p of Object.keys(JSON.parse(fs.readFileSync(path.join(FILM, lf), 'utf8')).files)) (fs.existsSync(path.join(FILM, p)) ? files.add(p) : missing.push(p)); continue; }
-    if (!/[*?]/.test(line)) { fs.existsSync(path.join(FILM, line)) && fs.statSync(path.join(FILM, line)).isFile() ? files.add(line) : missing.push(line); continue; }
-    const base = line.split('/').filter(x => !/[*?]/.test(x)); const fixed = []; for (const x of line.split('/')) { if (/[*?]/.test(x)) break; fixed.push(x); }
+    if (line.startsWith('@lock ')) { const lf = line.slice(6).trim(); if (!fs.existsSync(LOCK_ROOT(lf))) { missing.push(lf); continue; }
+      files.add(lf); for (const p of Object.keys(JSON.parse(fs.readFileSync(LOCK_ROOT(lf), 'utf8')).files)) (fs.existsSync(LOCK_ROOT(p)) ? files.add(p) : missing.push(p)); continue; }
+    if (!/[*?]/.test(line)) { fs.existsSync(LOCK_ROOT(line)) && fs.statSync(LOCK_ROOT(line)).isFile() ? files.add(line) : missing.push(line); continue; }
+    const fixed = []; for (const x of line.split('/')) { if (/[*?]/.test(x)) break; fixed.push(x); }
     const re = new RegExp('^' + line.split('/').map(x => x === '**' ? '.*' : x.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^/]*').replace(/\?/g, '[^/]')).join('/') + '$');
-    const hits = walkFiles(path.join(FILM, ...fixed)).map(f => path.relative(FILM, f)).filter(r => re.test(r));
-    hits.length ? hits.forEach(h => files.add(h)) : missing.push(line); void base;
+    const own = line.match(CORE_PREFIX), rel = f => own ? own[0] + path.relative(CORE, f) : path.relative(FILM, f);
+    const hits = walkFiles(LOCK_ROOT(fixed.join('/') + '/')).map(rel).filter(r => re.test(r));
+    hits.length ? hits.forEach(h => files.add(h)) : missing.push(line);
   }
   return { files: [...files].sort(), missing };
 }
@@ -100,7 +105,7 @@ function record(tag) {
   fs.mkdirSync(T, { recursive: true });
   const meta = { tag, core_head: git(CORE), film_head: git(FILM), e2e_head: git(E2E), config: path.relative(FILM, cfgFile), config_sha: sha(cfgFile), argv, sections: only };
   if (only.includes('locked')) { const { files, missing } = lockedFiles();
-    fs.writeFileSync(path.join(T, 'locked.sha256'), files.map(f => `${sha(path.join(FILM, f))}  ${f}`).join('\n') + '\n');
+    fs.writeFileSync(path.join(T, 'locked.sha256'), files.map(f => `${sha(LOCK_ROOT(f))}  ${f}`).join('\n') + '\n');
     fs.writeFileSync(path.join(T, 'locked-missing.txt'), missing.join('\n')); console.log(`  locked: ${files.length} files hashed, ${missing.length} list entries missing`); }
   if (only.includes('rerun')) rerun(T);
   if (only.includes('frames')) {
