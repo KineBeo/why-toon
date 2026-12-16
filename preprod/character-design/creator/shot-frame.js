@@ -153,7 +153,7 @@ try {
   document.documentElement.style.setProperty('--ar', `${R.domElement.width}/${R.domElement.height}`);
   oc = new THREE.PerspectiveCamera(); controls = new OrbitControls(oc, R.domElement); controls.enableDamping = true; controls.enabled = false;
   controls.addEventListener('change', () => { S.dirty = true; });
-  collect(); await setLod(true);
+  SP.R = R; SP.G = G; collect(); await setLod(true);
   await R.compileAsync?.(G.scene, G.camera);
   SP.ready = true; requestAnimationFrame(tick);
 } catch (e) { SP.error = String(e && e.stack || e); console.error(e); }
