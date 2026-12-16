@@ -2,6 +2,7 @@
 // PLUGIN CONTRACT (Builders B and C, follow it):
 // 1. File mutants-<step>.mjs (step = 00..10) in this folder exports: export const mutants = [{ name, gate: '<gate word the fault must break, e.g. limb>', plant(dir, ctx) { ...edit files under dir... } }, ...]
 // 2. dir = a temp COPY of the film root (production/animation copied with dereference; other film folders are read-only symlinks, never write there). ctx = { film, lane, shot, character, step, version, take, tools, params }; plant only changes files under dir/production/animation.
+// (optional) export async function prepare(dir, ctx) writes fixtures into the copy before the clean run and may return an env object for the tool.
 // 3. mutate.mjs runs `node <tools>/<tool> <gate> --gate n ...` on the clean copy (must PASS) and on each planted copy (must FAIL); it PASSes only at caught/total >= lane.fixed_mutant_rate; a missing plugin = FAIL closed naming it.
 // usage: node mutate.mjs <mutant-gate-word> --gate n --film F --core C --lane L [--shot s --character c --step NN-name --version vNNN]
 import fs from 'node:fs';
@@ -40,8 +41,8 @@ export function makeCopy(film, shot, character) {
   return { tmp, root };
 }
 
-function runGate(tools, tool, word, n, film, lane, core, target) {
-  const r = spawnSync('node', [path.join(tools, tool), word, '--gate', n, '--film', film, '--core', core, '--lane', lane, ...target], { encoding: 'utf8', timeout: 120000 });
+function runGate(tools, tool, word, n, film, lane, core, target, env = {}) {
+  const r = spawnSync('node', [path.join(tools, tool), word, '--gate', n, '--film', film, '--core', core, '--lane', lane, ...target], { encoding: 'utf8', timeout: 120000, env: { ...process.env, ...env } });
   const out = (r.stdout || '') + (r.stderr || '');
   const pass = new RegExp(`^G${n} [A-Z0-9 -]+ PASS( |$)`, 'm').test(out) && !/^G\d+ .*FAIL/m.test(out);
   const line = out.split('\n').find((l) => l.startsWith(`G${n} `)) || out.trim().split('\n').pop() || 'no output';
@@ -62,7 +63,7 @@ async function main() {
   let params; try { params = JSON.parse(fs.readFileSync(path.join(lane, 'params.json'), 'utf8')).lane; } catch (e) { fail('params.json unreadable'); }
   const need = params.fixed_mutant_rate?.value; if (typeof need !== 'number') fail('params key lane.fixed_mutant_rate missing');
   let table; try { table = gateTable(lane); } catch (e) { fail('check.sh GATES table unreadable'); }
-  let mutants; try { ({ mutants } = await import(pathToFileURL(plugin).href)); } catch (e) { fail(`${path.basename(plugin)} does not load: ${e.message}`); }
+  let mutants, prepare; try { ({ mutants, prepare } = await import(pathToFileURL(plugin).href)); } catch (e) { fail(`${path.basename(plugin)} does not load: ${e.message}`); }
   if (!Array.isArray(mutants) || !mutants.length) fail(`${path.basename(plugin)} exports 0 mutants`);
   const target = ['--shot', shot, '--character', character, '--step', step, '--version', version];
   const results = []; let tmpRoots = [];
@@ -71,11 +72,12 @@ async function main() {
     if (!fs.existsSync(path.join(tools, g.tool))) { results.push({ name: m.name, ok: false, why: `tool ${g.tool} missing` }); continue; }
     const base = makeCopy(film, shot, character); tmpRoots.push(base.tmp);
     const baseLane = path.join(base.root, 'production/animation');
-    const clean = runGate(tools, g.tool, m.gate, g.n, base.root, baseLane, core, target);
-    if (!clean.pass) { results.push({ name: m.name, ok: false, why: `clean copy already FAIL (${clean.line.slice(0, 90)})` }); continue; }
     const ctx = { film: base.root, lane: baseLane, shot, character, step, version, take: path.join(baseLane, 'acting', shot, character, step, version), tools, params };
+    let env = {}; try { if (prepare) env = (await prepare(base.root, ctx)) || {}; } catch (e) { results.push({ name: m.name, ok: false, why: `prepare threw ${e.message}` }); continue; }
+    const clean = runGate(tools, g.tool, m.gate, g.n, base.root, baseLane, core, target, env);
+    if (!clean.pass) { results.push({ name: m.name, ok: false, why: `clean copy already FAIL (${clean.line.slice(0, 90)})` }); continue; }
     try { await m.plant(base.root, ctx); } catch (e) { results.push({ name: m.name, ok: false, why: `plant threw ${e.message}` }); continue; }
-    const hit = runGate(tools, g.tool, m.gate, g.n, base.root, baseLane, core, target);
+    const hit = runGate(tools, g.tool, m.gate, g.n, base.root, baseLane, core, target, env);
     results.push({ name: m.name, ok: !hit.pass, why: hit.pass ? 'gate still PASS' : hit.line.slice(0, 90) });
   }
   for (const t of tmpRoots) fs.rmSync(t, { recursive: true, force: true });
