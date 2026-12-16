@@ -96,7 +96,8 @@ export function makeTakePlayer({ THREE, anchor = () => null, sockets = () => nul
       const tf = retimeFrame(take.retime, f);
       for (const [id, pr] of Object.entries(take.props)) {
         if (pr.node) { const o = node(pr.anchor || take.anchor.object, pr.node); if (!o) continue; const q = evalKeys(pr.keys, tf, 'linear'); o.quaternion.set(q[0], q[1], q[2], q[3]).normalize(); o.updateMatrixWorld(true); done.push(id); continue; }
-        const o = prop(id) || prop(id.replace(/_/g, '-')); if (!o) continue;   // keys are snake_case (G39): barrier_1 plays the scene prop barrier-1 const v = evalKeys(pr.keys, tf, 'linear'); if (!v) continue;
+        // prop ids are snake_case (G39): barrier_1 plays the scene prop barrier-1
+        const o = prop(id) || prop(id.replace(/_/g, '-')); if (!o) continue; const v = evalKeys(pr.keys, tf, 'linear'); if (!v) continue;
         const an = pr.anchor || take.anchor.object, { M } = an === 'world' ? { M: M0 } : frameOf({ anchor: { object: an } });
         const m = new THREE.Matrix4().compose(V(v[0], v[1], v[2]), new THREE.Quaternion(v[3], v[4], v[5], v[6]).normalize(), V(1, 1, 1)).premultiply(M);
         if (o.parent) { o.parent.updateMatrixWorld(true); m.premultiply(new THREE.Matrix4().copy(o.parent.matrixWorld).invert()); }
