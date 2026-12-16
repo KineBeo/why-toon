@@ -63,7 +63,7 @@ await H.scenario('F2.8 rules of the API: Retake without a note, empty by, bad st
   await must(await p.evaluate(() => window.REVIEW.setStatus('s6/worker-b', 'Retake', { note: '' }).then(() => false, () => true)), 'REVIEW.setStatus resolved for an empty Retake note');
 });
 await H.scenario('F2.9 drag misses: drop outside a column or on the same column only shows a message', async () => {
-  await resetAll(); await p.evaluate(() => window.REVIEW.reload());
+  await resetAll(); await p.evaluate(() => window.REVIEW.reload()); await p.waitForFunction(() => window.REVIEW.items().find(i => i.id === 's6/worker-a')?.status === 'In Review' && document.querySelector('[data-testid=rv-col-in-review] [data-testid="rv-card-s6/worker-a"]'));
   await p.evaluate(() => { const c = document.querySelector('[data-testid="rv-card-s6/worker-a"]'), col = document.querySelector('[data-testid=rv-col-in-review]'), dt = new DataTransfer(); const f = (el, t) => el.dispatchEvent(new DragEvent(t, { bubbles: true, cancelable: true, dataTransfer: dt })); f(c, 'dragstart'); f(col, 'dragover'); f(col, 'drop'); });
   await p.waitForFunction(() => /already/i.test(document.querySelector("[data-testid=rv-toast]")?.textContent || ""), null, { timeout: 5000 }).catch(async () => { throw new Error("no already message, toast: " + await p.textContent("[data-testid=rv-toast]").catch(() => "none")); }); must(!(await p.$(tid('rv-note-dialog'))), 'dialog opened');
 });
