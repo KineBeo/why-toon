@@ -6,6 +6,8 @@
 //                                      tree.json names as cast_export), a new file each round, never into the core; the preview layers
 //                                      (expression, hide rules, acting, held prop) go to <that folder>/views/<base>-rNN.json
 //   GET  /creator-film/<id>/<path>     a file of the selected film (casts, acting)
+//   GET  /creator-api/shots?film=<id>  Shot player (shot-player.js): the film's shots with their scene folder (production/animation/player-scenes.json),
+//                                      frame range, characters on their lane take (the scene's lane-paths.json), vehicles in the shot, hero vehicle versions.
 // Run from anywhere: node <core>/preprod/character-design/creator/serve.mjs [--port 5178] [--films <dir>[,<dir>]] [--lib <lemo library>]
 import http from 'http'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..'), CORE = path.resolve(CHAR, '../..');
@@ -56,6 +58,52 @@ export function index(filmId) {   // filmId: the picker's film; none = core only
   const has2 = m => m.has || (!!m.clip && !!url[m.clip]);
   return { film: F.id && { id: F.id, root: F.root, characters: F.characters }, parts, casts, roles, overlays, acting, url, voiceOf, props, moves: moves.map(m => ({ ...m, has: has2(m) })), views, charRoot: `${CORE_URL}/${CHAR_REL}/` };
 }
+const PLAYER_MAP = 'production/animation/player-scenes.json', PLAYER_DEFAULT = { data: 'previs/v3/locked-1212-t23/data.json', prefer: 'previs/v3/anim-shared', fallback: 'previs/v3/world-pilot-all', shots: {} };
+const PASSED = new Set(['pass', 'passed', 'approved', 'tester-pass', 'tested', 'ok']);
+const passed = st => !!st && (PASSED.has(String(st.status || '').toLowerCase()) || st.tester === 'pass' || st.tester === 'passed' || st.tester?.pass === true || st.tester?.status === 'pass' || st.passed === true);
+const playerCache = new Map();
+function sceneCars(F, data, scene) {
+  const dj = path.join(F.root, data), mc = path.join(F.root, scene, 'motion-cars.json'), key = `${dj}|${mc}|${fs.statSync(dj).mtimeMs}|${fs.existsSync(mc) ? fs.statSync(mc).mtimeMs : 0}`;
+  if (playerCache.has(key)) return playerCache.get(key);
+  const D = readJson(dj), MC = fs.existsSync(mc) ? readJson(mc) : { replace: {}, add: [] }, cars = D.cars.map(c => ({ id: c.id, kind: c.kind || (c.taxi ? 'taxi' : 'car'), frames: MC.replace?.[c.id] || c.frames })).concat((MC.add || []).map(c => ({ id: c.id, kind: c.kind || 'car', frames: c.frames })));
+  const VD = D.A, ranges = {}; VD.segs.forEach((s, f) => { const id = VD.segIds[s]; (ranges[id] ||= [f, f + 1])[1] = f + 1; });
+  const out = { fps: D.FPS, n: D.N, ranges, inShot: {} };
+  for (const [id, [f0, f1]] of Object.entries(ranges)) out.inShot[id] = cars.map((c, i) => { for (let f = f0; f < f1; f++) if (c.frames[f]) return { i, id: c.id, kind: c.kind }; return null; }).filter(Boolean);
+  playerCache.set(key, out); return out;
+}
+export function shotsOf(filmId, sceneOverride = null) {
+  const F = filmOf(filmId), mf = path.join(F.root, PLAYER_MAP), MAP = { ...PLAYER_DEFAULT, ...(fs.existsSync(mf) ? readJson(mf) : {}) }, rel = path.relative(LIB, F.root);
+  const url = rel.startsWith('..') ? null : `/${rel.split(path.sep).join('/')}/`;
+  const isScene = d => !!d && !path.relative(F.root, path.resolve(F.root, d)).startsWith('..') && fs.existsSync(path.join(F.root, d, 'scene.js'));
+  if (sceneOverride && !isScene(sceneOverride)) throw Object.assign(new Error(`scene "${sceneOverride}" has no scene.js in the film`), { code: 404 });
+  const one = sceneOverride || (isScene(MAP.prefer) ? MAP.prefer : null), sceneOf = id => one || (isScene(MAP.shots?.[id]) ? MAP.shots[id] : MAP.fallback), lanes = {};
+  const laneOf = scene => lanes[scene] ||= (() => {
+    const lp = path.join(F.root, scene, 'lane-paths.json'), takes = [], lists = {}; if (!fs.existsSync(lp)) return { takes, lists };
+    const walk = v => { if (typeof v === 'string') { const m = v.match(/acting\/(s\d+)\/([^/]+)\/([^/]+)\/(v\d+)\//); if (m) takes.push({ shot: m[1], char: m[2], step: m[3], ver: m[4], path: v }); const c = v.match(/cast-list\/(s\d+)\//); if (c) lists[c[1]] = v; } else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
+    walk(readJson(lp)); return { takes, lists };
+  })();
+  const newestIn = dir => fs.existsSync(dir) ? fs.readdirSync(dir).filter(v => /^v\d+$/.test(v)).sort().pop() || null : null;
+  const heroHits = {};
+  const heroOf = scene => heroHits[scene] ||= (() => { const out = {}; const d = path.join(F.root, scene); for (const f of fs.existsSync(d) ? fs.readdirSync(d).filter(f => f.endsWith('.js')) : []) for (const m of fs.readFileSync(path.join(d, f), 'utf8').matchAll(/production\/assets\/hero\/([a-z0-9-]+)\/(v\d+)\//g)) out[m[1]] = m[2]; return out; })();
+  const vehicles = {}, hd = path.join(F.root, 'production/assets/hero');
+  for (const name of fs.existsSync(hd) ? fs.readdirSync(hd).sort() : []) {
+    const vers = fs.readdirSync(path.join(hd, name)).filter(v => /^v\d+$/.test(v)).sort(), st = v => { const f = path.join(hd, name, v, 'status.json'); try { return fs.existsSync(f) ? readJson(f) : null; } catch { return { status: 'unreadable' }; } };
+    if (!vers.some(v => st(v))) continue;
+    const ok = [...vers].reverse().find(v => passed(st(v))), newest = vers[vers.length - 1], file = (v, f) => fs.existsSync(path.join(hd, name, v, f)) ? `production/assets/hero/${name}/${v}/${f}` : null;
+    const versions = vers.filter(v => file(v, 'model.glb') && file(v, 'lod-1.glb')).map(v => ({ ver: v, status: st(v)?.status || null, passed: passed(st(v)), lod1: file(v, 'lod-1.glb'), sockets: file(v, 'sockets.json') }));
+    vehicles[name] = { versions, newest, newestStatus: st(newest)?.status || null, passed: ok ? { ver: ok, glb: file(ok, 'model.glb'), lod2: file(ok, 'lod-2.glb'), sockets: file(ok, 'sockets.json') } : null };
+  }
+  const shots = [];
+  for (const [id, scene] of Object.keys(sceneCars(F, MAP.data, MAP.fallback).ranges).map(id => [id, sceneOf(id)])) {
+    const C = sceneCars(F, MAP.data, scene), [f0, f1] = C.ranges[id], L = laneOf(scene), sid = id.toLowerCase(), cl = L.lists[sid] && fs.existsSync(path.join(F.root, L.lists[sid])) ? readJson(path.join(F.root, L.lists[sid])) : null;
+    const chars = new Map();
+    for (const a of cl?.actors || []) chars.set(a.character, { id: a.character, take: null });
+    for (const t of L.takes.filter(t => t.shot === sid)) chars.set(t.char, { id: t.char, take: { step: t.step, ver: t.ver, path: t.path, newestOnDisk: newestIn(path.join(F.root, path.dirname(path.dirname(t.path)))) } });
+    for (const r of cl?.recast || []) if (r && r.character && chars.has(r.character)) chars.get(r.character).recast = r;
+    shots.push({ id, f0, f1, scene, sceneUrl: url && `${url}${scene}/`, chars: [...chars.values()], extras: (cl?.extras || []).length, cars: C.inShot[id], hero: heroOf(scene) });
+  }
+  return { film: F.id, url, map: fs.existsSync(mf) ? PLAYER_MAP : null, scenePolicy: sceneOverride ? 'override' : one ? 'prefer' : 'per-shot', fps: sceneCars(F, MAP.data, MAP.fallback).fps, shots, vehicles };
+}
 export function exportCast(filmId, cast, base, view = null) {   // filmId: the selected film; none = the core's casts/creator as before the picker
   const F = filmId ? filmOf(filmId) : null, dir = F ? F.exportDir : path.join(CHAR, 'casts/creator'), viewDir = F ? path.join(dir, 'views') : path.join(HERE, 'views'); fs.mkdirSync(dir, { recursive: true });
   const stem = String(base || cast.id || 'cast').replace(/^creator\//, '').replace(/-r\d+$/, '').replace(/[^a-z0-9-]/gi, '-');
@@ -76,13 +124,21 @@ export function start(port = 0) {
         const api = fn => { try { send(200, JSON.stringify(fn()), TYPES['.json']); } catch (e) { send(typeof e.code === "number" ? e.code : 400, JSON.stringify({ error: String(e.message) }), TYPES['.json']); } };
         if (u.pathname === '/creator-api/films') return api(() => ({ dirs: filmDirs, films: films().map(({ id, root, characters, error }) => ({ id, root, characters, error })) }));
         if (u.pathname === '/creator-api/index') return api(() => index(fid));
+        if (u.pathname === '/creator-api/shots') return api(() => shotsOf(fid, u.searchParams.get('scene')));
         if (u.pathname === '/creator-api/export' && q.method === 'POST') { let b = ''; q.on('data', d => { b += d; }); q.on('end', () => api(() => { const { cast, base, view } = JSON.parse(b); return exportCast(fid, cast, base, view); })); return; }
+        if (u.pathname === '/creator-api/catalog') { import('./latest.mjs').then(L => L.catalog(filmOf(fid).root)).then(c => send(200, JSON.stringify(c), TYPES['.json'])).catch(e => send(typeof e.code === 'number' ? e.code : 400, JSON.stringify({ error: String(e.message) }), TYPES['.json'])); return; }
+        if (u.pathname === '/creator-api/status' && q.method === 'POST') { let b = ''; q.on('data', d => { b += d; }); q.on('end', async () => { try { const L = await import('./latest.mjs'), root = filmOf(fid).root, { id, kind, status, note, by } = JSON.parse(b), C = await L.catalog(root), item = (kind === 'model' ? C.models : C.acting).find(x => x.id === id); if (!item) throw Object.assign(new Error(`${kind} "${id}" not found`), { code: 404 }); send(200, JSON.stringify(await L.setStatus(root, item, status, note, by)), TYPES['.json']); } catch (e) { send(typeof e.code === 'number' ? e.code : 400, JSON.stringify({ error: String(e.message) }), TYPES['.json']); } }); return; }
         let x;
         if (u.pathname.startsWith('/creator-film/')) { const [, id, ...rest] = u.pathname.slice(1).split('/'); x = resolveRequest(filmOf(decodeURIComponent(id)).root, '/' + rest.join('/')); }
         else if (!inLib && (u.pathname === CORE_URL || u.pathname.startsWith(CORE_URL + '/'))) x = resolveRequest(CORE, q.url.slice(CORE_URL.length) || '/');
         else x = resolveRequest(LIB, q.url);
         if (x.status) return send(x.status, 'no');
-        fs.readFile(x.path, (e, d) => e ? send(404, 'not found') : send(200, d, TYPES[path.extname(x.path)] || 'application/octet-stream'));
+        fs.stat(x.path, (se, st) => {
+          if (se || !st.isFile()) return send(404, 'not found');
+          const tag = `"${st.size.toString(36)}-${Math.floor(st.mtimeMs).toString(36)}"`, cache = u.pathname.startsWith('/node_modules/') ? 'max-age=86400' : 'no-cache';
+          if (q.headers['if-none-match'] === tag) { r.writeHead(304, { ETag: tag, 'Cache-Control': cache }); return r.end(); }
+          fs.readFile(x.path, (e, d) => { if (e) return send(404, 'not found'); r.writeHead(200, { 'Content-Type': TYPES[path.extname(x.path)] || 'application/octet-stream', 'Cache-Control': cache, ETag: tag }); r.end(d); });
+        });
       } catch (e) { send(typeof e.code === "number" ? e.code : 400, String(e.message)); }
     });
     s.listen(port, '127.0.0.1', () => res({ server: s, port: s.address().port, url: `http://127.0.0.1:${s.address().port}${CORE_URL}/${CHAR_REL}/creator/index.html` }));
