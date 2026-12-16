@@ -21,13 +21,20 @@ GLTFLoader.prototype.load = function (url, onLoad, onProgress, onError) {
 };
 const loadRaw = url => new Promise((res, rej) => oLoad.call(new GLTFLoader(), url, g => res(g.scene), undefined, rej));
 
+const FROZEN = [], RAYS = new Map();
 let CARS = [], CHARS = {}, EXTRAS = [];
 const meshKey = o => o.name || `${o.parent?.name || ''}#${o.parent ? o.parent.children.indexOf(o) : 0}`;
 function collect() {
   const props = new Set(Object.values(G.P || {}));
-  CARS = G.scene.children.filter(o => o.isGroup && !props.has(o) && o.children.filter(m => m.isMesh && m.geometry?.type === 'CylinderGeometry' && Math.abs((m.geometry.parameters?.radiusTop ?? 0) - 0.33) < 1e-6).length >= 4);
+  const listed = Array.isArray(G.cars) ? G.cars.map(c => c?.g || c).filter(o => o?.isObject3D) : [];
+  CARS = listed.length ? listed : G.scene.children.filter(o => o.isGroup && !props.has(o) && o.children.filter(m => m.isMesh && m.geometry?.type === 'CylinderGeometry' && Math.abs((m.geometry.parameters?.radiusTop ?? 0) - 0.33) < 1e-6).length >= 4);
   CHARS = Object.fromEntries(Object.entries(G.CASTR?.C || {}).map(([id, c]) => [id, { root: c.rig.root, loose: c.body?.parts?.loose || [] }]));
   EXTRAS = (G.CASTR?.EX || []).map(E => E.d?.rig?.root).filter(Boolean);
+}
+function showKey(k) {
+  if (k.startsWith('char:')) { const c = CHARS[k.slice(5)]; if (c) { c.root.visible = true; for (const o of c.loose) o.visible = true; } }
+  else if (k === 'extras') for (const r of EXTRAS) r.visible = true;
+  else if (k.startsWith('car:')) { const g = CARS[+k.slice(4)]; if (g) g.visible = true; }
 }
 function applyHide() {
   for (const [id, c] of Object.entries(CHARS)) if (S.hidden.has('char:' + id)) { c.root.visible = false; for (const o of c.loose) o.visible = false; }
@@ -67,7 +74,12 @@ async function setLod(on) {
     g.root.traverse(o => { if (!o.isMesh) return; if (!o.userData.spFull) o.userData.spFull = o.geometry; const lg = by[meshKey(o)]; o.geometry = on && lg ? lg : o.userData.spFull; });
   }
 }
+function thaw(g) {
+  for (let o = g; o; o = o.parent) if (Object.hasOwn(o, 'updateMatrixWorld')) { delete o.updateMatrixWorld; const i = FROZEN.indexOf(o); if (i >= 0) FROZEN.splice(i, 1); }
+  RAYS.clear();
+}
 function attachHero(g, model) {
+  thaw(g);
   const hid = g.children.filter(ch => ch.visible); for (const ch of hid) ch.visible = false;
   const m = model.clone(); m.userData.spHero = true; m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); g.add(m); g.userData.spHid = hid;
 }
@@ -79,7 +91,7 @@ function detachHero(g) {
 async function heroPick(kind, glb, cars) {
   let model = null; if (glb) { try { model = await loadRaw(new URL(glb, document.baseURI).href); } catch (e) { return { kind, error: String(e.message || e) }; } }
   let n = 0; for (const i of cars) { const g = CARS[i]; if (!g) continue; detachHero(g); if (model) attachHero(g, model); n++; }
-  S.dirty = true; return { kind, glb, cars: n };
+  RAYS.clear(); S.dirty = true; return { kind, glb, cars: n };
 }
 async function hero(list) {
   const out = [];
@@ -95,21 +107,22 @@ async function hero(list) {
     }
     out.push({ kind: h.kind, cars: n });
   }
-  S.dirty = true; return out;
+  RAYS.clear(); S.dirty = true; return out;
 }
 
 
-const FROZEN = [];
 function unfreeze() { for (const o of FROZEN) delete o.updateMatrixWorld; FROZEN.length = 0; }
 const noUpdate = function () {};
 function freezeStatic(f0, f1) {
-  unfreeze();
+  unfreeze(); RAYS.clear();
   const nodes = []; G.scene.traverse(o => nodes.push(o));
-  const n = nodes.length, first = new Float64Array(n * 16), moved = new Uint8Array(n);
-  const samples = []; for (let f = f0; f < f1; f += 4) samples.push(f); samples.push(f1 - 1);
+  const n = nodes.length, W = 26, first = new Float64Array(n * W), moved = new Uint8Array(n);
+  const samples = []; for (let f = f0; f < f1; f++) samples.push(f);
+  const read = (o, out, k) => { const e = o.matrixWorld.elements; for (let j = 0; j < 16; j++) out[k + j] = e[j]; out[k + 16] = o.position.x; out[k + 17] = o.position.y; out[k + 18] = o.position.z; out[k + 19] = o.quaternion.x; out[k + 20] = o.quaternion.y; out[k + 21] = o.quaternion.z; out[k + 22] = o.quaternion.w; out[k + 23] = o.scale.x; out[k + 24] = o.scale.y; out[k + 25] = o.scale.z; };
+  const cur = new Float64Array(W);
   samples.forEach((f, si) => {
     const st = G.setState(f); window.WFRAME = f; WR(f / S.fps, st);
-    let i = 0; G.scene.traverse(o => { if (i >= n) return; const e = o.matrixWorld.elements, k = i * 16; if (!si) { for (let j = 0; j < 16; j++) first[k + j] = e[j]; } else if (!moved[i]) { for (let j = 0; j < 16; j++) if (e[j] !== first[k + j]) { moved[i] = 1; break; } } i++; });
+    let i = 0; G.scene.traverse(o => { if (i >= n) return; const k = i * W; if (!si) read(o, first, k); else if (!moved[i]) { read(o, cur, 0); for (let j = 0; j < W; j++) if (cur[j] !== first[k + j]) { moved[i] = 1; break; } } i++; });
   });
   const idx = new Map(); nodes.forEach((o, i) => idx.set(o, i));
   const dyn = new Map();
@@ -121,12 +134,13 @@ function freezeStatic(f0, f1) {
   return { nodes: n, frozenRoots: cnt, dynamic: [...dyn.values()].filter(Boolean).length };
 }
 function cacheDownRays() {
-  const o = THREE.Raycaster.prototype.intersectObjects, cache = new Map();
+  const o = THREE.Raycaster.prototype.intersectObjects, cache = RAYS, still = h => h.length > 0 && h.every(x => { for (let p = x.object; p; p = p.parent) if (p.updateMatrixWorld === noUpdate) return true; return false; });
   THREE.Raycaster.prototype.intersectObjects = function (objs, rec, out) {
     const d = this.ray.direction;
     if (rec !== true || out || d.x !== 0 || d.y !== -1 || d.z !== 0 || this.far !== 400 || this.near !== 0) return o.call(this, objs, rec, out);
     const p = this.ray.origin, key = p.x + ',' + p.y + ',' + p.z + ',' + objs.length;
-    let h = cache.get(key); if (!h) { h = o.call(this, objs, rec); cache.set(key, h); }
+    let h = cache.get(key); if (h) return h.slice();
+    h = o.call(this, objs, rec); if (still(h)) { if (cache.size > 4000) cache.clear(); cache.set(key, h); }
     return h.slice();
   };
 }
@@ -158,13 +172,13 @@ function tick(now) {
 
 SP.api = {
   info: () => ({ chars: Object.keys(CHARS), extras: EXTRAS.length, cars: CARS.length, glbs: GLBS.map(g => g.url.replace(/^.*\/production\//, 'production/')), w: R.domElement.width, h: R.domElement.height, pixelRatio: R.getPixelRatio() }),
-  setShot(f0, f1, fps) { S.f0 = f0; S.f1 = f1; S.fps = fps || 30; if (S.frozen !== f0 + '-' + f1 && new URLSearchParams(location.search).get('nofreeze') !== '1') { S.frozen = f0 + '-' + f1; SP.frozen = freezeStatic(f0, f1); } S.x = f0; S.dirty = true; if (S.cam === 'orbit') S.resetOrbit = true; },
+  setShot(f0, f1, fps) { RAYS.clear(); S.f0 = f0; S.f1 = f1; S.fps = fps || 30; if (S.frozen !== f0 + '-' + f1 && new URLSearchParams(location.search).get('nofreeze') !== '1') { S.frozen = f0 + '-' + f1; SP.frozen = freezeStatic(f0, f1); } S.x = f0; S.dirty = true; if (S.cam === 'orbit') S.resetOrbit = true; },
   seek(x) { S.x = Math.max(S.f0, Math.min(S.f1 - 1, x)); S.dirty = true; },
   step(d) { S.playing = false; this.seek(Math.round(S.x) + d); },
   play(on) { S.playing = on; if (on && S.x >= S.f1 - 1.01) S.x = S.f0; tick.t = performance.now(); },
   speed(s) { S.speed = s; },
   loop(on) { S.loop = on; },
-  hide(key, on) { if (on) S.hidden.add(key); else S.hidden.delete(key); S.dirty = true; },
+  hide(key, on) { if (on) S.hidden.add(key); else { S.hidden.delete(key); showKey(key); } S.dirty = true; },
   cam(mode) { S.cam = mode; controls.enabled = mode === 'orbit'; if (mode === 'orbit') S.resetOrbit = true; S.dirty = true; },
   resetCam() { if (S.cam === 'orbit') S.resetOrbit = true; S.dirty = true; },
   onion(o) { Object.assign(S.onion, o); S.dirty = true; },
