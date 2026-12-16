@@ -1,7 +1,3 @@
-// Creator "Phát shot" (Kai 16/12): the WHOLE shot live, every character on its newest lane take, the set and the vehicles, with transport,
-// shot / free camera, onion skin, hide toggles and a light mode. The film comes from the picker (?film=<id>); the shot list, scene folder per
-// shot (the film's production/animation/player-scenes.json) and hero vehicle versions come from GET /creator-api/shots (serve.mjs, read-only).
-// The scene itself plays in an iframe (shot-frame.html + shot-frame.js) that imports the film's own scene.js: nothing here moves a character.
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const ICON = {
   play: '<path d="M6 4l14 8-14 8z"/>', pause: '<path d="M7 4v16M17 4v16"/>', prev: '<path d="M19 20 9 12l10-8zM5 19V5"/>', next: '<path d="m5 4 10 8-10 8zM19 5v14"/>',
@@ -102,7 +98,7 @@ function shotList() {
 const carsOf = (s, k) => [...new Set(data.shots.filter(x => x.sceneUrl === s.sceneUrl).flatMap(x => x.cars.filter(c => c.kind === k).map(c => c.i)))];
 const vehPick = k => { const v = data.vehicles[k]; return U.veh[k] ?? v?.passed?.ver ?? 'previs'; };
 async function applyVeh(k) { const v = data.vehicles[k], ver = vehPick(k), m = v?.versions?.find(x => x.ver === ver); await frameWin?.SP.api.heroPick(k, m ? `${data.url}${m.lod1}` : null, carsOf(cur, k)); }
-function vehLabel(s) {   // which model each vehicle kind of the shot uses: a hero version that passed its tester, else the scene's own
+function vehLabel(s) {
   const kinds = [...new Set(s.cars.map(c => c.kind))];
   return kinds.map(k => {
     const v = data.vehicles[k], inScene = s.hero[k], n = s.cars.filter(c => c.kind === k).length;
@@ -136,7 +132,7 @@ function sync() {
   for (const b of el.querySelectorAll('[data-hide]')) { const off = U.hidden.has(b.dataset.hide); b.classList.toggle('off', off); if (b.classList.contains('chip')) b.classList.toggle('on', !off); }
   const ok = !!api(); for (const b of el.querySelectorAll('.tb button, .col.r button, .col.r select, .col.r input')) b.disabled = !ok;
 }
-function onFrame(f) {   // called by the frame on every animation frame; the DOM is written at most ~12 times a second
+function onFrame(f) {
   const now = performance.now(); if (now - uiT < 80) return; uiT = now;
   if (!cur) return; const sc = $('#spscrub'); if (document.activeElement !== sc) sc.value = Math.round(f.x);
   $('#spfrm').textContent = `khung ${Math.round(f.x)} · ${((f.x - cur.f0) / data.fps).toFixed(2)}s`;
@@ -144,7 +140,7 @@ function onFrame(f) {   // called by the frame on every animation frame; the DOM
   if (U.playing !== f.playing) { U.playing = f.playing; sync(); }
 }
 const loading = (msg, bad = false) => { const l = $('#spld'); l.hidden = !msg; l.textContent = msg || ''; l.classList.toggle('bad', bad); };
-function waitFrame() {   // the frame sets SP.ready once the scene module has run (or SP.error); polled, no sleep
+function waitFrame() {
   return new Promise((res, rej) => { const t0 = performance.now(); const go = () => { const w = $('#spf').contentWindow, sp = w?.SP;
     if (sp?.ready) return res(w); if (sp?.error || w?.SP_ERROR) return rej(new Error(sp?.error || w.SP_ERROR)); if (performance.now() - t0 > 180000) return rej(new Error('cảnh tải quá 3 phút'));
     setTimeout(go, 250); }; go(); });
@@ -182,5 +178,4 @@ export async function toggle(on = !el?.classList.contains('open')) {
     data = j; shotList(); loading('Chọn một shot bên trái'); }
   sync();
 }
-// test + script hooks
 window.CREATOR_SHOT = { toggle, pick, get data() { return data; }, get cur() { return cur; }, get frame() { return frameWin; }, get ui() { return { ...U, hidden: [...U.hidden] }; } };

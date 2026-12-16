@@ -12,7 +12,7 @@ export const EASE = {
   os: u => { const a = 1.9; return 1 + (a + 1) * Math.pow(u - 1, 3) + a * Math.pow(u - 1, 2); },
 };
 const mix = (a, b, u) => (Array.isArray(a) ? a.map((x, j) => x + (b[j] - x) * u) : a + (b - a) * u);
-const cr = (p0, p1, p2, p3, u) => { const u2 = u * u, u3 = u2 * u;   // Catmull-Rom through p1..p2
+const cr = (p0, p1, p2, p3, u) => { const u2 = u * u, u3 = u2 * u;
   return 0.5 * (2 * p1 + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u2 + (-p0 + 3 * p1 - 3 * p2 + p3) * u3); };
 
 // keys: [[frame, value, ease?], ...] sorted by frame; value = number or number[]. ease on a key shapes the segment that ENDS at it.
@@ -37,14 +37,12 @@ const POINT_TRACKS = ['root', 'hand_right', 'hand_left', 'elbow_right', 'elbow_l
 
 // opts: { THREE, anchor(name) -> Object3D|null, sockets(name) -> {socketName: {p:[x,y,z]}}|null, prop(id) -> Object3D|null, node(anchorName, nodeName) -> Object3D|null }
 export function makeTakePlayer({ THREE, anchor = () => null, sockets = () => null, prop = () => null, node = () => null }) {
-  const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), M0 = new THREE.Matrix4(), takes = new Map();   // character -> [take]
+  const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), M0 = new THREE.Matrix4(), takes = new Map();
   const keyOf = s => String(s).toLowerCase();
-  // a point value is [x, y, z] (anchor frame, from the take's anchor socket) or ['@socket', dx, dy, dz]; resolved once per take
   const pointKeys = (take, keys) => keys.map(k => { const v = k[1];
     if (typeof v[0] === 'string') { const S = sockets(take.anchor.object) || {}, s = S[v[0].slice(1)]; if (!s) throw new Error(`take: no socket ${v[0]} on ${take.anchor.object}`);
       return [k[0], [s.p[0] + v[1], s.p[1] + v[2], s.p[2] + v[3]], k[2]]; }
     return [k[0], [v[0] + take._base[0], v[1] + take._base[1], v[2] + take._base[2]], k[2]]; });
-  // sockets are read when a take first plays (the vehicle may load after the takes)
   function prep(take) { if (take._pts) return take;
     const a = take.anchor, S = a.object !== 'world' ? sockets(a.object) : null, sp = a.socket ? (S && S[a.socket]) : null;
     if (a.socket && !sp) throw new Error(`take ${take.character} ${take.shot}: socket ${a.socket} not found on ${a.object}`);
@@ -96,7 +94,6 @@ export function makeTakePlayer({ THREE, anchor = () => null, sockets = () => nul
       const tf = retimeFrame(take.retime, f);
       for (const [id, pr] of Object.entries(take.props)) {
         if (pr.node) { const o = node(pr.anchor || take.anchor.object, pr.node); if (!o) continue; const q = evalKeys(pr.keys, tf, 'linear'); o.quaternion.set(q[0], q[1], q[2], q[3]).normalize(); o.updateMatrixWorld(true); done.push(id); continue; }
-        // prop ids are snake_case (G39): barrier_1 plays the scene prop barrier-1
         const o = prop(id) || prop(id.replace(/_/g, '-')); if (!o) continue; const v = evalKeys(pr.keys, tf, 'linear'); if (!v) continue;
         const an = pr.anchor || take.anchor.object, { M } = an === 'world' ? { M: M0 } : frameOf({ anchor: { object: an } });
         const m = new THREE.Matrix4().compose(V(v[0], v[1], v[2]), new THREE.Quaternion(v[3], v[4], v[5], v[6]).normalize(), V(1, 1, 1)).premultiply(M);

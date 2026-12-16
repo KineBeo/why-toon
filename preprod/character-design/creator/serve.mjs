@@ -8,7 +8,6 @@
 //   GET  /creator-film/<id>/<path>     a file of the selected film (casts, acting)
 //   GET  /creator-api/shots?film=<id>  Shot player (shot-player.js): the film's shots with their scene folder (production/animation/player-scenes.json),
 //                                      frame range, characters on their lane take (the scene's lane-paths.json), vehicles in the shot, hero vehicle versions.
-//                                      Read-only: it reads the film, it never writes.
 // Run from anywhere: node <core>/preprod/character-design/creator/serve.mjs [--port 5178] [--films <dir>[,<dir>]] [--lib <lemo library>]
 import http from 'http'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CHAR = path.resolve(HERE, '..'), CORE = path.resolve(CHAR, '../..');
@@ -59,12 +58,11 @@ export function index(filmId) {   // filmId: the picker's film; none = core only
   const has2 = m => m.has || (!!m.clip && !!url[m.clip]);
   return { film: F.id && { id: F.id, root: F.root, characters: F.characters }, parts, casts, roles, overlays, acting, url, voiceOf, props, moves: moves.map(m => ({ ...m, has: has2(m) })), views, charRoot: `${CORE_URL}/${CHAR_REL}/` };
 }
-// ---- Shot player (read-only) ----
 const PLAYER_MAP = 'production/animation/player-scenes.json', PLAYER_DEFAULT = { data: 'previs/v3/locked-1212-t23/data.json', prefer: 'previs/v3/anim-shared', fallback: 'previs/v3/world-pilot-all', shots: {} };
 const PASSED = new Set(['pass', 'passed', 'approved', 'tester-pass', 'tested', 'ok']);
 const passed = st => !!st && (PASSED.has(String(st.status || '').toLowerCase()) || st.tester === 'pass' || st.tester === 'passed' || st.tester?.pass === true || st.tester?.status === 'pass' || st.passed === true);
 const playerCache = new Map();
-function sceneCars(F, data, scene) {   // the scene's car list in the order scene.js builds it: data.json cars (motion-cars.json replace) then motion-cars.json add
+function sceneCars(F, data, scene) {
   const dj = path.join(F.root, data), mc = path.join(F.root, scene, 'motion-cars.json'), key = `${dj}|${mc}|${fs.statSync(dj).mtimeMs}|${fs.existsSync(mc) ? fs.statSync(mc).mtimeMs : 0}`;
   if (playerCache.has(key)) return playerCache.get(key);
   const D = readJson(dj), MC = fs.existsSync(mc) ? readJson(mc) : { replace: {}, add: [] }, cars = D.cars.map(c => ({ id: c.id, kind: c.kind || (c.taxi ? 'taxi' : 'car'), frames: MC.replace?.[c.id] || c.frames })).concat((MC.add || []).map(c => ({ id: c.id, kind: c.kind || 'car', frames: c.frames })));
@@ -73,24 +71,24 @@ function sceneCars(F, data, scene) {   // the scene's car list in the order scen
   for (const [id, [f0, f1]] of Object.entries(ranges)) out.inShot[id] = cars.map((c, i) => { for (let f = f0; f < f1; f++) if (c.frames[f]) return { i, id: c.id, kind: c.kind }; return null; }).filter(Boolean);
   playerCache.set(key, out); return out;
 }
-export function shotsOf(filmId, sceneOverride = null) {   // scene folder per shot: ?scene=<film folder> > map.prefer (when it has a scene.js; the shared world-film) > map.shots[shot] > map.fallback
+export function shotsOf(filmId, sceneOverride = null) {
   const F = filmOf(filmId), mf = path.join(F.root, PLAYER_MAP), MAP = { ...PLAYER_DEFAULT, ...(fs.existsSync(mf) ? readJson(mf) : {}) }, rel = path.relative(LIB, F.root);
-  const url = rel.startsWith('..') ? null : `/${rel.split(path.sep).join('/')}/`;   // the scenes fetch the film by its library path (/films/<id>/...), so a film outside the library cannot play yet (INTEGRATE-player.md)
+  const url = rel.startsWith('..') ? null : `/${rel.split(path.sep).join('/')}/`;
   const isScene = d => !!d && !path.relative(F.root, path.resolve(F.root, d)).startsWith('..') && fs.existsSync(path.join(F.root, d, 'scene.js'));
   if (sceneOverride && !isScene(sceneOverride)) throw Object.assign(new Error(`scene "${sceneOverride}" has no scene.js in the film`), { code: 404 });
   const one = sceneOverride || (isScene(MAP.prefer) ? MAP.prefer : null), sceneOf = id => one || (isScene(MAP.shots?.[id]) ? MAP.shots[id] : MAP.fallback), lanes = {};
-  const laneOf = scene => lanes[scene] ||= (() => {   // every acting path the scene's lane-paths.json names: s<N>/<character>/<step>/<vNNN>
+  const laneOf = scene => lanes[scene] ||= (() => {
     const lp = path.join(F.root, scene, 'lane-paths.json'), takes = [], lists = {}; if (!fs.existsSync(lp)) return { takes, lists };
     const walk = v => { if (typeof v === 'string') { const m = v.match(/acting\/(s\d+)\/([^/]+)\/([^/]+)\/(v\d+)\//); if (m) takes.push({ shot: m[1], char: m[2], step: m[3], ver: m[4], path: v }); const c = v.match(/cast-list\/(s\d+)\//); if (c) lists[c[1]] = v; } else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
     walk(readJson(lp)); return { takes, lists };
   })();
   const newestIn = dir => fs.existsSync(dir) ? fs.readdirSync(dir).filter(v => /^v\d+$/.test(v)).sort().pop() || null : null;
-  const heroHits = {};   // hero versions a scene loads itself (e.g. truck v004 in world-fresh-s6)
+  const heroHits = {};
   const heroOf = scene => heroHits[scene] ||= (() => { const out = {}; const d = path.join(F.root, scene); for (const f of fs.existsSync(d) ? fs.readdirSync(d).filter(f => f.endsWith('.js')) : []) for (const m of fs.readFileSync(path.join(d, f), 'utf8').matchAll(/production\/assets\/hero\/([a-z0-9-]+)\/(v\d+)\//g)) out[m[1]] = m[2]; return out; })();
   const vehicles = {}, hd = path.join(F.root, 'production/assets/hero');
   for (const name of fs.existsSync(hd) ? fs.readdirSync(hd).sort() : []) {
     const vers = fs.readdirSync(path.join(hd, name)).filter(v => /^v\d+$/.test(v)).sort(), st = v => { const f = path.join(hd, name, v, 'status.json'); try { return fs.existsSync(f) ? readJson(f) : null; } catch { return { status: 'unreadable' }; } };
-    if (!vers.some(v => st(v))) continue;   // only assets that go through the tester (a status.json somewhere)
+    if (!vers.some(v => st(v))) continue;
     const ok = [...vers].reverse().find(v => passed(st(v))), newest = vers[vers.length - 1], file = (v, f) => fs.existsSync(path.join(hd, name, v, f)) ? `production/assets/hero/${name}/${v}/${f}` : null;
     const versions = vers.filter(v => file(v, 'model.glb') && file(v, 'lod-1.glb')).map(v => ({ ver: v, status: st(v)?.status || null, passed: passed(st(v)), lod1: file(v, 'lod-1.glb'), sockets: file(v, 'sockets.json') }));
     vehicles[name] = { versions, newest, newestStatus: st(newest)?.status || null, passed: ok ? { ver: ok, glb: file(ok, 'model.glb'), lod2: file(ok, 'lod-2.glb'), sockets: file(ok, 'sockets.json') } : null };

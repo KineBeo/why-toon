@@ -1,8 +1,6 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><title>shot player frame</title>
 <script>
-// Shot player frame (shot-player.js puts it in an iframe). The film's own scene page is not loaded; its scene.js is imported here instead,
-// with <base> on the scene folder so the scene's relative fetches resolve exactly as in its index.html. #scene=<scene folder url>
 window.SP_SELF = new URL('.', location.href).href;
 window.SP_SCENE = new URLSearchParams(location.hash.slice(1)).get('scene');
 if (window.SP_SCENE) document.write('<base href="' + window.SP_SCENE.replace(/"/g, '') + '">');
