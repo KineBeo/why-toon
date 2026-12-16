@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { loadTree, resolve as resolvePath } from './paths.mjs';
+import { loadTree, resolve as resolvePath, parse as parsePath } from './paths.mjs';
 
 const argv = process.argv;
 const word = argv[2] || '';
