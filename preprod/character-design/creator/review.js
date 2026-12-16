@@ -44,7 +44,8 @@ function mockCreator() {
 
 export async function boot() {
   const css = el('link', { rel: 'stylesheet', href: 'review.css' }); document.head.append(css);
-  if (!window.CREATOR) window.CREATOR = mockCreator();
+  for (let i = 0; i < 300 && !(window.CREATOR && window.CREATOR.openActing); i++) await new Promise(r => setTimeout(r, 100));
+  if (!window.CREATOR || !window.CREATOR.openActing) window.CREATOR = mockCreator();
   const C = window.CREATOR;
   const S = { cat: await loadCatalog(), kind: 'all', shot: 'all', open: null, playing: false, loop: true, speed: 1, shuttle: 0, fpsRead: 0, tab: 'board' };
   const root = el('div', { id: 'review', 'data-mode': 'board' }); document.body.append(root);
