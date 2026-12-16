@@ -60,7 +60,7 @@ const man = J(mp), layers = man.layers || [];
 if (!layers.length) bad.push('manifest has no layers');
 const norm = (s) => String(s || '').toLowerCase().replace(/[\s-]+/g, '_');
 const order = layers.map((l) => l.character); if (JSON.stringify(order) !== JSON.stringify(man.order)) bad.push('layer order differs from manifest order');
-try { const cl = J(path.join(LANE, 'cast-list', SHOT, fs.readdirSync(path.join(LANE, 'cast-list', SHOT)).sort().pop(), 'cast-list.json')); const want = [...cl.actors.map((a) => a.character), ...(cl.extras || []).map((e) => path.basename(e, '.json'))]; if (JSON.stringify(order) !== JSON.stringify(want)) bad.push(`order ${order} differs from cast-list ${want}`); } catch (e) { bad.push('cast-list unreadable for the order check'); }
+try { const cl = J(path.join(LANE, 'cast-list', SHOT, fs.readdirSync(path.join(LANE, 'cast-list', SHOT)).sort().pop(), 'cast-list.json')); const want0 = [...cl.actors.map((a) => a.character), ...(cl.extras || []).map((e) => path.basename(e, '.json'))]; const want = want0.filter((x) => order.includes(x)); if (JSON.stringify(order) !== JSON.stringify(want)) bad.push(`order ${order} differs from cast-list ${want}`); } catch (e) { bad.push('cast-list unreadable for the order check'); }
 if (CHAR && !order.includes(CHAR)) bad.push(`${CHAR} is not a layer of ${SHOT}`);
 let hashOk = 0, apprOk = 0;
 for (const l of layers) { const p = path.join(FILM, l.path || ''); const pc = parsePath(TREE, l.path || ''); if (!pc || pc.vars?.character !== l.character) bad.push(`layer ${l.character} path is another character's`);

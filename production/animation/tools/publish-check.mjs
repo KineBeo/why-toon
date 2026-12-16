@@ -59,8 +59,9 @@ const stepDir = path.dirname(dir), vers = fs.readdirSync(stepDir).filter((x) => 
 const nums = vers.map((v) => (/^v\d{3}$/.test(v) ? +v.slice(1) : -1)).sort((a, b) => a - b);
 if (nums.includes(-1)) bad.push(`folder name outside vNNN: ${vers[nums.indexOf(-1)]}`);
 nums.filter((n) => n > 0).forEach((n, i, a) => { if (i && n !== a[i - 1] + 1) bad.push(`version gap before v${String(n).padStart(3, '0')}`); });
+const charDir = path.dirname(stepDir); for (const x of fs.readdirSync(charDir)) if (x !== '.DS_Store' && !TREE.variables.step.includes(x)) bad.push(`folder ${x} under the character has no step key`);
 const files = fs.readdirSync(dir).filter((f) => f !== '.DS_Store').sort();
-for (const f of files) { const fr = path.relative(FILM, path.join(dir, f)); if (!parsePath(TREE, fr)) bad.push(`file outside tree: ${fr}`); if (fs.statSync(path.join(dir, f)).mode & 0o222) bad.push(`writable: ${f}`); }
+for (const f of files) { const fr = path.relative(FILM, path.join(dir, f)); if (fs.statSync(path.join(dir, f)).isDirectory()) { bad.push(`file outside tree: ${fr} is a folder`); continue; } if (!parsePath(TREE, fr)) bad.push(`file outside tree: ${fr}`); if (fs.statSync(path.join(dir, f)).mode & 0o222) bad.push(`writable: ${f}`); }
 let meta; try { meta = J(path.join(dir, 'meta.json')); } catch (e) { closed(`${rel}/meta.json missing or unreadable (a vNNN with no meta)`); }
 const listed = new Map((meta.files || []).map((x) => [x.file, x.sha256]));
 for (const [f, h] of listed) { const p = path.join(dir, f); if (!fs.existsSync(p)) bad.push(`meta lists missing ${f}`); else if (sha(p) !== h) bad.push(`sha256 differs: ${f}`); }
@@ -74,7 +75,7 @@ const dp = path.join(dir, 'deps.json'); if (!fs.existsSync(dp)) bad.push('deps.j
   for (const [k, v] of Object.entries(deps)) { if (!v || typeof v !== 'object' || !v.path) continue; pins++;
     if (/latest/i.test(JSON.stringify(v)) || /(^|\/)work\//.test(v.path)) { bad.push(`dep ${k} on latest or a work path`); pinBad++; continue; }
     const p = path.join(v.side === 'core' ? CORE : FILM, v.path); if (!v.sha256) { bad.push(`dep ${k} has no sha256`); pinBad++; } else if (!fs.existsSync(p)) { bad.push(`dep ${k} file missing ${v.path}`); pinBad++; } else if (sha(p) !== v.sha256) { bad.push(`dep ${k} sha256 differs`); pinBad++; } } }
-const tree = crypto.createHash('sha256').update(files.map((f) => `${f} ${sha(path.join(dir, f))}`).join('\n')).digest('hex');
+const tree = crypto.createHash('sha256').update(files.filter((f) => fs.statSync(path.join(dir, f)).isFile()).map((f) => `${f} ${sha(path.join(dir, f))}`).join('\n')).digest('hex');
 const sp = path.join(stepDir, 'status.json'); let rec = null; try { const st = J(sp); rec = (st.history || [st]).filter((h) => h.version === VER && h.tree_sha256).pop()?.tree_sha256; } catch (e) { /* none */ }
 if (!rec) bad.push('status.json has no publish tree sha256 for this version'); else if (rec !== tree) bad.push('publish tree sha256 differs from status.json');
 const line = `${rel}: ${files.length} files, meta sha256 ${[...listed].length}/${files.length - 1}, deps ${pins} pins (${pinBad} bad), versions ${nums.length}, tree ${tree.slice(0, 10)}`;

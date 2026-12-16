@@ -63,7 +63,7 @@ let pairs = 0, noBd = 0;
 const frames = [...new Set(names.flatMap((n) => ch[n].map((k) => k[0])))].sort((a, b) => a - b);
 const story = act?.story?.length ? [...act.story].sort((a, b) => a - b) : frames;
 const moveBetween = (a, b) => names.some((n) => Math.abs(evalKeys(ch[n], b, 'linear') - evalKeys(ch[n], a, 'linear')) > DRIFT);
-const bdFrames = act?.breakdowns?.length ? act.breakdowns : frames;
+const bdFrames = act?.breakdowns?.length ? act.breakdowns.filter((f) => frames.includes(f)) : frames;
 for (let i = 0; i + 1 < story.length; i++) {
   const a = story[i], b = story[i + 1]; if (b - a <= BG || !moveBetween(a, b)) continue; pairs++;
   if (!bdFrames.some((f) => f > a && f < b)) { noBd++; bad.push(`no breakdown f${a}-f${b}`); }
@@ -104,6 +104,7 @@ for (const [p, c] of PAIRS) { if (!ch[p] || !ch[c]) continue; const sp = series(
   if (ap < DRIFT) continue; ftN++; const ratio = ac / ap; let best = -9; for (let lag = 0; lag <= SET[1]; lag++) best = Math.max(best, pearson(sp.slice(0, sp.length - lag), sc.slice(lag)));
   ftMin = Math.min(ftMin, ratio); corrMax = Math.max(corrMax, best); if (ratio < FT || best > CORR) { ftBad++; bad.push(`follow ${p}->${c} ratio ${ratio.toFixed(2)} corr ${best.toFixed(2)}`); } }
 if (!ftN) bad.push('no parent/child pair with motion to measure follow-through');
+if (process.env.GATE_DEBUG) console.error(JSON.stringify({ bad }));
 const line = `${path.relative(FILM, takeDir())} ${kind}: breakdown pairs ${pairs} missing ${noBd}; drift max ${driftMax.toFixed(3)} (${drift}/${driftN} over ${DRIFT})${driftNote}; outside keys ${outside}; d2 flips ${flips}; overshoot keys ${osKeys}/${allKeys} (${share.toFixed(2)}); settle ${settleN} measured ${settleBad} bad [${settleList.slice(0, 6)}]; follow ${ftN} pairs min ratio ${ftN ? ftMin.toFixed(2) : 'n/a'} max corr ${ftN ? corrMax.toFixed(2) : 'n/a'}`;
 out(!bad.length, bad.length ? `${line}; first: ${bad[0]}` : line);
 })(); } catch (e) { closed(`error ${e.message}`); }

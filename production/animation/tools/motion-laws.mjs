@@ -83,7 +83,7 @@ const amp = (h) => { const [a, b] = h; let m = 0; for (const p of [HR, HL, RT]) 
   const bigH = holds.filter((h) => h[1] - h[0] >= 9), dead = bigH.filter((h) => amp(h) < T.DEAD_AMP).length, bad = bigH.length ? dead / bigH.length : 0;
   put('LAW-3', 'SNAPPY-HOLDS', share >= T.HOLD_SHARE && snap >= T.SNAP_MIN && bad <= T.BAD_HOLD_SHARE, `hold ${(share * 100).toFixed(0)}% snap ${snap.toFixed(2)} dead ${dead}/${bigH.length}`, holds.length);
   const long = holds.filter((h) => h[1] - h[0] + 1 >= T.DEAD_FR); put('ANTI-2', 'DEAD-PAUSE', !long.some((h) => amp(h) < T.DEAD_AMP), `${long.filter((h) => amp(h) < T.DEAD_AMP).length} dead of ${long.length} holds >= 1 s`, long.length); }
-{ const bend = HD[0].map((_, i) => Math.abs(BD[1][i] + BD[4][i]) * 180 / Math.PI), p90 = pct(bend, 0.9), vr = p90 - pct(bend, 0.1); let ex = 0; for (let i = 1; i + 1 < N; i++) if ((bend[i] - bend[i - 1]) * (bend[i + 1] - bend[i]) < 0 && Math.abs(bend[i] - bend[i - 1]) > 0.5) ex++;
+{ const bend = HD[0].map((_, i) => Math.abs(BD[1][i] + BD[4][i]) * 180 / Math.PI), p90 = pct(bend, 0.9), vr = p90 - pct(bend, 0.1); let ex = 0; for (let i = 1; i + 1 < N; i++) if ((bend[i] - bend[i - 1]) * (bend[i + 1] - bend[i]) < 0 && Math.abs(bend[i] - bend[i - 1]) > 0.1) ex++;
   put('LAW-4', 'LINE-OF-ACTION', p90 >= T.LOA_MIN && vr >= T.LOA_VAR, `bend p90 ${p90.toFixed(1)} deg, spread ${vr.toFixed(1)} deg`, ex); }
 { const dev = BD[5].map((v) => Math.abs(v - 1)), a = pct(dev, 0.95); let runs = 0, on = false; for (const d of dev) { if (d > a * 0.5 && !on) { runs++; on = true; } if (d <= a * 0.5) on = false; }
   put('LAW-5', 'SQUASH-STRETCH', a >= T.SQ_MIN, `stretch p95 ${(a * 100).toFixed(1)}%`, runs); }

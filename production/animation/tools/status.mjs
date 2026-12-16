@@ -55,7 +55,7 @@ try { await (async () => {
 // Shape: top level { status, version, by, at, note, approval_ref? } (the Creator writes these and may add fields) plus, from this tool's writer:
 //   seq, prev_sha, history: [{ status, version, by, at, note, seq, prev_sha, approval_ref?, checks?: [{path, sha256}], sha256?, tree_sha256? }], ids: { builder, tester, approver }, waivers?: [].
 // prev_sha of entry n = sha256 of the JSON of entry n-1 (key order as written); the first entry has prev_sha null; the top level repeats the last entry.
-const STEPS = TREE.variables.step, SIGN = process.env.SIGNOFFS || path.join(os.homedir(), 'lemo-signoffs', path.basename(FILM) + '.jsonl');
+const STEPS = TREE.variables.step, SIGN = process.env.SIGNOFFS || path.join(os.homedir(), 'lemo-signoffs', path.basename(path.dirname(fs.realpathSync(path.join(FILM, 'pipeline')))) + '.jsonl');
 const norm = (s) => String(s || '').toLowerCase().replace(/[\s-]+/g, '_');
 const LEGAL = new Set(['wip>review', 'review>approved', 'approved>superseded', 'stale>wip', 'approved>retake', 'on_hold>wip', 'wip>on_hold']);
 const stPath = (step) => path.join(path.dirname(takeDir(step, 'v001')), 'status.json');
