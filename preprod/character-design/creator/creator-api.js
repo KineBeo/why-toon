@@ -20,8 +20,12 @@ function create(film) {
   }
   function begin(id, kind) { const tok = ++seq; setState('loading', { id, kind, since: performance.now(), info: null }); return tok; }
 
+  const stageWin = () => fr?.dataset.kind === 'stage' ? fr.contentWindow?.STAGE?.load && fr.contentWindow : null;
   function mount(tok, query) {
-    const mine = frame(`stage.html?film=${encodeURIComponent(film)}&${query}`, '#2b2e33');
+    const warm = stageWin();
+    let mine = fr;
+    if (warm) { fr.style.visibility = ''; warm.STAGE.load(query); }
+    else { mine = frame(`stage.html?film=${encodeURIComponent(film)}&${query}`, '#2b2e33'); mine.dataset.kind = 'stage'; }
     timer = setInterval(() => {
       if (tok !== seq) return clearInterval(timer);
       const S = mine.contentWindow?.STAGE; if (!S) return;
@@ -82,7 +86,10 @@ function create(film) {
       try { const ids = (await catalog()).acting.filter(a => a.shot === String(shot).toLowerCase() && a.format !== 'legacy').map(a => a.id); if (tok !== seq) return; if (!ids.length) throw new Error(`Shot ${shot} has no take-v1 acting.`); mount(tok, `acting=${ids.map(encodeURIComponent).join(',')}`); } catch (e) { fail(tok, e); }
     },
     openModel(id, o = {}) { const tok = begin(id, 'model'); mount(tok, `model=${encodeURIComponent(id)}${o.version ? `&version=${encodeURIComponent(o.version)}` : ''}`); },
-    closeStage() { seq++; clearInterval(timer); fr?.remove(); fr = null; legacy = null; setState('idle', { id: null, kind: null }); },
+    closeStage() {
+      seq++; clearInterval(timer); legacy = null;
+      if (stageWin()) { fr.contentWindow.STAGE.unload(); fr.style.visibility = 'hidden'; } else { fr?.remove(); fr = null; } setState('idle', { id: null, kind: null });
+    },
   };
 }
 

@@ -1,6 +1,7 @@
 import { install } from './creator-api.js';
+import { pickFilm } from './picker.js';
 
-const FILM = new URLSearchParams(location.search).get('film') || '';
+let FILM = '';
 const COLS = [
   { s: 'In Progress', c: '#d9822b', k: '1' },
   { s: 'In Review', c: '#3e63dd', k: '2' },
@@ -60,6 +61,7 @@ export async function boot() {
 
   async function loadCatalog() {
     try {
+      FILM = (await pickFilm()).id || '';
       if (!FILM) throw new Error('No film in the URL. Open the page with ?film=<id>.');
       const r = await fetch(`/creator-api/catalog?film=${encodeURIComponent(FILM)}`), j = await r.json().catch(() => null);
       if (!r.ok || !j?.acting) throw new Error(j?.error || `catalog: HTTP ${r.status}`);

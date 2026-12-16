@@ -7,7 +7,7 @@ import { resolveRules } from '../engine/resolve.js';
 import * as KIT from '../../world/kit/craft/index.js';
 import { makeTakePlayer } from '../../production/animation/tools/take-player.js';
 
-const Q = new URLSearchParams(location.search), FILM = Q.get('film'), FQ = `?film=${encodeURIComponent(FILM)}`;
+const FILM = new URLSearchParams(location.search).get('film'), FQ = `?film=${encodeURIComponent(FILM)}`;
 const filmUrl = p => `/creator-film/${encodeURIComponent(FILM)}/${p}`;
 const json = u => fetch(new URL(u, import.meta.url)).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
 const fj = p => fetch(filmUrl(p)).then(r => { if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); });
@@ -19,14 +19,14 @@ const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixel
 renderer.shadowMap.enabled = false;
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x3a3e44);
 const cam = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.05, 2000), controls = new OrbitControls(cam, renderer.domElement); controls.enableDamping = true;
-let dirty = true, orbiting = false;
+let dirty = true, orbiting = false, touched = false;
 controls.addEventListener('change', () => { dirty = true; });
-controls.addEventListener('start', () => { orbiting = true; });
+controls.addEventListener('start', () => { orbiting = true; touched = true; });
 controls.addEventListener('end', () => { orbiting = false; });
-addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); dirty = true; });
+addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); if (subject && !touched) fit(ST.view, true); dirty = true; });
 const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(4, 8, 5); scene.add(sun, new THREE.HemisphereLight(0xdfe8ff, 0x555a60, 1.1));
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshBasicMaterial({ color: 0x3a3e44 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.01; scene.add(ground);
-const loadGlb = u => new Promise((res, rej) => new GLTFLoader().load(u, g => res(g.scene), undefined, rej));
+const KEEP = new Set(scene.children), loadGlb = u => new Promise((res, rej) => new GLTFLoader().load(u, g => res(g.scene), undefined, rej));
 
 let tick = () => false, subject = null, facing = () => new THREE.Vector3(0, 0, 1), last = performance.now(), frames = 0, fpsT = last, msAcc = 0;
 const VIEWS = { front: [0, 0.12], side: [Math.PI / 2, 0.12], '3/4': [Math.PI / 5, 0.22], top: [0, 1.35] };
@@ -80,11 +80,14 @@ const normSockets = (raw, gaps) => {
   const seen = new Set();
   return new Proxy(o, { get: (t, k) => { if (t[k] || typeof k !== 'string' || !k.startsWith('socket-')) return t[k]; const p = /bed/.test(k) ? [0, 1.1, -1.8] : t['socket-seat-right-1'].p; if (!seen.has(k)) { seen.add(k); gaps.push(`${k} missing on model: stand-in position`); } return { p }; } });
 };
+let styleData;
+const loadStyle = async () => ({
+  STYLE: await Promise.all(['body', 'face', 'look', 'camera', 'audio', 'acting', 'palette', 'clearance', 'wear', 'gait', 'skin', 'layering'].map(async n => [n, await json(`../style/${n}.json`)])).then(Object.fromEntries),
+  EXPRESSIONS: await json('../style/expressions.json'),
+});
 async function openActing(ids) {
   ST.kind = 'acting';
-  const [STYLE, EXPRESSIONS, IDX, cat] = await Promise.all([
-    Promise.all(['body', 'face', 'look', 'camera', 'audio', 'acting', 'palette', 'clearance', 'wear', 'gait', 'skin', 'layering'].map(async n => [n, await json(`../style/${n}.json`)])).then(Object.fromEntries),
-    json('../style/expressions.json'), fetch(`/creator-api/index${FQ}`).then(r => r.json()), fetch(`/creator-api/catalog${FQ}`).then(r => r.json())]);
+  const [{ STYLE, EXPRESSIONS }, IDX, cat] = await Promise.all([styleData ??= loadStyle(), fetch(`/creator-api/index${FQ}`).then(r => r.json()), fetch(`/creator-api/catalog${FQ}`).then(r => r.json())]);
   const RL = resolveRules(STYLE, 'look').params, { toon, inked, KEY } = makeToon(RL); KEY.value.copy(sun.position).normalize();
   const items = cat.acting.filter(a => ids.includes(a.id)); if (!items.length) throw new Error(`no acting ${ids}`);
   const cache = new Map(), read = f => { if (!cache.has(f)) cache.set(f, json(IDX.url[f] || `../${f}`)); return cache.get(f); };
@@ -121,6 +124,7 @@ async function openActing(ids) {
   facing = () => new THREE.Vector3(0, 0, 1).applyQuaternion((roots.find(r => r.visible) || roots[0]).getWorldQuaternion(new THREE.Quaternion()));
   const one = subject, whole = new THREE.Box3(), n = 12;
   for (let k = 0; k <= n; k++) { poseFn(Math.round(f0 + (f1 - f0) * k / n)); whole.union(one()); }
+  await renderer.compileAsync(scene, cam);   // compile the take's shaders in parallel instead of blocking the main thread on the first render
   poseFn(f0); const r1 = one().getBoundingSphere(new THREE.Sphere()).radius, rAll = whole.getBoundingSphere(new THREE.Sphere()).radius;
   if (rAll <= r1 * 2.2) subject = () => whole.clone();
   fit('3/4'); subject = one;
@@ -139,8 +143,23 @@ async function openModel(id, version) {
   tick = dt => { if (!ST.turntable || orbiting) return false; pivot.rotation.y += dt * 0.5; return true; };
 }
 
-try {
-  if (Q.get('model')) await openModel(Q.get('model'), Q.get('version'));
-  else await openActing(Q.get('acting').split(','));
-  ST.ready = true; emit('loaded', ST.info);
-} catch (e) { ST.error = String(e && e.stack || e); console.error(e); emit('error', ST.error); }
+let loadSeq = 0, chain = Promise.resolve();
+function clearTake() {
+  for (const o of [...scene.children]) if (!KEEP.has(o)) { o.traverse(n => n.geometry?.dispose()); scene.remove(o); }   // materials stay undisposed: the renderer keeps their compiled programs for the next take
+  Object.assign(ST, { ready: false, error: null, playing: false, loop: true, speed: 1, ghost: false, turntable: false, gaps: [], vehicles: null, info: null, frame: 0, x: 0, range: [0, 1], view: '3/4', listeners: {} });
+  touched = false; tick = () => false; poseFn = null; subject = null; facing = () => new THREE.Vector3(0, 0, 1); dirty = true;
+}
+async function run(query, my) {
+  clearTake();
+  const Q = new URLSearchParams(query);
+  try {
+    if (Q.get('model')) await openModel(Q.get('model'), Q.get('version'));
+    else if (Q.get('acting')) await openActing(Q.get('acting').split(','));
+    else return;
+    if (my !== loadSeq) return;
+    ST.ready = true; emit('loaded', ST.info);
+  } catch (e) { if (my !== loadSeq) return; ST.error = String(e && e.stack || e); console.error(e); emit('error', ST.error); }
+}
+const load = query => { const my = ++loadSeq; ST.ready = false; ST.error = null; chain = chain.then(() => my === loadSeq && run(query, my)); return chain; };
+ST.load = load; ST.unload = () => { loadSeq++; ST.ready = false; chain = chain.then(clearTake); };
+load(location.search);

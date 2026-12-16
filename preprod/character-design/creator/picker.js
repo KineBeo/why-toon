@@ -27,8 +27,10 @@ function listView(list, { title, note = '', current = null, closable = false }) 
 const howTo = dirs => `<p class="fp-m">Một phim là một thư mục có <code>production/animation/tree.json</code>, nhân vật nằm trong <code>production/assets/characters/casts/</code>.
   Đặt thư mục phim vào một trong các chỗ sau rồi tải lại trang, hoặc chạy <code>serve.mjs --films &lt;thư mục&gt;</code>:</p><ul class="fp-d">${dirs.map(d => `<li><code>${esc(d)}</code></li>`).join('') || '<li>(chưa có thư mục phim nào)</li>'}</ul>`;
 
-// resolves to the selected film { id, root, ... }; never resolves while the user still has to pick
-export async function pickFilm() {
+// resolves to the selected film { id, root, ... }; never resolves while the user still has to pick. Memoized: app.js and review.js share one answer.
+let picked;
+export const pickFilm = () => picked ??= choose();
+async function choose() {
   const r = await (await fetch('/creator-api/films')).json(), list = r.films, want = new URLSearchParams(location.search).get('film');
   const hold = () => new Promise(() => {}), loadEl = document.getElementById('load'); const stop = () => { loadEl?.classList.add('gone'); return hold(); };
   window.CREATOR_FILMS = { list, dirs: r.dirs };

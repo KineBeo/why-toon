@@ -18,7 +18,7 @@ scripts/up.sh        # ~10 s the first time (APFS clone of the film), starts nod
 - Needs: macOS with Google Chrome (`CHROME=` to override), `playwright-core` in the library's `node_modules`.
 
 ## Doctor
-`scripts/doctor.sh` is read-only: our pid owns the port, the catalog loads, the scratch film is not the real film. Run it first when anything looks off.
+`scripts/doctor.sh` is read-only: our pid owns the port, the catalog loads, the scratch film is not the real film, the real index.html (no params) loads with no 4xx/5xx and the ĐANG TẢI loader gone within 15 s. Run it first when anything looks off.
 
 ## Drive
 ```

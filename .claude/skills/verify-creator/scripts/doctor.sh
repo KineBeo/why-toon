@@ -7,4 +7,5 @@ n=$(curl -sf "http://127.0.0.1:$PORT/creator-api/catalog?film=$FILM_ID" | node -
 [ "$n" = "24/12" ] || echo "WARN catalog is $n acting/models, the checks expect 24/12"
 [ -L "$SCRATCH/lib/films/$FILM_ID/_work" ] && [ -d "$SCRATCH/lib/films/$FILM_ID/production" ] || { echo "FAIL scratch film missing"; exit 1; }
 [ "$(cd "$SCRATCH/lib/films/$FILM_ID/production" && pwd -P)" != "$(cd "$FILM_ROOT/production" && pwd -P)" ] || { echo "FAIL scratch production IS the real film"; exit 1; }
-curl -sf "http://127.0.0.1:$PORT/characters/creator/index.html" >/dev/null 2>&1; echo "OK port $PORT pid $(cat "$SCRATCH/serve.pid") catalog $n scratch $SCRATCH"
+node "$SK/scripts/page-load.mjs" || exit 1
+echo "OK port $PORT pid $(cat "$SCRATCH/serve.pid") catalog $n page loads scratch $SCRATCH"
