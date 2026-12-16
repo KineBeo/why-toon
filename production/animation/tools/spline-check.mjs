@@ -88,6 +88,20 @@ for (const n of names) for (let i = 1; i < ch[n].length; i++) {
   const allowed = m === 'spline' ? 9 : flipsOf(prof), got = flipsOf(s);
   if (Math.abs(vb - va) > 1e-9 && got > allowed) { flips++; if (flips === 1) bad.push(`d2 flips ${n} f${fa}-f${fb} ${got}>${allowed}`); }
 }
+// take-v1 keys carry no ease tags and the take is linear between keys, so overshoot and kinks are measured on the keys themselves:
+// (a) a key outside its channel's own 2..98 percentile band by more than the band's own width (at least the pose drift limit) is an unmarked overshoot, (b) more than hold_reversals_max slope reversals (legs over 40x the channel's median key step, at least the drift limit) inside 10 frames is a d2 flip.
+let keyOut = 0, keyKink = 0;
+if (kind === 'take-v1') {
+  const HR = P('hold_reversals_max');
+  for (const n of names) { const k = ch[n]; if (k.length < 20) continue;
+    const vs = k.map((x) => x[1]).sort((a, b) => a - b), lo = vs[Math.floor(0.02 * vs.length)], hi = vs[Math.ceil(0.98 * vs.length) - 1];
+    const wd = Math.max(hi - lo, DRIFT); for (const [f, v] of k) if (v > hi + wd || v < lo - wd) { keyOut++; if (keyOut === 1) bad.push(`key outside channel band ${n} f${f} ${v.toFixed(3)} not in [${lo.toFixed(3)}, ${hi.toFixed(3)}]`); }
+    const steps = k.slice(1).map((x, i) => Math.abs(x[1] - k[i][1])).sort((a, b) => a - b), leg = Math.max(DRIFT, 40 * steps[Math.floor(steps.length / 2)]);
+    const rev = []; let last = 0;
+    for (let i = 1; i < k.length; i++) { const d = k[i][1] - k[i - 1][1]; if (Math.abs(d) < leg) continue; const sg = Math.sign(d); if (last && sg !== last) rev.push(k[i - 1][0]); last = sg; }
+    for (const f of rev) { const c = rev.filter((g) => g >= f && g < f + 10).length; if (c > HR) { keyKink++; if (keyKink === 1) bad.push(`kink ${n} f${f} ${c} reversals in 10 frames > ${HR}`); break; } } }
+  outside += keyOut; flips += keyKink;
+}
 const share = osKeys / (allKeys || 1);
 if (share > OVS) bad.push(`overshoot keys ${osKeys}/${allKeys} > ${OVS}`);
 // 4 settle: frames from the peak of an overshoot segment until the value is back inside DRIFT of its key
