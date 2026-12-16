@@ -148,12 +148,12 @@ function waitFrame() {
 }
 async function pick(id) {
   const s = data.shots.find(x => x.id === id); if (!s) return;
-  if (!U.acting && !s.sceneUrl) return loading('Phim nằm ngoài thư viện: cảnh previs chưa phát được (xem INTEGRATE-player.md).', true);
+  if (!s.sceneUrl) return loading('Phim nằm ngoài thư viện: cảnh previs chưa phát được (xem INTEGRATE-player.md).', true);
   cur = s; U.playing = false; shotList(); sync(); $('#spscene').innerHTML = `Cảnh previs diễn xuất: <b>${esc(s.scene.split('/').pop())}</b>`;
-  const key = U.acting ? 'acting:' + s.id : s.sceneUrl;
+  const key = (U.acting ? 'acting:' : '') + s.sceneUrl;
   if (sceneUrl !== key) {
     sceneUrl = key; frameWin = null; sync(); loading(`ĐANG TẢI CẢNH ${s.scene.split('/').pop()}…`);
-    $('#spf').src = U.acting ? `${new URL('acting-frame.html', import.meta.url).href}?r=${Date.now()}#film=${encodeURIComponent(film)}&shot=${s.id}&f0=${s.f0}&f1=${s.f1}&fps=${data.fps}` : `${new URL('shot-frame.html', import.meta.url).href}#scene=${encodeURIComponent(new URL(s.sceneUrl, location.origin).href)}`;
+    $('#spf').src = `${new URL('shot-frame.html', import.meta.url).href}#scene=${encodeURIComponent(new URL(s.sceneUrl, location.origin).href)}${U.acting ? '&acting=1' : ''}`;
     try { frameWin = await waitFrame(); } catch (e) { frameWin = null; sceneUrl = null; return loading('Lỗi tải cảnh:\n' + e.message, true); }
     if (cur !== s) return;
     const A = frameWin.SP.api; frameWin.SP.onFrame = onFrame;
