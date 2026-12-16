@@ -46,7 +46,8 @@ function normStatus(raw) {
 
 async function readStatus(file) {
   const j = await readJson(file);
-  return j ? normStatus(j) : "In Review";
+  const rec = j && typeof j === "object" ? j : {};
+  return { status: j ? normStatus(j) : "In Review", by: rec.by || null, at: rec.at || null, note: rec.note || "", reviewedVersion: rec.version || null };
 }
 
 function vehicleOf(...sources) {
@@ -103,7 +104,7 @@ async function actingCatalog(filmRoot) {
         version,
         format: meta && meta.format === "take-v1" ? "take-v1" : "legacy",
         dir: rel,
-        status: await readStatus(path.join(filmRoot, stepRel, "status.json")),
+        ...(await readStatus(path.join(filmRoot, stepRel, "status.json"))),
         statusFile: `${stepRel}/status.json`,
         props: propsOf(meta, curves),
         vehicle: vehicleOf(meta, curves, layer),
@@ -129,7 +130,9 @@ async function modelEntry(filmRoot, kind, name, relBase) {
       glb: "model.glb",
       lod1: (await exists(path.join(dirAbs, "lod-1.glb"))) ? "lod-1.glb" : null,
       sockets: (await exists(path.join(dirAbs, "sockets.json"))) ? "sockets.json" : null,
-      status: await readStatus(path.join(dirAbs, "status.json")),
+      ...(await readStatus(path.join(dirAbs, "status.json"))),
+      versions: (await Promise.all(versions.map(async (v) => ((await exists(path.join(filmRoot, relBase, v, "model.glb"))) ? v : null)))).filter(Boolean),
+      poster: (await exists(path.join(dirAbs, "clay/three-quarter.png"))) ? `${rel}/clay/three-quarter.png` : null,
       statusFile: `${rel}/status.json`,
     };
   }
@@ -161,10 +164,17 @@ function today() {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
-export async function setStatus(filmRoot, item, status, note) {
-  if (!STATUSES.includes(status)) throw new Error(`bad status: ${status}`);
+export const NOTE_MAX = 2000;
+
+export async function setStatus(filmRoot, item, status, note, by) {
+  if (!STATUSES.includes(status)) throw Object.assign(new Error(`bad status: ${status}`), { code: 400 });
+  note = typeof note === "string" ? note.trim() : "";
+  if (note.length > NOTE_MAX) throw Object.assign(new Error(`note is ${note.length} characters, the limit is ${NOTE_MAX}`), { code: 400 });
+  if (status === "Retake" && !note) throw Object.assign(new Error("a Retake needs a note that says what to fix"), { code: 400 });
+  by = String(by || "").trim().slice(0, 40);
+  if (!by) throw Object.assign(new Error("by is required: who made this decision"), { code: 400 });
   const at = new Date().toISOString();
-  const record = { status, version: item.version, by: "kai", at, note: note || "" };
+  const record = { status, version: item.version, by, at, note };
   const file = path.join(filmRoot, item.statusFile);
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(file, JSON.stringify(record, null, 2) + "\n");
@@ -175,7 +185,7 @@ export async function setStatus(filmRoot, item, status, note) {
       : path.join(filmRoot, "production/assets/qc", `${today()}-creator`);
     const notesFile = path.join(dir, "notes.json");
     const list = (await readJson(notesFile)) || [];
-    list.push({ id: item.id, version: item.version, status, note: note || "", by: "kai", at });
+    list.push({ id: item.id, version: item.version, status, note, by, at });
     await fs.mkdir(dir, { recursive: true });
     await fs.writeFile(notesFile, JSON.stringify(list, null, 2) + "\n");
   }

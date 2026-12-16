@@ -3,7 +3,8 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-const SP = window.SP = { ready: false, error: null, stat: { fps: 0, ms: 0, x: 0, playing: false }, onFrame: null };
+const SP = window.SP = { ready: false, error: null, stat: { fps: 0, ms: 0, x: 0, playing: false }, onFrame: null,
+  snapshot(w = 192) { if (!R) return null; draw(S.x); const src = R.domElement, h = Math.round(w * src.height / src.width), c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(src, 0, 0, w, h); return c.toDataURL('image/jpeg', 0.72); } };
 let R = null, G = null, WR = null;
 const S = { light: true, x: 0, f0: 0, f1: 1, fps: 30, playing: false, speed: 1, loop: true, cam: 'shot', hidden: new Set(), onion: { on: false, n: 3, id: null }, dirty: true, resetOrbit: false };
 
@@ -199,6 +200,19 @@ SP.api = {
   resetCam() { if (S.cam === 'orbit') S.resetOrbit = true; S.dirty = true; },
   onion(o) { Object.assign(S.onion, o); S.dirty = true; },
   async light(on) { S.light = on; await setLod(on); S.dirty = true; },
+  frameActing(id, view = '3/4') {
+    const c = CHARS[id] || Object.values(CHARS)[0]; if (!c || !controls) return false;
+    G.setState(S.x); c.root.updateMatrixWorld(true);
+    const b = new THREE.Box3().setFromObject(c.root); if (b.isEmpty()) return false;
+    const ctr = b.getCenter(new THREE.Vector3()), r = Math.max(0.35, b.getBoundingSphere(new THREE.Sphere()).radius);
+    const yaw = { front: 0, side: Math.PI / 2, '3/4': Math.PI / 5, top: 0 }[view] ?? Math.PI / 5, pitch = view === 'top' ? 1.35 : view === '3/4' ? 0.22 : 0.12;
+    const f = new THREE.Vector3(0, 0, 1).applyQuaternion(c.root.getWorldQuaternion(new THREE.Quaternion())).setY(0).normalize().applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+    f.y = Math.tan(pitch); f.normalize();
+    oc.fov = G.camera.fov; oc.aspect = G.camera.aspect; oc.near = 0.05; oc.far = 2000; oc.updateProjectionMatrix();
+    const vf = THREE.MathUtils.degToRad(oc.fov) / 2, hf = Math.atan(Math.tan(vf) * oc.aspect), d = r / Math.sin(Math.min(vf, hf)) * 1.08;
+    controls.target.copy(ctr); oc.position.copy(ctr).addScaledVector(f, d); oc.lookAt(ctr); controls.update();
+    S.cam = 'orbit'; controls.enabled = true; S.resetOrbit = false; S.dirty = true; return true;
+  },
   hero, heroPick,
   get state() { return { ...S, hidden: [...S.hidden] }; },
 };

@@ -171,6 +171,7 @@ async function pick(id) {
 export async function toggle(on = !el?.classList.contains('open')) {
   if (!el) build();
   el.classList.toggle('open', on); document.getElementById('shot')?.classList.toggle('on', on);
+  dispatchEvent(new CustomEvent('creator-shot', { detail: { open: on } }));
   if (!on) { U.playing = false; api()?.play(false); return; }
   film = new URLSearchParams(location.search).get('film');
   if (!film) { loading('Mở Creator với ?film=<id> để phát shot.', true); return; }

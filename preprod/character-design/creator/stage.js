@@ -11,7 +11,7 @@ const Q = new URLSearchParams(location.search), FILM = Q.get('film'), FQ = `?fil
 const filmUrl = p => `/creator-film/${encodeURIComponent(FILM)}/${p}`;
 const json = u => fetch(new URL(u, import.meta.url)).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
 const fj = p => fetch(filmUrl(p)).then(r => { if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); });
-const ST = window.STAGE = { ready: false, error: null, frame: 0, range: [0, 1], fps: 30, playing: false, kind: null, gaps: [], listeners: {}, stat: { fps: 0, ms: 0 } };
+const ST = window.STAGE = { ready: false, error: null, frame: 0, range: [0, 1], fps: 30, speed: 1, playing: false, loop: true, kind: null, gaps: [], listeners: {}, stat: { fps: 0, ms: 0 }, turntable: false, ghost: false, view: '3/4' };
 const emit = (e, d) => { for (const f of ST.listeners[e] || []) f(d); };
 ST.on = (e, f) => { (ST.listeners[e] ||= []).push(f); };
 
@@ -19,30 +19,59 @@ const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixel
 renderer.shadowMap.enabled = false;
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x2b2e33);
 const cam = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.05, 2000), controls = new OrbitControls(cam, renderer.domElement); controls.enableDamping = true;
-addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); });
+let dirty = true, orbiting = false;
+controls.addEventListener('change', () => { dirty = true; });
+controls.addEventListener('start', () => { orbiting = true; });
+controls.addEventListener('end', () => { orbiting = false; });
+addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); dirty = true; });
 const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(4, 8, 5); scene.add(sun, new THREE.HemisphereLight(0xdfe8ff, 0x555a60, 1.1));
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshBasicMaterial({ color: 0x3a3e44 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.01; scene.add(ground);
 const loadGlb = u => new Promise((res, rej) => new GLTFLoader().load(u, g => res(g.scene), undefined, rej));
 
-let tick = () => {}, dirty = true, last = performance.now(), frames = 0, fpsT = last, msAcc = 0;
-function frameCam(obj, dist = 3.2) {
-  const b = new THREE.Box3().setFromObject(obj), c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()).length();
-  controls.target.copy(c); cam.position.copy(c).add(new THREE.Vector3(0.6, 0.35, 1).normalize().multiplyScalar(Math.max(dist, s * 1.4))); controls.update();
+let tick = () => false, subject = null, facing = () => new THREE.Vector3(0, 0, 1), last = performance.now(), frames = 0, fpsT = last, msAcc = 0;
+const VIEWS = { front: [0, 0.12], side: [Math.PI / 2, 0.12], '3/4': [Math.PI / 5, 0.22], top: [0, 1.35] };
+function fit(view = ST.view, keepDir = false) {
+  const b = subject(); if (b.isEmpty()) return;
+  const c = b.getCenter(new THREE.Vector3()), r = Math.max(0.35, b.getBoundingSphere(new THREE.Sphere()).radius);
+  const vf = THREE.MathUtils.degToRad(cam.fov) / 2, hf = Math.atan(Math.tan(vf) * cam.aspect), d = r / Math.sin(Math.min(vf, hf)) * 1.08;
+  let dir;
+  if (keepDir) dir = cam.position.clone().sub(controls.target).normalize();
+  else { const [yaw, pitch] = VIEWS[view] || VIEWS['3/4'], f = facing().setY(0).normalize(); dir = f.applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw); dir.y = Math.tan(Math.min(pitch, 1.45)); dir.normalize(); ST.view = view; }
+  controls.target.copy(c); cam.position.copy(c).addScaledVector(dir, d); cam.near = Math.max(0.01, d / 200); cam.far = d * 200 + 50; cam.updateProjectionMatrix(); controls.update(); dirty = true;
 }
 function loop(now) {
   requestAnimationFrame(loop);
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
-  if (ST.playing && ST.kind === 'acting') { ST.x += dt * ST.fps; if (ST.x > ST.range[1]) ST.x = ST.range[0] + (ST.x - ST.range[1]); setFrame(Math.round(ST.x), true); }
-  const t0 = performance.now(); tick(dt); controls.update(); renderer.render(scene, cam); msAcc += performance.now() - t0; frames++;
+  if (ST.playing && ST.kind === 'acting') { ST.x += dt * ST.fps * ST.speed; if (ST.x > ST.range[1]) { if (ST.loop) ST.x = ST.range[0] + (ST.x - ST.range[1]); else { ST.x = ST.range[1]; ST.playing = false; } } setFrame(Math.round(ST.x), true); }
+  if (tick(dt)) dirty = true;
+  if (controls.update()) dirty = true;
+  if (!dirty) return;
+  dirty = false;
+  const t0 = performance.now(); renderer.render(scene, cam); msAcc += performance.now() - t0; frames++;
   if (now - fpsT >= 500) { ST.stat = { fps: Math.round(frames * 1000 / (now - fpsT)), ms: +(msAcc / frames).toFixed(2) }; frames = 0; msAcc = 0; fpsT = now; }
 }
 requestAnimationFrame(loop);
 
 let poseFn = null;
-function setFrame(f, fromLoop) { f = Math.max(ST.range[0], Math.min(ST.range[1], f)); if (!fromLoop) ST.x = f; if (f === ST.frame && fromLoop && !dirty) return; ST.frame = f; dirty = false; poseFn?.(f); emit('frame', f); }
+function setFrame(f, fromLoop) { f = Math.max(ST.range[0], Math.min(ST.range[1], f)); if (!fromLoop) ST.x = f; if (f === ST.frame && fromLoop) return; ST.frame = f; poseFn?.(f); dirty = true; emit('frame', f); }
+const ghostMats = new WeakMap();
+function setGhost(on) {
+  ST.ghost = !!on;
+  for (const v of Object.values(ST.vehicles || {})) v.g.traverse(o => {
+    if (!o.isMesh) return;
+    if (!ghostMats.has(o)) { const src = o.material, g = (Array.isArray(src) ? src : [src]).map(m => { const c = m.clone(); c.transparent = true; c.opacity = 0.22; c.depthWrite = false; return c; }); ghostMats.set(o, { src, g: Array.isArray(src) ? g : g[0] }); }
+    const m = ghostMats.get(o); o.material = on ? m.g : m.src;
+  });
+  dirty = true;
+}
 Object.assign(ST, { x: 0, scene, cam, controls,
-  play() { if (ST.x >= ST.range[1]) ST.x = ST.range[0]; ST.playing = true; }, pause() { ST.playing = false; },
-  seek(f) { ST.playing = false; setFrame(Math.round(f)); }, step(d) { ST.playing = false; setFrame(Math.round(ST.x) + d); } });
+  play() { if (ST.x >= ST.range[1]) ST.x = ST.range[0]; ST.playing = ST.kind === 'acting'; }, pause() { ST.playing = false; },
+  seek(f) { ST.playing = false; setFrame(Math.round(f)); }, step(d) { ST.playing = false; setFrame(Math.round(ST.x) + d); },
+  setLoop(on) { ST.loop = !!on; },
+  setSpeed(s) { ST.speed = Math.max(0.05, Math.min(4, +s || 1)); },
+  setView(v) { if (v === 'frame') fit(ST.view, true); else fit(v); },
+  setGhost, setTurntable(on) { ST.turntable = !!on; dirty = true; },
+  snapshot(w = 192) { renderer.render(scene, cam); const src = renderer.domElement, h = Math.round(w * src.height / src.width), c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(src, 0, 0, w, h); return c.toDataURL('image/jpeg', 0.72); } });
 
 const normSockets = (raw, gaps) => {
   const o = {}; for (const [k, v] of Object.entries(raw)) o[k] = Array.isArray(v) ? { p: v } : v?.p ? v : null;
@@ -85,9 +114,15 @@ async function openActing(ids) {
   const f0 = Math.min(...takes.map(t => t.take.frame_range[0])), f1 = Math.max(...takes.map(t => t.take.frame_range[1]));
   ST.range = [f0, f1]; ST.fps = takes[0].take.frame_rate || 30; ST.x = f0;
   poseFn = f => { for (const id of Object.keys(cast)) { const on = TP.inShot(f, null).includes(id); cast[id].rig.root.visible = on; if (on) TP.pose(id, cast[id], f, null); } TP.poseProps(f); };
-  setFrame(f0); const head = new THREE.Group(); for (const c of Object.values(cast)) head.add(c.rig.root.clone()); frameCam(Object.values(cast)[0].rig.root, 4);
-  const b = new THREE.Box3(); for (const c of Object.values(cast)) b.expandByObject(c.rig.root); for (const v of Object.values(vehicles)) b.expandByObject(v.g);
-  const ct = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3()).length(); controls.target.copy(ct); cam.position.copy(ct).add(new THREE.Vector3(0.6, 0.3, 1).normalize().multiplyScalar(Math.max(4, sz * 1.3))); controls.update();
+  setFrame(f0); ST.vehicles = vehicles;
+  const roots = Object.values(cast).map(c => c.rig.root), free = [...propObjs.values()];
+  subject = () => { const b = new THREE.Box3(); for (const r of roots) if (r.visible) b.expandByObject(r); for (const p of free) if (p.visible) b.expandByObject(p); if (b.isEmpty()) for (const r of roots) b.expandByObject(r); return b; };
+  facing = () => new THREE.Vector3(0, 0, 1).applyQuaternion((roots.find(r => r.visible) || roots[0]).getWorldQuaternion(new THREE.Quaternion()));
+  const one = subject, whole = new THREE.Box3(), n = 12;
+  for (let k = 0; k <= n; k++) { poseFn(Math.round(f0 + (f1 - f0) * k / n)); whole.union(one()); }
+  poseFn(f0); const r1 = one().getBoundingSphere(new THREE.Sphere()).radius, rAll = whole.getBoundingSphere(new THREE.Sphere()).radius;
+  if (rAll <= r1 * 2.2) subject = () => whole.clone();
+  fit('3/4'); subject = one;
   ST.info = { chars: Object.keys(cast), props: [...propObjs.keys()].map(id => ({ id, model: pickProp(id) })), vehicles: Object.keys(vehicles), gaps: ST.gaps };
 }
 
@@ -97,9 +132,10 @@ async function openModel(id, version) {
   const dir = version ? m.dir.replace(/v\d+$/, version) : m.dir;
   const mdl = await loadGlb(filmUrl(`${dir}/${m.lod1 || m.glb}`)), clay = new THREE.MeshStandardMaterial({ color: 0xbdbab4, roughness: 0.9, metalness: 0 });
   mdl.traverse(o => { if (o.isMesh) o.material = clay; });
-  const pivot = new THREE.Group(); pivot.add(mdl); scene.add(pivot); frameCam(pivot, 4);
+  const pivot = new THREE.Group(); pivot.add(mdl); scene.add(pivot);
+  subject = () => new THREE.Box3().setFromObject(mdl); facing = () => new THREE.Vector3(0, 0, 1); fit('3/4');
   ST.range = [0, 0]; ST.info = { id, version: version || m.version };
-  tick = dt => { if (!controls.state || true) pivot.rotation.y += dt * 0.5; };
+  tick = dt => { if (!ST.turntable || orbiting) return false; pivot.rotation.y += dt * 0.5; return true; };
 }
 
 try {

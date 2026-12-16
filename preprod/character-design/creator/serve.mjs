@@ -127,13 +127,18 @@ export function start(port = 0) {
         if (u.pathname === '/creator-api/shots') return api(() => shotsOf(fid, u.searchParams.get('scene')));
         if (u.pathname === '/creator-api/export' && q.method === 'POST') { let b = ''; q.on('data', d => { b += d; }); q.on('end', () => api(() => { const { cast, base, view } = JSON.parse(b); return exportCast(fid, cast, base, view); })); return; }
         if (u.pathname === '/creator-api/catalog') { import('./latest.mjs').then(L => L.catalog(filmOf(fid).root)).then(c => send(200, JSON.stringify(c), TYPES['.json'])).catch(e => send(typeof e.code === 'number' ? e.code : 400, JSON.stringify({ error: String(e.message) }), TYPES['.json'])); return; }
-        if (u.pathname === '/creator-api/status' && q.method === 'POST') { let b = ''; q.on('data', d => { b += d; }); q.on('end', async () => { try { const L = await import('./latest.mjs'), root = filmOf(fid).root, { id, kind, status, note } = JSON.parse(b), C = await L.catalog(root), item = (kind === 'model' ? C.models : C.acting).find(x => x.id === id); if (!item) throw Object.assign(new Error(`${kind} "${id}" not found`), { code: 404 }); send(200, JSON.stringify(await L.setStatus(root, item, status, note)), TYPES['.json']); } catch (e) { send(typeof e.code === 'number' ? e.code : 400, JSON.stringify({ error: String(e.message) }), TYPES['.json']); } }); return; }
+        if (u.pathname === '/creator-api/status' && q.method === 'POST') { let b = ''; q.on('data', d => { b += d; }); q.on('end', async () => { try { const L = await import('./latest.mjs'), root = filmOf(fid).root, { id, kind, status, note, by } = JSON.parse(b), C = await L.catalog(root), item = (kind === 'model' ? C.models : C.acting).find(x => x.id === id); if (!item) throw Object.assign(new Error(`${kind} "${id}" not found`), { code: 404 }); send(200, JSON.stringify(await L.setStatus(root, item, status, note, by)), TYPES['.json']); } catch (e) { send(typeof e.code === 'number' ? e.code : 400, JSON.stringify({ error: String(e.message) }), TYPES['.json']); } }); return; }
         let x;
         if (u.pathname.startsWith('/creator-film/')) { const [, id, ...rest] = u.pathname.slice(1).split('/'); x = resolveRequest(filmOf(decodeURIComponent(id)).root, '/' + rest.join('/')); }
         else if (!inLib && (u.pathname === CORE_URL || u.pathname.startsWith(CORE_URL + '/'))) x = resolveRequest(CORE, q.url.slice(CORE_URL.length) || '/');
         else x = resolveRequest(LIB, q.url);
         if (x.status) return send(x.status, 'no');
-        fs.readFile(x.path, (e, d) => e ? send(404, 'not found') : send(200, d, TYPES[path.extname(x.path)] || 'application/octet-stream'));
+        fs.stat(x.path, (se, st) => {
+          if (se || !st.isFile()) return send(404, 'not found');
+          const tag = `"${st.size.toString(36)}-${Math.floor(st.mtimeMs).toString(36)}"`, cache = u.pathname.startsWith('/node_modules/') ? 'max-age=86400' : 'no-cache';
+          if (q.headers['if-none-match'] === tag) { r.writeHead(304, { ETag: tag, 'Cache-Control': cache }); return r.end(); }
+          fs.readFile(x.path, (e, d) => { if (e) return send(404, 'not found'); r.writeHead(200, { 'Content-Type': TYPES[path.extname(x.path)] || 'application/octet-stream', 'Cache-Control': cache, ETag: tag }); r.end(d); });
+        });
       } catch (e) { send(typeof e.code === "number" ? e.code : 400, String(e.message)); }
     });
     s.listen(port, '127.0.0.1', () => res({ server: s, port: s.address().port, url: `http://127.0.0.1:${s.address().port}${CORE_URL}/${CHAR_REL}/creator/index.html` }));

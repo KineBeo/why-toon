@@ -1,53 +1,92 @@
-export function install(C) {
-  const film = new URLSearchParams(location.search).get('film') || C.filmId || '';
+let shared = null;
+
+function create(film) {
   const listeners = {}, emit = (e, d) => { for (const f of listeners[e] || []) f(d); };
-  let fr = null, win = null, timer = 0;
-  let legacy = null;
-  const api = () => legacy || (win?.STAGE?.ready ? win.STAGE : null);
-  function mount(query) {
+  const state = { status: 'idle', id: null, kind: null, error: null, since: 0 };
+  const insets = { top: 0, bottom: 0 };
+  let fr = null, timer = 0, seq = 0, legacy = null, speed = 1;
+  const host = () => document.getElementById('stage') || document.body;
+  const api = () => legacy || (fr?.contentWindow?.STAGE?.ready ? fr.contentWindow.STAGE : null);
+  const getJson = async u => { const r = await fetch(u); const j = await r.json().catch(() => null); if (!r.ok) throw new Error(j?.error || `${u}: HTTP ${r.status}`); return j; };
+  const catalog = () => getJson(`/creator-api/catalog?film=${encodeURIComponent(film)}`);
+
+  function setState(status, extra = {}) { Object.assign(state, { status, error: null }, extra); emit(status === 'ready' ? 'loaded' : status, status === 'ready' ? state.info : status === 'error' ? state.error : state); }
+  function fail(tok, err) { if (tok !== seq) return; clearInterval(timer); setState('error', { error: String(err?.message || err) }); }
+  function frame(src, bg) {
     clearInterval(timer); fr?.remove(); legacy = null;
-    fr = document.createElement('iframe'); fr.id = 'creator-stage-frame'; fr.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;z-index:5;background:#2b2e33';
-    fr.src = `stage.html?film=${encodeURIComponent(film)}&${query}`; (document.getElementById('stage') || document.body).append(fr); win = fr.contentWindow;
-    let hooked = false;
+    fr = document.createElement('iframe'); fr.id = 'creator-stage-frame'; fr.dataset.testid = 'stage-frame';
+    fr.style.cssText = `position:absolute;left:0;right:0;top:${insets.top}px;bottom:${insets.bottom}px;width:100%;height:calc(100% - ${insets.top + insets.bottom}px);border:0;z-index:5;background:${bg}`;
+    fr.src = src; host().append(fr); return fr;
+  }
+  function begin(id, kind) { const tok = ++seq; setState('loading', { id, kind, since: performance.now(), info: null }); return tok; }
+
+  function mount(tok, query) {
+    const mine = frame(`stage.html?film=${encodeURIComponent(film)}&${query}`, '#2b2e33');
     timer = setInterval(() => {
-      const S = fr?.contentWindow?.STAGE; win = fr?.contentWindow; if (!S) return;
-      if (S.error) { clearInterval(timer); emit('error', S.error); return; }
-      if (S.ready && !hooked) { hooked = true; S.on('frame', f => emit('frame', f)); emit('loaded', S.info); emit('frame', S.frame); clearInterval(timer); }
+      if (tok !== seq) return clearInterval(timer);
+      const S = mine.contentWindow?.STAGE; if (!S) return;
+      if (S.error) return fail(tok, S.error);
+      if (!S.ready) return;
+      clearInterval(timer); S.setSpeed?.(speed); S.on('frame', f => emit('frame', f));
+      setState('ready', { info: S.info }); emit('frame', S.frame);
     }, 50);
   }
-  const t = {
-    play: () => api()?.play(), pause: () => api()?.pause(), seek: f => api()?.seek(f), step: d => api()?.step(d),
-    get fps() { return api()?.fps ?? 30; }, get frame() { return api()?.frame ?? 0; }, get range() { return api()?.range ?? [0, 0]; }, get playing() { return !!api()?.playing; },
-    get stat() { return api()?.stat; },
-  };
-  C.transport = t;
-  C.on = (e, fn) => { (listeners[e] ||= []).push(fn); };
-  async function mountLegacy(item) {
-    clearInterval(timer); fr?.remove(); legacy = null;
-    const shots = await fetch(`/creator-api/shots?film=${encodeURIComponent(film)}`).then(r => r.json()), sh = shots.shots.find(x => x.id.toLowerCase() === item.shot);
-    if (!sh?.sceneUrl) { emit('error', `legacy take ${item.id}: no scene for shot ${item.shot}`); return; }
-    fr = document.createElement('iframe'); fr.id = 'creator-stage-frame'; fr.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;z-index:5;background:#0e0f11';
-    fr.src = `shot-frame.html#scene=${encodeURIComponent(new URL(sh.sceneUrl, location.origin).href)}&acting=1`; (document.getElementById('stage') || document.body).append(fr);
-    const mine = fr; let hooked = false;
+
+  async function mountLegacy(tok, item) {
+    const shots = await getJson(`/creator-api/shots?film=${encodeURIComponent(film)}`), sh = shots.shots.find(x => x.id.toLowerCase() === item.shot);
+    if (tok !== seq) return;
+    if (!sh?.sceneUrl) throw new Error(`No scene data for shot ${item.shot}: /creator-api/shots has no sceneUrl for it, so this legacy take cannot be shown.`);
+    const mine = frame(`shot-frame.html#scene=${encodeURIComponent(new URL(sh.sceneUrl, location.origin).href)}&acting=1`, '#2b2e33');
+    const f0 = item.frames?.[0] ?? sh.f0, f1 = item.frames?.[1] ?? sh.f1 - 1;
     timer = setInterval(() => {
-      const w = mine.contentWindow, sp = w?.SP; if (!sp) return;
-      if (sp.error || w.SP_ERROR) { clearInterval(timer); emit('error', sp.error || w.SP_ERROR); return; }
-      if (!sp.ready || hooked) return; hooked = true; clearInterval(timer);
-      const A = sp.api, f0 = item.frames[0], f1 = item.frames[1]; A.setShot(f0, f1 + 1, 30); A.loop(true);
-      const L = { ready: true, kind: 'legacy', fps: 30, range: [f0, f1], playing: false, stat: sp.stat, x: f0, listeners: [],
-        get frame() { return Math.round(sp.stat.x ?? this.x); },
-        play() { A.play(true); L.playing = true; }, pause() { A.play(false); L.playing = false; }, seek(f) { L.pause(); A.seek(f); }, step(d) { L.pause(); A.step(d); },
-        on(e, fn) { if (e === 'frame') L.listeners.push(fn); } };
-      sp.onFrame = ({ x, playing, stat }) => { L.x = x; L.playing = playing; L.stat = stat; for (const fn of L.listeners) fn(Math.round(x)); emit('frame', Math.round(x)); };
-      legacy = L; emit('loaded', { id: item.id, legacy: true }); emit('frame', f0);
+      if (tok !== seq) return clearInterval(timer);
+      const w = mine.contentWindow, sp = w?.SP; if (!sp && !w?.SP_ERROR) return;
+      if (sp?.error || w.SP_ERROR) return fail(tok, sp?.error || w.SP_ERROR);
+      if (!sp.ready) return;
+      clearInterval(timer);
+      const A = sp.api; A.setShot(f0, f1 + 1, 30); A.loop(true); A.speed(speed); A.frameActing?.(item.character);
+      const L = { ready: true, kind: 'legacy', fps: 30, range: [f0, f1], playing: false, x: f0,
+        get frame() { return Math.round(L.x); }, get stat() { return sp.stat; }, get speed() { return speed; },
+        play() { A.play(true); L.playing = true; }, pause() { A.play(false); L.playing = false; }, seek(f) { L.pause(); L.x = f; A.seek(f); }, step(d) { L.pause(); A.step(d); L.x = Math.round(A.state.x); },
+        setSpeed(s) { A.speed(s); }, setLoop(on) { A.loop(on); }, setView(v) { A.frameActing?.(item.character, v); }, setGhost() {}, setTurntable() {}, snapshot: w2 => sp.snapshot?.(w2) || null };
+      let lastF = null;
+      sp.onFrame = ({ x, playing }) => { L.x = x; L.playing = playing; const f = Math.round(x); if (f !== lastF) { lastF = f; emit('frame', f); } };
+      legacy = L; setState('ready', { info: { id: item.id, legacy: true, chars: [item.character] } }); emit('frame', f0);
     }, 100);
   }
-  C.openActing = async id => {
-    const cat = await fetch(`/creator-api/catalog?film=${encodeURIComponent(film)}`).then(r => r.json()), item = cat.acting.find(a => a.id === id);
-    if (item?.format === 'legacy') return mountLegacy(item);
-    mount(`acting=${encodeURIComponent(id)}`);
+
+  const transport = {
+    play: () => api()?.play(), pause: () => api()?.pause(), seek: f => api()?.seek(f), step: d => api()?.step(d),
+    get fps() { return api()?.fps ?? 30; }, get frame() { return api()?.frame ?? 0; }, get range() { return api()?.range ?? [0, 0]; },
+    get playing() { return !!api()?.playing; }, get stat() { return api()?.stat; }, get ready() { return !!api(); },
+    get speed() { return speed; }, set speed(s) { speed = +s || 1; api()?.setSpeed?.(speed); },
   };
-  C.openShot = async shot => { const cat = await fetch(`/creator-api/catalog?film=${encodeURIComponent(film)}`).then(r => r.json()); const ids = cat.acting.filter(a => a.shot === String(shot).toLowerCase()).map(a => a.id); mount(`acting=${ids.map(encodeURIComponent).join(',')}`); };
-  C.openModel = (id, o = {}) => mount(`model=${encodeURIComponent(id)}${o.version ? `&version=${o.version}` : ''}`);
-  C.closeStage = () => { clearInterval(timer); fr?.remove(); fr = null; win = null; };
+
+  return {
+    transport, stageState: state,
+    on: (e, fn) => { (listeners[e] ||= []).push(fn); },
+    setInsets(o) { Object.assign(insets, o); if (fr) { fr.style.top = `${insets.top}px`; fr.style.bottom = `${insets.bottom}px`; fr.style.height = `calc(100% - ${insets.top + insets.bottom}px)`; } },
+    setView: v => api()?.setView?.(v), setLoop: on => api()?.setLoop?.(on), setGhost: on => api()?.setGhost?.(on), setTurntable: on => api()?.setTurntable?.(on),
+    snapshot: w => { try { return api()?.snapshot?.(w) || null; } catch { return null; } },
+    async openActing(id, item) {
+      const tok = begin(id, 'acting');
+      try {
+        item ||= (await catalog()).acting.find(a => a.id === id);
+        if (tok !== seq) return;
+        if (!item) throw new Error(`No acting take "${id}" in the catalog.`);
+        if (item.format === 'legacy') await mountLegacy(tok, item); else mount(tok, `acting=${encodeURIComponent(id)}`);
+      } catch (e) { fail(tok, e); }
+    },
+    async openShot(shot) {
+      const tok = begin(`shot:${shot}`, 'acting');
+      try { const ids = (await catalog()).acting.filter(a => a.shot === String(shot).toLowerCase() && a.format !== 'legacy').map(a => a.id); if (tok !== seq) return; if (!ids.length) throw new Error(`Shot ${shot} has no take-v1 acting.`); mount(tok, `acting=${ids.map(encodeURIComponent).join(',')}`); } catch (e) { fail(tok, e); }
+    },
+    openModel(id, o = {}) { const tok = begin(id, 'model'); mount(tok, `model=${encodeURIComponent(id)}${o.version ? `&version=${encodeURIComponent(o.version)}` : ''}`); },
+    closeStage() { seq++; clearInterval(timer); fr?.remove(); fr = null; legacy = null; setState('idle', { id: null, kind: null }); },
+  };
+}
+
+export function install(C) {
+  shared ||= create(new URLSearchParams(location.search).get('film') || C.filmId || '');
+  return Object.assign(C, shared);
 }
