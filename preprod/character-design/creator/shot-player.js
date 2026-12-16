@@ -7,7 +7,7 @@ const ICON = {
   eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', bolt: '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
 };
 const ic = n => `<svg class="ic" viewBox="0 0 24 24">${ICON[n]}</svg>`;
-const KIND = { taxi: 'Taxi', truck: 'Xe tải', car: 'Ô tô', van: 'Xe van' };
+const KIND = { taxi: 'Taxi', truck: 'Truck', car: 'Car', van: 'Van' };
 const css = `
 #shot.on{color:var(--acc-t);background:var(--acc-bg)}
 #sp{position:fixed;inset:0;z-index:40;display:none;grid-template-columns:200px minmax(0,1fr) 300px;grid-template-rows:48px minmax(0,1fr) auto;background:var(--bg);color:var(--txt)}
@@ -46,22 +46,22 @@ const $ = s => el.querySelector(s), api = () => frameWin?.SP?.ready ? frameWin.S
 
 function build() {
   const st = document.createElement('style'); st.textContent = css; document.head.append(st);
-  el = document.createElement('div'); el.id = 'sp'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Phát shot');
-  el.innerHTML = `<div class="hd">${ic('cam')}<b>Phát shot</b><span class="lab" id="spfilm" style="margin:0 0 0 8px"></span><span class="lab" id="spscene" style="margin:0 0 0 12px" title="Cảnh previs dùng để xem diễn xuất, không phải bộ cảnh Stuttgart của bản dựng"></span><span class="grow"></span><button class="btn chip on" id="spmode" title="Chỉ diễn xuất: không có bối cảnh, giữ đồ cầm và xe của nhân vật">Chỉ diễn xuất</button><span class="lab" id="spmsg" style="margin:0"></span><button class="ibtn" id="spx" title="Đóng (Esc)" aria-label="Đóng">${ic('x')}</button></div>
-  <div class="col l" id="spshots" aria-label="Danh sách shot"></div>
-  <div class="view"><iframe id="spf" title="Cảnh của shot"></iframe><div class="ld" id="spld">Chọn một shot bên trái</div><div class="fps" id="spfps" title="Số khung vẽ mỗi giây · thời gian vẽ một khung">FPS –</div></div>
+  el = document.createElement('div'); el.id = 'sp'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Shot player');
+  el.innerHTML = `<div class="hd">${ic('cam')}<b>Shot player</b><span class="lab" id="spfilm" style="margin:0 0 0 8px"></span><span class="lab" id="spscene" style="margin:0 0 0 12px" title="The previs scene used to view acting, not the Stuttgart set of the final build"></span><span class="grow"></span><button class="btn chip on" id="spmode" title="Acting only: no set, keeps held props and the character's vehicle">Acting only</button><span class="lab" id="spmsg" style="margin:0"></span><button class="ibtn" id="spx" title="Close (Esc)" aria-label="Close">${ic('x')}</button></div>
+  <div class="col l" id="spshots" aria-label="Shot list"></div>
+  <div class="view"><iframe id="spf" title="Shot scene"></iframe><div class="ld" id="spld">Pick a shot on the left</div><div class="fps" id="spfps" title="Frames drawn per second, time to draw one frame">FPS –</div></div>
   <div class="col r">
-   <div class="sec"><h3>Máy quay</h3><div class="row"><button class="btn chip on" id="spcs">${ic('cam')}Máy shot</button><button class="btn chip" id="spco">${ic('orbit')}Tự do</button><button class="btn chip" id="spcr" title="Đặt máy tự do về đúng máy shot ở khung này">${ic('reset')}Đặt lại</button></div></div>
-   <div class="sec"><h3>Hiển thị</h3><div class="row"><button class="btn chip on" id="splight" title="Nhẹ: lod-2, không hậu kỳ (GTAO, bloom), tỉ lệ điểm ảnh 1">${ic('bolt')}Nhẹ</button><button class="btn chip" id="spfull" title="Hình đầy đủ: bật lại hậu kỳ như bản render">Hình đầy đủ</button></div></div>
-   <div class="sec"><h3>Bóng mờ<span class="grow"></span><button id="spon">Tắt</button></h3>
-    <div class="row"><select id="spgof" aria-label="Bóng mờ của nhân vật"></select><input type="range" class="n" id="spn" min="3" max="8" step="1" value="3" aria-label="Số khung trước và sau"><span class="lab" id="spnl" style="margin:0">±3 khung</span></div>
-    <div class="lab">Xanh: khung trước · cam: khung sau.</div></div>
-   <div class="sec"><h3>Nhân vật<span class="grow"></span><button id="spca">Hiện hết</button></h3><div id="spchars"></div></div>
-   <div class="sec"><h3>Xe<span class="grow"></span><button id="spva">Ẩn hết</button></h3><div id="spveh"></div><div id="spcars"></div></div>
+   <div class="sec"><h3>Camera</h3><div class="row"><button class="btn chip on" id="spcs">${ic('cam')}Shot camera</button><button class="btn chip" id="spco">${ic('orbit')}Free</button><button class="btn chip" id="spcr" title="Put the free camera back on the shot camera at this frame">${ic('reset')}Reset</button></div></div>
+   <div class="sec"><h3>Display</h3><div class="row"><button class="btn chip on" id="splight" title="Light: lod-2, no post (GTAO, bloom), pixel ratio 1">${ic('bolt')}Light</button><button class="btn chip" id="spfull" title="Full picture: post on, as in the render">Full picture</button></div></div>
+   <div class="sec"><h3>Onion skin<span class="grow"></span><button id="spon">Off</button></h3>
+    <div class="row"><select id="spgof" aria-label="Onion skin of character"></select><input type="range" class="n" id="spn" min="3" max="8" step="1" value="3" aria-label="Frames before and after"><span class="lab" id="spnl" style="margin:0">±3 frames</span></div>
+    <div class="lab">Blue: frames before. Orange: frames after.</div></div>
+   <div class="sec"><h3>Characters<span class="grow"></span><button id="spca">Show all</button></h3><div id="spchars"></div></div>
+   <div class="sec"><h3>Vehicles<span class="grow"></span><button id="spva">Hide all</button></h3><div id="spveh"></div><div id="spcars"></div></div>
   </div>
-  <div class="tb"><button class="btn big sq" id="spplay" title="Chạy / dừng (Space)" aria-label="Chạy dừng">${ic('play')}</button><button class="btn sq" id="spprev" title="Lùi 1 khung (←)" aria-label="Lùi một khung">${ic('prev')}</button><button class="btn sq" id="spnext" title="Tới 1 khung (→)" aria-label="Tới một khung">${ic('next')}</button>
-   <input type="range" id="spscrub" min="0" max="1" step="1" value="0" aria-label="Kéo khung"><span class="frm" id="spfrm">–</span><span class="sep"></span>
-   <button class="btn" data-spd="0.25">0.25×</button><button class="btn" data-spd="0.5">0.5×</button><button class="btn on" data-spd="1">1×</button><span class="sep"></span><button class="btn on" id="sploop">${ic('loop')}Lặp</button></div>`;
+  <div class="tb"><button class="btn big sq" id="spplay" title="Play / pause (Space)" aria-label="Play or pause">${ic('play')}</button><button class="btn sq" id="spprev" title="Back 1 frame (←)" aria-label="Back one frame">${ic('prev')}</button><button class="btn sq" id="spnext" title="Forward 1 frame (→)" aria-label="Forward one frame">${ic('next')}</button>
+   <input type="range" id="spscrub" min="0" max="1" step="1" value="0" aria-label="Timeline"><span class="frm" id="spfrm">–</span><span class="sep"></span>
+   <button class="btn" data-spd="0.25">0.25×</button><button class="btn" data-spd="0.5">0.5×</button><button class="btn on" data-spd="1">1×</button><span class="sep"></span><button class="btn on" id="sploop">${ic('loop')}Loop</button></div>`;
   document.body.append(el);
   $('#spx').onclick = () => toggle(false);
   $('#spmode').onclick = () => { U.acting = !U.acting; sceneUrl = null; sync(); if (cur) pick(cur.id); };
@@ -94,7 +94,7 @@ function hide(key, on = !U.hidden.has(key)) { if (on) U.hidden.add(key); else U.
 
 function shotList() {
   $('#spshots').innerHTML = data.shots.map(s => `<button class="sh${cur?.id === s.id ? ' on' : ''}" data-shot="${s.id}"><b>${s.id}</b><span>${((s.f1 - s.f0) / data.fps).toFixed(1)}s</span>
-    <small>khung ${s.f0}–${s.f1 - 1} · ${s.chars.length} người${s.cars.length ? ` · ${s.cars.length} xe` : ''}${s.scene !== data.shots[0].scene && s.scene ? ' · ' + esc(s.scene.split('/').pop()) : ''}</small></button>`).join('');
+    <small>frames ${s.f0}–${s.f1 - 1} · ${s.chars.length} people${s.cars.length ? ` · ${s.cars.length} vehicles` : ''}${s.scene !== data.shots[0].scene && s.scene ? ' · ' + esc(s.scene.split('/').pop()) : ''}</small></button>`).join('');
 }
 const carsOf = (s, k) => [...new Set(data.shots.filter(x => x.sceneUrl === s.sceneUrl).flatMap(x => x.cars.filter(c => c.kind === k).map(c => c.i)))];
 const vehPick = k => { const v = data.vehicles[k]; return U.veh[k] ?? v?.passed?.ver ?? 'previs'; };
@@ -103,32 +103,32 @@ function vehLabel(s) {
   const kinds = [...new Set(s.cars.map(c => c.kind))];
   return kinds.map(k => {
     const v = data.vehicles[k], inScene = s.hero[k], n = s.cars.filter(c => c.kind === k).length;
-    const use = v?.passed ? `<b>hero ${v.passed.ver}</b> (qua tester)` : inScene ? `<b>bản trong cảnh</b> (hero ${inScene})` : '<b>bản previs của cảnh</b>';
-    const why = v && !v.passed ? ` · mới nhất ${v.newest}: ${v.newestStatus ? esc(v.newestStatus) : 'chưa có status'}, chưa qua tester` : '';
-    const sel = `<select data-veh="${esc(k)}" aria-label="Bản xe ${esc(k)}"><option value="previs">previs (khối của cảnh)</option>${(v?.versions || []).slice().reverse().map(x => `<option value="${x.ver}"${vehPick(k) === x.ver ? ' selected' : ''}>${x.ver} · ${x.passed ? 'đã qua' : 'đang soát'}</option>`).join('')}</select>`;
+    const use = v?.passed ? `<b>hero ${v.passed.ver}</b> (qua tester)` : inScene ? `<b>version in the scene</b> (hero ${inScene})` : '<b>previs version of the scene</b>';
+    const why = v && !v.passed ? ` · latest ${v.newest}: ${v.newestStatus ? esc(v.newestStatus) : 'no status'}, not passed by the tester` : '';
+    const sel = `<select data-veh="${esc(k)}" aria-label="Vehicle version ${esc(k)}"><option value="previs">previs (scene blocks)</option>${(v?.versions || []).slice().reverse().map(x => `<option value="${x.ver}"${vehPick(k) === x.ver ? ' selected' : ''}>${x.ver} · ${x.passed ? 'passed' : 'in review'}</option>`).join('')}</select>`;
     return `<div class="lab">${KIND[k] || esc(k)} ×${n}: ${use}${why}<br>${sel}</div>`;
-  }).join('') || '<div class="lab">Shot này không có xe.</div>';
+  }).join('') || '<div class="lab">This shot has no vehicles.</div>';
 }
 function lists() {
   const s = cur; if (!s) return;
   const live = api()?.info().chars || [];
   const chars = s.chars.filter(c => live.includes(c.id) || c.take);
   $('#spchars').innerHTML = chars.map(c => { const k = 'char:' + c.id, t = c.take, newer = t && t.newestOnDisk && t.newestOnDisk > t.ver;
-    return `<div class="it${U.hidden.has(k) ? ' off' : ''}" data-hide="${k}" role="button" title="${t ? esc(t.path) : 'không có take trong lane'}">${ic('eye')}<b>${esc(c.id)}</b><small class="${newer ? 'new' : ''}">${t ? `${esc(t.step)} ${t.ver}${newer ? ` · có ${t.newestOnDisk}` : ''}` : 'không có take'}</small></div>`; }).join('')
-    + (s.extras ? `<div class="it${U.hidden.has('extras') ? ' off' : ''}" data-hide="extras" role="button">${ic('eye')}<b>Người qua đường</b><small>${s.extras} bộ đồ</small></div>` : '');
+    return `<div class="it${U.hidden.has(k) ? ' off' : ''}" data-hide="${k}" role="button" title="${t ? esc(t.path) : 'no take in the lane'}">${ic('eye')}<b>${esc(c.id)}</b><small class="${newer ? 'new' : ''}">${t ? `${esc(t.step)} ${t.ver}${newer ? ` · has ${t.newestOnDisk}` : ''}` : 'no take'}</small></div>`; }).join('')
+    + (s.extras ? `<div class="it${U.hidden.has('extras') ? ' off' : ''}" data-hide="extras" role="button">${ic('eye')}<b>Passers-by</b><small>${s.extras} outfits</small></div>` : '');
   $('#spveh').innerHTML = vehLabel(s);
   const vs = $('#spveh').querySelectorAll('[data-veh]'); for (const e of vs) { if (vehPick(e.dataset.veh) === 'previs') e.value = 'previs'; e.onchange = async () => { U.veh[e.dataset.veh] = e.value; await applyVeh(e.dataset.veh); }; }
-  $('#spcars').innerHTML = s.cars.length > 40 ? `<div class="lab">${s.cars.length} xe: dùng "Ẩn hết" / "Hiện hết".</div>` : `<div class="row">${s.cars.map(c => `<button class="btn chip${U.hidden.has('car:' + c.i) ? ' off' : ' on'}" data-hide="car:${c.i}" title="${esc(KIND[c.kind] || c.kind)}">${esc(c.id)}</button>`).join('')}</div>`;
+  $('#spcars').innerHTML = s.cars.length > 40 ? `<div class="lab">${s.cars.length} vehicles: use "Hide all" / "Show all".</div>` : `<div class="row">${s.cars.map(c => `<button class="btn chip${U.hidden.has('car:' + c.i) ? ' off' : ' on'}" data-hide="car:${c.i}" title="${esc(KIND[c.kind] || c.kind)}">${esc(c.id)}</button>`).join('')}</div>`;
   const g = $('#spgof'); g.innerHTML = chars.filter(c => live.includes(c.id)).map(c => `<option value="${esc(c.id)}"${c.id === U.ghostOf ? ' selected' : ''}>${esc(c.id)}</option>`).join('');
   if (!chars.some(c => c.id === U.ghostOf)) { U.ghostOf = g.value || null; api()?.onion({ id: U.ghostOf }); }
 }
 function sync() {
   if (!el) return;
-  $('#spplay').innerHTML = ic(U.playing ? 'pause' : 'play'); $('#spmode').classList.toggle('on', U.acting); $('#spmode').textContent = U.acting ? 'Chỉ diễn xuất' : 'Cả cảnh';
+  $('#spplay').innerHTML = ic(U.playing ? 'pause' : 'play'); $('#spmode').classList.toggle('on', U.acting); $('#spmode').textContent = U.acting ? 'Acting only' : 'Whole scene';
   for (const b of el.querySelectorAll('[data-spd]')) b.classList.toggle('on', +b.dataset.spd === U.speed);
   $('#sploop').classList.toggle('on', U.loop); $('#spcs').classList.toggle('on', U.cam === 'shot'); $('#spco').classList.toggle('on', U.cam === 'orbit'); $('#spcr').disabled = U.cam !== 'orbit';
   $('#splight').classList.toggle('on', U.light); $('#spfull').classList.toggle('on', !U.light);
-  $('#spon').textContent = U.onion ? 'Bật' : 'Tắt'; $('#spon').style.color = U.onion ? 'var(--acc-t)' : ''; $('#spnl').textContent = `±${U.n} khung`;
+  $('#spon').textContent = U.onion ? 'On' : 'Off'; $('#spon').style.color = U.onion ? 'var(--acc-t)' : ''; $('#spnl').textContent = `±${U.n} frames`;
   for (const b of el.querySelectorAll('#spshots [data-shot]')) b.classList.toggle('on', b.dataset.shot === cur?.id);
   for (const b of el.querySelectorAll('[data-hide]')) { const off = U.hidden.has(b.dataset.hide); b.classList.toggle('off', off); if (b.classList.contains('chip')) b.classList.toggle('on', !off); }
   const ok = !!api(); for (const b of el.querySelectorAll('.tb button, .col.r button, .col.r select, .col.r input')) b.disabled = !ok;
@@ -136,25 +136,25 @@ function sync() {
 function onFrame(f) {
   const now = performance.now(); if (now - uiT < 80) return; uiT = now;
   if (!cur) return; const sc = $('#spscrub'); if (document.activeElement !== sc) sc.value = Math.round(f.x);
-  $('#spfrm').textContent = `khung ${Math.round(f.x)} · ${((f.x - cur.f0) / data.fps).toFixed(2)}s`;
+  $('#spfrm').textContent = `frame ${Math.round(f.x) - cur.f0 + 1} / ${cur.f1 - cur.f0}  ${((f.x - cur.f0) / data.fps).toFixed(2)} s  shot ${Math.round(f.x)}`;
   const fp = $('#spfps'); fp.textContent = `FPS ${f.stat.fps} · ${f.stat.ms} ms`; fp.classList.toggle('low', f.stat.fps > 0 && f.stat.fps < 30);
   if (U.playing !== f.playing) { U.playing = f.playing; sync(); }
 }
 const loading = (msg, bad = false) => { const l = $('#spld'); l.hidden = !msg; l.textContent = msg || ''; l.classList.toggle('bad', bad); };
 function waitFrame() {
   return new Promise((res, rej) => { const t0 = performance.now(); const go = () => { const w = $('#spf').contentWindow, sp = w?.SP;
-    if (sp?.ready) return res(w); if (sp?.error || w?.SP_ERROR) return rej(new Error(sp?.error || w.SP_ERROR)); if (performance.now() - t0 > 180000) return rej(new Error('cảnh tải quá 3 phút'));
+    if (sp?.ready) return res(w); if (sp?.error || w?.SP_ERROR) return rej(new Error(sp?.error || w.SP_ERROR)); if (performance.now() - t0 > 180000) return rej(new Error('the scene took over 3 minutes to load'));
     setTimeout(go, 250); }; go(); });
 }
 async function pick(id) {
   const s = data.shots.find(x => x.id === id); if (!s) return;
-  if (!s.sceneUrl) return loading('Phim nằm ngoài thư viện: cảnh previs chưa phát được (xem INTEGRATE-player.md).', true);
-  cur = s; U.playing = false; shotList(); sync(); $('#spscene').innerHTML = `Cảnh previs diễn xuất: <b>${esc(s.scene.split('/').pop())}</b>`;
+  if (!s.sceneUrl) return loading('The film is outside the library: its previs scene cannot play yet (see INTEGRATE-player.md).', true);
+  cur = s; U.playing = false; shotList(); sync(); $('#spscene').innerHTML = `Previs acting scene: <b>${esc(s.scene.split('/').pop())}</b>`;
   const key = (U.acting ? 'acting:' : '') + s.sceneUrl;
   if (sceneUrl !== key) {
-    sceneUrl = key; frameWin = null; sync(); loading(`ĐANG TẢI CẢNH ${s.scene.split('/').pop()}…`);
+    sceneUrl = key; frameWin = null; sync(); loading(`LOADING SCENE ${s.scene.split('/').pop()}…`);
     $('#spf').src = `${new URL('shot-frame.html', import.meta.url).href}#scene=${encodeURIComponent(new URL(s.sceneUrl, location.origin).href)}${U.acting ? '&acting=1' : ''}`;
-    try { frameWin = await waitFrame(); } catch (e) { frameWin = null; sceneUrl = null; return loading('Lỗi tải cảnh:\n' + e.message, true); }
+    try { frameWin = await waitFrame(); } catch (e) { frameWin = null; sceneUrl = null; return loading('Scene failed to load:\n' + e.message, true); }
     if (cur !== s) return;
     const A = frameWin.SP.api; frameWin.SP.onFrame = onFrame;
     A.loop(U.loop); A.speed(U.speed); A.cam(U.cam); await A.light(U.light); for (const k of U.hidden) A.hide(k, true);
@@ -162,7 +162,7 @@ async function pick(id) {
     for (const k of Object.keys(U.veh)) await applyVeh(k);
     if (heroes.length) $('#spmsg').textContent = 'xe hero: ' + JSON.stringify(await A.hero(heroes));
     const info = A.info(), maxI = Math.max(-1, ...data.shots.flatMap(x => x.cars.map(c => c.i)));
-    if (info.cars <= maxI) $('#spmsg').textContent = `cảnh có ${info.cars} xe, danh sách cần ${maxI + 1}: nút ẩn xe có thể lệch`;
+    if (info.cars <= maxI) $('#spmsg').textContent = `the scene has ${info.cars} vehicles, the list needs ${maxI + 1}: hide buttons may point at the wrong vehicle`;
   }
   loading(null); api().setShot(s.f0, s.f1, data.fps); api().onion({ on: U.onion, n: U.n, id: U.ghostOf });
   const sc = $('#spscrub'); sc.min = s.f0; sc.max = s.f1 - 1; sc.value = s.f0; lists(); onion(); sync();
@@ -174,11 +174,11 @@ export async function toggle(on = !el?.classList.contains('open')) {
   dispatchEvent(new CustomEvent('creator-shot', { detail: { open: on } }));
   if (!on) { U.playing = false; api()?.play(false); return; }
   film = new URLSearchParams(location.search).get('film');
-  if (!film) { loading('Mở Creator với ?film=<id> để phát shot.', true); return; }
+  if (!film) { loading('Open the Creator with ?film=<id> to play a shot.', true); return; }
   $('#spfilm').textContent = film;
-  if (!data) { loading('ĐANG ĐỌC DANH SÁCH SHOT…');
-    const scn = new URLSearchParams(location.search).get('scene'), r = await fetch(`/creator-api/shots?film=${encodeURIComponent(film)}${scn ? '&scene=' + encodeURIComponent(scn) : ''}`), j = await r.json(); if (!r.ok) return loading('Lỗi: ' + (j.error || r.status), true);
-    data = j; shotList(); loading('Chọn một shot bên trái'); }
+  if (!data) { loading('READING SHOT LIST…');
+    const scn = new URLSearchParams(location.search).get('scene'), r = await fetch(`/creator-api/shots?film=${encodeURIComponent(film)}${scn ? '&scene=' + encodeURIComponent(scn) : ''}`), j = await r.json(); if (!r.ok) return loading('Error: ' + (j.error || r.status), true);
+    data = j; shotList(); loading('Pick a shot on the left'); }
   sync();
 }
 window.CREATOR_SHOT = { toggle, pick, get data() { return data; }, get cur() { return cur; }, get frame() { return frameWin; }, get ui() { return { ...U, hidden: [...U.hidden] }; } };

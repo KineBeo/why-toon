@@ -154,9 +154,9 @@ export async function boot() {
       el('b', {}, `${done}/${all.length} reviewed`),
       el('div', { class: 'rv-stack' }, COLS.map(c => { const n = all.filter(i => i.status === c.s).length; return n ? el('i', { style: `--c:${c.c};flex:${n}` }) : null; })),
       el('span', {}, `${all.filter(i => i.status === 'Approved').length} approved`)) : null;
-    head.replaceChildren(el('div', { class: 'rv-brand' }, 'WHY TOON'), tabs, prog, el('span', { class: 'rv-sp' }),
+    head.replaceChildren(...[el('div', { class: 'rv-brand' }, 'WHY TOON'), tabs, prog, el('span', { class: 'rv-sp' }),
       el('button', { class: 'rv-icon', testid: 'rv-help-open', title: 'Keyboard shortcuts (?)', 'aria-label': 'Keyboard shortcuts', onclick: () => help(true) }, '?'),
-      el('button', { class: 'rv-icon', testid: 'rv-theme', title: 'Light / dark theme', 'aria-label': 'Toggle theme', onclick: () => { themeToggle(); header(); } }, document.documentElement.dataset.theme === 'light' ? '☾' : '☀'));
+      el('button', { class: 'rv-icon', testid: 'rv-theme', title: 'Light / dark theme', 'aria-label': 'Toggle theme', onclick: () => { themeToggle(); header(); } }, document.documentElement.dataset.theme === 'light' ? '☾' : '☀')].filter(Boolean));
   }
 
   function poster(it) {
