@@ -11,7 +11,7 @@ const Q = new URLSearchParams(location.search), FILM = Q.get('film'), FQ = `?fil
 const filmUrl = p => `/creator-film/${encodeURIComponent(FILM)}/${p}`;
 const json = u => fetch(new URL(u, import.meta.url)).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
 const fj = p => fetch(filmUrl(p)).then(r => { if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); });
-const ST = window.STAGE = { ready: false, error: null, frame: 0, range: [0, 1], fps: 30, playing: false, kind: null, listeners: {}, stat: { fps: 0, ms: 0 } };
+const ST = window.STAGE = { ready: false, error: null, frame: 0, range: [0, 1], fps: 30, playing: false, kind: null, gaps: [], listeners: {}, stat: { fps: 0, ms: 0 } };
 const emit = (e, d) => { for (const f of ST.listeners[e] || []) f(d); };
 ST.on = (e, f) => { (ST.listeners[e] ||= []).push(f); };
 
@@ -44,6 +44,13 @@ Object.assign(ST, { x: 0,
   play() { if (ST.x >= ST.range[1]) ST.x = ST.range[0]; ST.playing = true; }, pause() { ST.playing = false; },
   seek(f) { ST.playing = false; setFrame(Math.round(f)); }, step(d) { ST.playing = false; setFrame(Math.round(ST.x) + d); } });
 
+const normSockets = (raw, gaps) => {
+  const o = {}; for (const [k, v] of Object.entries(raw)) o[k] = Array.isArray(v) ? { p: v } : v?.p ? v : null;
+  for (const k of Object.keys(o)) if (!o[k]) delete o[k];
+  for (let i = 3; i <= 4; i++) { const n = `socket-seat-right-${i}`; if (!o[n] && o['socket-seat-right-2']) { const b = o['socket-seat-right-2'].p; o[n] = { p: [b[0] - 0.52 * (i - 2), b[1], b[2]] }; gaps.push(`${n} missing on model: placed 0.52 m beside right-2`); } }
+  const seen = new Set();
+  return new Proxy(o, { get: (t, k) => { if (t[k] || typeof k !== 'string' || !k.startsWith('socket-')) return t[k]; const p = /bed/.test(k) ? [0, 1.1, -1.8] : t['socket-seat-right-1'].p; if (!seen.has(k)) { seen.add(k); gaps.push(`${k} missing on model: stand-in position`); } return { p }; } });
+};
 async function openActing(ids) {
   ST.kind = 'acting';
   const [STYLE, EXPRESSIONS, IDX, cat] = await Promise.all([
@@ -59,7 +66,7 @@ async function openActing(ids) {
   const VEH = { taxidriver: 'taxi', 'worker-a': 'truck', 'worker-b': 'truck', 'worker-c': 'truck', 'worker-d': 'truck', 'worker-e': 'truck' };
   for (const { a, take } of takes) { if (VEH[a.character]) vk.add(VEH[a.character]); if (Object.values(take.props || {}).some(p => /door/.test(p.node || ''))) vk.add('truck'); }
   for (const k of vk) { const m = cat.models.find(x => x.name === k); if (!m) continue; const g = new THREE.Group(); g.name = k; const mdl = await loadGlb(filmUrl(`${m.dir}/${m.lod1 || m.glb}`)); g.add(mdl); scene.add(g);
-    vehicles[k] = { g, mdl, sockets: m.sockets ? await fj(`${m.dir}/${m.sockets}`) : null }; }
+    vehicles[k] = { g, mdl, sockets: m.sockets ? normSockets(await fj(`${m.dir}/${m.sockets}`), ST.gaps) : null }; }
   const propObjs = new Map(), propIds = [...new Set(takes.flatMap(({ take }) => Object.entries(take.props || {}).filter(([, p]) => !p.node).map(([id]) => id)))];
   const pickProp = id => { const n = id.replace(/_/g, '-'); const ks = Object.keys(IDX.props); return ks.find(k => k === n) || ks.find(k => k === n.split('-')[0]) || ks.find(k => k.startsWith(n.split('-')[0])) || null; };
   for (const id of propIds) {
@@ -81,7 +88,7 @@ async function openActing(ids) {
   setFrame(f0); const head = new THREE.Group(); for (const c of Object.values(cast)) head.add(c.rig.root.clone()); frameCam(Object.values(cast)[0].rig.root, 4);
   const b = new THREE.Box3(); for (const c of Object.values(cast)) b.expandByObject(c.rig.root); for (const v of Object.values(vehicles)) b.expandByObject(v.g);
   const ct = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3()).length(); controls.target.copy(ct); cam.position.copy(ct).add(new THREE.Vector3(0.6, 0.3, 1).normalize().multiplyScalar(Math.max(4, sz * 1.3))); controls.update();
-  ST.info = { chars: Object.keys(cast), props: [...propObjs.keys()].map(id => ({ id, model: pickProp(id) })), vehicles: Object.keys(vehicles) };
+  ST.info = { chars: Object.keys(cast), props: [...propObjs.keys()].map(id => ({ id, model: pickProp(id) })), vehicles: Object.keys(vehicles), gaps: ST.gaps };
 }
 
 async function openModel(id, version) {
