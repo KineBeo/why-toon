@@ -107,6 +107,17 @@ function freezeStatic(f0, f1) {
   kids.forEach((c, i) => { const a = sig[i][0]; if (c.isLight || c.isCamera || !sig[i].every(b => b.length === a.length && b.every((v, k) => v === a[k]))) return; c.traverse(o => { if (o !== c) o.matrixWorldAutoUpdate = false; }); c.matrixWorldAutoUpdate = true; n++; });
   return n;
 }
+
+function cacheDownRays() {
+  const o = THREE.Raycaster.prototype.intersectObjects, cache = new Map();
+  THREE.Raycaster.prototype.intersectObjects = function (objs, rec, out) {
+    const d = this.ray.direction;
+    if (rec !== true || out || d.x !== 0 || d.y !== -1 || d.z !== 0 || this.far !== 400 || this.near !== 0) return o.call(this, objs, rec, out);
+    const p = this.ray.origin, key = p.x + ',' + p.y + ',' + p.z + ',' + objs.length;
+    let h = cache.get(key); if (!h) { h = o.call(this, objs, rec); cache.set(key, h); }
+    return h.slice();
+  };
+}
 // ---- the frame step and the clock ----
 let frames = 0, fpsT = 0, msAcc = 0;
 function draw(x) {
@@ -161,7 +172,7 @@ try {
   document.documentElement.style.setProperty('--ar', `${R.domElement.width}/${R.domElement.height}`);
   oc = new THREE.PerspectiveCamera(); controls = new OrbitControls(oc, R.domElement); controls.enableDamping = true; controls.enabled = false;
   controls.addEventListener('change', () => { S.dirty = true; });
-  SP.R = R; SP.G = G; collect(); await setLod(true);
+  SP.R = R; SP.G = G; collect(); await setLod(true); cacheDownRays();
   await R.compileAsync?.(G.scene, G.camera);
   SP.ready = true; requestAnimationFrame(tick);
 } catch (e) { SP.error = String(e && e.stack || e); console.error(e); }
