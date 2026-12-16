@@ -1,0 +1,102 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { makeToon } from '../engine/toon.js';
+import { makeDresser } from '../engine/dress.js';
+import { resolveRules } from '../engine/resolve.js';
+import * as KIT from '../../world/kit/craft/index.js';
+import { makeTakePlayer } from '../../production/animation/tools/take-player.js';
+
+const Q = new URLSearchParams(location.search), FILM = Q.get('film'), FQ = `?film=${encodeURIComponent(FILM)}`;
+const filmUrl = p => `/creator-film/${encodeURIComponent(FILM)}/${p}`;
+const json = u => fetch(new URL(u, import.meta.url)).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
+const fj = p => fetch(filmUrl(p)).then(r => { if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); });
+const ST = window.STAGE = { ready: false, error: null, frame: 0, range: [0, 1], fps: 30, playing: false, kind: null, listeners: {}, stat: { fps: 0, ms: 0 } };
+const emit = (e, d) => { for (const f of ST.listeners[e] || []) f(d); };
+ST.on = (e, f) => { (ST.listeners[e] ||= []).push(f); };
+
+const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight); document.body.append(renderer.domElement);
+renderer.shadowMap.enabled = false;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x2b2e33);
+const cam = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.05, 2000), controls = new OrbitControls(cam, renderer.domElement); controls.enableDamping = true;
+addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); });
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(4, 8, 5); scene.add(sun, new THREE.HemisphereLight(0xdfe8ff, 0x555a60, 1.1));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshBasicMaterial({ color: 0x3a3e44 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.01; scene.add(ground);
+const loadGlb = u => new Promise((res, rej) => new GLTFLoader().load(u, g => res(g.scene), undefined, rej));
+
+let tick = () => {}, dirty = true, last = performance.now(), frames = 0, fpsT = last, msAcc = 0;
+function frameCam(obj, dist = 3.2) {
+  const b = new THREE.Box3().setFromObject(obj), c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()).length();
+  controls.target.copy(c); cam.position.copy(c).add(new THREE.Vector3(0.6, 0.35, 1).normalize().multiplyScalar(Math.max(dist, s * 1.4))); controls.update();
+}
+function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (ST.playing && ST.kind === 'acting') { ST.x += dt * ST.fps; if (ST.x > ST.range[1]) ST.x = ST.range[0] + (ST.x - ST.range[1]); setFrame(Math.round(ST.x), true); }
+  const t0 = performance.now(); tick(dt); controls.update(); renderer.render(scene, cam); msAcc += performance.now() - t0; frames++;
+  if (now - fpsT >= 500) { ST.stat = { fps: Math.round(frames * 1000 / (now - fpsT)), ms: +(msAcc / frames).toFixed(2) }; frames = 0; msAcc = 0; fpsT = now; }
+}
+requestAnimationFrame(loop);
+
+let poseFn = null;
+function setFrame(f, fromLoop) { f = Math.max(ST.range[0], Math.min(ST.range[1], f)); if (!fromLoop) ST.x = f; if (f === ST.frame && fromLoop && !dirty) return; ST.frame = f; dirty = false; poseFn?.(f); emit('frame', f); }
+Object.assign(ST, { x: 0,
+  play() { if (ST.x >= ST.range[1]) ST.x = ST.range[0]; ST.playing = true; }, pause() { ST.playing = false; },
+  seek(f) { ST.playing = false; setFrame(Math.round(f)); }, step(d) { ST.playing = false; setFrame(Math.round(ST.x) + d); } });
+
+async function openActing(ids) {
+  ST.kind = 'acting';
+  const [STYLE, EXPRESSIONS, IDX, cat] = await Promise.all([
+    Promise.all(['body', 'face', 'look', 'camera', 'audio', 'acting', 'palette', 'clearance', 'wear', 'gait', 'skin', 'layering'].map(async n => [n, await json(`../style/${n}.json`)])).then(Object.fromEntries),
+    json('../style/expressions.json'), fetch(`/creator-api/index${FQ}`).then(r => r.json()), fetch(`/creator-api/catalog${FQ}`).then(r => r.json())]);
+  const RL = resolveRules(STYLE, 'look').params, { toon, inked, KEY } = makeToon(RL); KEY.value.copy(sun.position).normalize();
+  const items = cat.acting.filter(a => ids.includes(a.id)); if (!items.length) throw new Error(`no acting ${ids}`);
+  const cache = new Map(), read = f => { if (!cache.has(f)) cache.set(f, json(IDX.url[f] || `../${f}`)); return cache.get(f); };
+  const dress = makeDresser({ STYLE, EXPRESSIONS, rules: RL, toon, inked, scene, read });
+  const takes = (await Promise.all(items.map(async a => ({ a, take: await fj(`${a.dir}/curves.json`).catch(() => null) })))).filter(t => t.take?.format === 'take-v1');
+  if (!takes.length) throw new Error('legacy');
+  const vehicles = {}, vk = new Set(); for (const { a, take } of takes) { for (const n of [take.anchor?.object, ...Object.values(take.props || {}).map(p => p.anchor)]) if (n && n !== 'world') vk.add(n); }
+  const VEH = { taxidriver: 'taxi', 'worker-a': 'truck', 'worker-b': 'truck', 'worker-c': 'truck', 'worker-d': 'truck', 'worker-e': 'truck' };
+  for (const { a, take } of takes) { if (VEH[a.character]) vk.add(VEH[a.character]); if (Object.values(take.props || {}).some(p => /door/.test(p.node || ''))) vk.add('truck'); }
+  for (const k of vk) { const m = cat.models.find(x => x.name === k); if (!m) continue; const g = new THREE.Group(); g.name = k; const mdl = await loadGlb(filmUrl(`${m.dir}/${m.lod1 || m.glb}`)); g.add(mdl); scene.add(g);
+    vehicles[k] = { g, mdl, sockets: m.sockets ? await fj(`${m.dir}/${m.sockets}`) : null }; }
+  const propObjs = new Map(), propIds = [...new Set(takes.flatMap(({ take }) => Object.entries(take.props || {}).filter(([, p]) => !p.node).map(([id]) => id)))];
+  const pickProp = id => { const n = id.replace(/_/g, '-'); const ks = Object.keys(IDX.props); return ks.find(k => k === n) || ks.find(k => k === n.split('-')[0]) || ks.find(k => k.startsWith(n.split('-')[0])) || null; };
+  for (const id of propIds) {
+    const pid = pickProp(id); let obj;
+    if (pid) { const p = IDX.props[pid], spec = await read(p.file), mod = await import(new URL(`../${p.file.replace(/\.json$/, '.js')}`, import.meta.url)); obj = mod.build(KIT, { toon, inked, spec }); }
+    else { obj = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.4), new THREE.MeshStandardMaterial({ color: 0xe08a2b })); }
+    obj.name = id; scene.add(obj); propObjs.set(id, obj);
+  }
+  const TP = makeTakePlayer({ THREE, anchor: n => vehicles[n]?.g || null, sockets: n => vehicles[n]?.sockets || null, prop: id => propObjs.get(id) || null,
+    node: (an, nn) => vehicles[an]?.mdl.getObjectByName(nn) || null });
+  const cast = {};
+  for (const { a, take } of takes) {
+    const castFile = `production/assets/characters/casts/${a.character}.json`, c = await fj(castFile);
+    const f = await dress(c); cast[a.character] = f; f.rig.root.name = a.character; TP.add(take);
+  }
+  const f0 = Math.min(...takes.map(t => t.take.frame_range[0])), f1 = Math.max(...takes.map(t => t.take.frame_range[1]));
+  ST.range = [f0, f1]; ST.fps = takes[0].take.frame_rate || 30; ST.x = f0;
+  poseFn = f => { for (const id of Object.keys(cast)) { const on = TP.inShot(f, null).includes(id); cast[id].rig.root.visible = on; if (on) TP.pose(id, cast[id], f, null); } TP.poseProps(f); };
+  setFrame(f0); const head = new THREE.Group(); for (const c of Object.values(cast)) head.add(c.rig.root.clone()); frameCam(Object.values(cast)[0].rig.root, 4);
+  const b = new THREE.Box3(); for (const c of Object.values(cast)) b.expandByObject(c.rig.root); for (const v of Object.values(vehicles)) b.expandByObject(v.g);
+  const ct = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3()).length(); controls.target.copy(ct); cam.position.copy(ct).add(new THREE.Vector3(0.6, 0.3, 1).normalize().multiplyScalar(Math.max(4, sz * 1.3))); controls.update();
+  ST.info = { chars: Object.keys(cast), props: [...propObjs.keys()].map(id => ({ id, model: pickProp(id) })), vehicles: Object.keys(vehicles) };
+}
+
+async function openModel(id, version) {
+  ST.kind = 'model';
+  const cat = await fetch(`/creator-api/catalog${FQ}`).then(r => r.json()), m = cat.models.find(x => x.id === id); if (!m) throw new Error(`no model ${id}`);
+  const dir = version ? m.dir.replace(/v\d+$/, version) : m.dir;
+  const mdl = await loadGlb(filmUrl(`${dir}/${m.lod1 || m.glb}`)), clay = new THREE.MeshStandardMaterial({ color: 0xbdbab4, roughness: 0.9, metalness: 0 });
+  mdl.traverse(o => { if (o.isMesh) o.material = clay; });
+  const pivot = new THREE.Group(); pivot.add(mdl); scene.add(pivot); frameCam(pivot, 4);
+  ST.range = [0, 0]; ST.info = { id, version: version || m.version };
+  tick = dt => { if (!controls.state || true) pivot.rotation.y += dt * 0.5; };
+}
+
+try {
+  if (Q.get('model')) await openModel(Q.get('model'), Q.get('version'));
+  else await openActing(Q.get('acting').split(','));
+  ST.ready = true; emit('loaded', ST.info);
+} catch (e) { ST.error = String(e && e.stack || e); console.error(e); emit('error', ST.error); }
