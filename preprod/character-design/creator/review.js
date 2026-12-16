@@ -48,7 +48,7 @@ export async function boot() {
   const visible = () => order(items().filter(i => (S.kind === 'all' || S.kind === i.kind) && (S.shot === 'all' || (i.kind === 'acting' && i.shot === S.shot))));
   const find = id => items().find(i => i.id === id);
   const raw = it => (it.kind === 'model' ? S.cat.models : S.cat.acting).find(x => x.id === it.id);
-  const posterKey = it => `rv.poster:${FILM}:${it.id}@${it.version}`;
+  const posterKey = it => `rv.poster:${FILM}:${it.id}@${it.version}.${it.stamp || 0}`;
   const isNew = it => it.reviewedVersion && it.reviewedVersion !== it.version;
 
   function toast(msg, { bad = false, action = null, ms = bad ? 8000 : 2600 } = {}) {

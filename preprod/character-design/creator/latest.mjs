@@ -22,6 +22,15 @@ async function exists(file) {
   }
 }
 
+async function stamp(file) {
+  try {
+    const st = await fs.stat(file);
+    return Math.round(st.mtimeMs);
+  } catch {
+    return 0;
+  }
+}
+
 async function dirs(dir, re) {
   let list;
   try {
@@ -108,6 +117,7 @@ async function actingCatalog(filmRoot) {
         statusFile: `${stepRel}/status.json`,
         props: propsOf(meta, curves),
         vehicle: vehicleOf(meta, curves, layer),
+        stamp: Math.max(await stamp(path.join(dirAbs, "meta.json")), await stamp(path.join(dirAbs, "curves.json"))),
         frames: (meta && meta.frame_range) || (curves && curves.frame_range) || null,
       });
     }
@@ -128,6 +138,7 @@ async function modelEntry(filmRoot, kind, name, relBase) {
       version,
       dir: rel,
       glb: "model.glb",
+      stamp: await stamp(path.join(dirAbs, "model.glb")),
       lod1: (await exists(path.join(dirAbs, "lod-1.glb"))) ? "lod-1.glb" : null,
       sockets: (await exists(path.join(dirAbs, "sockets.json"))) ? "sockets.json" : null,
       ...(await readStatus(path.join(dirAbs, "status.json"))),

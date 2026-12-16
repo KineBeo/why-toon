@@ -17,7 +17,7 @@ ST.on = (e, f) => { (ST.listeners[e] ||= []).push(f); };
 
 const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight); document.body.append(renderer.domElement);
 renderer.shadowMap.enabled = false;
-const scene = new THREE.Scene(); scene.background = new THREE.Color(0x2b2e33);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x3a3e44);
 const cam = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.05, 2000), controls = new OrbitControls(cam, renderer.domElement); controls.enableDamping = true;
 let dirty = true, orbiting = false;
 controls.addEventListener('change', () => { dirty = true; });
@@ -116,7 +116,8 @@ async function openActing(ids) {
   poseFn = f => { for (const id of Object.keys(cast)) { const on = TP.inShot(f, null).includes(id); cast[id].rig.root.visible = on; if (on) TP.pose(id, cast[id], f, null); } TP.poseProps(f); };
   setFrame(f0); ST.vehicles = vehicles;
   const roots = Object.values(cast).map(c => c.rig.root), free = [...propObjs.values()];
-  subject = () => { const b = new THREE.Box3(); for (const r of roots) if (r.visible) b.expandByObject(r); for (const p of free) if (p.visible) b.expandByObject(p); if (b.isEmpty()) for (const r of roots) b.expandByObject(r); return b; };
+  const joint = new THREE.Vector3(), reach = r => { const b = new THREE.Box3(); r.traverse(o => b.expandByPoint(o.getWorldPosition(joint))); return b.expandByScalar(0.12); };
+  subject = () => { scene.updateMatrixWorld(true); const b = new THREE.Box3(); for (const r of roots) if (r.visible) b.union(reach(r)); for (const p of free) if (p.visible) b.expandByObject(p); if (b.isEmpty()) for (const r of roots) b.union(reach(r)); return b; };
   facing = () => new THREE.Vector3(0, 0, 1).applyQuaternion((roots.find(r => r.visible) || roots[0]).getWorldQuaternion(new THREE.Quaternion()));
   const one = subject, whole = new THREE.Box3(), n = 12;
   for (let k = 0; k <= n; k++) { poseFn(Math.round(f0 + (f1 - f0) * k / n)); whole.union(one()); }
