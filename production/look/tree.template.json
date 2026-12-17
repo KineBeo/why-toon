@@ -158,7 +158,14 @@
    "mutant-gen.mjs"
   ],
   "ac_version": "v[0-9]{1,2}",
-  "mapkind": "(albedo|normal|roughness|metalness|wear|grime|curvature|ao)"
+  "mapkind": "(albedo|normal|roughness|metalness|wear|grime|curvature|ao)",
+  "golden_id": [
+   "rick-VS1Z_Q-Klt8",
+   "rick-7xS87iActkU",
+   "rick-fRiuArwaa5E",
+   "segmentzero-UnAZfyqz26w",
+   "segmentzero-g4ryx5D0G3o"
+  ]
  },
  "film": {
   "root": "production/look",
@@ -880,6 +887,13 @@
     "step": "10",
     "gates": [
      "G201"
+    ]
+   },
+   "style_golden_video": {
+    "path": "style-frames/{version}/golden/{golden_id}.mp4",
+    "step": "01",
+    "gates": [
+     "G32"
     ]
    }
   }
