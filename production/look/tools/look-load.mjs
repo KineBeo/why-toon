@@ -132,16 +132,30 @@ async function main() {
   let glb = a.glb;
   const film = path.resolve(a.film ?? process.cwd());
   if (a.all || (!glb && a.asset && (!a.group || !a['handoff-version']))) {
-    // discovery: every model.glb at the latest version of each asset under the assets lane models/ folder
-    const root = path.join(film, 'production', 'assets', 'models');
+    // discovery: the latest vNNN model.glb of each asset, in both asset publish layouts:
+    //   production/assets/models/<group>/<id>/vNNN/model.glb  and  production/assets/hero/<id>/vNNN/model.glb (work/, clay/ and any non-vNNN folder are skipped)
+    const base = path.join(film, 'production', 'assets');
+    const root = path.join(base, 'models');
     const found = [];
     const dirs = (d) => { try { return fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name); } catch { return []; } };
-    for (const g of dirs(root)) for (const id of dirs(path.join(root, g))) {
-      const vs = dirs(path.join(root, g, id)).filter((v) => /^v\d{3}$/.test(v)).sort();
-      const f = vs.length && path.join(root, g, id, vs[vs.length - 1], 'model.glb');
-      if (f && fs.existsSync(f) && (a.all || id === a.asset)) found.push(f);
-    }
-    if (!found.length) fail(G, a.all ? `no handoff glb under ${root}` : `no handoff glb for asset ${a.asset} under ${root}`);
+    // Same pick as preprod/character-design/creator/serve.mjs: newest vN whose status.json is passed. A folder where no version has a status.json (models/ today) takes the newest version.
+    const PASSED = new Set(['pass', 'passed', 'approved', 'tester-pass', 'tested', 'ok']);
+    const isPassed = (st) => !!st && (PASSED.has(String(st.status || '').toLowerCase()) || st.tester === 'pass' || st.tester === 'passed' || st.tester?.pass === true || st.tester?.status === 'pass' || st.passed === true);
+    const readStatus = (f) => { if (!fs.existsSync(f)) return undefined; try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
+    const latest = (dir, id, mustPass) => {
+      if (!(a.all || id === a.asset)) return;
+      const vs = dirs(dir).filter((v) => /^v\d+$/.test(v)).sort((x, y) => Number(x.slice(1)) - Number(y.slice(1)));
+      if (!vs.length) return;
+      const st = (v) => readStatus(path.join(dir, v, 'status.json'));
+      const gated = mustPass || vs.some((v) => st(v) !== undefined);
+      const pick = gated ? [...vs].reverse().find((v) => isPassed(st(v))) : vs[vs.length - 1];
+      if (!pick) fail(G, `no passed version of ${id} under ${dir} (status.json of ${vs.join(', ')})`);
+      const f = path.join(dir, pick, 'model.glb');
+      if (fs.existsSync(f)) found.push(f);
+    };
+    for (const g of dirs(root)) for (const id of dirs(path.join(root, g))) latest(path.join(root, g, id), id, false);
+    for (const id of dirs(path.join(base, 'hero'))) latest(path.join(base, 'hero', id), id, true);
+    if (!found.length) fail(G, a.all ? `no handoff glb under ${base}` : `no handoff glb for asset ${a.asset} under ${base}`);
     let n = 0;
     for (const f of found) { const as = loadAsset(f); n += a.selftest ? selftest(as) : 0; }
     toolCall('look-load', process.argv.slice(2));
