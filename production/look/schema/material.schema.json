@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "look/material.schema.json",
- "title": "material file: albedo, roughness, layers, maps, provenance (G221)",
+ "title": "material file: base colour, maps with colour spaces, toon ramp ref, ink, UV scale or triplanar, decals, plus roughness, layers, provenance (G221)",
  "$defs": {
   "map": {
    "type": "object",
@@ -113,6 +113,86 @@
       "$ref": "#/$defs/map"
      }
     ]
+   },
+   "properties": {
+    "albedo": {
+     "type": "object",
+     "required": [
+      "path",
+      "colorSpace"
+     ],
+     "description": "SOP 04 K1 + SOP 03 K2: base colour map, sRGB.",
+     "properties": {
+      "path": {
+       "type": "string",
+       "pattern": "^resource-pack/v\\d{3}/textures/[a-z0-9_]+-albedo\\.png$",
+       "description": "tree key resource_map (mapkind albedo), relative to production/look"
+      },
+      "colorSpace": {
+       "const": "srgb",
+       "description": "SOP 03 K2: colour maps are sRGB."
+      },
+      "size": {
+       "type": "integer",
+       "maximum": {
+        "$param": "look.film.map_size",
+        "as": "num"
+       }
+      }
+     }
+    },
+    "normal": {
+     "type": "object",
+     "required": [
+      "path",
+      "colorSpace"
+     ],
+     "description": "SOP 04 K1 + SOP 03 K3: optional normal map, linear.",
+     "properties": {
+      "path": {
+       "type": "string",
+       "pattern": "^resource-pack/v\\d{3}/textures/[a-z0-9_]+-normal\\.png$",
+       "description": "tree key resource_map (mapkind normal), relative to production/look"
+      },
+      "colorSpace": {
+       "const": "linear",
+       "description": "SOP 03 K2 + K3: data maps are linear, no colour transform."
+      },
+      "size": {
+       "type": "integer",
+       "maximum": {
+        "$param": "look.film.map_size",
+        "as": "num"
+       }
+      }
+     }
+    },
+    "roughness": {
+     "type": "object",
+     "required": [
+      "path",
+      "colorSpace"
+     ],
+     "description": "SOP 04 K1 + SOP 03 K3: optional roughness map, linear (the toon shader may ignore it).",
+     "properties": {
+      "path": {
+       "type": "string",
+       "pattern": "^resource-pack/v\\d{3}/textures/[a-z0-9_]+-roughness\\.png$",
+       "description": "tree key resource_map (mapkind roughness), relative to production/look"
+      },
+      "colorSpace": {
+       "const": "linear",
+       "description": "SOP 03 K2 + K3: data maps are linear, no colour transform."
+      },
+      "size": {
+       "type": "integer",
+       "maximum": {
+        "$param": "look.film.map_size",
+        "as": "num"
+       }
+      }
+     }
+    }
    }
   },
   "layers": {
@@ -161,6 +241,135 @@
    "properties": {
     "source": {
      "const": "Poly Haven"
+    }
+   }
+  },
+  "baseColor": {
+   "type": "string",
+   "pattern": "^#[0-9a-fA-F]{6}$",
+   "description": "SOP 04 K1 + K2: base colour (hex, sRGB). Linear luma must sit inside s04.k02 albedo range (0.03 to 0.90); schema-check tests it."
+  },
+  "ramp": {
+   "type": "string",
+   "pattern": "^[a-z][a-z0-9_-]*$",
+   "description": "SOP 08 K1 (via SOP 05 K1): name of a toon ramp in toon/<version>/toon.json ramps; absent = \"default\". schema-check tests that it exists."
+  },
+  "ink": {
+   "type": "boolean",
+   "description": "SOP 08 K12 (via SOP 05 K1): ink lines on this material. Set materials stay false."
+  },
+  "uv": {
+   "type": "object",
+   "required": [
+    "mode"
+   ],
+   "additionalProperties": false,
+   "description": "SOP 04 K4 + SOP 05 K8: how the maps are laid on the surface.",
+   "properties": {
+    "mode": {
+     "enum": [
+      "uv",
+      "triplanar"
+     ],
+     "description": "SOP 05 K8: triplanar for un-UVed parts (world-axis projection)."
+    },
+    "metresPerTile": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "SOP 04 K4: real size of one texture tile in metres (texture-scale gate: 0.8 to 1.25 x film.texture_scale_table)."
+    },
+    "scale": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "minItems": 2,
+     "maxItems": 2,
+     "description": "SOP 04 K4: UV repeat [u, v] when mode is uv."
+    },
+    "blend": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "description": "SOP 05 K8: triplanar edge blend sharpness (0 to 1), mode triplanar only."
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "mode": {
+        "const": "triplanar"
+       }
+      },
+      "required": [
+       "mode"
+      ]
+     },
+     "then": {
+      "required": [
+       "metresPerTile"
+      ]
+     }
+    }
+   ]
+  },
+  "decals": {
+   "type": "array",
+   "maxItems": {
+    "$param": "look.film.decal_max",
+    "as": "num"
+   },
+   "description": "SOP 05 K7: story detail stuck on top of the base material (road markings, crossings, signs, stains). At most film.decal_max.",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "map"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*$"
+     },
+     "kind": {
+      "enum": [
+       "marking",
+       "crossing",
+       "sign",
+       "stain",
+       "crack",
+       "wear",
+       "story"
+      ],
+      "description": "SOP 05 K7: what the decal shows. Road markings are decals (Look decision 17/12)."
+     },
+     "map": {
+      "type": "object",
+      "required": [
+       "path",
+       "colorSpace"
+      ],
+      "properties": {
+       "path": {
+        "type": "string",
+        "pattern": "^resource-pack/v\\d{3}/textures/[a-z0-9_]+-[a-z0-9_-]+\\.png$"
+       },
+       "colorSpace": {
+        "const": "srgb",
+        "description": "SOP 03 K2: a decal is a colour map, sRGB."
+       }
+      }
+     },
+     "opacity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "SOP 05 K7: decal opacity 0 to 1."
+     }
     }
    }
   }

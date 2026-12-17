@@ -35,7 +35,7 @@ const ls = (dir, re) => (fs.existsSync(dir) ? fs.readdirSync(dir).map((f) => f.m
 const scopes = {
   shot: ls(path.dirname(c.at('shot_manifest', { shot: 'S1' })), /^(S(?:10|[1-9]))\.json$/).map((s) => `shot:${s}`),
   material: ls(path.dirname(c.at('material_file', { material: 'x', version: a.version })), /^(.+)\.json$/).map((s) => `material:${s}`),
-  asset: ls(path.dirname(c.at('assignment_asset', { asset: 'x', version: a.version })), /^(.+)\.json$/).filter((s) => !/^(palette|houses-.*|validation-report)$/.test(s)).map((s) => `asset:${s}`),
+  asset: ls(path.dirname(c.at('assignment_asset', { asset: 'x', version: a.version })), /^(.+)\.json$/).filter((s) => !/^(palette|houses-.*|validation-report|assignment)$/.test(s)).map((s) => `asset:${s}`),
   film: ['film:all'],
 };
 const timeout = Number(a['timeout-s'] ?? 120) * 1000, lines = [];

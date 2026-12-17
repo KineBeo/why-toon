@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Tier 2 schema checker (G2 G220 G221 G225 G226 G227 G229 G135 G231 G207 G150 G156 G161 G217 G180): validates one lane file against schema/<name>.schema.json
+// Tier 2 schema checker (G2 G220 G221 G225 G226 G227 G229 G135 G231 G207 G150 G156 G161 G217 G180 G212): validates one lane file against schema/<name>.schema.json
 // with a small JSON Schema validator (draft 2020-12 keywords below, no npm package). A bound is never typed in a schema: {"$param": "<key>", "as": ...} reads it
 // from params.json (as: num | min | max | lo_tol | hi_tol | enum | film | count). Also exported: validate(schema, instance), resolveParams(schema, params).
 // Keywords: type enum const required properties patternProperties additionalProperties propertyNames items prefixItems contains minContains maxContains
@@ -97,12 +97,13 @@ export function validate(schema, instance, root = schema) {
   return errs;
 }
 
-const GATES = { params: 'G2', rig: 'G220', material: 'G221', 'shot-manifest': 'G225', 'style-frames': 'G226', pipeline: 'G227', status: 'G231', toon: 'G150', grade: 'G217' };
+const GATES = { params: 'G2', rig: 'G220', material: 'G221', 'shot-manifest': 'G225', 'style-frames': 'G226', pipeline: 'G227', status: 'G231', toon: 'G150', grade: 'G217', assignment: 'G212' };
 const USAGE = `usage: node schema-check.mjs [--film <film-root>] --schema ${Object.keys(GATES).join('|')} [--version v001] [--shot S4] [--material <id>] [--file <path>]
 Validates the file against schema/<name>.schema.json (bounds read from params.json through $param). Files are found through tree.json:
   params params.json | rig lighting/<version>/rig.json (--shot checks one shot) | material resource-pack/<version>/materials/<id>.json | shot-manifest shots/<shot>.json
-  style-frames style-frames/<version>/refs.json + looktarget.json | pipeline pipeline/<version>/pipeline.json (exactly one json file there) | status status.json | toon toon/<version>/toon.json | grade grade/<version>/<shot>.json
-Also runs the checks a schema cannot say (light motivation and position, key to fill ratio, style frame S2 against S5, pipeline file count, sun and toon light direction).
+  style-frames style-frames/<version>/refs.json + looktarget.json | pipeline pipeline/<version>/pipeline.json (exactly one json file there) | status status.json | toon toon/<version>/toon.json | grade grade/<version>/<shot>.json | assignment assignment/<version>/assignment.json
+Also runs the checks a schema cannot say (light motivation and position, key to fill ratio, style frame S2 against S5, pipeline file count, sun and toon light direction,
+material base colour inside the albedo range and its ramp present in toon.json, assignment ids that are film assets and film materials).
 Exit 0 and "PASS <gate> ..." on pass; exit 1 and "FAIL <gate> <reason>" on refusal (G229 for a light with no motivation, G135 for the key to fill ratio, G156 and G161 for the toon line and light).`;
 
 const rad = (d) => (d * Math.PI) / 180;
@@ -174,6 +175,29 @@ function postChecks(name, inst, ctx) { // returns [{ gate, msg }]
       if (Math.min(o.nearPx, o.farPx) < min) out.push({ gate: 'G156', msg: `outline width under ${min} px` });
     }
   }
+  if (name === 'material') {
+    if (inst.baseColor) {
+      const lin = (x) => { const v = parseInt(x, 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+      const [r, g, b] = [1, 3, 5].map((i) => lin(inst.baseColor.slice(i, i + 2)));
+      const y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      const lo = Number(param(params, 'look.s04.k02_albedo_range.n1', 'G221').value), hi = Number(param(params, 'look.s04.k02_albedo_range.n2', 'G221').value);
+      if (y < lo || y > hi) out.push({ gate: 'G221', msg: `baseColor ${inst.baseColor} has linear luma ${y.toFixed(3)}, outside ${lo} to ${hi} (SOP 04 K2)` });
+    }
+    if (inst.ramp) {
+      const toon = readJsonOpt(c.at('toon', { version: a.version }));
+      if (!toon?.ramps?.[inst.ramp]) out.push({ gate: 'G221', msg: `ramp ${inst.ramp} is not a ramp of toon/${a.version}/toon.json` });
+    }
+  }
+  if (name === 'assignment') {
+    const enumOf = (k) => (Array.isArray(c.tree.variables?.[k]) ? new Set(c.tree.variables[k]) : null);
+    const assets = enumOf('asset'), mats = enumOf('material');
+    for (const [where, t] of [['default', inst.default], ...Object.entries(inst.shots ?? {}).map(([s, v]) => [`shots.${s}`, v])]) {
+      for (const [kind, map] of Object.entries(t ?? {})) for (const [k, id] of Object.entries(map ?? {})) {
+        if (kind === 'assets' && assets && !assets.has(k)) out.push({ gate: 'G212', msg: `${where}.assets.${k} is not a film asset` });
+        if (mats && !mats.has(id)) out.push({ gate: 'G212', msg: `${where}.${kind}.${k} material ${id} is not a film material` });
+      }
+    }
+  }
   return out;
 }
 
@@ -195,6 +219,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     case 'pipeline': need('version'); file = a.file ?? c.at('pipeline_json', { version: a.version }); inst = load(file); break;
     case 'status': file = a.file ?? c.at('status'); inst = load(file); break;
     case 'toon': need('version'); file = a.file ?? c.at('toon', { version: a.version }); inst = load(file); break;
+    case 'assignment': need('version'); file = a.file ?? c.at('assignment_map', { version: a.version }); inst = load(file); break;
     case 'grade': need('version'); need('shot'); file = a.file ?? c.at('grade', { version: a.version, shot: a.shot }); inst = load(file); break;
     default: break;
   }
