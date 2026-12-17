@@ -57,11 +57,12 @@ test('G221 a hero albedo far from its swatch fails', withFilm((t, f) => {
 }));
 
 // G225 shot manifest
-test('G225 a road shot that declares 2 cars fails the car floor', withFilm((t, f) => {
+// the car floor is film data (why-more-road-worse-traffic sets it to 0, Kai 17/12); the test plants its own floor of 8
+test('G225 a road shot that declares 2 cars fails the car floor', async (t) => { const f = mkFilm({ mutate: (p) => { p.look['pyr.cars_min_road'].value = 8; p.look['pyr.cars_min_road'].value_text = '8'; } }); try {
   const m = { shot: 'S4', objects: [], materials: ['a'], assets: ['taxi'], hero: ['taxi'], swatches: { taxi: '#E0A800' }, prev: 'S3', next: 'S5', masks: ['hero'], accent: 'taxi', declared: { road: true, house_row: false, cars: 2 } };
   f.write('shots/S4.json', m);
   const r = check(f, 'shot-manifest', ['--shot', 'S4']); refused(t, r, 'G225'); names(t, r, /cars/);
-}));
+} finally { f.cleanup(); } });
 test('G225 a manifest with a swatch that is not a hex fails', withFilm((t, f) => {
   const m = { shot: 'S4', objects: [], materials: ['a'], assets: ['taxi'], hero: ['taxi'], swatches: { taxi: 'yellow' }, prev: 'S3', next: 'S5', masks: ['hero'], accent: 'taxi', declared: { road: false, house_row: false } };
   f.write('shots/S4.json', m);
