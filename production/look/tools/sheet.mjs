@@ -11,6 +11,8 @@ const G = 'G201';
 const USAGE = `usage: node sheet.mjs [--film <film-root>] --version v001 --check [--asset <id>]   (re-read written sheets and their hashes)
        node sheet.mjs [--film <film-root>] --version v001 --mode pairs|turntable [--delivery]
   pairs:     --pairs <pairs.json> --step 05 --builder <agent id>      pairs.json = [{ "shot": "S4", "style": "style.png", "frame": "frame.png" }, ...] (first, middle, last and tester-seed frames: one entry each)
+             or a row with its own columns: { "shot": "S4", "columns": [{ "label": "baseline", "file": "a.png" }, { "label": "style frame", "file": "b.png", "role": "style" }, ...] }
+             (a columns row needs one column with role "style"; rows of different widths share one sheet)
              writes review/sheets/<step>-<version>.png and .sha256. Every png must be exactly 480x854 (1080x1920 with --delivery).
   turntable: --asset <id> --camera-dir <dir> --world-dir <dir> --slots <slots.json>
              each dir holds 24 to 120 png frames; slots.json = { "<slot name>": ["frame file", ...] } and every slot must be visible in at least 1 frame.
@@ -23,6 +25,7 @@ const c = context(a, G);
 const params = loadParams(c);
 const baseline = param(params, 'look.baseline.id', G).text;
 if (!baseline || /13\/12|2026-12-13/.test(baseline)) fail('G8', `baseline "${baseline}" cannot be printed on a sheet`);
+if (/\{[A-Z_]+\}/.test(baseline)) fail('G8', `baseline "${baseline}" is an unresolved placeholder: write the golden set id and date in params look.baseline.id`);
 if (a.check) { // re-read the sheets already written: each png has a sidecar whose hash matches, the baseline is printed from params
   const sheets = a.asset
     ? [c.at('review_turntable', { version: a.version, asset: a.asset })]
@@ -53,8 +56,9 @@ if (a.mode === 'pairs') {
   const pairs = readJson(a.pairs, G, 'pairs.json');
   if (!Array.isArray(pairs) || !pairs.length) fail('G201', 'pairs.json has no entries');
   for (const p of pairs) {
-    if (!p.style) fail('G201', `shot ${p.shot} has no style frame beside it`);
-    for (const f of [p.style, p.frame]) {
+    p.columns ??= [{ label: `${p.shot} style`, file: p.style, role: 'style' }, { label: `${p.shot} ${String(p.frame ?? '').split('/').pop()}`, file: p.frame }];
+    if (!p.columns.some((col) => col.role === 'style' && col.file)) fail('G201', `shot ${p.shot} has no style frame beside it`);
+    for (const f of p.columns.map((col) => col.file)) {
       if (!f || !fs.existsSync(f)) fail(G, `missing frame ${f}`);
       const [w, h] = pngSize(f);
       if (w !== SIZE[0] || h !== SIZE[1]) fail('G128', `${f} is ${w}x${h}, the review size is ${SIZE[0]}x${SIZE[1]} (no scale factor)`);
@@ -91,13 +95,17 @@ def tile(path, size=None):
     return im if size is None else im.resize(size, Image.LANCZOS)
 if cfg['mode'] == 'pairs':
     w, h = cfg['size']
-    W, H = M * 3 + w * 2, HEAD + len(cfg['pairs']) * (h + LAB + M) + M
+    n = max(len(p['columns']) for p in cfg['pairs'])
+    W, H = M + n * (w + M), HEAD + len(cfg['pairs']) * (h + LAB + M) + M
     sheet = Image.new('RGB', (W, H), (24, 24, 28)); d = ImageDraw.Draw(sheet)
-    d.text((M, 12), 'baseline ' + cfg['baseline'] + '   left: style frame   right: shot frame', fill=(235, 235, 235))
+    d.text((M, 12), 'baseline ' + cfg['baseline'] + '   each row: its columns, labelled; the style column is marked [style]', fill=(235, 235, 235))
     y = HEAD
     for p in cfg['pairs']:
-        d.text((M, y), p['shot'] + ' style', fill=(200, 200, 120)); d.text((M * 2 + w, y), p['shot'] + ' ' + p['frame'].split('/')[-1], fill=(200, 200, 120))
-        sheet.paste(tile(p['style']), (M, y + LAB)); sheet.paste(tile(p['frame']), (M * 2 + w, y + LAB)); y += h + LAB + M
+        for i, col in enumerate(p['columns']):
+            x = M + i * (w + M)
+            d.text((x, y), p['shot'] + ' ' + col['label'] + (' [style]' if col.get('role') == 'style' else ''), fill=(200, 200, 120))
+            sheet.paste(tile(col['file']), (x, y + LAB))
+        y += h + LAB + M
 else:
     tw, th = 120, 214
     rows = list(cfg['modes'].items())
