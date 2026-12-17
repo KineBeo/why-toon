@@ -49,7 +49,7 @@ const have = JSON.parse(fs.readFileSync(paramsPath, 'utf8')).look ?? {};
 const bad = [];
 for (const [k, v] of Object.entries(look)) {
   if (!(k in have)) bad.push(`missing look.${k}`);
-  else if (JSON.stringify(have[k].value) !== JSON.stringify(v.value) || have[k].source !== v.source || have[k].unit !== v.unit || have[k].bound !== v.bound) bad.push(`look.${k}: params ${JSON.stringify(have[k].value)} / ${have[k].source} vs AC ${JSON.stringify(v.value)} / ${v.source}`);
+  else if (JSON.stringify(have[k].value) !== JSON.stringify(v.value) || have[k].source !== v.source || have[k].unit !== v.unit || have[k].bound !== v.bound || have[k].value_text !== v.value_text || have[k].binds !== v.binds) bad.push(`look.${k}: params ${JSON.stringify(have[k].value)} / ${have[k].source} vs AC ${JSON.stringify(v.value)} / ${v.source}`);
 }
 for (const k of Object.keys(have)) if (!(k in look)) bad.push(`extra look.${k} not in the AC`);
 for (const b of bad) console.log(`MISMATCH ${b}`);

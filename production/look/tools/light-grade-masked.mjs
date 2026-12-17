@@ -6,7 +6,7 @@
 //   frame  = { width, height, data: Float32Array|Uint8ClampedArray RGBA (linear 0..1 for Float32, 0..255 for Uint8),
 //              masks: { [maskId]: Uint8Array|Float32Array width*height, coverage 0..1 or 0..255 },
 //              maskIds: string[]  (the ids of masks-spec.json; required, no default) }
-//   params = { gain:[r,g,b]=1, lift:[r,g,b]=0, sat=1, strength=1 }  linear gain, linear lift, saturation about luma, blend 0..1
+//   params = { gain:[r,g,b]=1, lift:[r,g,b]=0, saturation=1, strength=1 }  linear gain, linear lift, saturation about luma, blend 0..1
 // Only pixels with mask coverage > 0 are written; every other pixel keeps its bytes. maskId must be an id of the masks spec, else FAIL G217.
 //
 // node light-grade-masked.mjs --check <grade.json> [--masks <masks-spec.json>]
@@ -34,7 +34,7 @@ export function gradeMasked(frame, maskId, params = {}) {
   const { width, height, data } = frame;
   if (!mask || mask.length !== width * height) fail(`mask ${maskId} missing or not width*height`);
   if (!data || data.length !== width * height * 4) fail('frame.data is not width*height RGBA');
-  const gain = params.gain ?? [1, 1, 1], lift = params.lift ?? [0, 0, 0], sat = params.sat ?? 1, strength = params.strength ?? 1;
+  const gain = params.gain ?? [1, 1, 1], lift = params.lift ?? [0, 0, 0], saturation = params.saturation ?? 1, strength = params.strength ?? 1;
   const scale = data instanceof Float32Array ? 1 : 255, mscale = mask instanceof Float32Array ? 1 : 255;
   for (let p = 0; p < mask.length; p += 1) {
     const w = (mask[p] / mscale) * strength;
@@ -44,7 +44,7 @@ export function gradeMasked(frame, maskId, params = {}) {
     const g = c.map((v, k) => v * gain[k] + lift[k]);
     const l = 0.2126 * g[0] + 0.7152 * g[1] + 0.0722 * g[2];
     for (let k = 0; k < 3; k += 1) {
-      const v = l + (g[k] - l) * sat;
+      const v = l + (g[k] - l) * saturation;
       data[o + k] = (c[k] + (v - c[k]) * Math.min(1, w)) * scale;
     }
   }
@@ -52,7 +52,7 @@ export function gradeMasked(frame, maskId, params = {}) {
 }
 
 const ENTRY_KEYS = new Set(['mask', 'maskId', 'params', 'signature']);
-const PARAM_KEYS = new Set(['gain', 'lift', 'sat', 'saturation', 'strength']); // strength is the 0..1 blend of the mask
+const PARAM_KEYS = new Set(['gain', 'lift', 'saturation', 'strength']); // strength is the 0..1 blend of the mask
 
 function check(gradePath, specPath) {
   if (!fs.existsSync(gradePath)) fail(`grade file missing: ${gradePath}`);

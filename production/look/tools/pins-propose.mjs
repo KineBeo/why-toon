@@ -7,12 +7,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const args = process.argv.slice(2);
-if (args.includes('--help') || args.includes('-h')) { console.log('usage: node pins-propose.mjs <film-root> <core-root> [out]; exit 0 pass, 1 FAIL G1 <reason>'); process.exit(0); }
-const [filmRoot, coreRoot, out] = args;
-if (!filmRoot || !coreRoot) { console.log('FAIL G1 usage: node pins-propose.mjs <film-root> <core-root> [out]'); process.exit(1); }
+if (args.includes('--help') || args.includes('-h')) { console.log('usage: node pins-propose.mjs <film-root> <core-root> [out] [--final]; exit 0 pass, 1 FAIL G1 <reason>'); process.exit(0); }
+const final = args.includes('--final');
+const [filmRoot, coreRoot, out] = args.filter((x) => x !== '--final');
+if (!filmRoot || !coreRoot) { console.log('FAIL G1 usage: node pins-propose.mjs <film-root> <core-root> [out] [--final]'); process.exit(1); }
 const LANE = 'production/look';
 const FILM = ['check.sh', 'params.json', 'tree.json', 'sizes.json', 'scale.json', 'masks-spec.json'];
-const CORE_FILES = ['render/render-assert.mjs', 'tools/sign-verify.mjs', 'formal/status-moves.json'];
+const CORE_FILES = ['formal/status-moves.json'];
+const LATER_FILES = ['render/render-assert.mjs', 'tools/sign-verify.mjs']; // built in a later wave: a draft may be written without them, the final check (--final) may not
 const CORE_DIRS = ['tools', 'render', 'sop'];
 const CORE_ATOMS = 'acceptance-criteria/checks/atoms.json';
 
@@ -30,8 +32,11 @@ const wanted = [
   ...FILM.map((f) => `film:${LANE}/${f}`),
   `film:${LANE}/${CORE_ATOMS}`,
   ...CORE_FILES.map((f) => `core:${LANE}/${f}`),
+  ...LATER_FILES.filter((f) => final || fs.existsSync(path.join(coreRoot, LANE, f))).map((f) => `core:${LANE}/${f}`),
   ...CORE_DIRS.flatMap((d) => walk(path.join(coreRoot, LANE, d)).map((f) => `core:${path.relative(coreRoot, f).split(path.sep).join('/')}`)),
 ];
+const later = LATER_FILES.filter((f) => !fs.existsSync(path.join(coreRoot, LANE, f)));
+if (later.length && !final) console.log(`NOTE G1 not built yet, left out of this draft (the final check, --final, requires them): ${later.join(', ')}`);
 const unique = [...new Set(wanted)].sort();
 const missing = [];
 const files = [];

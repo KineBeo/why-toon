@@ -73,23 +73,38 @@ function loadAssetRaw(glbPath, expectHash, gate) {
       }
       let index = null;
       if (prim.indices !== undefined) { const ac = accessor(glb, prim.indices); parts.push(Buffer.from(ac.data.buffer)); index = Object.freeze({ count: ac.count, array: readOnly(ac.data) }); }
-      meshes.push(Object.freeze({ name: mesh.name ?? `mesh${mi}`, primitive: pi, material: prim.material ?? null, attributes: Object.freeze(attrs), index: index && Object.freeze(index) }));
+      meshes.push(Object.freeze({ name: mesh.name ?? `mesh${mi}`, meshIndex: mi, mode: prim.mode ?? 4, primitive: pi, material: prim.material ?? null, attributes: Object.freeze(attrs), index: index && Object.freeze(index) }));
     }
   }
   const meshHash = sha256(Buffer.concat(parts));
   return Object.freeze({ path: glbPath, handoffHash, meshHash, meshes: Object.freeze(meshes), json: Object.freeze(structuredClone(glb.json)) });
 }
 
-// surface area in m2 of the loaded geometry, from triangle positions (the area gate reads the mesh, never a manifest field)
+// surface area in m2 of the loaded geometry: every scene node that holds a mesh counts (each instance), with its world matrix applied; triangle lists only (mode 4)
+const mul = (a, b) => { const o = new Array(16).fill(0); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
+function nodeMatrix(n) {
+  if (n.matrix) return n.matrix;
+  const [x, y, z, w] = n.rotation ?? [0, 0, 0, 1], [sx, sy, sz] = n.scale ?? [1, 1, 1], [tx, ty, tz] = n.translation ?? [0, 0, 0];
+  return [(1 - 2 * (y * y + z * z)) * sx, 2 * (x * y + z * w) * sx, 2 * (x * z - y * w) * sx, 0,
+    2 * (x * y - z * w) * sy, (1 - 2 * (x * x + z * z)) * sy, 2 * (y * z + x * w) * sy, 0,
+    2 * (x * z + y * w) * sz, 2 * (y * z - x * w) * sz, (1 - 2 * (x * x + y * y)) * sz, 0, tx, ty, tz, 1];
+}
 export function meshArea(asset, scale = 1) {
+  const nodes = asset.json.nodes ?? [];
+  const sceneRoots = asset.json.scenes?.[asset.json.scene ?? 0]?.nodes ?? nodes.map((_, i) => i).filter((i) => !nodes.some((n) => (n.children ?? []).includes(i)));
+  const placements = []; // { mesh index, world matrix } for every node that holds a mesh
+  const visit = (i, parent) => { const n = nodes[i], m = mul(parent, nodeMatrix(n)); if (n.mesh !== undefined) placements.push({ mesh: n.mesh, m }); for (const ch of n.children ?? []) visit(ch, m); };
+  const I = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+  if (nodes.length) for (const r of sceneRoots) visit(r, I); else asset.meshes.forEach((m) => placements.push({ mesh: m.meshIndex, m: I }));
   let area = 0;
-  for (const m of asset.meshes) {
-    const p = m.attributes.POSITION?.array; if (!p) continue;
-    const ix = m.index?.array, tri = (m.index?.count ?? m.attributes.POSITION.count) / 3;
+  for (const { mesh, m } of placements) for (const mp of asset.meshes) {
+    if (mp.meshIndex !== mesh || mp.mode !== 4) continue;
+    const p = mp.attributes.POSITION?.array; if (!p) continue;
+    const at = (j) => [0, 1, 2].map((r) => m[r] * p[j * 3] + m[4 + r] * p[j * 3 + 1] + m[8 + r] * p[j * 3 + 2] + m[12 + r]);
+    const ix = mp.index?.array, tri = (mp.index?.count ?? mp.attributes.POSITION.count) / 3;
     for (let t = 0; t < tri; t++) {
-      const i = ix ? [ix[t * 3], ix[t * 3 + 1], ix[t * 3 + 2]] : [t * 3, t * 3 + 1, t * 3 + 2];
-      const [ax, ay, az, bx, by, bz, cx, cy, cz] = i.flatMap((j) => [p[j * 3], p[j * 3 + 1], p[j * 3 + 2]]);
-      const ux = bx - ax, uy = by - ay, uz = bz - az, vx = cx - ax, vy = cy - ay, vz = cz - az;
+      const [A, B, C] = (ix ? [ix[t * 3], ix[t * 3 + 1], ix[t * 3 + 2]] : [t * 3, t * 3 + 1, t * 3 + 2]).map(at);
+      const ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2], vx = C[0] - A[0], vy = C[1] - A[1], vz = C[2] - A[2];
       area += 0.5 * Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx);
     }
   }

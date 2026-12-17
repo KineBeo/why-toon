@@ -4,14 +4,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs, context, fail, sha256, writeFileMk, toolCall } from './_lib.mjs';
+import { loadAsset } from './look-load.mjs';
 
 const G = 'G196';
 const USAGE = `usage: node publish.mjs [--film <film-root>] --check --version v002   (re-read every published folder of the version)
-       node publish.mjs [--film <film-root>] --family assignment|lookdev|lighting|... --version v002 --from <source dir> --note "<change note>" [--mesh-hash <sha256>] [--handoff-hash <sha256>]
+       node publish.mjs [--film <film-root>] --family assignment|lookdev|lighting|... --version v002 --from <source dir> --note "<change note>" [--mesh-hash <sha256>] [--handoff-glb <handoff model.glb>]
 Copies <source dir> to <family>/<version> (path from tree.json template publish_dir), writes CHANGE.json (note, files, sha256 of each, mesh hash, review due time),
 tree-hash.txt (sha256 over sorted path and file hash) and sets every file read-only. Refuses an existing target folder, a name not v + 3 digits, an empty note,
-an empty source, a mesh hash that differs from the handoff hash. Exit 0 on pass; exit 1 with "FAIL G196 <reason>".`;
-const a = parseArgs(process.argv.slice(2), { value: ['film', 'family', 'version', 'from', 'note', 'mesh-hash', 'handoff-hash'], bool: ['check'] }, G, USAGE);
+an empty source, a mesh hash that differs from the look-load mesh hash of --handoff-glb (either flag alone is accepted). Exit 0 on pass; exit 1 with "FAIL G196 <reason>".`;
+const a = parseArgs(process.argv.slice(2), { value: ['film', 'family', 'version', 'from', 'note', 'mesh-hash', 'handoff-glb'], bool: ['check'] }, G, USAGE);
 if (a.check) { // every published vNNN folder under the lane: change note, tree hash recomputes, read-only
   const c0 = context(a, G);
   const walkAll = (d, base = d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkAll(path.join(d, e.name), base) : [path.relative(base, path.join(d, e.name))]));
@@ -36,8 +37,11 @@ for (const k of ['family', 'version', 'from', 'note']) if (!a[k]) fail(G, `needs
 if (!/^v\d{3}$/.test(a.version)) fail(G, `version ${a.version} is not v + three digits`);
 if (a.note.trim().length < 8) fail(G, 'the change note is empty or too short');
 if (!fs.existsSync(a.from) || !fs.statSync(a.from).isDirectory()) fail(G, `no source folder ${a.from}`);
-if (a['mesh-hash'] !== undefined || a['handoff-hash'] !== undefined) {
-  if (a['mesh-hash'] !== a['handoff-hash']) fail('G197', `mesh hash ${a['mesh-hash']} differs from handoff hash ${a['handoff-hash']}`);
+let meshHash = a['mesh-hash'] ?? null;
+if (a['handoff-glb']) { // the recorded mesh hash must be the geometry hash look-load computes on the handoff glb
+  const handoffMesh = loadAsset(a['handoff-glb'], undefined, G).meshHash;
+  if (meshHash !== null && meshHash !== handoffMesh) fail('G197', `mesh hash ${meshHash} differs from the mesh hash ${handoffMesh} of ${a['handoff-glb']}`);
+  meshHash = handoffMesh;
 }
 const c = context(a, G);
 const dest = c.at('publish_dir', { family: a.family, version: a.version });
@@ -59,7 +63,7 @@ for (const f of files) {
 const treeHash = sha256(files.map((f) => `${f} ${hashes[f]}`).join('\n'));
 const now = new Date();
 const due = new Date(now); due.setUTCDate(due.getUTCDate() + (now.getUTCDay() === 5 ? 3 : now.getUTCDay() === 6 ? 2 : 1));
-writeFileMk(path.join(tmp, 'CHANGE.json'), JSON.stringify({ version: a.version, family: a.family, note: a.note.trim(), published_at: now.toISOString(), review_due: due.toISOString(), mesh_hash: a['mesh-hash'] ?? null, tree_hash: treeHash, files: hashes }, null, 1) + '\n');
+writeFileMk(path.join(tmp, 'CHANGE.json'), JSON.stringify({ version: a.version, family: a.family, note: a.note.trim(), published_at: now.toISOString(), review_due: due.toISOString(), mesh_hash: meshHash, tree_hash: treeHash, files: hashes }, null, 1) + '\n');
 writeFileMk(path.join(tmp, 'tree-hash.txt'), `${treeHash}\n`);
 for (const f of [...files, 'CHANGE.json', 'tree-hash.txt']) fs.chmodSync(path.join(tmp, f), 0o444);
 fs.renameSync(tmp, dest);

@@ -32,7 +32,8 @@ if (a.check) { // replay the history of status.json against the move table and t
     if (h.prev_sha256 !== prev) fail(G, `history line ${i} breaks the hash chain`);
     prev = sha256(JSON.stringify(h));
     const from = cur[h.version] ?? null;
-    if (from !== null && !moves.includes(`${from}>${h.to}`)) fail(G, `history line ${i}: move ${from} to ${h.to} is not in the move table`);
+    const isFirst = from === null; // a version's first line starts from wip: only wip itself, or a move wip to X, is allowed
+    if (isFirst ? !(h.to === 'wip' || moves.includes(`wip>${h.to}`)) : !moves.includes(`${from}>${h.to}`)) fail(G, `history line ${i}: move ${from ?? 'wip'} to ${h.to} is not in the move table`);
     if (h.to === 'approved' && !h.signoff_hash) fail('G5', `history line ${i}: approved with no sign-off hash`);
     cur[h.version] = h.to;
   }
@@ -54,7 +55,8 @@ let signoffHash = null, approvedBy = status.versions?.[a.version]?.approvedBy ??
 if (a.to === 'approved') {
   if (!a.signoff) fail('G5', 'approved needs --signoff <message id> of an entry in the sign-off copy');
   const pins = readJson(c.at('pins'), G, 'pins.json');
-  const copy = pins.signoffs_copy ?? pins.signoffs;
+  const copyRaw = pins.signoffs_copy ?? pins.signoffs;
+  const copy = copyRaw && path.resolve(c.filmRoot, copyRaw); // relative paths are against the film root, never the cwd
   if (!copy || !fs.existsSync(copy)) fail('G5', 'pins.json has no readable signoffs_copy');
   const j = readJson(copy, G, 'sign-off copy');
   const e = (Array.isArray(j) ? j : j.entries ?? []).find((x) => String(x.message_id) === a.signoff && x.version === a.version);

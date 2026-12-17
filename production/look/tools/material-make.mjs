@@ -58,7 +58,7 @@ const lods = a.lods ? a.lods.split(',') : [a.material, a.material, a.material];
 if (lods.length !== 3 || new Set(lods).size !== 1 || lods[0] !== a.material) fail(G, 'LOD0, LOD1 and LOD2 must carry this one material id');
 
 const tex = (file, space) => file ? { file: path.basename(file), colorSpace: space } : null;
-const stack = [{ type: 'macro-variation', scale_m: tileM * 8 }, { type: 'detail-map', map: tex(a.detail ?? a.normal, 'linear'), scale_m: tileM / 4 }, { type: 'triplanar', blend: 4, uv_free: true }].slice(0, layers);
+const stack = [{ type: 'macro-variation', scale_m: tileM * 8 }, { type: 'detail-map', map: tex(a.detail ?? a.normal, 'linear'), scale_m: tileM / 4 }, { type: 'triplanar', blend: 4, uv_free: true }, { type: 'grime-mask', scale_m: tileM * 2, strength: 0.15 }].slice(0, layers);
 const mat = {
   id: a.material, made_by: 'material-make', kind: a.kind, version: a.version,
   surface: { area_m2: Number(area.toFixed(3)), measured_on: asset.handoffHash, large },

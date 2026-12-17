@@ -3,6 +3,7 @@
 // and compares it with the entry of the tester's read-only copy of {SIGNOFFS}. A hash typed into status.json is never read.
 // Fault made impossible: NO-STYLE-FRAMES.
 import fs from 'node:fs';
+import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { parseArgs, context, loadParams, param, fail, sha256, toolCall, readJson } from './_lib.mjs';
 
@@ -18,7 +19,8 @@ if (!a.rest.length && !a.check) fail(G, 'no shading command after --');
 const c = context(a, G);
 const params = loadParams(c);
 const pins = readJson(c.at('pins'), G, 'pins.json');
-const copy = pins.signoffs_copy ?? pins.signoffs ?? pins.pins?.signoffs_copy;
+const copyRaw = pins.signoffs_copy ?? pins.signoffs ?? pins.pins?.signoffs_copy;
+const copy = copyRaw && path.resolve(c.filmRoot, copyRaw); // relative paths are against the film root, never the cwd
 if (!copy || !fs.existsSync(copy)) fail('G18', 'no read-only sign-off copy: pins.json has no readable signoffs_copy');
 const sheetPath = c.at('review_step_sheet', { step: a.step ?? '01', version: a.version });
 if (!fs.existsSync(sheetPath)) fail('G29', `no style-frame sheet at ${sheetPath}`);

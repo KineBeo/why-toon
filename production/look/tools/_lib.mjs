@@ -58,6 +58,15 @@ export { readJson };
 export function readJsonOpt(p) {
   try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return null; }
 }
+// Ids of every written frame of one shot's mask pass: union of masks/<version>/<shot>/<frame>.ids.json, [] when none is written yet.
+export function readMaskIds(dir) {
+  let names = [];
+  try { names = fs.readdirSync(dir).filter((f) => f.endsWith('.ids.json')).sort(); } catch { return null; }
+  if (!names.length) return null;
+  const seen = new Map();
+  for (const n of names) for (const i of (readJsonOpt(path.join(dir, n))?.ids ?? [])) if (!seen.has(i.id)) seen.set(i.id, i);
+  return [...seen.values()];
+}
 export function paramOpt(params, key) {
   const short = key.replace(/^look\./, '');
   for (const blk of [params, params.look, params.keys, params.lane, params.params]) {

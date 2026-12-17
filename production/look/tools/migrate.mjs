@@ -13,12 +13,15 @@ const sha256 = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).dig
 
 function plan(filmRoot, map) {
   const tree = loadTree(filmRoot);
+  const taken = new Map();
   return map.map((m) => {
     const from = path.resolve(filmRoot, m.from);
     let to;
     try { to = path.join(filmRoot, resolve(tree, m.to_template, m.variables ?? {})); } catch (e) { return { from, action: 'error', why: e.message }; }
     if (!fs.existsSync(from) || !fs.statSync(from).isFile()) return { from, to, action: 'error', why: 'source file missing' };
     const sha = sha256(from);
+    if (taken.has(to)) return { from, to, sha256: sha, action: 'error', why: `duplicate destination, also the target of ${path.relative(filmRoot, taken.get(to))}` };
+    taken.set(to, from);
     if (!fs.existsSync(to)) return { from, to, sha256: sha, action: 'copy' };
     return sha256(to) === sha ? { from, to, sha256: sha, action: 'same' } : { from, to, sha256: sha, action: 'error', why: 'destination exists with other bytes' };
   });
@@ -37,19 +40,21 @@ function apply(filmRoot, steps, logPath) {
   if (fs.existsSync(logPath)) { console.log(`APPLY refused: log ${logPath} exists; pass --log <new path>`); return 1; }
   const madeDirs = [];
   const entries = [];
+  const flush = () => fs.writeFileSync(logPath, `${JSON.stringify({ film_root: path.resolve(filmRoot), copied: entries, made_folders: madeDirs }, null, 1)}\n`);
+  flush(); // the log is rewritten after every copy, so --undo works after a partial failure
   for (const s of todo) {
     let d = path.dirname(s.to);
     const missing = [];
     while (!fs.existsSync(d)) { missing.push(d); d = path.dirname(d); }
     madeDirs.push(...missing.reverse());
+    flush();
     fs.mkdirSync(path.dirname(s.to), { recursive: true });
     fs.copyFileSync(s.from, s.to, fs.constants.COPYFILE_EXCL);
+    entries.push({ from: s.from, to: s.to, sha256: s.sha256, copy_verbatim: !path.relative(path.resolve(filmRoot), s.from).startsWith('production/look/') });
+    flush();
     if (sha256(s.to) !== s.sha256) throw new Error(`copy of ${s.from} changed bytes`);
-    // copy_verbatim: a legacy file from outside the lane carried in as it was (G39 exempts it while its bytes match); a file authored inside production/look is not
-    const verbatim = !path.relative(path.resolve(filmRoot), s.from).startsWith('production/look/');
-    entries.push({ from: s.from, to: s.to, sha256: s.sha256, copy_verbatim: verbatim });
+    // copy_verbatim (logged above): a legacy file from outside the lane carried in as it was (G39 exempts it while its bytes match); a file authored inside production/look is not
   }
-  fs.writeFileSync(logPath, `${JSON.stringify({ film_root: path.resolve(filmRoot), copied: entries, made_folders: madeDirs }, null, 1)}\n`);
   console.log(`APPLY copied ${entries.length} files; log ${logPath}`);
   return 0;
 }
