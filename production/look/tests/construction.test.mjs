@@ -1,0 +1,177 @@
+// G239 (G212 to G219): plants each tier-1 fault in a scratch film and expects the construction tool to refuse with its own gate id.
+// Run: node --test tests/construction.test.mjs   (needs node 20+; writes only into os.tmpdir())
+import { test } from 'node:test';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { mkFilm, run, refused, glb, png, manifest, sha256, LOOK } from './fixtures/scratch.mjs';
+
+const V = 'v001';
+const withFilm = (fn, opts) => async (t) => { const f = mkFilm(opts); try { await fn(t, f); } finally { f.cleanup(); } };
+const idsFile = (f, shot, ids) => f.write(`masks/${V}/${shot}/0001.ids.json`, { ids });
+
+// G212 palette-assign: no colour argument, a short palette, same-family neighbours, a grey house, an unsigned colour
+test('G212 palette-assign has no colour argument', withFilm((t, f) => {
+  refused(t, run('tools/palette-assign.mjs', ['--film', f.root, '--shot', 'S5', '--version', V, '--houses', 'h1,h2', '--colour', '#B5651D']), 'G212', 'no argument');
+}));
+test('G212 palette-assign refuses a palette under the colour floor', withFilm((t, f) => {
+  f.write(`assignment/${V}/palette.json`, { colours: ['#B5651D', '#2E7D9A'] });
+  refused(t, run('tools/palette-assign.mjs', ['--film', f.root, '--shot', 'S5', '--version', V, '--houses', 'h1,h2,h3']), 'G212');
+}));
+test('G212 palette-assign --check refuses neighbours of one hue family', withFilm((t, f) => {
+  idsFile(f, 'S5', [{ id: 'h1', class: 'house', order: 0 }, { id: 'h2', class: 'house', order: 1 }]);
+  f.write(`assignment/${V}/houses-S5.json`, { houses: [{ house: 'h1', base: '#B5651D', hex: '#B5651D', sig: null }, { house: 'h2', base: '#B5651D', hex: '#B96A22', sig: null }] });
+  refused(t, run('tools/palette-assign.mjs', ['--film', f.root, '--shot', 'S5', '--version', V, '--check']), 'G212', 'hue family');
+}));
+test('G212 palette-assign --check refuses a grey house row', withFilm((t, f) => {
+  idsFile(f, 'S5', [{ id: 'h1', class: 'house' }]);
+  f.write(`assignment/${V}/houses-S5.json`, { houses: [{ house: 'h1', base: '#808080', hex: '#808080', sig: null }] });
+  refused(t, run('tools/palette-assign.mjs', ['--film', f.root, '--shot', 'S5', '--version', V, '--check']), 'G212', 'grey');
+}));
+test('G212 palette-assign --check refuses a house colour with no signature field', withFilm((t, f) => {
+  idsFile(f, 'S5', [{ id: 'h1', class: 'house' }]);
+  f.write(`assignment/${V}/houses-S5.json`, { houses: [{ house: 'h1', base: '#B5651D', hex: '#B5651D' }] });
+  refused(t, run('tools/palette-assign.mjs', ['--film', f.root, '--shot', 'S5', '--version', V, '--check']), 'G212', 'signature');
+}));
+
+// G213 hero-material: dark hero, hue off the swatch, hero set that differs from the object-ID pass, a colour argument
+const heroFilm = (f) => f.write('shots/S4.json', manifest('S4'));
+test('G213 hero-material has no colour argument', withFilm((t, f) => {
+  heroFilm(f);
+  refused(t, run('tools/hero-material.mjs', ['--film', f.root, '--shot', 'S4', '--asset', 'taxi', '--version', V, '--albedo', '#101010']), 'G213', 'no argument');
+}));
+test('G213 hero-material refuses a dark hero (DARK-HERO)', withFilm((t, f) => {
+  heroFilm(f);
+  refused(t, run('tools/hero-material.mjs', ['--film', f.root, '--shot', 'S4', '--asset', 'taxi', '--version', V, '--value-ratio', '0.2']), 'G213', 'luma');
+}));
+test('G213 hero-material refuses a hue shift over the bound', withFilm((t, f) => {
+  heroFilm(f);
+  refused(t, run('tools/hero-material.mjs', ['--film', f.root, '--shot', 'S4', '--asset', 'taxi', '--version', V, '--hue-shift', '120']), 'G213', 'hue');
+}));
+test('G213 hero-material refuses a hero set that differs from the object-ID pass', withFilm((t, f) => {
+  heroFilm(f);
+  idsFile(f, 'S4', [{ id: 'bus', class: 'hero' }]);
+  refused(t, run('tools/hero-material.mjs', ['--film', f.root, '--shot', 'S4', '--asset', 'taxi', '--version', V]), 'G213', 'mismatch');
+}));
+test('G213 hero-material refuses an asset that is not in the hero list', withFilm((t, f) => {
+  f.write('shots/S4.json', manifest('S4', { hero: [] }));
+  refused(t, run('tools/hero-material.mjs', ['--film', f.root, '--shot', 'S4', '--asset', 'taxi', '--version', V]), 'G213');
+}));
+
+// G214 look-load: a wrong expected hash, a missing file; the writer-side faults are in lint.test.mjs (G223)
+test('G214 look-load refuses a handoff hash that differs from --expect', withFilm((t, f) => {
+  const g = path.join(f.root, 'model.glb');
+  f.write('../../model.glb', glb(2));
+  refused(t, run('tools/look-load.mjs', ['--glb', g, '--expect', '0'.repeat(64)]), 'G214');
+}));
+test('G214 look-load refuses a file that is not a glb', withFilm((t, f) => {
+  const g = f.write('../../bad.glb', 'not a glb at all');
+  refused(t, run('tools/look-load.mjs', ['--glb', g]), 'G214');
+}));
+test('G214 look-load frozen buffers: a write to a loaded vertex array does not change the mesh', withFilm(async (t, f) => {
+  const g = f.write('../../model.glb', glb(2));
+  const { loadAsset } = await import(pathToFileURL(path.join(LOOK, 'tools/look-load.mjs')).href);
+  const a = loadAsset(g, undefined, 'G214');
+  const before = JSON.stringify(a.meshes.map((m) => [...(m.positions ?? m.position ?? [])]));
+  for (const m of a.meshes) for (const k of ['positions', 'position', 'indices']) { try { if (m[k]) m[k][0] = 999; } catch { /* a frozen buffer may throw */ } }
+  t.assert.strictEqual(JSON.stringify(a.meshes.map((m) => [...(m.positions ?? m.position ?? [])])), before);
+}));
+
+// G215 material-make: a big surface with fewer than the layer floor; a colour argument
+test('G215 material-make has no colour argument', withFilm((t, f) => {
+  refused(t, run('tools/material-make.mjs', ['--film', f.root, '--material', 'wall', '--kind', 'plaster', '--version', V, '--base-colour', '#AA8855']), 'G215', 'no argument');
+}));
+test('G215 material-make refuses a large surface with one layer (PLAIN-WALL)', withFilm((t, f) => {
+  const g = f.write('../../big.glb', glb(10));
+  const a = f.write('../../albedo.png', png(8, 8, () => [180, 140, 100]));
+  refused(t, run('tools/material-make.mjs', ['--film', f.root, '--material', 'wall', '--kind', 'plaster', '--version', V, '--glb', g, '--albedo', a, '--layers', '1']), 'G215');
+}));
+test('G215 material-make --check refuses a material file with no factory record', withFilm((t, f) => {
+  f.write(`resource-pack/${V}/materials/wall.json`, { id: 'wall', made_by: 'hand', three: { roughness: 0.8, metalness: 0 } });
+  refused(t, run('tools/material-make.mjs', ['--film', f.root, '--material', 'wall', '--version', V, '--check']), 'G215');
+}));
+
+// G216 sun-rig: no colour argument, an elevation outside 28 +-2, an afternoon sun, a lamp the manifest does not list
+test('G216 sun-rig has no colour argument', withFilm((t, f) => {
+  refused(t, run('tools/sun-rig.mjs', ['--film', f.root, '--shot', 'S4', '--version', V, '--hdri-azimuth', '90', '--kelvin', '3200']), 'G216', 'no argument');
+}));
+test('G216 sun-rig refuses a sun elevation outside the tolerance (ORANGE-SUN)', withFilm((t, f) => {
+  f.write('shots/S4.json', manifest('S4'));
+  refused(t, run('tools/sun-rig.mjs', ['--film', f.root, '--shot', 'S4', '--version', V, '--hdri-azimuth', '90', '--elevation', '8']), 'G216', 'elevation');
+}));
+test('G216 sun-rig refuses a lamp the shot manifest does not list', withFilm((t, f) => {
+  f.write('shots/S4.json', manifest('S4'));
+  refused(t, run('tools/sun-rig.mjs', ['--film', f.root, '--shot', 'S4', '--version', V, '--hdri-azimuth', '90', '--lamps', 'lantern']), 'G216');
+}));
+test('G216 sun-rig --check refuses a rig whose sun is out of the kelvin band', withFilm((t, f) => {
+  f.write(`lighting/${V}/rig.json`, { shots: { S4: { sun_elevation_deg: 28, lights: [{ id: 'sun', kind: 'sun', kelvin: 2200, intensity: 3, motivation: 'sun', sig: null, direction: [0, -1, 0] }] } } });
+  refused(t, run('tools/sun-rig.mjs', ['--film', f.root, '--shot', 'S4', '--version', V, '--check']), 'G216');
+}));
+
+// G217 light-grade-masked: a call with no mask id, a mask id outside masks-spec.json, entries with no mask id or no signature
+test('G217 gradeMasked refuses a call with no mask id and an unknown mask id', async (t) => {
+  const { gradeMasked } = await import(pathToFileURL(path.join(LOOK, 'tools/light-grade-masked.mjs')).href);
+  const frame = { width: 1, height: 1, data: new Float32Array(4), masks: { hero: new Float32Array(1) }, maskIds: ['hero'] };
+  t.assert.throws(() => gradeMasked(frame, undefined, {}), /G217/);
+  t.assert.throws(() => gradeMasked(frame, 'whole-frame', {}), /G217/);
+  t.assert.strictEqual(typeof gradeMasked, 'function');
+});
+test('G217 light-grade-masked --check refuses entries with no mask id, a foreign mask id or no signature', withFilm((t, f) => {
+  const spec = f.write('masks-spec.json', { ids: ['hero', 'road'] });
+  for (const bad of [{ params: { gain: [1, 1, 1] }, signature: 'x' }, { mask: 'whole-frame', params: {}, signature: 'x' }, { mask: 'hero', params: {} }]) {
+    const g = f.write(`grade/${V}/S4.json`, { entries: [bad] });
+    refused(t, run('tools/light-grade-masked.mjs', ['--check', g, '--masks', spec]), 'G217');
+  }
+}));
+
+// G218 report-header: a typed baseline id, no session id, a baseline key with no date, a log whose header differs from params
+test('G218 report-header has no argument for a baseline id', withFilm((t, f) => {
+  refused(t, run('tools/report-header.mjs', ['--film', f.root, '--gate', 'G212', '--scope', 'film:all', '--version', V, '--run', 'r1', '--baseline-id', '13/12'], { env: { LOOK_SESSION_ID: 's1' } }), 'G218', 'no argument');
+}));
+test('G218 report-header refuses a start with no session id from the environment', withFilm((t, f) => {
+  const env = { LOOK_SESSION_ID: '' };
+  refused(t, run('tools/report-header.mjs', ['--film', f.root, '--gate', 'G212', '--scope', 'film:all', '--version', V, '--run', 'r1'], { env }), ['G3', 'G218']);
+}));
+test('G218 report-header refuses a baseline key with no date', withFilm((t, f) => {
+  refused(t, run('tools/report-header.mjs', ['--film', f.root, '--gate', 'G212', '--scope', 'film:all', '--version', V, '--run', 'r1'], { env: { LOOK_SESSION_ID: 's1' } }), ['G8', 'G218']);
+}, { mutate: (p) => { p.look['baseline.id'] = { ...p.look['baseline.id'], value: 'none', value_text: 'none' }; } }));
+test('G218 report-header --check refuses a log header that differs from params', withFilm((t, f) => {
+  f.write('qc/2000-01-01-r1-g212/log.txt', JSON.stringify({ baseline_id: '13/12', measure_script_id: 'x', handoff_version: 'v000' }, null, 1) + '\n');
+  refused(t, run('tools/report-header.mjs', ['--film', f.root, '--version', V, '--check']), 'G218');
+}));
+
+// G219 assign-run: shading never starts while the style-frame hash is not the signed one
+const guardFilm = (f, entry) => {
+  f.write('pins.json', { signoffs_copy: 'signoffs.json' });
+  f.write(`review/sheets/01-${V}.png`, png(4, 4, () => [10, 20, 30]));
+  f.write('signoffs.json', { entries: entry ? [entry] : [] });
+};
+const entryFor = (sheetHash) => ({ kind: 'style-frames', version: V, quote: 'ok', message_id: 'm1', frames: ['S1', 'S2', 'S4', 'S5'], sheet_sha256: sheetHash });
+test('G219 assign-run refuses with no sign-off copy', withFilm((t, f) => {
+  refused(t, run('tools/assign-run.mjs', ['--film', f.root, '--version', V, '--check']), ['G18', 'G219']);
+}));
+test('G219 assign-run refuses when no style-frames entry is signed (NO-STYLE-FRAMES)', withFilm((t, f) => {
+  guardFilm(f, null);
+  refused(t, run('tools/assign-run.mjs', ['--film', f.root, '--version', V, '--check']), ['G18', 'G219']);
+}));
+test('G219 assign-run refuses a sheet whose hash differs from the signed hash and runs nothing', withFilm((t, f) => {
+  guardFilm(f, entryFor('0'.repeat(64)));
+  const marker = path.join(f.root, 'ran.txt');
+  const r = run('tools/assign-run.mjs', ['--film', f.root, '--version', V, '--', process.execPath, '-e', `require('fs').writeFileSync(${JSON.stringify(marker)}, 'x')`]);
+  refused(t, r, 'G219', 'hash');
+  t.assert.strictEqual(requireExists(marker), false);
+}));
+test('G219 assign-run refuses an entry with no verbatim quote', withFilm((t, f) => {
+  guardFilm(f, { ...entryFor('0'.repeat(64)), quote: '' });
+  refused(t, run('tools/assign-run.mjs', ['--film', f.root, '--version', V, '--check']), ['G18', 'G219']);
+}));
+test('G219 assign-run control: the signed hash lets --check pass', withFilm((t, f) => {
+  const sheet = png(4, 4, () => [10, 20, 30]);
+  f.write('pins.json', { signoffs_copy: 'signoffs.json' });
+  f.write(`review/sheets/01-${V}.png`, sheet);
+  f.write('signoffs.json', { entries: [entryFor(sha256(sheet))] });
+  const r = run('tools/assign-run.mjs', ['--film', f.root, '--version', V, '--check']);
+  t.assert.strictEqual(r.status, 0, r.out);
+}));
+
+import fs from 'node:fs';
+function requireExists(p) { return fs.existsSync(p); }
