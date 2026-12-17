@@ -1,12 +1,3 @@
-// Face-jump gate. Measures the face change between consecutive frames inside the face box of a rendered jpg sequence
-// and FAILS when one frame step carries a whole expression change (a jump cut) instead of in-betweens.
-//   node face-jump-check.mjs <jpg folder> [--box x,y,w,h] [--skip a-b,c-d] [--threshold 9]
-//   node face-jump-check.mjs --mutants      builds the engineer S1 face sequence (f40-270) through face-tween.js
-//                                          with the tween on (must PASS) and 3 broken variants (must FAIL)
-// Metric: mean |gray difference| (0-255) of the face box scaled to 128x128 per frame step. A step is a JUMP when it is
-// visible (> 6) and carries more than half (share > 0.5) of all the face change within +-9 frames: a cut puts the whole
-// change in one frame, in-betweens spread it. Blink frames (--skip, plus the frame after) are left out: a blink is a
-// deliberate one-frame snap. 6 / 0.5 / 9 are estimates (ước tính) from the S1 decal sequence.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { fileURLToPath } from 'node:url';
 import { makeFaceTween } from './face-tween.js';
@@ -14,11 +5,10 @@ import { makeFaceTween } from './face-tween.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ENGINE_TEX = path.resolve(HERE, '../../../../characters/faces/tex/adult');
 const TWEEN_TEX = path.join(HERE, 'tex/adult');
-// copied (read only) from world-free-c/cast.js "FREE ACTING c"
 const FACES = [[40, 'R02'], [58, 'R07'], [72, 'R04'], [92, 'R18'], [104, 'R22'], [108, 'R19'], [120, 'R05'], [136, 'R04'], [178, 'R23'], [216, 'R03'], [250, 'R06']];
 const BLINKS = [[48, 50], [86, 88], [102, 104], [132, 134], [170, 172], [236, 238], [258, 260]];
 const SKIN = '0xf2c9a0';
-const DEF_THRESHOLD = 6, DEF_SHARE = 0.5, WIN = 9, NOISE = 1;   // ước tính
+const DEF_THRESHOLD = 6, DEF_SHARE = 0.5, WIN = 9, NOISE = 1;
 
 function measure(dir, box) {
   const files = fs.readdirSync(dir).filter(f => /\.jpe?g$/i.test(f)).sort();
@@ -33,14 +23,12 @@ function measure(dir, box) {
 function check(dir, { box, skip = [], threshold = DEF_THRESHOLD, share = DEF_SHARE } = {}) {
   const skipped = f => skip.some(([a, b]) => f >= a && f <= b + 1);
   const steps = measure(dir, box).filter(s => !skipped(s.frame));
-  // share = this step / all face change within +-WIN frames: ~1 for a cut, small when the change is spread over in-betweens
   for (const s of steps) s.share = s.d / steps.filter(o => Math.abs(o.frame - s.frame) <= WIN && o.d > NOISE).reduce((a, o) => a + o.d, 0) || 1;
   const jumps = steps.filter(s => s.d > threshold && s.share > share);
   const worst = steps.filter(s => s.d > threshold).reduce((m, s) => (s.share > m.share ? s : m), { d: 0, share: 0, frame: -1 });
   return { pass: jumps.length === 0, worst, jumps };
 }
 
-// the per-frame face the runner would show: engine setFace (texture swap) then the tween override
 function makeSequence(dir, { enabled = true, frames = 6, wrong = null } = {}) {
   const textures = new Map(), tex = p => (textures.has(p) || textures.set(p, { p }), textures.get(p));
   const mat = { map: null }, body = { face: { material: mat } };

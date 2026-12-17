@@ -1,23 +1,3 @@
-"""Face in-betweens (morph-target interpolation for the decal faces).
-
-Given expressions A and B (codes in why-toon/characters/style/expressions.json), make N in-between rows and
-draw each with faces.py (imported, not modified) into tex/<shape>/<A>-<B>-<k>.png (1024 px, like the engine's tex).
-
-How a pair is interpolated, with eased t = 0.5 - 0.5 cos(pi * k/(N+1)) (slow at both ends, fast in the middle):
-- same kind: every numeric param is lerped; a param missing on one side takes the draw function's default.
-- brows: always the same kind, per-side dy/inner/arch lerped.
-- eyes, kinds differ: A's eyes shrink toward their rest size (t 0-0.35), eyes shut (a blink hides the swap) for
-  t 0.35-0.65, then B's eyes grow from their rest size (t 0.65-1).
-- mouth, kinds differ: A's mouth shrinks toward its rest shape (t 0-0.35), a neutral dash mouth whose width
-  slides from A's rest width to B's (t 0.35-0.65), then B's mouth grows from its rest shape (t 0.65-1).
-- extras: a kind in both is lerped; a kind in one side only appears / disappears at t = 0.5.
-- non-numeric params (side, teeth booleans): A's until t 0.5, then B's.
-
-Frames: one new in-between per frame. 6 for a pair whose parts share kinds; 8 (--big) when the eyes or the mouth
-switch kind (a big change of mood), so each sub-phase still gets 2-3 frames. pairs.json lists each pair's count.
-Inside a sub-phase the progress is linear in the already-eased t (no double easing).
-Run: python3 face-tween.py [--shape adult] [--frames 6] [--big 8] [--pairs R02-R07,R07-R04 | --s1]
-"""
 import argparse, inspect, json, math, os, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -26,17 +6,15 @@ SRC = os.path.join(CORE, 'characters', 'faces', 'src')
 sys.path.insert(0, SRC)
 import faces as F  # noqa: E402
 
-# S1 engineer face keys, copied (read only) from preprod/previs/v3/world-free-c/cast.js "FREE ACTING c" FACES
 S1_FACES = ['R02', 'R07', 'R04', 'R18', 'R22', 'R19', 'R05', 'R04', 'R23', 'R03', 'R06']
-NEUTRAL_W = 46  # R02's dash width
-# rest shape of each mouth kind: the small, nearly closed version it shrinks to before a kind switch
+NEUTRAL_W = 46
 MOUTH_REST = {'smile': {'w': 46, 'h': 6}, 'frown': {'w': 46, 'h': 4}, 'grin': {'w': 70, 'h': 18, 'lift': 4},
               'open': {'w': 50, 'h': 16}, 'o': {'rx': 9, 'ry': 7}, 'box': {'w': 50, 'h': 16}, 'talk': {'w': 50, 't': 18},
               'smirk': {'w': 46, 'dx': 4}, 'wavy': {'w': 46, 'amp': 2}, 'dash': {'w': NEUTRAL_W}}
 
 
 EYE_REST = {'ring': {'r': 22, 'pup': 8}, 'plain': {'s': 0.45}, 'lidded': {'drop': 18}, 'slit': {'w': 40}}
-EYE_DEFAULTS = {'ring': {'r': F.RING_R, 'pup': F.RING_PUP / F.EYE_S}}  # draw defaults that are None in the signature
+EYE_DEFAULTS = {'ring': {'r': F.RING_R, 'pup': F.RING_PUP / F.EYE_S}}
 
 
 def ease(x):
@@ -67,7 +45,6 @@ def side_params(part, side):
 
 
 def lerp_sided(A, B, fn, t):
-    """a part with params + perSide: lerp each side, written back as perSide"""
     return {'kind': A['kind'], 'params': {},
             'perSide': {s: lerp_params(side_params(A, s), side_params(B, s), fn, t) for s in ('left', 'right')}}
 
@@ -84,7 +61,6 @@ def eyes_at(A, B, t):
 
 
 def rest_eye(E):
-    """the small, nearly closed version of an eye kind, for a kind switch"""
     r = {'kind': E['kind'], 'params': dict(E.get('params', {})), 'perSide': {s: dict(v) for s, v in E.get('perSide', {}).items()}}
     rest = EYE_REST.get(E['kind'], {})
     r['params'].update(rest)
