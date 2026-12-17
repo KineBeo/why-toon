@@ -407,3 +407,15 @@ test('G134 sun-rig --check refuses a rim with no direction and a rim under the h
   rim.direction = [0.8, -0.6, 0]; fs.writeFileSync(sunPath(f), JSON.stringify(rig));
   refused(t, sunRig(f, 'S4', '--check'), 'G134', 'horizon');
 }));
+// G139 G140 sun-rig --fill-ratio / --fill-sat (SOP 07 K4 K7): fill strength share of the key and sky fill saturation, banded; out of band refused
+test('G139 sun-rig --fill-ratio and --fill-sat set the fill strength and the sky fill saturation; out-of-band values are refused (planted faults)', withFilm((t, f) => {
+  f.write('shots/S4.json', manifest('S4', { camera: camAt(0) }));
+  passed(t, sunRig(f, 'S4', '--hdri-azimuth', '135'), 'G216');
+  const base = JSON.parse(fs.readFileSync(sunPath(f), 'utf8')).shots.S4.lights;
+  passed(t, sunRig(f, 'S4', '--hdri-azimuth', '135', '--fill-ratio', '0.45', '--fill-sat', '0.4'), 'G216');
+  const L = JSON.parse(fs.readFileSync(sunPath(f), 'utf8')).shots.S4.lights, fo = base.find((l) => l.kind === 'fill'), fn = L.find((l) => l.kind === 'fill'), key = L.find((l) => l.kind === 'sun').intensity;
+  t.assert.ok(Math.abs(fn.intensity - 0.45 * key) < 1e-3 && Math.abs(fo.intensity - 0.35 * key) < 1e-3, 'fill = ratio x key, default 0.35');
+  passed(t, sunRig(f, 'S4', '--check'), 'G216');
+  refused(t, sunRig(f, 'S4', '--fill-ratio', '0.9'), 'G139', 'outside');
+  refused(t, sunRig(f, 'S4', '--fill-sat', '1'), 'G140', 'outside');
+}));
