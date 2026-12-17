@@ -30,7 +30,7 @@ const css = `
 #sp .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
 #sp .chip{height:28px;padding:0 10px;font-size:12px}#sp .chip.off{opacity:.45;text-decoration:line-through}
 #sp .it{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:6px;cursor:pointer;font:500 12px var(--font)}#sp .it:hover{background:var(--hov)}
-#sp .it .ic{width:16px;height:16px;color:var(--acc-t)}#sp .it.off .ic{color:var(--dim)}#sp .it.off b{color:var(--dim);text-decoration:line-through}
+#sp .it.sel{background:var(--hov);box-shadow:inset 3px 0 var(--acc-t)}#sp .it.sel b{color:var(--acc-t)}#sp .it .ic{width:16px;height:16px;color:var(--acc-t)}#sp .it.off .ic{color:var(--dim)}#sp .it.off b{color:var(--dim);text-decoration:line-through}
 #sp .it small{margin-left:auto;font:400 11px var(--font);color:var(--dim);text-align:right}#sp .it small.new{color:#e5a54b}
 #sp .lab{font:400 11px var(--font);color:var(--dim);margin:2px 0 8px;line-height:1.45}#sp .lab b{color:var(--txt);font-weight:500}
 #sp .tb{grid-column:1/-1;display:flex;align-items:center;gap:6px;padding:8px 12px;border-top:1px solid var(--line);background:var(--panel)}
@@ -41,7 +41,7 @@ const css = `
 #sp .btn:disabled{opacity:.35}
 `;
 let el = null, data = null, film = null, frameWin = null, sceneUrl = null, cur = null, uiT = 0;
-const U = { playing: false, speed: 1, loop: true, cam: 'shot', light: true, onion: false, n: 3, ghostOf: null, hidden: new Set() };
+const U = { playing: false, speed: 1, loop: true, cam: 'shot', light: true, onion: false, n: 3, ghostOf: null, hidden: new Set(), sel: new Set() };
 const $ = s => el.querySelector(s), api = () => frameWin?.SP?.ready ? frameWin.SP.api : null;
 
 function build() {
@@ -51,7 +51,7 @@ function build() {
   <div class="col l" id="spshots" aria-label="Shot list"></div>
   <div class="view"><iframe id="spf" title="Shot scene"></iframe><div class="ld" id="spld">Pick a shot on the left</div><div class="fps" id="spfps" title="Frames drawn per second, time to draw one frame">FPS –</div></div>
   <div class="col r">
-   <div class="sec"><h3>Camera</h3><div class="row"><button class="btn chip on" id="spcs">${ic('cam')}Shot camera</button><button class="btn chip" id="spco">${ic('orbit')}Free</button><button class="btn chip" id="spcr" title="Put the free camera back on the shot camera at this frame">${ic('reset')}Reset</button></div></div>
+   <div class="sec"><h3>Camera</h3><div class="row"><button class="btn chip on" id="spcs">${ic('cam')}Camera shot</button><button class="btn chip" id="spco" title="Drag: orbit. Wheel: zoom. Right-drag: pan">${ic('orbit')}Tự do</button><button class="btn chip" id="spcf" title="Frame the selected character, or all characters">⌖</button><button class="btn chip" id="spcr" title="Put the free camera back on the shot camera at this frame">${ic('reset')}Reset</button></div></div>
    <div class="sec"><h3>Display</h3><div class="row"><button class="btn chip on" id="splight" title="Light: lod-2, no post (GTAO, bloom), pixel ratio 1">${ic('bolt')}Light</button><button class="btn chip" id="spfull" title="Full picture: post on, as in the render">Full picture</button></div></div>
    <div class="sec"><h3>Onion skin<span class="grow"></span><button id="spon">Off</button></h3>
     <div class="row"><select id="spgof" aria-label="Onion skin of character"></select><input type="range" class="n" id="spn" min="3" max="8" step="1" value="3" aria-label="Frames before and after"><span class="lab" id="spnl" style="margin:0">±3 frames</span></div>
@@ -72,13 +72,14 @@ function build() {
   for (const b of el.querySelectorAll('[data-spd]')) b.onclick = () => { U.speed = +b.dataset.spd; api()?.speed(U.speed); sync(); };
   $('#sploop').onclick = () => { U.loop = !U.loop; api()?.loop(U.loop); sync(); };
   $('#spcs').onclick = () => { U.cam = 'shot'; api()?.cam('shot'); sync(); };
-  $('#spco').onclick = () => { U.cam = 'orbit'; api()?.cam('orbit'); sync(); };
+  $('#spco').onclick = () => { if (U.cam === 'orbit') return; U.cam = 'orbit'; api()?.cam('orbit'); sync(); };
+  $('#spcf').onclick = () => { U.cam = 'orbit'; api()?.frameActing([...U.sel]); sync(); };
   $('#spcr').onclick = () => { api()?.resetCam(); };
   $('#splight').onclick = () => setLight(true); $('#spfull').onclick = () => setLight(false);
   $('#spon').onclick = () => { U.onion = !U.onion; onion(); };
   $('#spgof').onchange = e => { U.ghostOf = e.target.value; onion(); };
   $('#spn').oninput = e => { U.n = +e.target.value; onion(); };
-  $('#spchars').onclick = e => { const b = e.target.closest('[data-hide]'); if (b) hide(b.dataset.hide); };
+  $('#spchars').onclick = e => { const b = e.target.closest('[data-hide]'); if (!b) return; if (e.target.closest('svg')) hide(b.dataset.hide); else { const id = b.dataset.hide.slice(5); if (!U.sel.delete(id)) U.sel.add(id); sync(); } };
   $('#spcars').onclick = e => { const b = e.target.closest('[data-hide]'); if (b) hide(b.dataset.hide); };
   $('#spca').onclick = () => { for (const k of [...U.hidden]) if (!k.startsWith('car:')) hide(k, false); };
   $('#spva').onclick = () => { const keys = (cur?.cars || []).map(c => 'car:' + c.i), all = keys.every(k => U.hidden.has(k)); for (const k of keys) hide(k, !all); };
@@ -103,7 +104,7 @@ function lists() {
   const s = cur, st = frameWin?.ACT_INFO; if (!s || !st) return;
   const chars = st.characters;
   $('#spchars').innerHTML = chars.map(c => { const k = 'char:' + c.id;
-    return `<div class="it${U.hidden.has(k) ? ' off' : ''}" data-hide="${k}" role="button" title="${esc(c.take)}">${ic('eye')}<b>${esc(c.id)}${c.walkers > 1 ? ` ×${c.walkers}` : ''}</b><small>${esc(c.step)} ${esc(c.version)} · ${esc(c.status)}</small></div>`; }).join('');
+    return `<div class="it${U.hidden.has(k) ? ' off' : ''}${U.sel.has(c.id) ? ' sel' : ''}" data-hide="${k}" role="button" title="Chọn để ⌖: ${esc(c.take)}">${ic('eye')}<b>${esc(c.id)}${c.walkers > 1 ? ` ×${c.walkers}` : ''}</b><small>${esc(c.step)} ${esc(c.version)} · ${esc(c.status)}</small></div>`; }).join('');
   $('#spveh').innerHTML = vehLabel();
   $('#spcars').innerHTML = s.cars.length > 40 ? `<div class="lab">${s.cars.length} vehicles: use "Hide all" / "Show all".</div>` : `<div class="row">${s.cars.map(c => `<button class="btn chip${U.hidden.has('car:' + c.i) ? ' off' : ' on'}" data-hide="car:${c.i}" title="${esc(KIND[c.kind] || c.kind)}">${esc(c.id)}</button>`).join('')}</div>`;
   const g = $('#spgof'); g.innerHTML = chars.map(c => `<option value="${esc(c.id)}"${c.id === U.ghostOf ? ' selected' : ''}>${esc(c.id)}</option>`).join('');
@@ -114,6 +115,7 @@ function sync() {
   $('#spplay').innerHTML = ic(U.playing ? 'pause' : 'play');
   for (const b of el.querySelectorAll('[data-spd]')) b.classList.toggle('on', +b.dataset.spd === U.speed);
   $('#sploop').classList.toggle('on', U.loop); $('#spcs').classList.toggle('on', U.cam === 'shot'); $('#spco').classList.toggle('on', U.cam === 'orbit'); $('#spcr').disabled = U.cam !== 'orbit';
+  for (const b of el.querySelectorAll('#spchars [data-hide]')) b.classList.toggle('sel', U.sel.has(b.dataset.hide.slice(5)));
   $('#splight').classList.toggle('on', U.light); $('#spfull').classList.toggle('on', !U.light);
   $('#spon').textContent = U.onion ? 'On' : 'Off'; $('#spon').style.color = U.onion ? 'var(--acc-t)' : ''; $('#spnl').textContent = `±${U.n} frames`;
   for (const b of el.querySelectorAll('#spshots [data-shot]')) b.classList.toggle('on', b.dataset.shot === cur?.id);
@@ -147,7 +149,9 @@ async function pick(id) {
     const st = frameWin.ACT_INFO; $('#spmsg').textContent = st.gaps.length ? `${st.gaps.length} gaps: ${st.gaps[0]}` : '';
   }
   loading(null); api().setShot(s.f0, s.f1, data.fps); api().onion({ on: U.onion, n: U.n, id: U.ghostOf });
-  const sc = $('#spscrub'); sc.min = s.f0; sc.max = s.f1 - 1; sc.value = s.f0; lists(); onion(); sync();
+  const sc = $('#spscrub'); sc.min = s.f0; sc.max = s.f1 - 1; sc.value = s.f0; lists(); for (const i of [...U.sel]) if (!frameWin.ACT_INFO.characters.some(c => c.id === i)) U.sel.delete(i);
+  if (U.cam === 'orbit') api().frameActing([...U.sel]);
+  onion(); sync();
 }
 
 export async function toggle(on = !el?.classList.contains('open')) {
