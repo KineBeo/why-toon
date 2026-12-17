@@ -166,7 +166,9 @@ const guardFilm = (f, entry) => {
   f.write(`review/sheets/01-${V}.png`, png(4, 4, () => [10, 20, 30]));
   f.write('../../signoffs.json', { entries: entry ? [entry] : [] });
 };
-const entryFor = (sheetHash) => ({ kind: 'style-frames', version: V, quote: 'ok', message_id: 'm1', frames: ['S1', 'S2', 'S4', 'S5'], sheet_sha256: sheetHash });
+// the signed frames are the film's own list (params look.film.style_frames), never typed here
+const styleFrames = (f) => [...new Set(String(f.params.look['film.style_frames'].value_text).match(/\bS\d+\b/g))];
+const entryFor = (sheetHash, f) => ({ kind: 'style-frames', version: V, quote: 'ok', message_id: 'm1', frames: styleFrames(f), sheet_sha256: sheetHash });
 test('G219 assign-run refuses with no sign-off copy', withFilm((t, f) => {
   refused(t, run('tools/assign-run.mjs', ['--film', f.root, '--version', V, '--check']), ['G18', 'G219']);
 }));
@@ -175,21 +177,21 @@ test('G219 assign-run refuses when no style-frames entry is signed (NO-STYLE-FRA
   refused(t, run('tools/assign-run.mjs', ['--film', f.root, '--version', V, '--check']), ['G18', 'G219']);
 }));
 test('G219 assign-run refuses a sheet whose hash differs from the signed hash and runs nothing', withFilm((t, f) => {
-  guardFilm(f, entryFor('0'.repeat(64)));
+  guardFilm(f, entryFor('0'.repeat(64), f));
   const marker = path.join(f.root, 'ran.txt');
   const r = run('tools/assign-run.mjs', ['--film', f.root, '--version', V, '--', process.execPath, '-e', `require('fs').writeFileSync(${JSON.stringify(marker)}, 'x')`]);
   refused(t, r, 'G219', 'hash');
   t.assert.strictEqual(requireExists(marker), false);
 }));
 test('G219 assign-run refuses an entry with no verbatim quote', withFilm((t, f) => {
-  guardFilm(f, { ...entryFor('0'.repeat(64)), quote: '' });
+  guardFilm(f, { ...entryFor('0'.repeat(64), f), quote: '' });
   refused(t, run('tools/assign-run.mjs', ['--film', f.root, '--version', V, '--check']), ['G18', 'G219']);
 }));
 test('G219 assign-run control: the signed hash lets --check pass', withFilm((t, f) => {
   const sheet = png(4, 4, () => [10, 20, 30]);
   f.write('pins.json', { signoffs_copy: 'signoffs.json' });
   f.write(`review/sheets/01-${V}.png`, sheet);
-  f.write('../../signoffs.json', { entries: [entryFor(sha256(sheet))] });
+  f.write('../../signoffs.json', { entries: [entryFor(sha256(sheet), f)] });
   const r = run('tools/assign-run.mjs', ['--film', f.root, '--version', V, '--check']);
   t.assert.strictEqual(r.status, 0, r.out);
 }));
