@@ -75,7 +75,8 @@ for (const id of a.lamps ? a.lamps.split(',') : []) {
   if (!lampable.has(id)) fail(G, `${id} is not a lamp or window in the manifest of ${a.shot}`);
   lights.push({ id: `lamp:${id}`, kind: 'lamp', object: id, kelvin: kelvin.lamp, color: kelvinToRgb(kelvin.lamp), intensity: Number((lampRatio * key).toFixed(3)) });
 }
-for (const l of lights) { l.sig = null; }
+const motive = { sun: 'sun', sky: 'sky', fill: 'sky', rim: 'sun' };
+for (const l of lights) { l.sig = null; l.motivation = l.kind === 'lamp' ? l.object : motive[l.kind]; }
 
 let keyAngle = null;
 const camAz = manifest.camera?.azimuth_deg;
@@ -86,7 +87,8 @@ if (typeof camAz === 'number') {
 
 const dest = c.at('rig_file', { version: a.version });
 const rig = fs.existsSync(dest) ? readJson(dest, G, 'rig.json') : { version: a.version, tone: 'Neutral', exposure_delta_ev: 0, shots: {} };
-rig.shots[a.shot] = { sun_elevation_deg: elevation, sun_azimuth_deg: az, key_angle_deg: keyAngle, lights };
+rig.shots[a.shot] = { sun_elevation_deg: elevation, sun_azimuth_deg: az, key_angle_deg: keyAngle, ao: true, character_key: { direction: dir, kelvin: kelvin.sun }, lights };
+delete rig.record; // the output hash covers the body without the record field
 const bytes = JSON.stringify(rig, null, 1) + '\n';
 rig.record = unsignedRecord('sun-rig', a.version, sha256(`${a.shot}|${elevation}|${az}|${a.lamps ?? ''}`), bytes);
 writeFileMk(dest, JSON.stringify(rig, null, 1) + '\n');

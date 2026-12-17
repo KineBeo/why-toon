@@ -8,11 +8,12 @@ import { parseArgs, context, loadParams, param, fail, sha256, writeFileMk, unsig
 const G = 'G218';
 const USAGE = `usage: node report-header.mjs --check [--film <film-root>] --version v001   (verify params baseline and every qc log header)
        node report-header.mjs [--film <film-root>] --gate G212 --scope film:all|shot:S4|asset:id --version v001 --run <run-id>
-       [--input <file>] [--frames <list.txt>] [--seed <tester seed>] [--out]
+       [--input <file>] [--frames <list.txt>] [--seed <tester seed>] [--date YYYY-MM-DD] [--out]
 Prints the header (JSON, one object). With --out writes it as the first block of qc/<date>-<run>-<gate>/log.txt (never overwrites).
 The writer id is the session id in env LOOK_SESSION_ID, never an argument. Baseline id and date, handoff version and the measurement script id are read from params.json.
+The date is --date, else the baseline date of params; the wall clock is never read, so a re-run on another day hashes the same.
 Exit 0 on pass; exit 1 with "FAIL G218 <reason>".`;
-const a = parseArgs(process.argv.slice(2), { value: ['film', 'gate', 'scope', 'version', 'run', 'input', 'frames', 'seed'], bool: ['out', 'check'] }, G, USAGE);
+const a = parseArgs(process.argv.slice(2), { value: ['film', 'gate', 'scope', 'version', 'run', 'input', 'frames', 'seed', 'date'], bool: ['out', 'check'] }, G, USAGE);
 for (const k of a.check ? ['version'] : ['gate', 'scope', 'version', 'run']) if (!a[k]) fail(G, `needs --${k}`);
 if (a.run && !/^[a-z0-9]+$/i.test(a.run)) fail(G, 'run id must be letters and digits');
 const c = context(a, G);
@@ -27,8 +28,9 @@ const scriptId = param(params, 'look.measure.script_id', 'G176').text;
 const handoff = param(params, 'look.report.handoff_version', 'G8').text;
 if (!/^v\d{3}$/.test(handoff)) fail('G8', `handoff version "${handoff}" is not vNNN`);
 const dm = baseline.match(/\d{4}-\d{2}-\d{2}/);
-const date = dm ? dm[0] : new Date().toISOString().slice(0, 10);
-const today = new Date().toISOString().slice(0, 10);
+const date = dm ? dm[0] : null;
+if (a.date !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(a.date)) fail(G, `--date ${a.date} is not YYYY-MM-DD`);
+const today = a.date ?? (dm ? dm[0] : fail(G, 'no date: pass --date YYYY-MM-DD (the baseline key carries none)'));
 
 if (a.check) { // every log header under qc/ must carry the baseline of params and the measurement script id
   const qc = path.dirname(path.dirname(c.at('qc_log', { date: '2000-01-01', run: 'x', gate: 'x' })));
