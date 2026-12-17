@@ -95,7 +95,15 @@ const { pathToFileURL } = await import('node:url').catch(() => ({}));
 if (pathToFileURL && typeof process !== 'undefined' && process.argv?.[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (process.argv.includes('--help') || process.argv.length < 3) {
     console.log(`usage: import { createMaskPass, writeMasks } from './mask-pass.mjs'   (library; the renderer calls it, see the header)
-node mask-pass.mjs --help | --classes     print this text, or the id classes: ${MASK_CLASSES.join(' ')}`);
+node mask-pass.mjs --check <masks dir of one shot> | --help | --classes     print this text, or the id classes: ${MASK_CLASSES.join(' ')}`);
   } else if (process.argv.includes('--classes')) console.log(MASK_CLASSES.join('\n'));
+  else if (process.argv.includes('--check')) { // node mask-pass.mjs --check <masks/vNNN/shot dir>: ids.json and the three passes of every frame exist
+    const fs = await import('node:fs'); const path = await import('node:path');
+    const dir = process.argv[process.argv.indexOf('--check') + 1];
+    if (!dir || !fs.existsSync(path.join(dir, 'ids.json'))) { console.error(`FAIL G7 no ids.json in ${dir}`); process.exit(1); }
+    const ids = JSON.parse(fs.readFileSync(path.join(dir, 'ids.json'), 'utf8'));
+    for (const suf of ['.png', '.depth.png', '.light.png']) if (!fs.existsSync(path.join(dir, `${ids.frame}${suf}`))) { console.error(`FAIL G7 ${ids.frame}${suf} missing in ${dir}`); process.exit(1); }
+    console.log(`PASS G7 ${dir}: id, depth and light passes of frame ${ids.frame}, ${ids.ids.length} ids`);
+  }
   else { console.error('FAIL G7 mask-pass.mjs is a library of the renderer; it has no other command'); process.exit(1); }
 }

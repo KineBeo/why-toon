@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs, fail, sha256, toolCall } from './_lib.mjs';
 
 const G = 'G214';
-const USAGE = `usage: node look-load.mjs [--film <film-root>] (--glb <file> | --group <g> --asset <id> --handoff-version v001 [--assets-tree production/assets/tree.json]) [--expect <sha256>] [--selftest]
+const USAGE = `usage: node look-load.mjs [--film <film-root>] (--glb <file> | --asset <id> [latest handoff] | --all | --group <g> --asset <id> --handoff-version v001 [--assets-tree production/assets/tree.json]) [--expect <sha256>] [--selftest]
 Opens the handoff glb read-only, prints the handoff hash (sha256 of the file) and the mesh hash (sha256 of the geometry bytes).
 --expect: exit 1 when the handoff hash differs. --selftest: tries one write on every buffer, exit 1 if any write succeeds.
 Library use: import { loadAsset, meshArea } from './look-load.mjs'. Exit 0 on pass; exit 1 with "FAIL G214 <reason>".`;
@@ -54,10 +54,14 @@ function accessor({ json, bin }, idx) {
   return { data: out, itemSize: n, count: ac.count };
 }
 
-export function loadAsset(glbPath, expectHash) {
+export function loadAsset(glbPath, expectHash, gate = G) {
+  try { return loadAssetRaw(glbPath, expectHash, gate); } catch (e) { return fail(gate, `cannot open ${glbPath}: ${e.message}`); }
+}
+
+function loadAssetRaw(glbPath, expectHash, gate) {
   const buf = fs.readFileSync(glbPath);
   const handoffHash = sha256(buf);
-  if (expectHash && expectHash !== handoffHash) fail(G, `handoff hash ${handoffHash} differs from expected ${expectHash}`);
+  if (expectHash && expectHash !== handoffHash) fail(gate, `handoff hash ${handoffHash} differs from expected ${expectHash}`);
   const glb = parseGlb(buf);
   const parts = [], meshes = [];
   for (const [mi, mesh] of (glb.json.meshes ?? []).entries()) {
@@ -65,10 +69,10 @@ export function loadAsset(glbPath, expectHash) {
       const attrs = {};
       for (const [name, idx] of Object.entries(prim.attributes)) {
         const ac = accessor(glb, idx); parts.push(Buffer.from(ac.data.buffer));
-        attrs[name] = { itemSize: ac.itemSize, count: ac.count, array: readOnly(ac.data) };
+        attrs[name] = Object.freeze({ itemSize: ac.itemSize, count: ac.count, array: readOnly(ac.data) });
       }
       let index = null;
-      if (prim.indices !== undefined) { const ac = accessor(glb, prim.indices); parts.push(Buffer.from(ac.data.buffer)); index = { count: ac.count, array: readOnly(ac.data) }; }
+      if (prim.indices !== undefined) { const ac = accessor(glb, prim.indices); parts.push(Buffer.from(ac.data.buffer)); index = Object.freeze({ count: ac.count, array: readOnly(ac.data) }); }
       meshes.push(Object.freeze({ name: mesh.name ?? `mesh${mi}`, primitive: pi, material: prim.material ?? null, attributes: Object.freeze(attrs), index: index && Object.freeze(index) }));
     }
   }
@@ -109,11 +113,27 @@ function selftest(asset) {
 }
 
 async function main() {
-  const a = parseArgs(process.argv.slice(2), { value: ['film', 'glb', 'group', 'asset', 'handoff-version', 'assets-tree', 'expect'], bool: ['selftest'] }, G, USAGE);
+  const a = parseArgs(process.argv.slice(2), { value: ['film', 'glb', 'group', 'asset', 'handoff-version', 'assets-tree', 'expect'], bool: ['selftest', 'all'] }, G, USAGE);
   let glb = a.glb;
+  const film = path.resolve(a.film ?? process.cwd());
+  if (a.all || (!glb && a.asset && (!a.group || !a['handoff-version']))) {
+    // discovery: every model.glb at the latest version of each asset under the assets lane models/ folder
+    const root = path.join(film, 'production', 'assets', 'models');
+    const found = [];
+    for (const g of fs.existsSync(root) ? fs.readdirSync(root) : []) for (const id of fs.existsSync(path.join(root, g)) ? fs.readdirSync(path.join(root, g)) : []) {
+      const vs = (fs.existsSync(path.join(root, g, id)) ? fs.readdirSync(path.join(root, g, id)) : []).filter((v) => /^v\d{3}$/.test(v)).sort();
+      const f = vs.length && path.join(root, g, id, vs[vs.length - 1], 'model.glb');
+      if (f && fs.existsSync(f) && (a.all || id === a.asset)) found.push(f);
+    }
+    if (!found.length) fail(G, a.all ? `no handoff glb under ${root}` : `no handoff glb for asset ${a.asset} under ${root}`);
+    let n = 0;
+    for (const f of found) { const as = loadAsset(f); n += a.selftest ? selftest(as) : 0; }
+    toolCall('look-load', process.argv.slice(2));
+    console.log(`PASS ${G} ${found.length} handoff glb files opened read-only${a.selftest ? `, ${n} writes refused` : ''}`);
+    return;
+  }
   if (!glb) {
-    if (!a.group || !a.asset || !a['handoff-version']) fail(G, 'needs --glb, or --group --asset --handoff-version');
-    const film = path.resolve(a.film ?? process.cwd());
+    if (!a.group || !a.asset || !a['handoff-version']) fail(G, 'needs --glb, or --asset (latest handoff), or --all, or --group --asset --handoff-version');
     const { loadTree, resolve: res } = await import('./paths.mjs');
     try {
       const t = loadTree(film, a['assets-tree'] ?? 'production/assets/tree.json');

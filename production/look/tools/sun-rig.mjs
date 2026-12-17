@@ -2,15 +2,16 @@
 // G216 (G134 G137 G138 G140): writes every light of a shot from the sun elevation. There is no colour argument.
 // Colours come from the kelvin bands in params. Faults made impossible: ORANGE-SUN, BLOWN-WHITE (sun strength over its ceiling).
 import fs from 'node:fs';
-import { parseArgs, context, loadParams, param, paramNum, paramRange, fail, sha256, writeFileMk, unsignedRecord, toolCall, readJson, kelvinToRgb } from './_lib.mjs';
+import { parseArgs, context, loadParams, param, paramNum, paramRange, fail, sha256, writeFileMk, unsignedRecord, toolCall, readJson, readJsonOpt, paramOpt, kelvinToRgb } from './_lib.mjs';
 
 const G = 'G216';
 const USAGE = `usage: node sun-rig.mjs [--film <film-root>] --shot S4 --version v001 [--elevation 28] [--hdri-azimuth <deg>] [--lamps id,id]
+With --check [--shot S]: re-reads rig.json (all shots without --shot) against the bands.
 Merges one shot into lighting/<version>/rig.json: sun, sky, fill, rim and each named lamp. --elevation defaults to look.film.sun_elevation and is refused outside its tolerance.
 The sun azimuth is the HDRI sun azimuth (--hdri-azimuth or key look.film.hdri_sun_azimuth_deg), so sun and sky are one system.
 A lamp is written only for an object the shot manifest lists as lamp or window. There is no colour argument. Exit 0 on pass; exit 1 with "FAIL G216 <reason>".`;
-const a = parseArgs(process.argv.slice(2), { value: ['film', 'shot', 'version', 'elevation', 'hdri-azimuth', 'lamps'] }, G, USAGE);
-if (!a.shot || !a.version) fail(G, 'needs --shot and --version');
+const a = parseArgs(process.argv.slice(2), { value: ['film', 'shot', 'version', 'elevation', 'hdri-azimuth', 'lamps'], bool: ['check'] }, G, USAGE);
+if (!a.version || (!a.shot && !a.check)) fail(G, 'needs --shot and --version');
 const c = context(a, G);
 const params = loadParams(c);
 
@@ -23,8 +24,8 @@ if (!Number.isFinite(elevation) || Math.abs(elevation - elevNom) > tol) fail(G, 
 if (elevation < dayLo || elevation > dayHi) fail(G, `sun elevation ${elevation} is outside the morning band ${dayLo} to ${dayHi}`);
 
 let az = a['hdri-azimuth'];
-if (az === undefined) { try { az = paramNum(params, 'look.film.hdri_sun_azimuth_deg', G); } catch { az = undefined; } }
-if (az === undefined || !Number.isFinite(Number(az))) fail(G, 'no HDRI sun azimuth: pass --hdri-azimuth or set look.film.hdri_sun_azimuth_deg');
+if (az === undefined) { const p = paramOpt(params, 'look.film.hdri_sun_azimuth_deg'); az = p ? Number(p.value) : undefined; }
+if (!a.check && (az === undefined || !Number.isFinite(Number(az)))) fail(G, 'no HDRI sun azimuth: pass --hdri-azimuth or set look.film.hdri_sun_azimuth_deg');
 az = Number(az);
 
 const [sunLo, sunHi] = paramRange(params, 'look.pyr.sun_kelvin', G);
@@ -35,6 +36,26 @@ const lampRatio = paramNum(params, 'look.pyr.lamp_strength_ratio_max', G);
 const [kaLo, kaHi] = paramRange(params, 'look.film.key_angle', G);
 const shadowPxPerDeg = paramNum(params, 'look.film.shadow_px_per_deg', G);
 
+if (a.check) { // re-read the rig of one shot (or all shots): elevation, kelvin bands, strengths, one signature slot per light
+  const rigFile = readJsonOpt(c.at('rig_file', { version: a.version }));
+  if (!rigFile) fail(G, `no rig.json for ${a.version}`);
+  const shots = a.shot ? [a.shot] : Object.keys(rigFile.shots ?? {});
+  if (!shots.length) fail(G, 'rig.json has no shot');
+  const [kLo, kHi] = [sunLo, sunHi];
+  for (const s of shots) {
+    const r = rigFile.shots?.[s];
+    if (!r) fail(G, `rig.json has no entry for ${s}`);
+    if (Math.abs(r.sun_elevation_deg - elevNom) > tol) fail('G138', `${s} sun elevation ${r.sun_elevation_deg} is outside ${elevNom} +-${tol}`);
+    const L = Object.fromEntries(r.lights.map((l) => [l.kind, l]));
+    for (const k of ['sun', 'fill', 'rim']) if (!L[k] || !(L[k].intensity > 0)) fail('G134', `${s} has no ${k} light`);
+    if (L.rim.intensity > L.sun.intensity) fail('G134', `${s} rim is brighter than the key`);
+    if (L.sun.kelvin < kLo || L.sun.kelvin > kHi) fail('G140', `${s} sun ${L.sun.kelvin} K is outside ${kLo} to ${kHi}`);
+    if (L.sun.intensity > sunMax) fail(G, `${s} sun strength is over ${sunMax}`);
+    for (const l of r.lights) if (!('sig' in l)) fail(G, `${s} light ${l.id} has no signature slot (hand-set light)`);
+  }
+  console.log(`PASS ${G} ${shots.length} shot rigs re-read`);
+  process.exit(0);
+}
 const manifest = readJson(c.at('shot_manifest', { shot: a.shot }), G, 'shot manifest');
 const kelvin = { sun: sunLo + 0.5 * (sunHi - sunLo), fill: frLo + 0.75 * (frHi - frLo), rim: frLo + 0.5 * (frHi - frLo), lamp: lampLo + 0.5 * (lampHi - lampLo) };
 const key = 0.6 * sunMax;

@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 // G212 (G98 G103 G113): the only writer of house colours. Every colour comes from look.film.palette; there is no colour argument.
 // Faults made impossible: SAME-BROWN (two neighbouring houses in one hue family), FLAT-CITY colour half (fewer than 4 hues in a row, grey houses).
-import { parseArgs, context, loadParams, param, paramNum, fail, HEX, hsv, fromHsv, hueGap, sha256, writeFileMk, unsignedRecord, toolCall, readJson } from './_lib.mjs';
+import { parseArgs, context, loadParams, param, paramNum, fail, HEX, hsv, fromHsv, hueGap, sha256, writeFileMk, unsignedRecord, toolCall, readJson, readJsonOpt } from './_lib.mjs';
 
 const G = 'G212';
 const USAGE = `usage: node palette-assign.mjs [--film <film-root>] --shot S5 --version v001 [--houses house:1,house:2,...]
+With --check: re-reads assignment/<version>/houses-<shot>.json against the row rules (exit 0 when the shot shows no house id).
 Writes assignment/<version>/houses-<shot>.json: one palette colour per house, in row order (consecutive houses are neighbours).
 Houses come from --houses or from masks/<version>/<shot>/ids.json (class house, written by render/mask-pass.mjs).
 There is no argument that takes a colour. Exit 0 on pass; exit 1 with "FAIL G212 <reason>".`;
-const a = parseArgs(process.argv.slice(2), { value: ['film', 'shot', 'version', 'houses'] }, G, USAGE);
+const a = parseArgs(process.argv.slice(2), { value: ['film', 'shot', 'version', 'houses'], bool: ['check'] }, G, USAGE);
 if (!a.shot || !a.version) fail(G, 'needs --shot and --version');
 const c = context(a, G);
 const params = loadParams(c);
@@ -22,6 +23,21 @@ const colourMin = paramNum(params, 'look.film.palette', G);
 const jitterV = [0.03, paramNum(params, 'look.s05.k06_per_instance_variation.n1', G) / 100];
 const jitterHmax = paramNum(params, 'look.s05.k06_per_instance_variation.n2', G);
 
+if (a.check) {
+  const idf = readJsonOpt(c.at('mask_dir', { shot: a.shot, version: a.version }) + '/ids.json');
+  const ids = idf ? (idf.ids ?? idf).filter((i) => (i.class ?? i.kind) === 'house') : [];
+  if (!ids.length) { console.log(`PASS ${G} ${a.shot} shows no house row`); process.exit(0); }
+  const f = readJsonOpt(c.at('house_colours', { shot: a.shot, version: a.version }));
+  if (!f) fail(G, `shot ${a.shot} shows ${ids.length} houses and has no assignment file`);
+  const hs = f.houses ?? [];
+  for (const h of hs) { if (!('sig' in h)) fail(G, `house ${h.house} colour has no signature field`); if (hsv(h.hex).s < 0.15) fail(G, `house ${h.house} is grey`); }
+  for (let i = 1; i < hs.length; i++) if (Math.floor(hsv(hs[i].base).h / width) === Math.floor(hsv(hs[i - 1].base).h / width)) fail(G, `houses ${hs[i - 1].house} and ${hs[i].house} share a hue family`);
+  const kinds = new Set(hs.map((h) => h.base)).size;
+  if (hs.length >= hueMin && kinds < hueMin) fail(G, `row has ${kinds} hues, key needs ${hueMin}`);
+  for (let i = 0; i < hs.length; i++) for (let j = i + 1; j < hs.length; j++) if (hs[i].base !== hs[j].base && hueGap(hsv(hs[i].hex).h, hsv(hs[j].hex).h) < gapMin) fail(G, `houses ${hs[i].house} and ${hs[j].house} differ by under ${gapMin} deg`);
+  console.log(`PASS ${G} ${a.shot} ${hs.length} houses, ${kinds} hues re-read`);
+  process.exit(0);
+}
 const pal = param(params, 'look.film.palette', G);
 const hexes = [...new Set((Array.isArray(pal.value) ? pal.value.join(' ') : pal.text).match(HEX) ?? [])].map((h) => h.toUpperCase());
 if (hexes.length < colourMin) fail(G, `palette holds ${hexes.length} colours, key needs at least ${colourMin}`);

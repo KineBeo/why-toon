@@ -1,0 +1,13 @@
+{
+ "about": "The one move table of tools/status-write.mjs and formal/status-machine.mjs (AC-look G231, G5). 7 legal moves of 25 pairs; stale to stale is not a move: the status stays and no entry is written. Source: AC-look G231 and section 6 Status moves.",
+ "states": ["wip", "review", "approved", "stale", "superseded"],
+ "moves": [
+  ["wip", "review"],
+  ["review", "approved"],
+  ["approved", "superseded"],
+  ["wip", "stale"],
+  ["review", "stale"],
+  ["approved", "stale"],
+  ["superseded", "stale"]
+ ]
+}

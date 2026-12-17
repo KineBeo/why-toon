@@ -7,19 +7,20 @@ import { spawnSync } from 'node:child_process';
 import { parseArgs, context, loadParams, param, fail, sha256, toolCall, readJson } from './_lib.mjs';
 
 const G = 'G219';
-const USAGE = `usage: node assign-run.mjs [--film <film-root>] --version v001 [--step 01] -- <shading command and args>
+const USAGE = `usage: node assign-run.mjs [--film <film-root>] --version v001 [--step 01] (--check | -- <shading command and args>)
+--check: do the same hash test and run nothing.
 Reads pins.json key signoffs_copy (the tester's read-only copy of the sign-off file), takes the style-frames entry, recomputes the sha256 of
 review/sheets/<step>-<version>.png and refuses unless both are equal. On pass it runs the command after "--" with env LOOK_ASSIGN_GUARD set.
 On refusal it writes 0 files. Exit 0 on pass; exit 1 with "FAIL G219 <reason>".`;
-const a = parseArgs(process.argv.slice(2), { value: ['film', 'version', 'step'] }, G, USAGE);
+const a = parseArgs(process.argv.slice(2), { value: ['film', 'version', 'step'], bool: ['check'] }, G, USAGE);
 if (!a.version) fail(G, 'needs --version');
-if (!a.rest.length) fail(G, 'no shading command after --');
+if (!a.rest.length && !a.check) fail(G, 'no shading command after --');
 const c = context(a, G);
 const params = loadParams(c);
 const pins = readJson(c.at('pins'), G, 'pins.json');
 const copy = pins.signoffs_copy ?? pins.signoffs ?? pins.pins?.signoffs_copy;
 if (!copy || !fs.existsSync(copy)) fail('G18', 'no read-only sign-off copy: pins.json has no readable signoffs_copy');
-const sheetPath = c.at('review_sheet', { step: a.step ?? '01', version: a.version });
+const sheetPath = c.at('review_step_sheet', { step: a.step ?? '01', version: a.version });
 if (!fs.existsSync(sheetPath)) fail('G29', `no style-frame sheet at ${sheetPath}`);
 const entries = (() => { const j = readJson(copy, G, 'sign-off copy'); return Array.isArray(j) ? j : j.entries ?? []; })();
 const entry = entries.filter((e) => e.kind === 'style-frames' && e.version === a.version).pop();
@@ -32,6 +33,10 @@ if (want.length && [...want].sort().join() !== frames.map((f) => String(f).match
 const hash = sha256(fs.readFileSync(sheetPath));
 if (hash !== entry.sheet_sha256) fail(G, `sheet hash ${hash} differs from the signed hash ${entry.sheet_sha256}`);
 
+if (a.check) {
+  console.log(`PASS ${G} style-frame sheet hash equals the signed hash, shading may start`);
+  process.exit(0);
+}
 toolCall('assign-run', process.argv.slice(2));
 const r = spawnSync(a.rest[0], a.rest.slice(1), { stdio: 'inherit', env: { ...process.env, LOOK_ASSIGN_GUARD: hash } });
 process.exit(r.status ?? 1);

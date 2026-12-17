@@ -8,19 +8,35 @@ import { spawnSync } from 'node:child_process';
 import { parseArgs, context, loadParams, param, paramNum, fail, sha256, writeFileMk, toolCall, readJson } from './_lib.mjs';
 
 const G = 'G201';
-const USAGE = `usage: node sheet.mjs [--film <film-root>] --version v001 --mode pairs|turntable [--delivery]
+const USAGE = `usage: node sheet.mjs [--film <film-root>] --version v001 --check [--asset <id>]   (re-read written sheets and their hashes)
+       node sheet.mjs [--film <film-root>] --version v001 --mode pairs|turntable [--delivery]
   pairs:     --pairs <pairs.json> --step 05      pairs.json = [{ "shot": "S4", "style": "style.png", "frame": "frame.png" }, ...] (first, middle, last and tester-seed frames: one entry each)
              writes review/sheets/<step>-<version>.png and .sha256. Every png must be exactly 480x854 (1080x1920 with --delivery).
   turntable: --asset <id> --camera-dir <dir> --world-dir <dir> --slots <slots.json>
              each dir holds 24 to 120 png frames; slots.json = { "<slot name>": ["frame file", ...] } and every slot must be visible in at least 1 frame.
              Shows 8 angles per light mode. Writes review/<version>/<asset>-turntable.png and .sha256.
 The baseline id and date come from params. Exit 0 on pass; exit 1 with "FAIL <gate> <reason>".`;
-const a = parseArgs(process.argv.slice(2), { value: ['film', 'version', 'mode', 'pairs', 'step', 'asset', 'camera-dir', 'world-dir', 'slots'], bool: ['delivery'] }, G, USAGE);
-if (!a.version || !['pairs', 'turntable'].includes(a.mode ?? '')) fail(G, 'needs --version and --mode pairs|turntable');
+const a = parseArgs(process.argv.slice(2), { value: ['film', 'version', 'mode', 'pairs', 'step', 'asset', 'camera-dir', 'world-dir', 'slots'], bool: ['delivery', 'check'] }, G, USAGE);
+if (a.check) a.mode = 'check';
+if (!a.version || !['pairs', 'turntable', 'check'].includes(a.mode ?? '')) fail(G, 'needs --version and --mode pairs|turntable');
 const c = context(a, G);
 const params = loadParams(c);
 const baseline = param(params, 'look.baseline.id', G).text;
-if (!baseline || /13\/12/.test(baseline)) fail('G8', `baseline "${baseline}" cannot be printed on a sheet`);
+if (!baseline || /13\/12|2026-12-13/.test(baseline)) fail('G8', `baseline "${baseline}" cannot be printed on a sheet`);
+if (a.check) { // re-read the sheets already written: each png has a sidecar whose hash matches, the baseline is printed from params
+  const sheets = a.asset
+    ? [c.at('sheet_out', { version: a.version, name: `${a.asset}-turntable` })]
+    : (() => { const dir = path.dirname(c.at('review_step_sheet', { step: '00', version: a.version })); return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(`-${a.version}.png`)).map((f) => path.join(dir, f)) : []; })();
+  if (!sheets.length) fail(G, `no review sheet of ${a.version}`);
+  for (const s of sheets) {
+    if (!fs.existsSync(s)) fail(G, `missing sheet ${s}`);
+    const side = `${s}.sha256`;
+    if (!fs.existsSync(side)) fail('G28', `${s} has no sha256 sidecar`);
+    if (fs.readFileSync(side, 'utf8').split(/\s+/)[0] !== sha256(fs.readFileSync(s))) fail('G28', `${s} changed after its hash was written`);
+  }
+  console.log(`PASS ${G} ${sheets.length} sheets re-read, baseline ${baseline}`);
+  process.exit(0);
+}
 const SIZE = a.delivery ? [1080, 1920] : [480, 854];
 
 function pngSize(file) {
@@ -42,7 +58,7 @@ if (a.mode === 'pairs') {
       if (w !== SIZE[0] || h !== SIZE[1]) fail('G128', `${f} is ${w}x${h}, the review size is ${SIZE[0]}x${SIZE[1]} (no scale factor)`);
     }
   }
-  cfg = { mode: 'pairs', pairs, size: SIZE, baseline, out: c.at('review_sheet', { step: a.step, version: a.version }) };
+  cfg = { mode: 'pairs', pairs, size: SIZE, baseline, out: c.at('review_step_sheet', { step: a.step, version: a.version }) };
 } else {
   if (!a.asset || !a['camera-dir'] || !a['world-dir'] || !a.slots) fail('G118', 'turntable mode needs --asset --camera-dir --world-dir --slots');
   const lo = paramNum(params, 'look.s06.k02_turntable_complete.n1', 'G118'), hi = paramNum(params, 'look.s06.k02_turntable_complete.n2', 'G118');
@@ -95,7 +111,11 @@ else:
 import os; os.makedirs(os.path.dirname(cfg['out']), exist_ok=True)
 sheet.save(cfg['out'], 'PNG', optimize=False)
 `;
-const r = spawnSync('python3', ['-I', '-c', PY], { input: JSON.stringify(cfg), encoding: 'utf8' });
+// the library .venv python, resolved as check.sh does: $LEMO_LIB or <film>/../.., then .venv/bin/python3
+const lib = process.env.LEMO_LIB ?? path.resolve(c.filmRoot, '..', '..');
+const py = path.join(lib, '.venv', 'bin', 'python3');
+if (!fs.existsSync(py)) fail(G, `no library python at ${py} (PIL lives there); run the library setup first`);
+const r = spawnSync(py, ['-I', '-c', PY], { input: JSON.stringify(cfg), encoding: 'utf8' });
 if (r.status !== 0) fail(G, `sheet compose failed: ${(r.stderr || '').trim().split('\n').pop()}`);
 const h = sha256(fs.readFileSync(cfg.out));
 writeFileMk(`${cfg.out}.sha256`, `${h}  ${path.basename(cfg.out)}\n`);

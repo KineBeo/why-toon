@@ -2,22 +2,24 @@
 // G218 (G3 G8 G176 G33): writes the header of every gate log from params only. No argument takes a baseline id, a date,
 // a handoff version or a measurement script id. Fault made impossible: STALE-BASELINE (a typed or old baseline id).
 import fs from 'node:fs';
+import path from 'node:path';
 import { parseArgs, context, loadParams, param, fail, sha256, writeFileMk, unsignedRecord, toolCall } from './_lib.mjs';
 
 const G = 'G218';
-const USAGE = `usage: node report-header.mjs [--film <film-root>] --gate G212 --scope film:all|shot:S4|asset:id --version v001 --run <run-id>
+const USAGE = `usage: node report-header.mjs --check [--film <film-root>] --version v001   (verify params baseline and every qc log header)
+       node report-header.mjs [--film <film-root>] --gate G212 --scope film:all|shot:S4|asset:id --version v001 --run <run-id>
        [--input <file>] [--frames <list.txt>] [--seed <tester seed>] [--out]
 Prints the header (JSON, one object). With --out writes it as the first block of qc/<date>-<run>-<gate>/log.txt (never overwrites).
 The writer id is the session id in env LOOK_SESSION_ID, never an argument. Baseline id and date, handoff version and the measurement script id are read from params.json.
 Exit 0 on pass; exit 1 with "FAIL G218 <reason>".`;
-const a = parseArgs(process.argv.slice(2), { value: ['film', 'gate', 'scope', 'version', 'run', 'input', 'frames', 'seed'], bool: ['out'] }, G, USAGE);
-for (const k of ['gate', 'scope', 'version', 'run']) if (!a[k]) fail(G, `needs --${k}`);
-if (!/^[a-z0-9]+$/i.test(a.run)) fail(G, 'run id must be letters and digits');
+const a = parseArgs(process.argv.slice(2), { value: ['film', 'gate', 'scope', 'version', 'run', 'input', 'frames', 'seed'], bool: ['out', 'check'] }, G, USAGE);
+for (const k of a.check ? ['version'] : ['gate', 'scope', 'version', 'run']) if (!a[k]) fail(G, `needs --${k}`);
+if (a.run && !/^[a-z0-9]+$/i.test(a.run)) fail(G, 'run id must be letters and digits');
 const c = context(a, G);
 const params = loadParams(c);
 
 const writer = process.env.LOOK_SESSION_ID;
-if (!writer) fail('G3', 'no writer id: the session id comes from env LOOK_SESSION_ID, not from a typed string');
+if (!writer && !a.check) fail('G3', 'no writer id: the session id comes from env LOOK_SESSION_ID, not from a typed string');
 const baseline = param(params, 'look.baseline.id', 'G8').text;
 if (!/\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}/.test(baseline)) fail('G8', `baseline key has no id and date: "${baseline}"`);
 if (/13\/12|2026-12-13/.test(baseline)) fail('G8', `baseline ${baseline} is the 13/12 reel id`);
@@ -28,6 +30,19 @@ const dm = baseline.match(/\d{4}-\d{2}-\d{2}/);
 const date = dm ? dm[0] : new Date().toISOString().slice(0, 10);
 const today = new Date().toISOString().slice(0, 10);
 
+if (a.check) { // every log header under qc/ must carry the baseline of params and the measurement script id
+  const qc = path.dirname(path.dirname(c.at('qc_log', { date: '2000-01-01', run: 'x', gate: 'x' })));
+  let n = 0;
+  for (const d of fs.existsSync(qc) ? fs.readdirSync(qc) : []) {
+    const f = path.join(qc, d, 'log.txt');
+    if (!fs.existsSync(f)) continue;
+    let h; try { h = JSON.parse(fs.readFileSync(f, 'utf8').split('\n}\n')[0] + '\n}'); } catch { fail(G, `${f} has no readable header`); }
+    if (h.baseline_id !== baseline || h.measure_script_id !== scriptId || h.handoff_version !== handoff) fail(G, `${f} header differs from params (baseline, script id or handoff version)`);
+    n++;
+  }
+  console.log(`PASS ${G} baseline "${baseline}" valid, ${n} log headers match params`);
+  process.exit(0);
+}
 const frames = a.frames ? fs.readFileSync(a.frames, 'utf8').split('\n').filter(Boolean) : [];
 if (a.frames && !frames.length) fail('G3', 'frame list is empty');
 const header = {

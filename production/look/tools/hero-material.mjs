@@ -1,16 +1,38 @@
 #!/usr/bin/env node
 // G213 (G98 G110): builds a hero material from the swatch hex of the shot manifest. There is no base-colour argument.
 // Fault made impossible: DARK-HERO (albedo far from the swatch in hue or luma).
-import { parseArgs, context, loadParams, paramNum, fail, hsv, fromHsv, hueGap, luma, sha256, writeFileMk, unsignedRecord, toolCall, readJson } from './_lib.mjs';
+import path from 'node:path';
+import { parseArgs, context, loadParams, paramNum, fail, hsv, fromHsv, hueGap, luma, sha256, writeFileMk, unsignedRecord, toolCall, readJson, readJsonOpt } from './_lib.mjs';
 
 const G = 'G213';
-const USAGE = `usage: node hero-material.mjs [--film <film-root>] --shot S4 --asset taxi --swatch taxi --version v001 [--value-ratio 1.0] [--hue-shift 0] [--roughness 0.55]
+const USAGE = `usage: node hero-material.mjs [--film <film-root>] (--shot S4 [--asset taxi --swatch taxi] | --asset taxi) --version v001 [--value-ratio 1.0] [--hue-shift 0] [--roughness 0.55]
 Reads shots/<shot>.json: swatches {name: hex}, hero [asset ids]. Reads masks/<version>/<shot>/ids.json when present: its hero ids must equal the manifest hero list.
 Writes resource-pack/<version>/materials/hero-<asset>.json. Refuses a hero set mismatch, a hue shift over look.q.hero_hue_shot, a luma ratio outside the band.
 There is no argument that takes a colour. Exit 0 on pass; exit 1 with "FAIL G213 <reason>".`;
 const a = parseArgs(process.argv.slice(2), { value: ['film', 'shot', 'asset', 'swatch', 'version', 'value-ratio', 'hue-shift', 'roughness'] }, G, USAGE);
-for (const k of ['shot', 'asset', 'swatch', 'version']) if (!a[k]) fail(G, `needs --${k}`);
+if (!a.version) fail(G, 'needs --version');
+if (!a.asset && !a.shot) fail(G, 'needs --asset or --shot');
 const c = context(a, G);
+const fs = await import('node:fs');
+const { spawnSync } = await import('node:child_process');
+const here = new URL(import.meta.url).pathname;
+if (!a.asset) { // shot scope: build every hero of the shot, each from its own swatch
+  const m = readJson(c.at('shot_manifest', { shot: a.shot }), G, 'shot manifest');
+  if (!(m.hero ?? []).length) fail(G, `shot ${a.shot} lists no hero asset`);
+  for (const h of m.hero) {
+    const r = spawnSync('node', [here, '--film', c.filmRoot, '--shot', a.shot, '--asset', h, '--version', a.version], { stdio: 'inherit' });
+    if (r.status !== 0) process.exit(1);
+  }
+  process.exit(0);
+}
+if (!a.shot) { // asset scope: the shot whose manifest lists the asset as hero
+  const dir = path.dirname(c.at('shot_manifest', { shot: 'S1' }));
+  for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).sort() : []) {
+    const m = readJsonOpt(path.join(dir, f));
+    if (m && (m.hero ?? []).includes(a.asset)) { a.shot = f.replace(/\.json$/, ''); break; }
+  }
+  if (!a.shot) fail(G, `no shot manifest lists ${a.asset} as hero`);
+}
 const params = loadParams(c);
 const hueMax = paramNum(params, 'look.q.hero_hue_shot', G);
 const rMin = paramNum(params, 'look.pyr.hero_luma_ratio_min', G);
@@ -19,15 +41,18 @@ const roughMin = paramNum(params, 'look.film.rough_min', G);
 const f0Max = paramNum(params, 'look.pyr.dielectric_f0_max', G);
 
 const manifest = readJson(c.at('shot_manifest', { shot: a.shot }), G, 'shot manifest');
+if (!a.swatch) { // default swatch name: the asset id, else the one swatch whose name and the asset id contain each other
+  const names = Object.keys(manifest.swatches ?? {});
+  a.swatch = names.includes(a.asset) ? a.asset : names.find((n) => a.asset.includes(n) || n.includes(a.asset));
+  if (!a.swatch) fail(G, `shot ${a.shot} has no swatch for ${a.asset}; pass --swatch`);
+}
 const swatch = manifest.swatches?.[a.swatch];
 if (!/^#[0-9a-fA-F]{6}$/.test(swatch ?? '')) fail(G, `shot ${a.shot} manifest has no swatch hex named ${a.swatch}`);
 const manifestHero = manifest.hero ?? [];
 if (!manifestHero.includes(a.asset)) fail(G, `${a.asset} is not in the hero list of shot ${a.shot}`);
 let maskHero = null;
-try {
-  const ids = readJson(c.at('mask_dir', { shot: a.shot, version: a.version }) + '/ids.json', G, 'mask ids');
-  maskHero = (ids.ids ?? ids).filter((i) => (i.class ?? i.kind) === 'hero').map((i) => i.id);
-} catch { /* the id pass of this shot is not written yet */ }
+const idsFile = readJsonOpt(c.at('mask_dir', { shot: a.shot, version: a.version }) + '/ids.json'); // absent until the id pass is written
+if (idsFile) maskHero = (idsFile.ids ?? idsFile).filter((i) => (i.class ?? i.kind) === 'hero').map((i) => i.id);
 if (maskHero && [...maskHero].sort().join() !== [...manifestHero].sort().join()) {
   fail(G, `hero set mismatch: manifest ${manifestHero.join(',')} vs object-ID pass ${maskHero.join(',')}`);
 }

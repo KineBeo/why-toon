@@ -54,6 +54,24 @@ const readJson = (p, gate, what) => {
 };
 export { readJson };
 
+// Optional reads: null when the file or key is absent. They never call process.exit, so a caller's try/catch is not needed.
+export function readJsonOpt(p) {
+  try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return null; }
+}
+export function paramOpt(params, key) {
+  const short = key.replace(/^look\./, '');
+  for (const blk of [params, params.look, params.keys, params.lane, params.params]) {
+    if (!blk || typeof blk !== 'object') continue;
+    for (const k of [key, short]) {
+      if (blk[k] === undefined) continue;
+      const e = blk[k];
+      if (e && typeof e === 'object' && !Array.isArray(e) && 'value' in e) return { value: e.value, text: String(e.value_text ?? e.value) };
+      return { value: e, text: String(e) };
+    }
+  }
+  return null;
+}
+
 export function loadParams(c) { return readJson(c.at('params'), c.gate, 'params.json'); }
 
 // One key of params.json, whatever block holds it. Returns { value, text }.

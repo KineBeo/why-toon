@@ -51,6 +51,9 @@ export function gradeMasked(frame, maskId, params = {}) {
   return frame;
 }
 
+const ENTRY_KEYS = new Set(['mask', 'maskId', 'params', 'signature']);
+const PARAM_KEYS = new Set(['gain', 'lift', 'sat', 'saturation', 'strength']); // strength is the 0..1 blend of the mask
+
 function check(gradePath, specPath) {
   if (!fs.existsSync(gradePath)) fail(`grade file missing: ${gradePath}`);
   if (!specPath || !fs.existsSync(specPath)) fail('masks spec missing: pass --masks <masks-spec.json>');
@@ -63,6 +66,8 @@ function check(gradePath, specPath) {
     if (!m) bad.push(`entry ${i} has no mask id`);
     else if (!ids.includes(m)) bad.push(`entry ${i} mask ${m} not in the spec`);
     if (!e.signature) bad.push(`entry ${i} has no signature`);
+    for (const k of Object.keys(e)) if (!ENTRY_KEYS.has(k)) bad.push(`entry ${i} has key ${k} outside mask, params, signature`);
+    for (const k of Object.keys(e.params ?? {})) if (!PARAM_KEYS.has(k)) bad.push(`entry ${i} params key ${k} is outside gain, lift, saturation`);
   });
   if (bad.length) fail(`${bad.length} unmasked or unsigned grade entries (look.pyr.unmasked_grades must be 0): ${bad.join('; ')}`);
   console.log(`GRADE ${entries.length} entries, all with a mask id of the spec and a signature`);

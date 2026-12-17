@@ -5,15 +5,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseArgs, context, loadParams, param, fail, sha256, writeFileMk, toolCall, readJson } from './_lib.mjs';
+import { parseArgs, context, loadParams, param, fail, sha256, writeFileMk, toolCall, readJson, readJsonOpt } from './_lib.mjs';
 
 const G = 'G231';
-const USAGE = `usage: node status-write.mjs [--film <film-root>] --version v001 --to wip|review|approved|stale|superseded [--signoff <message id>] [--step 01] [--under-test]
+const USAGE = `usage: node status-write.mjs [--film <film-root>] --version v001 --check   (replay status.json history)
+       node status-write.mjs [--film <film-root>] --version v001 --to wip|review|approved|stale|superseded [--signoff <message id>] [--step 01] [--under-test]
 Moves from formal/status-moves.json only (7 moves; stale to stale writes nothing). approved needs --signoff: the entry of the read-only sign-off copy
 (pins.json signoffs_copy) with the same version, Kai's verbatim quote, and the sha256 of the sheet in review/sheets/. approvedBy is look.film.director_id.
 Channel: env LOOK_STATUS_CHANNEL, else qc/status-history.log. Exit 0 on pass; exit 1 with "FAIL G231 <reason>".`;
-const a = parseArgs(process.argv.slice(2), { value: ['film', 'version', 'to', 'signoff', 'step'], bool: ['under-test'] }, G, USAGE);
-if (!a.version || !a.to) fail(G, 'needs --version and --to');
+const a = parseArgs(process.argv.slice(2), { value: ['film', 'version', 'to', 'signoff', 'step'], bool: ['under-test', 'check'] }, G, USAGE);
+if (!a.version || (!a.to && !a.check)) fail(G, 'needs --version and --to');
 if (!/^v\d{3}$/.test(a.version)) fail(G, `version ${a.version} is not vNNN`);
 const here = path.dirname(fileURLToPath(import.meta.url));
 const movesFile = path.join(here, '..', 'formal', 'status-moves.json');
@@ -23,6 +24,25 @@ const moves = (mj.moves ?? mj).map((m) => (Array.isArray(m) ? m : [m.from, m.to]
 const c = context(a, G);
 const params = loadParams(c);
 const statusPath = c.at('status');
+if (a.check) { // replay the history of status.json against the move table and the hash chain
+  const st = readJsonOpt(statusPath);
+  if (!st) { console.log(`PASS ${G} no status.json yet, nothing to replay`); process.exit(0); }
+  let prev = '0'.repeat(64); const cur = {};
+  for (const [i, h] of (st.history ?? []).entries()) {
+    if (h.prev_sha256 !== prev) fail(G, `history line ${i} breaks the hash chain`);
+    prev = sha256(JSON.stringify(h));
+    const from = cur[h.version] ?? null;
+    if (from !== null && !moves.includes(`${from}>${h.to}`)) fail(G, `history line ${i}: move ${from} to ${h.to} is not in the move table`);
+    if (h.to === 'approved' && !h.signoff_hash) fail('G5', `history line ${i}: approved with no sign-off hash`);
+    cur[h.version] = h.to;
+  }
+  for (const [v, s] of Object.entries(st.versions ?? {})) {
+    if (cur[v] !== s.status) fail(G, `${v} status ${s.status} differs from its history (${cur[v]})`);
+    if (s.status === 'approved' && !s.signoffHash) fail('G5', `${v} is approved with no sign-off hash`);
+  }
+  console.log(`PASS ${G} ${(st.history ?? []).length} history lines replayed`);
+  process.exit(0);
+}
 const status = fs.existsSync(statusPath) ? readJson(statusPath, G, 'status.json') : { versions: {}, history: [] };
 const from = status.versions?.[a.version]?.status ?? 'wip';
 const isNew = !status.versions?.[a.version];
@@ -43,7 +63,7 @@ if (a.to === 'approved') {
   if (e.writer_role && e.writer_role !== 'orchestrator') fail('G5', `entry written by ${e.writer_role}, only the orchestrator appends`);
   const director = param(params, 'look.film.director_id', 'G202').text.match(/^[A-Za-z]+/)?.[0];
   if (e.approver && director && e.approver !== director) fail('G202', `approver ${e.approver} is not the director ${director}`);
-  const sheet = c.at('review_sheet', { step: a.step ?? '10', version: a.version });
+  const sheet = c.at('review_step_sheet', { step: a.step ?? '10', version: a.version });
   if (!fs.existsSync(sheet)) fail('G5', `no frame sheet at ${sheet}`);
   if (sha256(fs.readFileSync(sheet)) !== e.sheet_sha256) fail('G5', 'the signed sheet hash differs from the sheet in review/sheets/');
   signoffHash = sha256(JSON.stringify(e));
