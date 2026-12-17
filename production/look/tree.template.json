@@ -877,6 +877,32 @@
      "G28"
     ]
    },
+   "review_verdict": {
+    "path": "review/verdicts/{step}-{version}.json",
+    "step": "10",
+    "gates": [
+     "G5",
+     "G40",
+     "G219",
+     "G42"
+    ]
+   },
+   "review_verdict_mark": {
+    "path": "review/verdicts/{step}-{version}-marked.png",
+    "step": "10",
+    "gates": [
+     "G40",
+     "G42"
+    ]
+   },
+   "review_delivery_video": {
+    "path": "review/{version}/delivery-480x854.mp4",
+    "step": "09",
+    "gates": [
+     "G193",
+     "G5"
+    ]
+   },
    "review_turntable": {
     "path": "review/{version}/{asset}-turntable.png",
     "step": "10",

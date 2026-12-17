@@ -59,18 +59,11 @@ test('G34 a missing hex, a roughness min above max, an unknown photo id and a wr
   const c = mk({ lt: (l) => { l.materials.asphalt_02.photos = ['no-such-photo']; } }); refused(t, gate(c, 'G34', 'material:asphalt_02'), 'G34', 'photo id no-such-photo'); c.cleanup();
   const d = mk({ lt: (l) => { l.sunElevation = 45; } }); refused(t, gate(d, 'G34', 'material:asphalt_02'), 'G34', 'sunElevation 45 is more than 2 deg'); d.cleanup();
 });
-test('G40 no status entry, a review status and an approval with no hash are refused; a signed approval passes', skip, (t) => {
+test('G40 a version with no reviewer verdict of the step 01 sheet is NOT APPROVED (AC-look v8; valid and planted verdicts in verdict.test.mjs)', skip, (t) => {
   const f = mk();
-  refused(t, gate(f, 'G40'), 'G40', 'NOT APPROVED: status.json has no entry for v001');
-  f.write('status.json', { versions: { v001: { status: 'review' } }, history: [] }); refused(t, gate(f, 'G40'), 'G40', 'v001 is review');
-  f.write('status.json', { versions: { v001: { status: 'approved' } }, history: [] }); refused(t, gate(f, 'G40'), 'G40', 'without a signoffHash');
+  refused(t, gate(f, 'G40'), 'G40', 'NOT APPROVED');
   f.write('status.json', { versions: { v001: { status: 'approved', approvedBy: 'kai', signoffHash: 'a'.repeat(64) } }, history: [] });
-  refused(t, gate(f, 'G40'), 'G40', 'no readable sign-off copy'); // a hand-written hash with no sign-off copy
-  const sheet = 'sheet bytes', entry = { message_id: 'm1', version: 'v001', quote: 'ok', at: '2026-12-17T10:00:00Z', sheet_sha256: sha(sheet) };
-  f.write('pins.json', { signoffs_copy: f.p('signoffs.json') }); f.write('signoffs.json', { entries: [entry] }); f.write('review/sheets/10-v001.png', sheet);
-  refused(t, gate(f, 'G40'), 'G40', 'matches no sign-off entry'); // a hand-written hash beside a real copy
-  f.write('status.json', { versions: { v001: { status: 'approved', approvedBy: 'kai', signoffHash: sha(JSON.stringify(entry)) } }, history: [] }); passed(t, gate(f, 'G40'), 'G40');
-  f.write('review/sheets/10-v001.png', 'another sheet'); refused(t, gate(f, 'G40'), 'G40', 'matches no sheet');
+  refused(t, gate(f, 'G40'), 'G40', 'NOT APPROVED'); // a status line alone never approves step 01
   f.cleanup();
 });
 test('G230 a warm board and an evening tag are refused; the real board passes', skip, (t) => {

@@ -120,6 +120,37 @@ export function unsignedRecord(tool, version, inputHash, outBytes) {
   return { tool, version, input_sha256: inputHash, output_sha256: sha256(outBytes), signed: false, signature: null };
 }
 
+// AC-look v8, Kai 17/12 "ok chạy hết" (final-only review): a step sheet is signed by an independent reviewer's verdict, not by Kai.
+// review_verdict (review/verdicts/{step}-{version}.json) = { step, version, verdict: "PASS"|"FAIL", reviewer_id, sheet_sha256,
+//   compared_with: { kai_target_sha256, visual_bible_sha256, golden_sha256 }, notes }, beside review_verdict_mark (the marked image).
+// The builder id is the "builder <id>" line of the sheet's .sha256 sidecar, written by sheet.mjs --builder. Returns null when signed, else the reason.
+export function reviewerVerdict(c, step, version) {
+  const sheet = c.at('review_step_sheet', { step, version });
+  if (!fs.existsSync(sheet)) return `step ${step} sheet ${path.relative(c.filmRoot, sheet)} is missing: a verdict without a sheet is refused`;
+  const vf = c.at('review_verdict', { step, version });
+  const v = readJsonOpt(vf);
+  if (!v) return `step ${step} has no reviewer verdict ${path.relative(c.filmRoot, vf)}`;
+  if (String(v.step) !== String(step) || v.version !== version) return `verdict ${path.relative(c.filmRoot, vf)} names step ${v.step} ${v.version}, not ${step} ${version}`;
+  if (v.verdict !== 'PASS') return `step ${step} reviewer verdict is ${v.verdict ?? 'missing'}, not PASS`;
+  const h = sha256(fs.readFileSync(sheet));
+  if (v.sheet_sha256 !== h) return `step ${step} verdict sheet_sha256 ${String(v.sheet_sha256).slice(0, 12)} is not the sheet sha256 ${h.slice(0, 12)}`;
+  const side = `${sheet}.sha256`;
+  const sideText = fs.existsSync(side) ? fs.readFileSync(side, 'utf8') : '';
+  if (sideText.split(/\s+/)[0] !== h) return `step ${step} sheet sidecar ${path.basename(side)} is missing or does not hold the sheet sha256`;
+  const builder = sideText.match(/^builder\s+(\S+)/m)?.[1];
+  if (!builder) return `step ${step} sheet sidecar records no builder id, so reviewer independence cannot be checked`;
+  if (!v.reviewer_id) return `step ${step} verdict has no reviewer_id`;
+  if (v.reviewer_id === builder) return `step ${step} verdict was written by the builder ${builder}; the reviewer must be another agent`;
+  if (!fs.existsSync(c.at('review_verdict_mark', { step, version }))) return `step ${step} verdict has no marked image`;
+  const targets = { kai_target_sha256: 'style_kai_target', visual_bible_sha256: 'style_visual_bible', golden_sha256: 'style_golden' };
+  for (const [k, key] of Object.entries(targets)) {
+    const p = c.at(key, { version });
+    if (!fs.existsSync(p)) return `target ${path.relative(c.filmRoot, p)} is missing`;
+    if (v.compared_with?.[k] !== sha256(fs.readFileSync(p))) return `step ${step} verdict compared_with.${k} is not the sha256 of ${path.basename(p)}`;
+  }
+  return null;
+}
+
 export function toolCall(tool, argv) {
   const f = process.env.LOOK_TOOL_LOG;
   if (f) fs.appendFileSync(f, `${new Date().toISOString()} ${tool} ${argv.join(' ')}\n`);

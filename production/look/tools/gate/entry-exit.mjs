@@ -1,16 +1,17 @@
 #!/usr/bin/env node
 // Step ENTRY and EXIT gates: G24 (00 EXIT) G26 (01 ENTRY) G42 (01 EXIT) G44 (02 ENTRY) G62 (03 ENTRY) G77 (03 EXIT) G79 (04 ENTRY) G95 (05 ENTRY) G116 (06 ENTRY) G133 (07 ENTRY)
-// G149 (08 ENTRY) G172 (09 ENTRY). Which step and which side a gate id means is read from the "- Gates: ENTRY G.., EXIT G.., planted faults G.." line of each step in the AC.
+// G149 (08 ENTRY) G172 (09 ENTRY) G193 (09 EXIT, the final delivery: reviewer verdict plus Kai's final sign-off). Which step and which side a gate id means is read from the "- Gates: ENTRY G.., EXIT G.., planted faults G.." line of each step in the AC.
 // Step table (SOP Input and Output lines; paths are tree.json template keys, never typed paths): STEPS below.
 // ENTRY: every input exists at its tree.json path (a directory input must hold at least one file); every upstream step of the AC dependency table is approved: its frame sheet
-//   review/sheets/<step>-<vNNN>.png exists and the sign-off copy of pins.json holds an entry of this version whose sheet_sha256 equals the sha256 of that sheet.
-// EXIT: every Output exists; the step's own sheet is signed the same way; status.json has the version; and every gate of the step (the AC range of the step, its pyramid gates, its
+//   review/sheets/<step>-<vNNN>.png exists and the reviewer verdict review/verdicts/<step>-<vNNN>.json is PASS on that sheet's sha256 (AC-look v8).
+// EXIT: every Output exists; the step's own sheet is signed the same way (step 09, the final delivery, also needs Kai's final sign-off on the video); status.json has the version; and every gate of the step (the AC range of the step, its pyramid gates, its
 //   planted-fault gate) PASSed, for every scope of its kind, in ONE tester run (one qc/<date>-<run>-*), except the deferred checks, which block at a later gate (AC deferred table), and the EXIT itself.
 // Call shape of check.sh: node entry-exit.mjs <film-root> <G-id> film:all <vNNN>.
 import { begin, fail, fs, path, readJsonOpt, sha256 } from './_gate.mjs';
 import { gateTable, acInfo, qcLogs, scopesFor, shotList } from './_steps.mjs';
+import { reviewerVerdict } from '../_lib.mjs';
 
-const b = begin('entry-exit.mjs', ['G24', 'G26', 'G42', 'G44', 'G62', 'G77', 'G79', 'G95', 'G116', 'G133', 'G149', 'G172'], 'Scope film:all. ENTRY: inputs exist and upstream steps are signed. EXIT: outputs exist, the step sheet is signed, every gate of the step PASSed in one run.');
+const b = begin('entry-exit.mjs', ['G24', 'G26', 'G42', 'G44', 'G62', 'G77', 'G79', 'G95', 'G116', 'G133', 'G149', 'G172', 'G193'], 'Scope film:all. ENTRY: inputs exist and upstream steps are signed. EXIT: outputs exist, the step sheet is signed, every gate of the step PASSed in one run.');
 const { c, gate, version } = b;
 if (b.kind !== 'film') fail(gate, 'scope must be film:all');
 
@@ -80,32 +81,36 @@ const checkItems = (items, label) => {
   return n;
 };
 
-// a step is signed when its sheet exists and the sign-off copy holds an entry of this version bound to the sheet hash
-const signedCopy = (() => {
+// AC-look v8, Kai 17/12 "ok chạy hết" (final-only review): a step is signed when an independent reviewer's verdict PASS names its sheet sha256
+// (reviewerVerdict in _lib.mjs). Kai's eye stays in one place, the final delivery: step 09 EXIT also needs Kai's entry in the sign-off copy of
+// pins.json, kind "final", this version, bound to the sha256 of the 10-shot delivery video at 480x854 (tree key review_delivery_video).
+const signed = (st) => reviewerVerdict(c, st, version);
+const kaiFinal = () => {
+  const video = c.at('review_delivery_video', { version });
+  if (!fs.existsSync(video)) return `final delivery video ${rel(video)} is missing`;
   const pins = readJsonOpt(c.at('pins'));
   const raw = pins?.signoffs_copy ?? pins?.signoffs;
-  const f2 = raw && path.resolve(c.filmRoot, raw);
-  const j = f2 && readJsonOpt(f2);
-  return Array.isArray(j) ? j : (j?.entries ?? null);
-})();
-const signed = (st) => {
-  const sheet = c.at('review_step_sheet', { step: st, version });
-  if (!fs.existsSync(sheet)) return `step ${st} sheet ${rel(sheet)} is missing`;
-  if (!signedCopy) return 'pins.json has no readable sign-off copy';
-  const h = sha256(fs.readFileSync(sheet));
-  const e = signedCopy.find((x) => x.version === version && x.sheet_sha256 === h && (x.step === undefined || String(x.step) === st));
-  return e ? null : `step ${st} sheet (sha256 ${h.slice(0, 12)}) has no sign-off entry for ${version}`;
+  const j = raw && readJsonOpt(path.resolve(c.filmRoot, raw));
+  const entries = Array.isArray(j) ? j : (j?.entries ?? null);
+  if (!entries) return 'pins.json has no readable sign-off copy for Kai\'s final sign-off';
+  const h = sha256(fs.readFileSync(video));
+  const e = entries.find((x) => x.kind === 'final' && x.version === version && x.video_sha256 === h);
+  if (!e) return `no Kai final sign-off entry for ${version} bound to the delivery video sha256 ${h.slice(0, 12)}`;
+  if (!e.quote || !e.message_id) return 'Kai final sign-off entry has no verbatim quote or message id';
+  return null;
 };
+const FINAL_STEP = '09';
 
 let msg;
 if (isEntry) {
   const n = checkItems(S.in, `step ${step} input`);
   for (const up of S.needs) { const r = signed(up); if (r) missing.push(`upstream ${r}`); }
   if (missing.length) fail(gate, `step ${step} ENTRY: ${missing.join('; ')}`);
-  msg = `step ${step} ENTRY: ${n} inputs exist, upstream step(s) ${S.needs.join(', ') || 'none (other lanes)'} signed on their sheet hash`;
+  msg = `step ${step} ENTRY: ${n} inputs exist, upstream step(s) ${S.needs.join(', ') || 'none (other lanes)'} carry a reviewer verdict PASS on their sheet hash`;
 } else {
   const n = checkItems(S.out, `step ${step} output`);
   const r = signed(step); if (r) missing.push(r);
+  if (step === FINAL_STEP) { const k = kaiFinal(); if (k) missing.push(k); }
   const st = readJsonOpt(c.at('status'))?.versions?.[version];
   if (!st) missing.push(`status.json has no entry for ${version}`);
   // every gate of the step in one tester run
@@ -122,6 +127,6 @@ if (isEntry) {
   for (const [k, set] of Object.entries(runs)) { const m = pairs.filter((p) => !set.has(p)); if (m.length < best.miss.length || !best.key) best = { key: k, miss: m }; }
   if (best.miss.length) missing.push(`${best.miss.length} of ${pairs.length} gate and scope pairs of step ${step} have no PASS in one tester run${best.key ? ` (best run ${best.key})` : ' (no PASS log at all)'}: ${best.miss.slice(0, 6).join(', ')}${best.miss.length > 6 ? ', ...' : ''}`);
   if (missing.length) fail(gate, `step ${step} EXIT: ${missing.join('; ')}`);
-  msg = `step ${step} EXIT: ${n} outputs exist, step sheet signed, ${pairs.length} gate and scope pairs PASS in run ${best.key}, deferred ${[...DEFERRED].filter((g) => num(g) >= info.from && num(g) <= info.to).join(' ') || 'none'} left to their later gate`;
+  msg = `step ${step} EXIT: ${n} outputs exist, step sheet reviewer verdict PASS${step === FINAL_STEP ? ' and Kai final sign-off on the delivery video' : ''}, ${pairs.length} gate and scope pairs PASS in run ${best.key}, deferred ${[...DEFERRED].filter((g) => num(g) >= info.from && num(g) <= info.to).join(' ') || 'none'} left to their later gate`;
 }
 console.log(`PASS ${gate} ${msg}`);

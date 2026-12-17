@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // G118 G128 G184 G199 G201 G28: builds review sheets. Frames stay at the review size 480x854 (1 to 1, no scale factor), a style frame sits beside
-// every shot frame, the baseline id and date are printed on the sheet, and a sidecar .sha256 holds the sheet hash Kai's sign-off binds to.
+// every shot frame, the baseline id and date are printed on the sheet, and a sidecar .sha256 holds the sheet hash and the builder id that the reviewer verdict binds to (AC-look v8).
 // The pixels are composed by python3 + PIL (embedded script); node checks every input first and refuses before any file is written.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,13 +10,13 @@ import { parseArgs, context, loadParams, param, paramNum, fail, sha256, writeFil
 const G = 'G201';
 const USAGE = `usage: node sheet.mjs [--film <film-root>] --version v001 --check [--asset <id>]   (re-read written sheets and their hashes)
        node sheet.mjs [--film <film-root>] --version v001 --mode pairs|turntable [--delivery]
-  pairs:     --pairs <pairs.json> --step 05      pairs.json = [{ "shot": "S4", "style": "style.png", "frame": "frame.png" }, ...] (first, middle, last and tester-seed frames: one entry each)
+  pairs:     --pairs <pairs.json> --step 05 --builder <agent id>      pairs.json = [{ "shot": "S4", "style": "style.png", "frame": "frame.png" }, ...] (first, middle, last and tester-seed frames: one entry each)
              writes review/sheets/<step>-<version>.png and .sha256. Every png must be exactly 480x854 (1080x1920 with --delivery).
   turntable: --asset <id> --camera-dir <dir> --world-dir <dir> --slots <slots.json>
              each dir holds 24 to 120 png frames; slots.json = { "<slot name>": ["frame file", ...] } and every slot must be visible in at least 1 frame.
              Shows 8 angles per light mode. Writes review/<version>/<asset>-turntable.png and .sha256.
 The baseline id and date come from params. Exit 0 on pass; exit 1 with "FAIL <gate> <reason>".`;
-const a = parseArgs(process.argv.slice(2), { value: ['film', 'version', 'mode', 'pairs', 'step', 'asset', 'camera-dir', 'world-dir', 'slots'], bool: ['delivery', 'check'] }, G, USAGE);
+const a = parseArgs(process.argv.slice(2), { value: ['film', 'version', 'mode', 'pairs', 'step', 'asset', 'camera-dir', 'world-dir', 'slots', 'builder'], bool: ['delivery', 'check'] }, G, USAGE);
 if (a.check) a.mode = 'check';
 if (!a.version || !['pairs', 'turntable', 'check'].includes(a.mode ?? '')) fail(G, 'needs --version and --mode pairs|turntable');
 const c = context(a, G);
@@ -48,6 +48,8 @@ function pngSize(file) {
 let cfg;
 if (a.mode === 'pairs') {
   if (!a.pairs || !a.step) fail(G, 'pairs mode needs --pairs and --step');
+  a.builder ??= process.env.LOOK_AGENT_ID;
+  if (!a.builder) fail(G, 'pairs mode needs --builder <agent id> (or env LOOK_AGENT_ID): the reviewer verdict must come from another agent');
   const pairs = readJson(a.pairs, G, 'pairs.json');
   if (!Array.isArray(pairs) || !pairs.length) fail('G201', 'pairs.json has no entries');
   for (const p of pairs) {
@@ -118,6 +120,6 @@ if (!fs.existsSync(py)) fail(G, `no library python at ${py} (PIL lives there); r
 const r = spawnSync(py, ['-I', '-c', PY], { input: JSON.stringify(cfg), encoding: 'utf8' });
 if (r.status !== 0) fail(G, `sheet compose failed: ${(r.stderr || '').trim().split('\n').pop()}`);
 const h = sha256(fs.readFileSync(cfg.out));
-writeFileMk(`${cfg.out}.sha256`, `${h}  ${path.basename(cfg.out)}\n`);
+writeFileMk(`${cfg.out}.sha256`, `${h}  ${path.basename(cfg.out)}\n${a.builder ? `builder ${a.builder}\n` : ''}`);
 toolCall('sheet', process.argv.slice(2));
 console.log(`PASS ${G} wrote ${cfg.out} sha256=${h}`);

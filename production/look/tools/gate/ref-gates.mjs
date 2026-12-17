@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Step 01 file gates. G27 mood board count, G30 reference photos per material or hero prop, G31 pillars with a test, G32 golden numbers stored,
-// G34 look target per material and light, G40 approval record. Each reads one file of style-frames/<version>/ through the tree keys and the bounds from params.json.
+// G34 look target per material and light, G40 approval record (the reviewer verdict of the step 01 sheet, AC-look v8). Each reads one file of style-frames/<version>/ through the tree keys and the bounds from params.json.
 // refs.json:       { frames, tags, photos: {id: {subject, tags, source, licence, author, url, sha256}}, materials: {id: [photo ids]}, props: {id: [photo ids]} }
 // looktarget.json: { pillars, materials: {id: {hex, hexFrom, roughness: {min, max}, photos: [ids]}}, lights: {...}, sunElevation }
 // visual-bible.md: one "### P<n> <name>" heading per pillar, each followed by a line starting "Test:".
 // golden.json:     written by tools/measure/golden.mjs.
 import { begin, need, pass, fail, readJsonOpt, paramNum, param, numOf, sha256, fs, path } from './_gate.mjs';
-import { loadParams } from '../_lib.mjs';
+import { loadParams, reviewerVerdict } from '../_lib.mjs';
 
 const b = begin('ref-gates.mjs', ['G27', 'G30', 'G31', 'G32', 'G34', 'G40'], 'G27 G31 G32 G40: scope film:all. G30 G34: scope material:<id> (G30 also accepts a hero prop id from refs.json props, or film:all for every one).');
 const { c, gate, kind, val, version } = b;
@@ -85,17 +85,10 @@ if (gate === 'G27') {
   }
   pass(gate, `${list.length} material target(s) with hex, roughness and photo ids; sunElevation ${sun}`);
 } else if (gate === 'G40') {
-  const st = readJsonOpt(c.at('status'))?.versions?.[version];
-  if (!st) fail(gate, `NOT APPROVED: status.json has no entry for ${version}`);
-  if (st.status !== 'approved') fail(gate, `NOT APPROVED: status.json ${version} is ${st.status}`);
-  if (!/^[0-9a-f]{64}$/.test(st.signoffHash ?? '') || !st.approvedBy) fail(gate, `${version} is approved without a signoffHash and approvedBy`);
-  const pins = readJsonOpt(c.at('pins')), raw = pins?.signoffs_copy ?? pins?.signoffs, copyFile = raw && path.resolve(c.filmRoot, raw), j = copyFile && readJsonOpt(copyFile);
-  const entries = Array.isArray(j) ? j : (j?.entries ?? null);
-  if (!entries) fail(gate, `${version} signoffHash cannot be checked: pins.json has no readable sign-off copy`);
-  const entry = entries.find((x) => x.version === version && sha256(JSON.stringify(x)) === st.signoffHash);
-  if (!entry) fail(gate, `${version} signoffHash ${st.signoffHash.slice(0, 12)} matches no sign-off entry of this version in the sign-off copy`);
-  const dir = path.dirname(c.at('review_step_sheet', { step: '10', version }));
-  const sheets = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(`-${version}.png`)) : [];
-  if (!sheets.some((f) => sha256(fs.readFileSync(path.join(dir, f))) === entry.sheet_sha256)) fail(gate, `${version} sign-off entry sheet_sha256 matches no sheet in review/sheets/`);
-  pass(gate, `${version} approved by ${st.approvedBy}, signoff ${st.signoffHash.slice(0, 12)}`);
+  // AC-look v8, Kai 17/12 "ok chạy hết" (final-only review): the step 01 look reference is approved by an independent reviewer's verdict PASS
+  // on the step 01 sheet sha256 (reviewerVerdict), not by Kai; Kai signs only the final delivery (step 09 EXIT).
+  const why = reviewerVerdict(c, '01', version);
+  if (why) fail(gate, `NOT APPROVED: ${why}`);
+  const v = readJsonOpt(c.at('review_verdict', { step: '01', version }));
+  pass(gate, `${version} step 01 approved by reviewer ${v.reviewer_id}, sheet ${v.sheet_sha256.slice(0, 12)}`);
 }
