@@ -5,33 +5,36 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { evalKeys, retimeFrame } from './take-player.js';
+import { propModel } from './prop-models.mjs';
 import { FailClosed, J, pget, sub, add, mul, dot, len, norm, cross, segSeg, gateMain, openTake } from './limb-check.mjs';
 
 export const qrot = (q, v) => { const [x, y, z, w] = q, t = mul(cross([x, y, z], v), 2); return add(add(v, mul(t, w)), cross([x, y, z], t)); };
 export const qinv = (q) => [-q[0], -q[1], -q[2], q[3]];
-const PROP_FILE = { clip: 'clipboard', pen_e: 'pen', pen_b: 'pen' };
-// local box of a prop: lo, hi in the prop frame (clipboard: origin at the right grip, board toward +x, +z out of the paper; pen: +z along the pen)
-// props built as production models: the size the model report measured (glTF frame, origin at the base centre)
-const PROP_MODEL = { barrier_1: 'production/assets/models/road/barrier-1/v001/report.json', barrier_2: 'production/assets/models/road/barrier-2/v001/report.json' };
-export function propBox(T, id) {
-  if (PROP_MODEL[id]) { const fp = path.join(T.film, PROP_MODEL[id]); if (!fs.existsSync(fp)) throw new FailClosed(`prop model report missing: ${fp}`); const s = J(fp).size_m;
-    if (!s || !(s.width_x > 0 && s.height_y > 0 && s.depth_z > 0)) throw new FailClosed(`prop model report has no size_m: ${fp}`); return { lo: [-s.width_x / 2, 0, -s.depth_z / 2], hi: [s.width_x / 2, s.height_y, s.depth_z / 2] }; }
-  const name = PROP_FILE[id]; if (!name) throw new FailClosed(`no box known for prop ${id} (add it to PROP_FILE or PROP_MODEL)`);
-  const fp = path.join(T.film, 'preprod/previs/stage/props', `${name}.json`); if (!fs.existsSync(fp)) throw new FailClosed(`prop asset missing: ${fp}`);
-  const d = J(fp).dims;
-  if (name === 'clipboard') return { lo: [0, -d.height.m / 2, 0], hi: [d.width.m, d.height.m / 2, d.thickness.m] };
-  return { lo: [-d.thickness.m / 2, -d.thickness.m / 2, -d.length.m / 2], hi: [d.thickness.m / 2, d.thickness.m / 2, d.length.m / 2] };
-}
-// prop pose at a frame in the take's anchor frame, or null when hidden
+export function propBox(T, id) { return propModel(T, id).box; }
+const ownerOf = (C, t, id) => { const pr = (t.props || {})[id], an = pr && (pr.anchor || (t.anchor && t.anchor.object)), mine = C.take.anchor && C.take.anchor.object;
+  if (pr && an !== mine) throw new FailClosed(`prop ${id} is anchored to ${an}, the body frame is ${mine}: not placed in node`); return pr; };
+const allProps = (C) => ({ ...Object.fromEntries(Object.entries(C.sib || {}).map(([k, v]) => [k, { pr: v.pr, take: v.take, owner: v.owner }])), ...Object.fromEntries(Object.entries(C.take.props || {}).map(([k, pr]) => [k, { pr: ownerOf(C, C.take, k), take: C.take, owner: 'own' }])) });
 export function propAt(C, id, f) {
-  const pr = C.take.props && C.take.props[id]; if (!pr || pr.node) return null;
-  if (pr.visible && C.TP.evalKeys(pr.visible, f, 'step') === 0) return null;
-  const v = C.TP.evalKeys(pr.keys, f, 'linear'); if (!v) return null;
-  const base = C.take.anchor && C.take.anchor.socket && C.veh && C.veh.sockets ? C.veh.sockets[C.take.anchor.socket].p : [0, 0, 0];
+  const o = allProps(C)[id], pr = o && o.pr; if (!pr || pr.node || f < o.take.frame_range[0] || f > o.take.frame_range[1]) return null;
+  const tf = retimeFrame(o.take.retime, f);
+  if (pr.visible && evalKeys(pr.visible, tf, 'step') === 0) return null;
+  const v = evalKeys(pr.keys, tf, 'linear'); if (!v) return null;
   const ql = Math.hypot(...v.slice(3)) || 1;
-  return { p: add(v.slice(0, 3), base), q: v.slice(3).map((x) => x / ql) };
+  return { p: v.slice(0, 3), q: v.slice(3).map((x) => x / ql) };
 }
-export const propIds = (C) => Object.keys(C.take.props || {}).filter((k) => C.take.props[k] && !C.take.props[k].node);
+export const propIds = (C) => Object.entries(allProps(C)).filter(([, o]) => o.pr && !o.pr.node).map(([k]) => k);
+export async function attachSiblings(C, T) {
+  const dir = path.join(T.film, 'production/animation/acting', T.shot), loaded = [], sib = {};
+  for (const ch of fs.existsSync(dir) ? fs.readdirSync(dir).sort() : []) { if (ch === T.character) continue;
+    const stepDir = path.join(dir, ch, T.step), pin = Object.fromEntries((process.env.SIBLING_VERSIONS || '').split(',').filter(Boolean).map((x) => x.split('='))),
+      vers = fs.existsSync(stepDir) ? fs.readdirSync(stepDir).filter((x) => /^v\d+$/.test(x) && fs.existsSync(path.join(stepDir, x, 'curves.json'))).sort() : [], ver = pin[ch] || vers[vers.length - 1]; if (!ver) continue; const cf = path.join(stepDir, ver, 'curves.json'); if (!fs.existsSync(cf)) continue;
+    const t = J(cf); if (!t.props || !Object.keys(t.props).length || !t.anchor || t.anchor.object !== (C.take.anchor && C.take.anchor.object)) continue;
+    if (t.frame_range[1] < C.take.frame_range[0] || t.frame_range[0] > C.take.frame_range[1]) continue;
+    for (const [id, pr] of Object.entries(t.props)) if (!(C.take.props || {})[id]) { ownerOf(C, t, id); sib[id] = { pr, take: t, owner: `${ch} ${ver}` }; }
+    loaded.push(`${ch} ${ver} (${Object.keys(t.props).join(', ')})`); }
+  C.sib = sib; C.sibLoaded = loaded; return loaded;
+}
 // distance from a world point to a prop's box (0 inside; negative = depth inside), via the local frame
 export function boxSd(pr, box, pt) {
   const l = qrot(qinv(pr.q), sub(pt, pr.p)), c = mul(add(box.lo, box.hi), 0.5), h = mul(sub(box.hi, box.lo), 0.5), d = [0, 1, 2].map((i) => Math.abs(l[i] - c[i]) - h[i]);
@@ -53,26 +56,35 @@ export function bodySpheres(C, fr) {
     for (const u of [0.35, 0.7]) out.push({ part: 'thigh' + s, c: add(j['hip_' + s], mul(sub(j['knee_' + s], j['hip_' + s]), u)), r: C.D.bodyR * tK }); }
   return out;
 }
-// which hand holds a prop at frame f: the nearest hand within 0.1 m of the prop origin on the first visible frame, else null (a scene prop)
+const wrist = (fr, i) => fr.handT[i] || fr.j['wrist_' + 'RL'[i]];
+export const gripBreakFrames = (P) => { try { return pget(P, 'lane.grip_break_frames'); } catch { return 6; } };
+export const heldAt = (C, id, i, f) => ((C.runs[id] || {})[i] || []).some(([a, b]) => f >= a && f <= b);
 export function holders(C) {
-  const out = {};
-  for (const id of propIds(C)) { const fr0 = C.frames.find((fr) => propAt(C, id, fr.f)); if (!fr0) continue; const pr = propAt(C, id, fr0.f), box = propBox(C.T, id);
-    const hs = [0, 1].filter((i) => { const w = fr0.handT[i] || fr0.j['wrist_' + 'RL'[i]]; return boxSd(pr, box, w) < 0.1; }); if (hs.length) out[id] = hs; }
+  const out = {}; C.runs = {}; const tolC = pget(C.P, 'checks.5_contact.tol_m'), brk = gripBreakFrames(C.P);
+  for (const id of propIds(C)) { const box = propBox(C.T, id), own = !!(C.take.props || {})[id], fr0 = C.frames.find((fr) => propAt(C, id, fr.f)); if (!fr0) continue;
+    for (const i of [0, 1]) { const runs = []; let cur = null, miss = 0;
+      for (const fr of C.frames) { const pr = propAt(C, id, fr.f); if (!pr) { if (cur) { runs.push(cur); cur = null; } continue; }
+        const sd = boxSd(pr, box, wrist(fr, i)), touch = sd - C.D.handR <= tolC;
+        if (touch || (own && fr === fr0 && sd < 0.1 && !cur)) { if (!cur) cur = [fr.f, fr.f]; else if (touch) cur[1] = fr.f; miss = 0; }
+        else if (cur) { miss++; if (miss >= brk) { runs.push(cur); cur = null; miss = 0; } } }
+      if (cur) runs.push(cur); runs.splice(0, runs.length, ...runs.filter(([a, b]) => b - a + 1 >= brk)); if (runs.length) { (C.runs[id] = C.runs[id] || {})[i] = runs; } }
+    if (C.runs[id]) out[id] = Object.keys(C.runs[id]).map(Number); }
   return out;
 }
 const gap = (pr, box, w, r) => Math.max(0, boxSd(pr, box, w) - r);
 
-export async function grip(T) {
-  const C = await openTake(T), P = C.P, tol = pget(P, 'checks.5_contact.tol_m'), dropTol = pget(P, 'checks.9_simDisplacement.tol_m'), jumpMax = pget(P, 'lane.switch_jump_max_m'), H = holders(C);
+export async function grip(T, hook) {
+  const C = await openTake(T); await attachSiblings(C, T); if (hook) hook(C);
+  const P = C.P, tol = pget(P, 'checks.5_contact.tol_m'), dropTol = pget(P, 'checks.9_simDisplacement.tol_m'), jumpMax = pget(P, 'lane.switch_jump_max_m'), H = holders(C);
   let worst = { g: 0 }, bad = [], maxDrop = 0, dropAt = '', jumps = [], n = 0;
   for (const [id, hands] of Object.entries(H)) { const box = propBox(C.T, id); let run = 0, prevOff = null, prevHand = null;
-    for (const fr of C.frames) { const pr = propAt(C, id, fr.f); if (!pr) { run = 0; prevOff = null; continue; }
-      const gs = hands.map((i) => [gap(pr, box, fr.handT[i] || fr.j['wrist_' + 'RL'[i]], C.D.handR), i]), [g, hi] = gs.reduce((a, b) => (b[0] < a[0] ? b : a)); n++;
-      if (g > worst.g) worst = { g, at: `f${fr.f} ${id}` }; if (g > tol) bad.push(`f${fr.f} ${id} gap ${g.toFixed(3)}`);
+    for (const fr of C.frames) { const pr = propAt(C, id, fr.f), live = pr ? hands.filter((i) => heldAt(C, id, i, fr.f)) : []; if (!live.length) { run = 0; prevOff = null; continue; }
+      const gs = live.map((i) => [gap(pr, box, wrist(fr, i), C.D.handR), i]), [g, hi] = gs.reduce((a, b) => (b[0] < a[0] ? b : a)); n++;
+      for (const [gi, i] of gs) { if (gi > worst.g) worst = { g: gi, at: `f${fr.f} ${'RL'[i]} ${id}` }; if (gi > tol) bad.push(`f${fr.f} ${'RL'[i]} ${id} gap ${gi.toFixed(3)}`); }
       if (g > tol) run++; else run = 0; const drop = 0.5 * 9.81 * (run / 30) ** 2; if (drop > maxDrop) { maxDrop = drop; dropAt = `f${fr.f} ${id}`; }
-      const w = fr.handT[hi] || fr.j['wrist_' + 'RL'[hi]], off = sub(pr.p, w);
+      const off = sub(pr.p, wrist(fr, hi));
       if (prevOff && prevHand === hi) { const jmp = len(sub(off, prevOff)); if (jmp > jumpMax && g > tol) jumps.push(`f${fr.f} ${id} ${jmp.toFixed(3)}`); } prevOff = off; prevHand = hi; } }
-  if (!Object.keys(H).length) return { ok: true, text: `0 held props in ${C.frames.length} frames (no prop starts within 0.1 m of a hand)` };
+  if (!Object.keys(H).length) return { ok: true, text: `0 held props in ${C.frames.length} frames (no hand touches a prop)` };
   const ok = !bad.length && maxDrop <= dropTol && !jumps.length;
   return { ok, text: `${n} prop-frames, props ${Object.keys(H).join(',')}, worst hand gap ${(worst.g * 100).toFixed(1)} cm (${worst.at}) limit ${tol * 100} cm, frames over ${bad.length}${bad[0] ? ' first ' + bad[0] : ''}, worst free drop ${(maxDrop * 100).toFixed(1)} cm limit ${dropTol * 100} cm${maxDrop > dropTol ? ' at ' + dropAt : ''}, switch jumps ${jumps.length}${jumps[0] ? ' first ' + jumps[0] : ''}; 1 s gravity sim not run (gravity-sim.mjs absent), take-derived drop used` };
 }
