@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import { measureBegin, pn, pr, loadFrames, loadPasses, classMask, idMask, count, lumaStats, hueSat, hsvOf, hexRgb, hueGap, deltaE, meanRgb, median, mean, f2, shotOf, verdict, shotList, fail, sizeCheck, manifest, pget, numOf, readJsonOpt, decodePng, dilate, pneed } from './_img.mjs';
 
 const b = measureBegin('hue.mjs', ['G98', 'G67', 'G39', 'G110', 'G49', 'G51', 'G54', 'G56', 'G126', 'G130'], 'shot:S1 for G98 G67 G39 G110 G49 G51; pair:S1-S2 for G54; film:all for G56; asset:<id> for G126; material:<id> for G130.');
+const circMean = (hs) => { let x = 0, y = 0; for (const h of hs) { x += Math.cos((h * Math.PI) / 180); y += Math.sin((h * Math.PI) / 180); } return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360; };
 const SAT_FLOOR = 0.08, RING_PX = 20;
 const fails = [];
 let msg = '';
@@ -31,11 +32,11 @@ function heroMeasure(shot) {
   return [...out.values()].map((o) => {
     const h = o.hues.filter(Number.isFinite), rgb = [0, 1, 2].map((k) => mean(o.rgbs.map((r) => r[k])));
     const sh = hsvOf(...hexRgb(o.sw.hex));
-    return { id: o.id, rgb, hue: h.length ? median(h) : NaN, sat: mean(o.sats), swHue: sh.h, swSat: sh.s, sw: o.sw };
+    return { id: o.id, rgb, hue: h.length ? circMean(h) : NaN, sat: mean(o.sats), swHue: sh.h, swSat: sh.s, sw: o.sw };
   });
 }
 const cluster = (hues) => { // two-means on the circle; returns [c1, c2, spreadOfBest]
-  const arc = (hs) => { const s = [...hs].sort((x, y) => x - y); let big = 0; for (let i = 0; i < s.length; i++) big = Math.max(big, ((s[(i + 1) % s.length] - s[i]) + 360) % 360 || 360); return 360 - big; };
+  const arc = (hs) => { const s = [...hs].sort((x, y) => x - y); let big = 0; for (let i = 0; i < s.length; i++) big = Math.max(big, ((s[(i + 1) % s.length] - s[i]) + 360) % 360 || (s.length === 1 ? 360 : 0)); return 360 - big; };
   return arc(hues);
 };
 
@@ -118,9 +119,14 @@ if (b.gate === 'G98') {
 } else if (b.gate === 'G56') {
   const te = pn(b, 'look.s02.k11_one_time_of_day_for_all_shots.n1'), th = pn(b, 'look.s02.k11_one_time_of_day_for_all_shots.n2');
   const rig = readJsonOpt(b.c.at('rig_file', { version: b.version })) ?? fail(b.gate, `missing rig.json for ${b.version}`);
-  const rows = Object.entries(rig.shots ?? {}).map(([s, r]) => ({ s, el: r.sun_elevation_deg, hue: hsvOf(...hexRgb((r.lights ?? []).find((l) => l.kind === 'sun')?.color ?? '#FFFFFF')).h }));
+  const rows = Object.entries(rig.shots ?? {}).map(([s, r]) => {
+    if (!Number.isFinite(r.sun_elevation_deg)) fail(b.gate, `${s} sun_elevation_deg is missing or not a finite number`);
+    const col = (r.lights ?? []).find((l) => l.kind === 'sun')?.color;
+    if (!/^#[0-9a-fA-F]{6}$/.test(col ?? '')) fail(b.gate, `${s} has no sun light colour`);
+    return { s, el: r.sun_elevation_deg, hue: hsvOf(...hexRgb(col)).h };
+  });
   if (!rows.length) fail(b.gate, 'rig.json has no shot');
-  const me = median(rows.map((r) => r.el)), mh = median(rows.map((r) => r.hue));
+  const me = median(rows.map((r) => r.el)), mh = circMean(rows.map((r) => r.hue));
   for (const r of rows) {
     if (Math.abs(r.el - me) > te) fails.push(`${r.s} sun elevation ${r.el} deg is ${f2(Math.abs(r.el - me))} deg from the film median ${me}, limit ${te} deg (look.s02.k11_one_time_of_day_for_all_shots.n1)`);
     if (hueGap(r.hue, mh) > th) fails.push(`${r.s} key hue ${f2(r.hue)} deg is ${f2(hueGap(r.hue, mh))} deg from the film median ${f2(mh)}, limit ${th} deg (look.s02.k11_one_time_of_day_for_all_shots.n2)`);
@@ -144,8 +150,8 @@ if (b.gate === 'G98') {
     const h = hueSat(f.img, m, SAT_FLOOR).hue; if (Number.isFinite(h)) hues.push(h);
   }
   if (!hues.length) fail(b.gate, `no pixel of ${id} in any rendered frame`);
-  const d = hueGap(median(hues), want);
-  if (d > tol) fails.push(`${id} hue ${f2(median(hues))} deg is ${f2(d)} deg from ${f2(want)} deg, limit ${tol} deg (${b.gate === 'G126' ? 'look.s06.k10_reference_photo_a_b_compare.n1' : 'look.s06.k13_hue_drift.n1'})`);
-  msg = `${id} hue ${f2(median(hues))} deg within ${tol} deg of ${f2(want)} deg`;
+  const d = hueGap(circMean(hues), want);
+  if (d > tol) fails.push(`${id} hue ${f2(circMean(hues))} deg is ${f2(d)} deg from ${f2(want)} deg, limit ${tol} deg (${b.gate === 'G126' ? 'look.s06.k10_reference_photo_a_b_compare.n1' : 'look.s06.k13_hue_drift.n1'})`);
+  msg = `${id} hue ${f2(circMean(hues))} deg within ${tol} deg of ${f2(want)} deg`;
 }
 verdict(b, fails, msg);
