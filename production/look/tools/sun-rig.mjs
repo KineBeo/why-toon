@@ -29,10 +29,11 @@ const wrap180 = (d) => ((((d % 360) + 540) % 360) - 180);
 // camera azimuth = direction camera -> target (0 = +z, 90 = +x). pos/target win over a stored azimuth_deg; a shot with neither has no camera and the rig is refused.
 const camAzOf = (cam) => {
   const p = cam?.pos, t = cam?.target;
-  if (Array.isArray(p) && Array.isArray(t) && [p[0], p[2], t[0], t[2]].every(Number.isFinite)) return ((Math.atan2(t[0] - p[0], t[2] - p[2]) * 180) / Math.PI + 360) % 360;
+  if (Array.isArray(p) && Array.isArray(t) && [p[0], p[2], t[0], t[2]].every(Number.isFinite) && Math.hypot(t[0] - p[0], t[2] - p[2]) > 1e-6) return ((Math.atan2(t[0] - p[0], t[2] - p[2]) * 180) / Math.PI + 360) % 360;
   return Number.isFinite(cam?.azimuth_deg) ? cam.azimuth_deg : null;
 };
-if (a.check) { /* azimuth comes from the stored rig */ } else if (az === undefined || !Number.isFinite(Number(az))) az = null;
+if (a.check) { /* azimuth comes from the stored rig */ } else if (az === undefined) az = null;
+else if (!Number.isFinite(Number(az)) || String(az).trim() === '') fail(G, `sun azimuth ${JSON.stringify(az)} is not a number (--hdri-azimuth or look.film.hdri_sun_azimuth_deg)`);
 else az = Number(az);
 
 const [sunLo, sunHi] = paramRange(params, 'look.pyr.sun_kelvin', G);
@@ -58,7 +59,11 @@ if (a.check) { // re-read the rig of one shot (or all shots): elevation, kelvin 
     if (L.rim.intensity > L.sun.intensity) fail('G134', `${s} rim is brighter than the key`);
     if (L.sun.kelvin < kLo || L.sun.kelvin > kHi) fail('G140', `${s} sun ${L.sun.kelvin} K is outside ${kLo} to ${kHi}`);
     if (L.sun.intensity > sunMax) fail(G, `${s} sun strength is over ${sunMax}`);
-    if (typeof r.key_angle_deg === 'number' && (r.key_angle_deg < kaLo || r.key_angle_deg > kaHi)) fail(G, `${s} key angle ${r.key_angle_deg.toFixed(0)} deg from the camera side is outside ${kaLo} to ${kaHi}`);
+    // the key angle is measured again from the stored sun azimuth and the shot camera, never read from the stored key_angle_deg
+    const cam = camAzOf(readJsonOpt(c.at('shot_manifest', { shot: s }))?.camera);
+    if (cam === null || !Number.isFinite(r.sun_azimuth_deg)) fail(G, `${s} key angle cannot be measured: ${cam === null ? 'the shot manifest has no camera azimuth' : 'rig.json has no sun_azimuth_deg'}`);
+    const ka = Math.abs(wrap180(r.sun_azimuth_deg - (cam + 180)));
+    if (ka < kaLo || ka > kaHi) fail(G, `${s} key angle ${ka.toFixed(0)} deg from the camera side is outside ${kaLo} to ${kaHi}${ka > 90 ? ' (the sun is behind the subject, backlight)' : ''}`);
     for (const l of r.lights) if (!('sig' in l)) fail(G, `${s} light ${l.id} has no signature slot (hand-set light)`);
   }
   console.log(`PASS ${G} ${shots.length} shot rigs re-read`);

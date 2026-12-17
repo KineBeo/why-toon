@@ -123,6 +123,22 @@ test('G216 sun-rig passes a front-side key, and picks 45 deg from the camera sid
   const rig2 = JSON.parse(fs.readFileSync(path.join(f.root, `production/look/lighting/${V}/rig.json`), 'utf8')).shots.S4;
   t.assert.equal(Math.round(rig2.key_angle_deg), 45);
 }));
+test('G216 sun-rig refuses an azimuth that is not a number instead of picking one', withFilm((t, f) => {
+  f.write('shots/S4.json', manifest('S4'));
+  refused(t, run('tools/sun-rig.mjs', ['--film', f.root, '--shot', 'S4', '--version', V, '--hdri-azimuth', '13o']), 'G216', 'is not a number');
+}));
+test('G216 sun-rig --check measures the key angle again and refuses a stored backlit rig', withFilm((t, f) => {
+  f.write('shots/S4.json', manifest('S4'));   // camera side = 180; a sun at 45 is 135 deg off it, stored as 45 by the old convention
+  const l = (kind, kelvin, intensity) => ({ id: kind, kind, kelvin, intensity, motivation: kind, sig: null });
+  f.write(`lighting/${V}/rig.json`, { shots: { S4: { sun_elevation_deg: 28, sun_azimuth_deg: 45, key_angle_deg: 45, ao: true, lights: [l('sun', 5800, 3), l('sky', 6500, 1), l('fill', 6500, 1), l('rim', 6000, 1)] } } });
+  refused(t, run('tools/sun-rig.mjs', ['--film', f.root, '--shot', 'S4', '--version', V, '--check']), 'G216', '135 deg from the camera side');
+}));
+test('G216 sun-rig takes the stored azimuth when the camera looks straight down', withFilm((t, f) => {
+  f.write('shots/S4.json', manifest('S4', { camera: { pos: [0, 40, 0], target: [0, 0, 0], azimuth_deg: 90, frame_first: 1, frame_last: 2 } }));
+  passed(t, run('tools/sun-rig.mjs', ['--film', f.root, '--shot', 'S4', '--version', V, '--hdri-azimuth', '225']), 'G216');   // camera side = 270; 225 is 45 off it
+  const rig = JSON.parse(fs.readFileSync(path.join(f.root, `production/look/lighting/${V}/rig.json`), 'utf8')).shots.S4;
+  t.assert.equal(Math.round(rig.key_angle_deg), 45);
+}));
 test('G216 sun-rig fails when the shot has neither camera pos+target nor azimuth', withFilm((t, f) => {
   f.write('shots/S4.json', manifest('S4', { camera: { frame_first: 1, frame_last: 2 } }));
   refused(t, run('tools/sun-rig.mjs', ['--film', f.root, '--shot', 'S4', '--version', V]), 'G216', 'neither');
