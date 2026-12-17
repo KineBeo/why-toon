@@ -38,8 +38,9 @@ function shell(C, skipTorso, st, onlySeated) { // worst depth of body spheres an
   worst.byPart = Object.entries(byPart).filter(([, v]) => v.d > -9).sort((a, b) => b[1].d - a[1].d).slice(0, 5).map(([k, v]) => `${k} ${(v.d * 100).toFixed(1)} cm (${v.at})`).join('; ');
   return { worst, bad, skipped, boxes: all.map(([n]) => n), used };
 }
-export async function penetration(T) {
-  const C = await openTake(T), P = C.P, tolP = pget(P, 'checks.1_penetration.tol_m'), tolG = pget(P, 'lane.grip_depth_max_m'), tolS = pget(P, 'checks.2_sceneSdf.tol_m'), tolSelf = pget(P, 'checks.6_selfPenetration.capsuleTol_m'), allowed = pget(P, 'selfContactAllowed')[C.take.character] || [];
+export async function penetration(T, hook) {
+  const C = await openTake(T); if (hook) hook(C);   // hook: plant a fault in memory (tests)
+  const  P = C.P, tolP = pget(P, 'checks.1_penetration.tol_m'), tolG = pget(P, 'lane.grip_depth_max_m'), tolS = pget(P, 'checks.2_sceneSdf.tol_m'), tolSelf = pget(P, 'checks.6_selfPenetration.capsuleTol_m'), allowed = pget(P, 'selfContactAllowed')[C.take.character] || [];
   const H = holders(C), bad = []; let wP = { d: -9 }, wG = { d: -9 };
   for (const id of propIds(C)) { const box = propBox(T, id); for (const fr of C.frames) { const pr = propAt(C, id, fr.f); if (!pr) continue;
     for (const s of bodySpheres(C, fr)) { const hi = s.part === 'handR' ? 0 : s.part === 'handL' ? 1 : -1, held = hi >= 0 && (H[id] || []).includes(hi), d = held ? -boxSd(pr, box, s.c) : s.r - boxSd(pr, box, s.c), tol = held ? tolG : tolP;   // a holding hand: how far its centre sits inside the prop (a fist always wraps a pen)
