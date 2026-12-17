@@ -10,19 +10,27 @@ import { parseArgs, fail, sha256, context, writeFileMk, toolCall } from './_lib.
 
 const G = 'G12';
 const USAGE = `usage: node asset-immutable.mjs (snap | check) [--film <film-root>]
-snap: writes a sha256 manifest of every file under production/assets/ to the Look qc folder (tree.json key qc_asset_manifest).
+snap: writes a sha256 manifest of every file inside the published vNNN folders under production/assets/ to the Look qc folder (tree.json key qc_asset_manifest).
 check: recomputes the manifest; one changed, added or removed file prints "FAIL G12 asset lane file changed: <path>" and exits 1.
 Exit 0 on pass.`;
 
 const SKIP = new Set(['.DS_Store', '.git']);
 
-function walk(dir, rel, out) {
+const VDIR = /^v\d{3}$/;
+const UNPUBLISHED = new Set(['work', 'clay']);
+
+// Hashes only published version folders (any path segment vNNN); work/ and clay/ are other sessions' scratch and are never entered outside a vNNN folder.
+function walk(dir, rel, out, inV, vcount) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (SKIP.has(e.name)) continue;
     const r = rel ? `${rel}/${e.name}` : e.name;
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) walk(p, r, out);
-    else if (e.isFile()) out[r] = sha256(fs.readFileSync(p));
+    if (e.isDirectory()) {
+      const v = VDIR.test(e.name);
+      if (!inV && !v && UNPUBLISHED.has(e.name)) continue;
+      if (v && !inV) vcount.n++;
+      walk(p, r, out, inV || v, vcount);
+    } else if (e.isFile() && inV) out[r] = sha256(fs.readFileSync(p));
   }
   return out;
 }
@@ -35,11 +43,12 @@ function main() {
   const root = path.join(c.filmRoot, 'production', 'assets');
   if (!fs.existsSync(root)) fail(G, `no asset lane at ${root}`);
   const manifest = c.at('qc_asset_manifest');
-  const now = walk(root, '', {});
+  const vcount = { n: 0 };
+  const now = walk(root, '', {}, false, vcount);
   if (mode === 'snap') {
     writeFileMk(manifest, JSON.stringify({ root: 'production/assets', files: now }, null, 1) + '\n');
     toolCall('asset-immutable', process.argv.slice(2));
-    console.log(`PASS ${G} snapped ${Object.keys(now).length} asset lane files`);
+    console.log(`PASS ${G} snapped ${Object.keys(now).length} files in ${vcount.n} published version folders`);
     return;
   }
   if (!fs.existsSync(manifest)) fail(G, `no snapshot at ${manifest}: run snap first`);
@@ -48,6 +57,6 @@ function main() {
   const bad = [...new Set([...Object.keys(before), ...Object.keys(now)])].filter((k) => before[k] !== now[k]).sort();
   if (bad.length) fail(G, `asset lane file changed: ${bad[0]}${bad.length > 1 ? ` (+${bad.length - 1} more: ${bad.slice(1, 6).join(', ')})` : ''}`);
   toolCall('asset-immutable', process.argv.slice(2));
-  console.log(`PASS ${G} ${Object.keys(now).length} asset lane files unchanged`);
+  console.log(`PASS ${G} ${Object.keys(now).length} files in ${vcount.n} published version folders unchanged`);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
