@@ -1,0 +1,60 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "look/grade.schema.json",
+ "title": "grade/vNNN/<shot>.json: every entry has a mask id and a signature, no curve, no vignette (G217 G180)",
+ "$defs": {
+  "entry": {
+   "type": "object",
+   "required": [
+    "signature"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "mask": {
+     "type": "string",
+     "minLength": 1
+    },
+    "maskId": {
+     "type": "string",
+     "minLength": 1
+    },
+    "signature": {
+     "type": "string",
+     "minLength": 8
+    },
+    "params": {
+     "type": "object",
+     "propertyNames": {
+      "not": {
+       "pattern": "^([Cc]urves?|[Ll][Uu][Tt]s?|[Ss]plit_?[Tt]one\\w*|[Vv]ignette\\w*)$"
+      }
+     }
+    }
+   },
+   "anyOf": [
+    {
+     "required": [
+      "mask"
+     ]
+    },
+    {
+     "required": [
+      "maskId"
+     ]
+    }
+   ]
+  }
+ },
+ "type": "object",
+ "required": [
+  "entries"
+ ],
+ "properties": {
+  "entries": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/entry"
+   }
+  }
+ }
+}

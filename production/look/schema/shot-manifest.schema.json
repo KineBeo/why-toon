@@ -1,0 +1,183 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "look/shot-manifest.schema.json",
+ "title": "shots/<S>.json: materials, assets, prev and next, masks, swatches, one accent, declared counts (G225)",
+ "type": "object",
+ "required": [
+  "shot",
+  "objects",
+  "materials",
+  "assets",
+  "hero",
+  "swatches",
+  "prev",
+  "next",
+  "masks",
+  "accent",
+  "declared"
+ ],
+ "properties": {
+  "shot": {
+   "pattern": "^S(10|[1-9])$"
+  },
+  "objects": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "kind"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "kind": {
+      "type": "string",
+      "minLength": 1
+     },
+     "position": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     }
+    }
+   }
+  },
+  "materials": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "assets": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "minItems": 1
+  },
+  "hero": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "swatches": {
+   "type": "object",
+   "minProperties": 1,
+   "additionalProperties": {
+    "type": "string",
+    "pattern": "^#[0-9a-fA-F]{6}$"
+   }
+  },
+  "prev": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^S(10|[1-9])$"
+  },
+  "next": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^S(10|[1-9])$"
+  },
+  "masks": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "minItems": 1
+  },
+  "accent": {
+   "type": "string",
+   "minLength": 1
+  },
+  "declared": {
+   "type": "object",
+   "required": [
+    "road",
+    "house_row"
+   ],
+   "properties": {
+    "road": {
+     "type": "boolean"
+    },
+    "house_row": {
+     "type": "boolean"
+    },
+    "cars": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "house_hues": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "road": {
+        "const": true
+       }
+      },
+      "required": [
+       "road"
+      ]
+     },
+     "then": {
+      "required": [
+       "cars"
+      ],
+      "properties": {
+       "cars": {
+        "minimum": {
+         "$param": "look.pyr.cars_min_road",
+         "as": "num"
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "house_row": {
+        "const": true
+       }
+      },
+      "required": [
+       "house_row"
+      ]
+     },
+     "then": {
+      "required": [
+       "house_hues"
+      ],
+      "properties": {
+       "house_hues": {
+        "minimum": {
+         "$param": "look.film.house_hues_min",
+         "as": "num"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

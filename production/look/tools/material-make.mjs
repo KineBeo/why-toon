@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // G215 (G85 G106 G87): the only way to create a material. Surfaces over 1 m2 get macro variation, a detail map and a triplanar or stochastic node.
 // Faults made impossible: PLAIN-WALL (a big surface with fewer than 2 layers), a texture with the wrong colour space tag.
+import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs, context, loadParams, param, paramNum, fail, sha256, writeFileMk, unsignedRecord, toolCall, readJsonOpt } from './_lib.mjs';
 import { loadAsset, meshArea } from './look-load.mjs';
@@ -57,7 +58,35 @@ if (!(rough >= roughMin && rough <= 1)) fail(G, `roughness ${rough} is outside $
 const lods = a.lods ? a.lods.split(',') : [a.material, a.material, a.material];
 if (lods.length !== 3 || new Set(lods).size !== 1 || lods[0] !== a.material) fail(G, 'LOD0, LOD1 and LOD2 must carry this one material id');
 
-const tex = (file, space) => file ? { file: path.basename(file), colorSpace: space } : null;
+const imageSize = (file) => { // longest side in px, read from the PNG or JPEG header
+  if (!fs.existsSync(file)) fail(G, `map ${file} does not exist`);
+  const b = fs.readFileSync(file);
+  if (b.readUInt32BE(0) === 0x89504e47) return Math.max(b.readUInt32BE(16), b.readUInt32BE(20));
+  if (b[0] === 0xff && b[1] === 0xd8) {
+    for (let i = 2; i + 9 < b.length;) {
+      if (b[i] !== 0xff) { i++; continue; }
+      const m = b[i + 1];
+      if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return Math.max(b.readUInt16BE(i + 5), b.readUInt16BE(i + 7));
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  }
+  return fail(G, `map ${file} is not a readable PNG or JPEG`);
+};
+const tex = (file, space) => file ? { file: path.basename(file), colorSpace: space, size: imageSize(file) } : null;
+const givenMaps = [['albedo', a.albedo], ['normal', a.normal], ['roughness', a['roughness-map']], ['detail', a.detail]].filter(([, f]) => f);
+const provMaps = {};
+if (givenMaps.length) { // provenance is needed only for a map that is given
+  const provFile = readJsonOpt(c.at('resource_provenance', { version: a.version }));
+  if (!provFile) fail('G91', `no provenance.json for ${a.version}: every source map needs an entry`);
+  const provList = Array.isArray(provFile) ? provFile : (provFile.maps ?? provFile.entries ?? Object.entries(provFile).map(([file, e]) => ({ file, ...e })));
+  const provArr = Array.isArray(provList) ? provList : Object.entries(provList).map(([file, e]) => ({ file, ...e }));
+  for (const [slot, f] of givenMaps) {
+    const e = provArr.find((x) => (x.file ?? x.name) === path.basename(f));
+    if (!e) fail('G91', `provenance.json has no entry for ${path.basename(f)}`);
+    if (e.source !== 'Poly Haven') fail('G91', `${path.basename(f)} source is "${e.source}", not Poly Haven`);
+    provMaps[slot] = { file: path.basename(f), source: e.source, author: e.author ?? null, licence: e.licence ?? e.license ?? null, url: e.url ?? null };
+  }
+}
 const stack = [{ type: 'macro-variation', scale_m: tileM * 8 }, { type: 'detail-map', map: tex(a.detail ?? a.normal, 'linear'), scale_m: tileM / 4 }, { type: 'triplanar', blend: 4, uv_free: true }, { type: 'grime-mask', scale_m: tileM * 2, strength: 0.15 }].slice(0, layers);
 const mat = {
   id: a.material, made_by: 'material-make', kind: a.kind, version: a.version,
@@ -65,6 +94,7 @@ const mat = {
   layers: stack, layer_count: stack.length,
   maps: { albedo: tex(a.albedo, 'srgb'), normal: tex(a.normal, 'linear'), roughness: tex(a['roughness-map'], 'linear') },
   tile_m: tileM,
+  provenance: { source: 'Poly Haven', maps: provMaps },
   three: { type: 'MeshStandardMaterial', roughness: rough, metalness: a.kind === 'metal' ? 1 : 0, specularIntensity: specMax, dielectric_f0_max: f0Max },
   lods: { LOD0: lods[0], LOD1: lods[1], LOD2: lods[2] },
 };

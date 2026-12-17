@@ -1,0 +1,79 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "look/params.schema.json",
+ "title": "params.json: every key needs value, unit, bound and source (G2)",
+ "type": "object",
+ "required": [
+  "look"
+ ],
+ "properties": {
+  "look": {
+   "type": "object",
+   "minProperties": 1,
+   "patternProperties": {
+    "^look\\.": {
+     "type": "object",
+     "required": [
+      "value",
+      "unit",
+      "bound",
+      "source"
+     ],
+     "properties": {
+      "value": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "unit": {
+       "type": "string",
+       "minLength": 1
+      },
+      "bound": {
+       "type": "string",
+       "minLength": 1
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   },
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "value",
+     "unit",
+     "bound",
+     "source"
+    ],
+    "properties": {
+     "value": {
+      "not": {
+       "enum": [
+        null,
+        ""
+       ]
+      }
+     },
+     "unit": {
+      "type": "string",
+      "minLength": 1
+     },
+     "bound": {
+      "type": "string",
+      "minLength": 1
+     },
+     "source": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  }
+ }
+}
