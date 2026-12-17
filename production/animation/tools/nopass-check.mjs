@@ -15,6 +15,7 @@ export async function nopassGate(T, hook) {
   const others = [], skipped = [];
   for (const s of siblingTakes(T)) { try { others.push(await openTake(T, { takeFile: s.cf, character: s.ch })); } catch (e) { throw new FailClosed(`cannot pose ${s.ch} (${T.step} ${s.ver}): ${e.message}`); } }
   const mine = C.take.anchor.object; for (let i = others.length - 1; i >= 0; i--) if (others[i].take.anchor.object !== mine) { skipped.push(`${others[i].take.character} (anchored to ${others[i].take.anchor.object}, not ${mine}: needs the route transform a take does not carry)`); others.splice(i, 1); }
+  for (let i = others.length - 1; i >= 0; i--) { const r = others[i].take.frame_range; if (r[1] < C.take.frame_range[0] || r[0] > C.take.frame_range[1]) { skipped.push(`${others[i].take.character} (no frame overlap)`); others.splice(i, 1); } }
   if (hook) hook(C, others);
   if (!others.length) return { ok: !nan, text: `${C.frames.length} frames, NaN values ${nan}${nanAt ? ' first ' + nanAt : ''}, 0 other take-v1 characters to pass through${skipped.length ? ' (skipped ' + skipped.join(', ') + ')' : ''}; cloth not measured` };
   let n = 0, worst = { d: -9 }, bad = [];

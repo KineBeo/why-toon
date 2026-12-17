@@ -23,29 +23,31 @@ export function propAt(C, id, f) {
   const ql = Math.hypot(...v.slice(3)) || 1;
   return { p: v.slice(0, 3), q: v.slice(3).map((x) => x / ql) };
 }
+const nodeEntries = (C, id) => [...((C.take.props || {})[id] && C.take.props[id].node ? [{ pr: C.take.props[id], take: C.take }] : []), ...((C.sibNodes || {})[id] || [])];
 export function nodeAngleDeg(C, id, f) {
-  const o = allProps(C)[id], pr = o && o.pr; if (!pr || !pr.node) return null;
-  const v = evalKeys(pr.keys, retimeFrame(o.take.retime, f), 'linear'); if (!v) return null;
-  return 2 * Math.atan2(Math.hypot(v[0], v[1], v[2]), v[3]) * 180 / Math.PI;
+  let best = null;
+  for (const { pr, take } of nodeEntries(C, id)) { const v = evalKeys(pr.keys, retimeFrame(take.retime, f), 'linear'); if (!v) continue; const s = v[3] < 0 ? -1 : 1, a = 2 * Math.atan2(Math.hypot(v[0], v[1], v[2]), s * v[3]) * 180 / Math.PI; if (best === null || a > best) best = a; }
+  return best;
 }
-export const doorProps = (C) => Object.entries(allProps(C)).filter(([, o]) => o.pr && o.pr.node && /^pivot-door/.test(o.pr.node)).map(([id, o]) => ({ id, node: o.pr.node }));
+export const doorProps = (C) => { const out = new Map(); for (const id of new Set([...Object.keys(C.take.props || {}), ...Object.keys(C.sibNodes || {})])) for (const { pr } of nodeEntries(C, id)) if (/^pivot-door/.test(pr.node)) out.set(id, { id, node: pr.node }); return [...out.values()]; };
 export const propIds = (C) => Object.entries(allProps(C)).filter(([, o]) => o.pr && !o.pr.node).map(([k]) => k);
 export function siblingTakes(T) {
   const dir = path.join(T.film, 'production/animation/acting', T.shot), out = [], pin = Object.fromEntries((process.env.SIBLING_VERSIONS || '').split(',').filter(Boolean).map((x) => x.split('=')));
   for (const ch of fs.existsSync(dir) ? fs.readdirSync(dir).sort() : []) { if (ch === T.character) continue;
     const stepDir = path.join(dir, ch, T.step),
-      vers = fs.existsSync(stepDir) ? fs.readdirSync(stepDir).filter((x) => /^v\d+$/.test(x) && fs.existsSync(path.join(stepDir, x, 'curves.json'))).sort() : [], ver = pin[ch] || vers[vers.length - 1]; if (!ver) continue; const cf = path.join(stepDir, ver, 'curves.json'); if (!fs.existsSync(cf)) continue;
+      vers = fs.existsSync(stepDir) ? fs.readdirSync(stepDir).filter((x) => /^v\d+$/.test(x) && fs.existsSync(path.join(stepDir, x, 'curves.json'))).sort() : [], ver = pin[ch] || vers[vers.length - 1]; if (!ver) continue; const cf = path.join(stepDir, ver, 'curves.json'); if (!fs.existsSync(cf)) throw new FailClosed(`SIBLING_VERSIONS pins ${ch} ${ver} but ${cf} does not exist`);
     out.push({ ch, ver, cf }); }
   return out;
 }
 export async function attachSiblings(C, T) {
-  const loaded = [], sib = {};
+  const loaded = [], sib = {}, skipped = [], nodes = {};
   for (const { ch, ver, cf } of siblingTakes(T)) {
-    const t = J(cf); if (!t.props || !Object.keys(t.props).length || !t.anchor || t.anchor.object !== (C.take.anchor && C.take.anchor.object)) continue;
-    if (t.frame_range[1] < C.take.frame_range[0] || t.frame_range[0] > C.take.frame_range[1]) continue;
+    const t = J(cf); if (!t.props || !Object.keys(t.props).length || !t.anchor || t.anchor.object !== (C.take.anchor && C.take.anchor.object)) { skipped.push(`${ch} ${ver} (no props or other anchor)`); continue; }
+    if (t.frame_range[1] < C.take.frame_range[0] || t.frame_range[0] > C.take.frame_range[1]) { skipped.push(`${ch} ${ver} (no frame overlap)`); continue; }
+    for (const [id, pr] of Object.entries(t.props)) if (pr.node) (nodes[id] ||= []).push({ pr, take: t });
     for (const [id, pr] of Object.entries(t.props)) if (!(C.take.props || {})[id]) { ownerOf(C, t, id); sib[id] = { pr, take: t, owner: `${ch} ${ver}` }; }
     loaded.push(`${ch} ${ver} (${Object.keys(t.props).join(', ')})`); }
-  C.sib = sib; C.sibLoaded = loaded; return loaded;
+  C.sib = sib; C.sibLoaded = loaded; C.sibSkipped = skipped; C.sibNodes = nodes; return loaded;
 }
 // distance from a world point to a prop's box (0 inside; negative = depth inside), via the local frame
 export function boxSd(pr, box, pt) {
