@@ -89,7 +89,8 @@ export async function openTake(T, opts = {}) {
     for (const [i, side] of [[0, 'R'], [1, 'L']]) { const E = s.elbows[i]; if (E) rig.P[`elbow_${side}`].copy(E); }
     rig.root.updateMatrixWorld(true);
     const j = {}; for (const k of Object.keys(rig.P)) j[k] = arr(rig.P[k]);
-    frames.push({ f, s, j, root: arr(s.root), yaw: s.yaw, footYaw: s.footYaw, hips: wp(rig.J.hips), chest: wp(rig.J.chest), hc: wp(rig.J.headCenter), headTop: wp(rig.S.head_top),
+    const cv = {}; for (const k of Object.keys(rig.CV)) cv[k] = [rig.CV[k].v0, rig.CV[k].v1, rig.CV[k].v2].map(arr);
+    frames.push({ f, s, j, cv, hipFwd: arr(new THREE.Vector3(0, 0, 1).applyQuaternion(rig.J.hips.getWorldQuaternion(new THREE.Quaternion()))), root: arr(s.root), yaw: s.yaw, footYaw: s.footYaw, hips: wp(rig.J.hips), chest: wp(rig.J.chest), hc: wp(rig.J.headCenter), headTop: wp(rig.S.head_top),
       headFwd: arr(new THREE.Vector3(0, 0, 1).applyQuaternion(rig.J.head.getWorldQuaternion(new THREE.Quaternion()))), handT: s.hands.map((h) => h && arr(h)), footT: s.feet.map((q) => q && arr(q)) });
   }
   if (!frames.length) throw new FailClosed('take has 0 visible frames');
