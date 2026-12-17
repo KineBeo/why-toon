@@ -16,11 +16,11 @@ Exit 0 on pass.`;
 
 const SKIP = new Set(['.DS_Store', '.git']);
 
-const VDIR = /^v\d{3}$/;
+const VDIR = /^v\d+$/;
 const UNPUBLISHED = new Set(['work', 'clay']);
 
 // Hashes only published version folders (any path segment vNNN); work/ and clay/ are other sessions' scratch and are never entered outside a vNNN folder.
-function walk(dir, rel, out, inV, vcount) {
+function walk(dir, rel, out, inV, vcount, links, vroot) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (SKIP.has(e.name)) continue;
     const r = rel ? `${rel}/${e.name}` : e.name;
@@ -29,8 +29,9 @@ function walk(dir, rel, out, inV, vcount) {
       const v = VDIR.test(e.name);
       if (!inV && !v && UNPUBLISHED.has(e.name)) continue;
       if (v && !inV) vcount.n++;
-      walk(p, r, out, inV || v, vcount);
-    } else if (e.isFile() && inV) out[r] = sha256(fs.readFileSync(p));
+      walk(p, r, out, inV || v, vcount, links, inV ? vroot : v ? r : null);
+    } else if (e.isSymbolicLink()) { if (inV) links.push(r); }
+    else if (e.isFile() && inV) { out[r] = sha256(fs.readFileSync(p)); vroot_of[r] = vroot; }
   }
   return out;
 }
