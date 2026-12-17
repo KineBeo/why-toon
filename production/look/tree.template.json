@@ -65,6 +65,7 @@
    "handoff-check.mjs",
    "lookdev-scene.mjs",
    "material-check.mjs",
+   "mutant-count.mjs",
    "params-keys.mjs",
    "ref-gates.mjs",
    "sample-count.mjs",
@@ -81,6 +82,7 @@
    "blob.mjs",
    "char-match.mjs",
    "chart.mjs",
+   "checker.mjs",
    "clip.mjs",
    "contrast.py",
    "contrast2.py",
@@ -961,6 +963,13 @@
     "step": "03",
     "gates": [
      "G75"
+    ]
+   },
+   "pipeline_checker_scene": {
+    "path": "pipeline/{version}/reference-checker-scene.png",
+    "step": "03",
+    "gates": [
+     "G71"
     ]
    }
   }
