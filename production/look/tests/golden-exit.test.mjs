@@ -35,3 +35,11 @@ test('G42: a tree with no golden_id list says so instead of passing', async (t) 
     refused(t, r, 'G42'); t.assert.match(r.out, /golden_id lists no golden reference/);
   } finally { f.cleanup(); }
 });
+test('G93: step 04 EXIT is served and a step 04 with no signed swatch sheet fails naming step 04', async (t) => {
+  const f = mkFilm(); try {
+    setup(f);
+    const r = run('tools/gate/entry-exit.mjs', [f.root, 'G93', 'film:all', V]);
+    refused(t, r, 'G93', 'step 04 EXIT');
+    t.assert.doesNotMatch(r.out, /does not serve/);
+  } finally { f.cleanup(); }
+});
