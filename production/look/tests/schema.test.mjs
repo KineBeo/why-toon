@@ -26,8 +26,8 @@ test('G220 a rig with a sun elevation of 8 degrees fails', withFilm((t, f) => {
   f.write(`lighting/${V}/rig.json`, rig({ sun_elevation_deg: 8 }));
   const r = check(f, 'rig', ['--shot', 'S4']); refused(t, r, ['G220', 'G229']); names(t, r, /sun_elevation_deg/);
 }));
-test('G229 a light with no motivation id fails the rig schema', withFilm((t, f) => {
-  const l = lights(); delete l[1].motivation;
+test('G229 a lamp with no motivation id fails the rig schema', withFilm((t, f) => {
+  const l = lights({}, [{ id: 'lamp-1', kind: 'lamp', kelvin: 3000, intensity: 0.4, sig: null }]);
   f.write(`lighting/${V}/rig.json`, rig({ lights: l }));
   const r = check(f, 'rig', ['--shot', 'S4']); refused(t, r, ['G220', 'G229']); names(t, r, /motivation/);
 }));

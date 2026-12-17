@@ -36,14 +36,7 @@ if (!fs.existsSync(path.join(worldDir, 'index.html'))) fail(GATE, `no world runn
 // frame range
 const man = readJsonOpt(c.at('shot_manifest', { shot }));
 let first = man?.camera?.frame_first, last = man?.camera?.frame_last;
-if (!Number.isFinite(first) || !Number.isFinite(last)) {
-  const src = (() => { try { return fs.readFileSync(path.join(filmRoot, 'production/layout/v001/look/shots.js'), 'utf8'); } catch { return ''; } })();
-  const m = src.match(/SHOT_FROM\s*=\s*(\[\[[\s\S]*?\]\]);/);
-  const from = m ? JSON.parse(m[1].replace(/'/g, '"')) : fail(GATE, `${shot} manifest has no camera.frame_first/last and layout shots.js has no SHOT_FROM`);
-  const i = from.findIndex((x) => x[1] === shot);
-  if (i < 0) fail(GATE, `${shot} not in SHOT_FROM`);
-  first = from[i][0]; last = i + 1 < from.length ? from[i + 1][0] - 1 : 3033;
-}
+if (!Number.isFinite(first) || !Number.isFinite(last)) fail(GATE, `${shot} manifest has no camera.frame_first/frame_last`);
 const sample = [...new Set([...Array.from({ length: Math.floor((last - first) / every) + 1 }, (_, k) => first + k * every), first, Math.round((first + last) / 2), last])].filter((f) => f >= first && f <= last).sort((a, b) => a - b);
 const pad = (f) => String(f).padStart(5, '0');
 
@@ -86,11 +79,9 @@ const browser = await chromium.launch({ executablePath: EXE, args: ARGS });
 const browserCtx = await browser.newContext({ viewport: { width: 480, height: 854 }, deviceScaleFactor: 1 });
 // remap table: a request under /films/<film>/<from>/<rest> that is missing on disk is served from <film>/<to>/<rest>. One line per moved folder.
 // url prefix (under the static root) -> folder on disk; used only when the requested file is missing (read-only workaround, root fix: layout lead)
-const REMAPS = [
-  { from: `films/${path.basename(filmRoot)}/previs/v3`, to: path.join(filmRoot, 'preprod/previs/v3') },
-  { from: `films/${path.basename(filmRoot)}/world-pv`, to: path.join(filmRoot, 'production/assets/world-pv') },
-  { from: 'my-styles/why-toon/characters', to: path.join(filmRoot, 'production/assets/characters') },
-];
+// moved-folder remaps are film data (workarounds/remaps.json: [{from, to}], to relative to the film root), so no old path is typed here
+const remapFile = path.join(filmRoot, 'production/look/workarounds/remaps.json');
+const REMAPS = fs.existsSync(remapFile) ? JSON.parse(fs.readFileSync(remapFile, 'utf8')).remaps.map((r) => ({ from: r.from.replace('{film}', path.basename(filmRoot)), to: path.join(filmRoot, r.to) })) : [];
 const remapped = new Set();
 await browserCtx.route('**/*', async (route) => {
   const u = new URL(route.request().url()); let rel;
