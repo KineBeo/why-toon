@@ -905,6 +905,13 @@
     "gates": [
      "G32"
     ]
+   },
+   "style_kai_target": {
+    "path": "style-frames/{version}/kai-target.png",
+    "step": "01",
+    "gates": [
+     "G31"
+    ]
    }
   }
  },
