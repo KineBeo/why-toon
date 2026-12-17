@@ -87,6 +87,7 @@ if (typeof camAz === 'number') {
 
 const dest = c.at('rig_file', { version: a.version });
 const rig = fs.existsSync(dest) ? readJson(dest, G, 'rig.json') : { version: a.version, tone: 'Neutral', exposure_delta_ev: 0, shots: {} };
+rig.master ??= { sun_elevation_deg: elevNom, ao: true }; // the master rig G145 compares every shot with
 rig.shots[a.shot] = { sun_elevation_deg: elevation, sun_azimuth_deg: az, key_angle_deg: keyAngle, ao: true, character_key: { direction: dir, kelvin: kelvin.sun }, lights };
 delete rig.record; // the output hash covers the body without the record field
 const bytes = JSON.stringify(rig, null, 1) + '\n';

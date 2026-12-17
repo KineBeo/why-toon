@@ -50,10 +50,7 @@
     "frames": {
      "type": "object",
      "propertyNames": {
-      "enum": {
-       "$param": "look.film.style_frames",
-       "as": "enum"
-      }
+      "pattern": "^S(10|[1-9])( .*)?$"
      },
      "additionalProperties": {
       "$ref": "#/$defs/frame"

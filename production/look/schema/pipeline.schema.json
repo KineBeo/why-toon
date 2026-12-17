@@ -125,11 +125,11 @@
    },
    "minItems": {
     "$param": "look.film.hdris",
-    "as": "num"
+    "as": "count"
    },
    "maxItems": {
     "$param": "look.film.hdris",
-    "as": "num"
+    "as": "count"
    }
   },
   "render_scale": {

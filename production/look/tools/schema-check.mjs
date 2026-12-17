@@ -28,7 +28,7 @@ export function resolveParams(node, params, gate) {
     if (as === 'hi_tol') return (typeof value === 'number' ? value : nums()[0]) + tol();
     if (as === 'enum') return t.replace(/^one of\s+/i, '').split(';')[0].split(/\s*,\s*|\s+or\s+/).map((s) => s.trim()).filter(Boolean);
     if (as === 'film') { const m = t.match(/film:\s*([^\s,;]+)/); return m ? m[1] : fail(gate, `params key ${node.$param} has no film value`); }
-    if (as === 'count') return t.replace(/^one of\s+/i, '').split(';')[0].split(/\s*,\s*/).filter(Boolean).length;
+    if (as === 'count') return Array.isArray(value) ? value.length :  t.replace(/^one of\s+/i, '').split(';')[0].split(/\s*,\s*/).filter(Boolean).length;
     return fail(gate, `schema: unknown $param mode ${as}`);
   }
   return Object.fromEntries(Object.entries(node).map(([k, v]) => [k, resolveParams(v, params, gate)]));
@@ -140,7 +140,9 @@ function postChecks(name, inst, ctx) { // returns [{ gate, msg }]
     if (ratios.length > 1) { const mean = ratios.reduce((x, y) => x + y, 0) / ratios.length; const v = ratios.reduce((x, y) => x + (y - mean) ** 2, 0) / ratios.length; if (v > rVar) out.push({ gate: 'G135', msg: `key to fill ratio varies by ${v.toFixed(3)} between shots (limit ${rVar})` }); }
   }
   if (name === 'style-frames') {
-    const f = inst.refs?.frames ?? {};
+    const byId = {}; // frame keys may carry a label ("S1 indoor"): the id is the S-number prefix
+    for (const [k, v] of Object.entries(inst.refs?.frames ?? {})) { const id = (k.match(/^S(?:10|[1-9])/) ?? [k])[0]; if (byId[id]) out.push({ gate: 'G226', msg: `frame ${id} appears twice` }); byId[id] = v; }
+    const f = byId;
     const want = resolveParams({ $param: 'look.film.style_frames', as: 'enum' }, params, 'G226');
     for (const s of want) if (!f[s]) out.push({ gate: 'G226', msg: `frame ${s} is missing` });
     if (Object.keys(f).length !== want.length) out.push({ gate: 'G226', msg: `${Object.keys(f).length} frames, needs ${want.length}` });
