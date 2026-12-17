@@ -266,3 +266,34 @@ test('G219 assign-run control: the signed hash lets --check pass', withFilm((t, 
 
 import fs from 'node:fs';
 function requireExists(p) { return fs.existsSync(p); }
+
+// G216 camera track: a turning camera is judged at its hero frame, not at its first frame
+const trackFile = (f, shot, start, hero, heroFrame = 1195) => f.write(`lighting/${V}/camera-track/${shot}.json`, { shot, frame_first: 1072, frame_last: 1318, hero_frame: heroFrame, start_heading_deg: start, hero_heading_deg: hero, frames: [{ frame: 1072, heading_deg: start }, { frame: heroFrame, heading_deg: hero }, { frame: 1318, heading_deg: hero }] });
+test('G216 sun-rig picks the sun from the hero heading of a turning camera, not from its start heading', withFilm((t, f) => {
+  f.write('shots/S4.json', manifest('S4'));   // manifest camera = start heading 0 (camera side 180); the camera turns to heading 180 at the hero frame (camera side 0)
+  trackFile(f, 'S4', 0, 180);
+  const r = sunRig(f, 'S4');
+  passed(t, r, 'G216'); t.assert.doesNotMatch(r.out, /WARN|BACKLIT/);
+  const rig = JSON.parse(fs.readFileSync(sunPath(f), 'utf8')).shots.S4;
+  const ka = Math.abs((((rig.sun_azimuth_deg - 0) % 360) + 540) % 360 - 180);
+  t.assert.ok(ka >= 30 && ka <= 60, `key angle ${ka} at the hero heading`);
+  t.assert.equal(rig.hero_frame, 1195);
+  t.assert.equal(rig.frames_in_band_share, 0.667);   // 2 of the 3 tracked frames face heading 180
+  passed(t, sunRig(f, 'S4', '--check'), 'G216');
+}));
+test('G216 sun-rig --check measures the key angle at the hero frame of the track and fails a sun that only fits the start', withFilm((t, f) => {
+  f.write('shots/S4.json', manifest('S4'));
+  trackFile(f, 'S4', 0, 180);
+  passed(t, sunRig(f, 'S4'), 'G216');
+  const p = sunPath(f), rig = JSON.parse(fs.readFileSync(p, 'utf8'));
+  rig.shots.S4.sun_azimuth_deg = 135; rig.shots.S4.lights.find((l) => l.kind === 'sky').azimuth_deg = 135;   // fine against the start camera (45 off 180), faces the lens at the hero frame (135 off the camera side 0)
+  fs.writeFileSync(p, JSON.stringify(rig));
+  refused(t, sunRig(f, 'S4', '--check'), 'G216', 'from the camera side');
+}));
+test('G216 sun-rig with no camera track warns with the shot name and uses the manifest camera', withFilm((t, f) => {
+  f.write('shots/S4.json', manifest('S4'));
+  const r = sunRig(f, 'S4', '--hdri-azimuth', '135');
+  passed(t, r, 'G216'); t.assert.match(r.out, /WARN G216 S4 has no camera track/);
+  const c = sunRig(f, 'S4', '--check');
+  passed(t, c, 'G216'); t.assert.match(c.out, /WARN G216 S4 has no camera track/);
+}));

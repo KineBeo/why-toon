@@ -698,6 +698,13 @@
      "G233"
     ]
    },
+   "lighting_camera_track": {
+    "path": "lighting/{version}/camera-track/{shot}.json",
+    "step": "07",
+    "gates": [
+     "G216"
+    ]
+   },
    "lighting_lit": {
     "path": "lighting/{version}/lit/{shot}.png",
     "step": "07",

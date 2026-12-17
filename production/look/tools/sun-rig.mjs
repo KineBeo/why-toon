@@ -8,7 +8,7 @@ const G = 'G216';
 const USAGE = `usage: node sun-rig.mjs [--film <film-root>] --shot S4 --version v001 [--elevation 28] [--hdri-azimuth <deg>] [--lamps id,id]
 With --check [--shot S]: re-reads rig.json (all shots without --shot) against the bands.
 Merges one shot into lighting/<version>/rig.json: sun, sky, fill, rim and each named lamp. --elevation defaults to look.film.sun_elevation and is refused outside its tolerance.
-One sun azimuth per scene (key look.film.sun_scenes, SOP 07 K4): it is the azimuth that puts most shots of the scene inside the key band after the allowed trim look.film.key_angle (30 to 60 deg from the camera side), and the sky/HDRI azimuth equals the shot's (trimmed) sun azimuth, within 5 deg (K4). --hdri-azimuth or key look.film.hdri_sun_azimuth_deg overrides the scene pick. A shot outside the band trims its sun toward the band by at most look.film.sun_trim_max_deg (SOP 07 K12); still outside, it prints BACKLIT and --check fails (needs Layout staging or a viewer decision). The camera is never changed.
+One sun azimuth per scene (key look.film.sun_scenes, SOP 07 K4): it is the azimuth that puts most shots of the scene inside the key band after the allowed trim look.film.key_angle (30 to 60 deg from the camera side), and the sky/HDRI azimuth equals the shot's (trimmed) sun azimuth, within 5 deg (K4). --hdri-azimuth or key look.film.hdri_sun_azimuth_deg overrides the scene pick. A shot outside the band trims its sun toward the band by at most look.film.sun_trim_max_deg (SOP 07 K12); still outside, it prints BACKLIT and --check fails (needs Layout staging or a viewer decision). The camera is never changed. Key angles are judged at each shot's hero frame (style-frame frame, else the middle frame) from the camera track lighting/<version>/camera-track/<shot>.json (key lighting_camera_track: per-frame camera heading read from the film page); a shot with no track falls back to the manifest camera (first frame) and prints WARN. Each shot also reports the share of tracked frames inside the band.
 A lamp is written only for an object the shot manifest lists as lamp or window. There is no colour argument. Exit 0 on pass; exit 1 with "FAIL G216 <reason>".`;
 const a = parseArgs(process.argv.slice(2), { value: ['film', 'shot', 'version', 'elevation', 'hdri-azimuth', 'lamps'], bool: ['check'] }, G, USAGE);
 if (!a.version || (!a.shot && !a.check)) fail(G, 'needs --shot and --version');
@@ -32,6 +32,19 @@ const camAzOf = (cam) => {
   if (Array.isArray(p) && Array.isArray(t) && [p[0], p[2], t[0], t[2]].every(Number.isFinite) && Math.hypot(t[0] - p[0], t[2] - p[2]) > 1e-6) return ((Math.atan2(t[0] - p[0], t[2] - p[2]) * 180) / Math.PI + 360) % 360;
   return Number.isFinite(cam?.azimuth_deg) ? cam.azimuth_deg : null;
 };
+// the camera heading that counts for a shot: the track's hero frame; no track file = the manifest camera (its first frame) with a WARN line
+const warned = new Set();
+const camAzForShot = (shot) => {
+  const tr = readJsonOpt(c.at('lighting_camera_track', { version: a.version, shot }));
+  if (tr && Number.isFinite(tr.hero_heading_deg)) return { az: tr.hero_heading_deg, track: tr };
+  if (!warned.has(shot)) { warned.add(shot); console.log(`WARN ${G} ${shot} has no camera track (lighting_camera_track): key angle uses the manifest camera at its first frame, a moving camera can face the sun`); }
+  return { az: camAzOf(readJsonOpt(c.at('shot_manifest', { shot }))?.camera), track: null };
+};
+// share of tracked frames whose key angle (sun azimuth against the camera side) is inside the band, or null with no track
+const bandShare = (track, sunAz) => {
+  const fr = track?.frames; if (!Array.isArray(fr) || !fr.length) return null;
+  return Number((fr.filter((f) => { const k = kaOf(sunAz, (f.heading_deg + 180) % 360); return k >= kaLo && k <= kaHi; }).length / fr.length).toFixed(3));
+};
 if (a.check) { /* azimuth comes from the stored rig */ } else if (az === undefined) az = null;
 else if (!Number.isFinite(Number(az)) || String(az).trim() === '') fail(G, `sun azimuth ${JSON.stringify(az)} is not a number (--hdri-azimuth or look.film.hdri_sun_azimuth_deg)`);
 else az = Number(az);
@@ -46,7 +59,7 @@ const trimMax = paramNum(params, 'look.film.sun_trim_max_deg', G);
 const scenes = Object.fromEntries(String(param(params, 'look.film.sun_scenes', G).text).split(';').map((x) => x.trim()).filter(Boolean).map((x) => { const [n, l = ''] = x.split(':'); return [n.trim(), l.trim().split(/\s+/).filter(Boolean)]; }));
 const sceneOf = (shot) => Object.keys(scenes).find((n) => scenes[n].includes(shot)) ?? fail(G, `look.film.sun_scenes has no scene for ${shot}`);
 const kaOf = (azimuth, side) => Math.abs(wrap180(azimuth - side));
-// the scene azimuth: whole degrees; most shots reaching the band after a trim <= trimMax, then the smallest total trim, then most style-frame shots in band, then the smallest distance of the shots to the band middle, then the lowest azimuth
+// the scene azimuth, judged at each shot's hero frame (sides = camera side at the hero frame): whole degrees; most shots reaching the band after a trim <= trimMax, then the smallest total trim, then most style-frame shots in band, then the smallest distance of the shots to the band middle, then the lowest azimuth
 const styleShots = new Set((paramOpt(params, 'look.film.style_frames')?.text ?? '').match(/\bS\d+\b/g) ?? []);
 const pickSceneAz = (sides) => {
   let best = null;
@@ -89,10 +102,11 @@ if (a.check) { // re-read the rig of one shot (or all shots): elevation, kelvin 
     if (L.sun.kelvin < kLo || L.sun.kelvin > kHi) fail('G140', `${s} sun ${L.sun.kelvin} K is outside ${kLo} to ${kHi}`);
     if (L.sun.intensity > sunMax) fail(G, `${s} sun strength is over ${sunMax}`);
     // the key angle is measured again from the stored sun azimuth and the shot camera, never read from the stored key_angle_deg
-    const cam = camAzOf(readJsonOpt(c.at('shot_manifest', { shot: s }))?.camera);
+    const { az: cam, track: tr } = camAzForShot(s);
     if (cam === null || !Number.isFinite(r.sun_azimuth_deg)) fail(G, `${s} key angle cannot be measured: ${cam === null ? 'the shot manifest has no camera azimuth' : 'rig.json has no sun_azimuth_deg'}`);
     const ka = Math.abs(wrap180(r.sun_azimuth_deg - (cam + 180)));
-    if (ka < kaLo || ka > kaHi) backlitLines.push({ line: backlit(s, ka, sceneOf(s)), msg: `${s} key angle ${ka.toFixed(0)} deg from the camera side is outside ${kaLo} to ${kaHi}${ka > 90 ? ' (the sun is behind the subject, backlight)' : ''}` });
+    if (ka < kaLo || ka > kaHi) backlitLines.push({ line: backlit(s, ka, sceneOf(s)), msg: `${s} key angle ${ka.toFixed(0)} deg from the camera side is outside ${kaLo} to ${kaHi}${ka > 90 ? ' (the sun is behind the subject, backlight)' : ''}${tr ? ` at hero frame ${tr.hero_frame}` : ''}` });
+    const sh = bandShare(tr, r.sun_azimuth_deg); if (sh !== null) console.log(`${s} ${Math.round(sh * 100)}% of ${tr.frames.length} tracked frames in the key band`);
     const sky = r.lights.find((l) => l.kind === 'sky');
     if (sky && Math.abs(wrap180(sky.azimuth_deg - r.sun_azimuth_deg)) > 5) fail(G, `${s} sun azimuth ${r.sun_azimuth_deg} and sky azimuth ${sky.azimuth_deg} differ by more than 5 deg (SOP 07 K4)`);
     for (const l of r.lights) if (!('sig' in l)) fail(G, `${s} light ${l.id} has no signature slot (hand-set light)`);
@@ -110,12 +124,12 @@ if (a.check) { // re-read the rig of one shot (or all shots): elevation, kelvin 
   process.exit(0);
 }
 const manifest = readJson(c.at('shot_manifest', { shot: a.shot }), G, 'shot manifest');
-const camAz = camAzOf(manifest.camera);
+const camAz = camAzForShot(a.shot).az;
 if (camAz === null) fail(G, `${a.shot} manifest has neither camera.pos+target nor camera.azimuth_deg: the key angle cannot be measured`);
 // key angle is measured from the camera side (subject -> camera = camAz + 180), SOP 07 K1; a sun at camAz is behind the subject (180 deg)
 const camSide = (camAz + 180) % 360;
 const scene = sceneOf(a.shot);
-const sidesOf = Object.fromEntries(scenes[scene].map((s) => [s, s === a.shot ? camSide : (() => { const m = readJsonOpt(c.at('shot_manifest', { shot: s })); const ca = camAzOf(m?.camera); return ca === null ? null : (ca + 180) % 360; })()]).filter(([, v]) => v !== null));
+const sidesOf = Object.fromEntries(scenes[scene].map((s) => [s, s === a.shot ? camSide : (() => { const ca = camAzForShot(s).az; return ca === null ? null : (ca + 180) % 360; })()]).filter(([, v]) => v !== null));
 if (az === null) az = pickSceneAz(Object.entries(sidesOf));   // no azimuth given: the scene pick
 const sceneAz = az;
 const trim = trimOf(sceneAz, camSide);
@@ -143,13 +157,15 @@ for (const l of lights) { l.sig = null; l.motivation = l.kind === 'lamp' ? l.obj
 
 const keyAngle = Math.abs(wrap180(az - camSide));
 if (keyAngle < kaLo || keyAngle > kaHi) console.log(backlit(a.shot, keyAngle, scene));
+const myTrack = camAzForShot(a.shot).track, share = bandShare(myTrack, az);
+if (share !== null) console.log(`${a.shot} hero frame ${myTrack.hero_frame} heading ${myTrack.hero_heading_deg} (start ${myTrack.start_heading_deg}) scene ${scene} sun ${az} trim ${trim} key angle ${keyAngle.toFixed(0)}: ${Math.round(share * 100)}% of ${myTrack.frames.length} tracked frames in band`);
 
 const dest = c.at('lighting_rig', { version: a.version });
 const rig = fs.existsSync(dest) ? readJson(dest, G, 'rig.json') : { version: a.version, tone: 'Neutral', exposure_delta_ev: 0, shots: {} };
 rig.master ??= { sun_elevation_deg: elevNom, ao: true }; // the master rig G145 compares every shot with
 rig.master.scenes ??= {};
 rig.master.scenes[scene] = { sun_azimuth_deg: sceneAz, shots: scenes[scene] };
-rig.shots[a.shot] = { scene, scene_sun_azimuth_deg: sceneAz, sun_trim_deg: trim, sun_elevation_deg: elevation, sun_azimuth_deg: az, key_angle_deg: keyAngle, ao: true, character_key: { direction: dir, kelvin: kelvin.sun }, lights };
+rig.shots[a.shot] = { scene, scene_sun_azimuth_deg: sceneAz, sun_trim_deg: trim, sun_elevation_deg: elevation, sun_azimuth_deg: az, key_angle_deg: keyAngle, ...(myTrack ? { hero_frame: myTrack.hero_frame, hero_heading_deg: myTrack.hero_heading_deg, frames_in_band_share: share } : {}), ao: true, character_key: { direction: dir, kelvin: kelvin.sun }, lights };
 delete rig.record; // the output hash covers the body without the record field
 const nullSigs = (v) => (Array.isArray(v) ? v.map(nullSigs) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'sig' || k === 'signature' ? null : nullSigs(x)])) : v);
 const bytes = JSON.stringify(nullSigs(rig), null, 1) + '\n'; // the canonical bytes sign-verify hashes: no record, every sig and signature null
