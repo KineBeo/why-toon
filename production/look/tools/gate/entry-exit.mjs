@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Step ENTRY and EXIT gates: G24 (00 EXIT) G26 (01 ENTRY) G42 (01 EXIT) G44 (02 ENTRY) G60 (02 EXIT) G62 (03 ENTRY) G77 (03 EXIT) G79 (04 ENTRY) G95 (05 ENTRY) G116 (06 ENTRY) G133 (07 ENTRY)
+// Step ENTRY and EXIT gates: G24 (00 EXIT) G26 (01 ENTRY) G42 (01 EXIT) G44 (02 ENTRY) G60 (02 EXIT) G62 (03 ENTRY) G77 (03 EXIT) G79 (04 ENTRY) G93 (04 EXIT) G95 (05 ENTRY) G116 (06 ENTRY) G133 (07 ENTRY)
 // G149 (08 ENTRY) G172 (09 ENTRY) G193 (09 EXIT, the final delivery: reviewer verdict plus Kai's final sign-off). Which step and which side a gate id means is read from the "- Gates: ENTRY G.., EXIT G.., planted faults G.." line of each step in the AC.
 // Step table (SOP Input and Output lines; paths are tree.json template keys, never typed paths): STEPS below.
 // ENTRY: every input exists at its tree.json path (a directory input must hold at least one file); every upstream step of the AC dependency table is approved: its frame sheet
@@ -11,7 +11,7 @@ import { begin, fail, fs, path, readJsonOpt, sha256 } from './_gate.mjs';
 import { gateTable, acInfo, qcLogs, scopesFor, shotList } from './_steps.mjs';
 import { reviewerVerdict } from '../_lib.mjs';
 
-const b = begin('entry-exit.mjs', ['G24', 'G26', 'G42', 'G44', 'G60', 'G62', 'G77', 'G79', 'G95', 'G116', 'G133', 'G149', 'G172', 'G193'], 'Scope film:all. ENTRY: inputs exist and upstream steps are signed. EXIT: outputs exist, the step sheet is signed, every gate of the step PASSed in one run.');
+const b = begin('entry-exit.mjs', ['G24', 'G26', 'G42', 'G44', 'G60', 'G62', 'G77', 'G79', 'G93', 'G95', 'G116', 'G133', 'G149', 'G172', 'G193'], 'Scope film:all. ENTRY: inputs exist and upstream steps are signed. EXIT: outputs exist, the step sheet is signed, every gate of the step PASSed in one run.');
 const { c, gate, version } = b;
 if (b.kind !== 'film') fail(gate, 'scope must be film:all');
 

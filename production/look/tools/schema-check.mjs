@@ -185,7 +185,8 @@ function postChecks(name, inst, ctx) { // returns [{ gate, msg }]
     }
     if (inst.ramp) {
       const toon = readJsonOpt(c.at('toon', { version: a.version }));
-      if (!toon?.ramps?.[inst.ramp]) out.push({ gate: 'G221', msg: `ramp ${inst.ramp} is not a ramp of toon/${a.version}/toon.json` });
+      // with no toon file yet, "default" is Layout's built-in ramp (look.js falls back to today's values); a named ramp needs the file
+      if (!(toon === null && inst.ramp === 'default') && !toon?.ramps?.[inst.ramp]) out.push({ gate: 'G221', msg: `ramp ${inst.ramp} is not a ramp of toon/${a.version}/toon.json` });
     }
   }
   if (name === 'assignment') {

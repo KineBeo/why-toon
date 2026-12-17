@@ -4,7 +4,9 @@
 // import { loadAsset, meshArea } from './look-load.mjs'   |   node look-load.mjs --glb <file.glb> [--expect <sha256>] [--selftest]
 import fs from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { parseArgs, fail, sha256, toolCall } from './_lib.mjs';
 
 const G = 'G214';
@@ -54,6 +56,53 @@ function accessor({ json, bin }, idx) {
   return { data: out, itemSize: n, count: ac.count };
 }
 
+
+// KHR_draco_mesh_compression: the handoff files of the Stuttgart world are Draco-compressed. The decoder (three's draco_decoder.js) is async, so a
+// child process of this file decodes every Draco primitive and loadAsset stays synchronous. Output: 4-byte header length, JSON header, raw arrays.
+const ARR = { f32: Float32Array, u32: Uint32Array };
+// three ships the Emscripten module as a CommonJS file inside a "type": "module" package, so require() sees an ES module with no exports: run it as CommonJS here
+export const dracoLib = (file) => { const req = createRequire(import.meta.url); return path.join(path.dirname(req.resolve('three')), '../examples/jsm/libs/draco', file); };
+export function loadCjs(file) {
+  const module = { exports: {} };
+  new Function('module', 'exports', 'require', '__filename', '__dirname', fs.readFileSync(file, 'utf8'))(module, module.exports, createRequire(file), file, path.dirname(file));
+  return module.exports;
+}
+// the Emscripten module object is a thenable that resolves to itself (await on it never returns): it is handed out wrapped as { m }, as three's DRACOLoader does
+export const dracoModule = (file) => new Promise((res) => loadCjs(dracoLib(file))({ onModuleLoaded: (m) => res({ m }) }));
+function dracoDecodeSync(glbPath) {
+  const r = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--draco-decode', glbPath], { maxBuffer: 2 ** 31 - 1 });
+  if (r.status !== 0) throw new Error(`draco decode failed: ${String(r.stderr).trim().split('\n').pop()}`);
+  const out = r.stdout, hl = out.readUInt32LE(0), head = JSON.parse(out.subarray(4, 4 + hl).toString('utf8')), body = out.subarray(4 + hl);
+  const view = (e) => { const C = ARR[e.type], b = Buffer.from(body.subarray(e.offset, e.offset + e.bytes)); return { data: new C(b.buffer, b.byteOffset, e.bytes / C.BYTES_PER_ELEMENT), itemSize: e.itemSize, count: e.count }; };
+  return new Map(head.map((h) => [`${h.mi}/${h.pi}`, { attrs: Object.fromEntries(Object.entries(h.attrs).map(([k, e]) => [k, view(e)])), index: h.index ? view(h.index) : null }]));
+}
+async function dracoDecodeMain(glbPath) {
+  const M = (await dracoModule('gltf/draco_decoder.js')).m;
+  const glb = parseGlb(fs.readFileSync(glbPath)), head = [], chunks = []; let off = 0;
+  const put = (typed, itemSize, count) => { const b = Buffer.from(typed.buffer, typed.byteOffset, typed.byteLength); chunks.push(b); const e = { type: typed instanceof Float32Array ? 'f32' : 'u32', offset: off, bytes: b.length, itemSize, count }; off += b.length; return e; };
+  const dec = new M.Decoder();
+  for (const [mi, mesh] of (glb.json.meshes ?? []).entries()) for (const [pi, prim] of mesh.primitives.entries()) {
+    const ext = prim.extensions?.KHR_draco_mesh_compression; if (!ext) continue;
+    const bv = glb.json.bufferViews[ext.bufferView], data = glb.bin.subarray(bv.byteOffset ?? 0, (bv.byteOffset ?? 0) + bv.byteLength);
+    const db = new M.DecoderBuffer(); db.Init(new Int8Array(data.buffer, data.byteOffset, data.byteLength), data.byteLength);
+    const dm = new M.Mesh(), st = dec.DecodeBufferToMesh(db, dm);
+    if (!st.ok() || dm.ptr === 0) throw new Error(`mesh ${mi} primitive ${pi}: ${st.error_msg()}`);
+    const attrs = {};
+    for (const [name, uid] of Object.entries(ext.attributes)) {
+      const att = dec.GetAttributeByUniqueId(dm, uid), nc = att.num_components(), n = dm.num_points() * nc, ptr = M._malloc(n * 4);
+      dec.GetAttributeDataArrayForAllPoints(dm, att, M.DT_FLOAT32, n * 4, ptr);
+      attrs[name] = put(new Float32Array(M.HEAPF32.buffer, ptr, n).slice(), nc, dm.num_points()); M._free(ptr);
+    }
+    const ni = dm.num_faces() * 3, ip = M._malloc(ni * 4);
+    dec.GetTrianglesUInt32Array(dm, ni * 4, ip);
+    const index = put(new Uint32Array(M.HEAPU32.buffer, ip, ni).slice(), 1, ni); M._free(ip);
+    head.push({ mi, pi, attrs, index }); M.destroy(dm); M.destroy(db);
+  }
+  M.destroy(dec);
+  const hb = Buffer.from(JSON.stringify(head)), hl = Buffer.alloc(4); hl.writeUInt32LE(hb.length);
+  process.stdout.write(Buffer.concat([hl, hb, ...chunks]));
+}
+
 export function loadAsset(glbPath, expectHash, gate = G) {
   try { return loadAssetRaw(glbPath, expectHash, gate); } catch (e) { return fail(gate, `cannot open ${glbPath}: ${e.message}`); }
 }
@@ -63,16 +112,19 @@ function loadAssetRaw(glbPath, expectHash, gate) {
   const handoffHash = sha256(buf);
   if (expectHash && expectHash !== handoffHash) fail(gate, `handoff hash ${handoffHash} differs from expected ${expectHash}`);
   const glb = parseGlb(buf);
+  const usesDraco = (glb.json.meshes ?? []).some((m) => m.primitives.some((p) => p.extensions?.KHR_draco_mesh_compression));
+  const draco = usesDraco ? dracoDecodeSync(glbPath) : null;
   const parts = [], meshes = [];
   for (const [mi, mesh] of (glb.json.meshes ?? []).entries()) {
     for (const [pi, prim] of mesh.primitives.entries()) {
       const attrs = {};
+      const dr = draco?.get(`${mi}/${pi}`);
       for (const [name, idx] of Object.entries(prim.attributes)) {
-        const ac = accessor(glb, idx); parts.push(Buffer.from(ac.data.buffer));
+        const ac = dr?.attrs[name] ?? accessor(glb, idx); parts.push(Buffer.from(ac.data.buffer));
         attrs[name] = Object.freeze({ itemSize: ac.itemSize, count: ac.count, array: readOnly(ac.data) });
       }
       let index = null;
-      if (prim.indices !== undefined) { const ac = accessor(glb, prim.indices); parts.push(Buffer.from(ac.data.buffer)); index = Object.freeze({ count: ac.count, array: readOnly(ac.data) }); }
+      if (dr?.index || prim.indices !== undefined) { const ac = dr?.index ?? accessor(glb, prim.indices); parts.push(Buffer.from(ac.data.buffer)); index = Object.freeze({ count: ac.count, array: readOnly(ac.data) }); }
       meshes.push(Object.freeze({ name: mesh.name ?? `mesh${mi}`, meshIndex: mi, mode: prim.mode ?? 4, primitive: pi, material: prim.material ?? null, attributes: Object.freeze(attrs), index: index && Object.freeze(index) }));
     }
   }
@@ -176,4 +228,6 @@ async function main() {
   toolCall('look-load', process.argv.slice(2));
   console.log(`PASS ${G} handoff_hash=${asset.handoffHash} mesh_hash=${asset.meshHash} meshes=${asset.meshes.length}${a.selftest ? ` writes_refused=${writes}` : ''}`);
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  if (process.argv[2] === '--draco-decode') await dracoDecodeMain(process.argv[3]); else await main();
+}

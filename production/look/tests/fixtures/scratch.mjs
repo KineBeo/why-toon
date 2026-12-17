@@ -25,6 +25,7 @@ export function findFilmSource() {
 }
 
 // mutate(params) may edit the copied params.json in place before it is written.
+export const TEST_MATERIALS = ['asphalt_02', 'brick_wall_001', 'concrete_pavement', 'metal_plate', 'painted_plaster_wall', 'wall', 'mm_metal', 'mm_plain'];
 export function mkFilm({ mutate } = {}) {
   const src = findFilmSource();
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'look-test-film-'));
@@ -34,6 +35,8 @@ export function mkFilm({ mutate } = {}) {
   const filmTree = JSON.parse(fs.readFileSync(path.join(src, 'production/look/tree.json'), 'utf8'));
   const canon = JSON.parse(fs.readFileSync(TEMPLATE_PATH, 'utf8'));
   const enums = Object.fromEntries(Object.entries(filmTree.variables).filter(([k, v]) => ['asset', 'shot', 'material'].includes(k) && Array.isArray(v)));
+  // the material ids the tests write stay valid whatever the film lists (the film enum changed at step 04 v001)
+  enums.material = [...new Set([...(enums.material ?? []), ...TEST_MATERIALS])];
   fs.writeFileSync(path.join(lane, 'tree.json'), JSON.stringify(buildFilmTree(canon, enums)));
   const params = JSON.parse(fs.readFileSync(path.join(src, 'production/look/params.json'), 'utf8'));
   mutate?.(params);
@@ -96,13 +99,13 @@ export function glb(side = 2, materialName = 'wall_main_plaster') {
 }
 
 // a w x h 8-bit RGB PNG filled by fn(x, y) -> [r, g, b]
-export function png(w, h, fn) {
-  const raw = Buffer.alloc((w * 3 + 1) * h);
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const [r, g, b] = fn(x, y); const o = y * (w * 3 + 1); raw[o] = 0; raw[o + 1 + x * 3] = r; raw[o + 2 + x * 3] = g; raw[o + 3 + x * 3] = b; }
+export function png(w, h, fn, alpha = false) {   // alpha: fn returns [r, g, b, a] and the PNG is RGBA (colour type 6)
+  const n = alpha ? 4 : 3, raw = Buffer.alloc((w * n + 1) * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const px = fn(x, y), o = y * (w * n + 1); raw[o] = 0; for (let k = 0; k < n; k++) raw[o + 1 + x * n + k] = px[k]; }
   const crcT = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
   const crc = (b) => { let c = 0xffffffff; for (const x of b) c = crcT[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
   const chunk = (type, data) => { const l = Buffer.alloc(4); l.writeUInt32BE(data.length); const td = Buffer.concat([Buffer.from(type), data]); const c = Buffer.alloc(4); c.writeUInt32BE(crc(td)); return Buffer.concat([l, td, c]); };
-  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 2;
+  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = alpha ? 6 : 2;
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
 }
 
