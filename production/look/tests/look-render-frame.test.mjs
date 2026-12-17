@@ -17,3 +17,4 @@ test('masks-spec.json without clear is refused before the browser', withFilm((t,
   f.write('masks-spec.json', { classes: {} });
   refused(t, lr(f, ['--frame', '1100']), 'G7', 'no clear');
 }));
+test('--preview is a known flag: the frame range check still runs first', withFilm((t, f) => refused(t, lr(f, ['--preview', '--frame', '1071']), 'G7', 'not a whole frame inside S4')));

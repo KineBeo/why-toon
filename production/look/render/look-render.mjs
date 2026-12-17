@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Look render driver (G6 sample, G7 masks, G233-G236 render asserts): renders the review frames and mask passes of ONE shot from the film's world runner. Read-only on layout and world.
 //   node look-render.mjs --film <film-root> --shot S4 --version v001 [--every 12 | --frame <n>] [--fps 30] [--greycard]   (--frame: one review frame only, inside the shot)
+// --preview: a G235 frame refusal (clip, luma band, Laplacian, cars) is logged as a PREVIEW line and on the assert (preview_refused) and the run goes on; render-log.json
+//   carries preview: true. Review previews only, never delivery.
 // --greycard (SOP 03 K7): a separate review pass with an 18% grey card quad in the lower-left corner, out of the hero area; it writes only to
 //   frames/<v>/<shot>/greycard/ and masks/<v>/<shot>/greycard/, so the card never lands in the delivery frames.
 // Accent and hero tags (G48, G53, G67): the hero comes from the shot manifest hero list, else from the colour script accent object of the shot
@@ -18,9 +20,9 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs, context, fail, readJsonOpt, paramNum, paramRange, param, paramOpt, loadParams, sha256, toolCall } from '../tools/_lib.mjs';
 
 const GATE = 'G7';
-const USAGE = `usage: node look-render.mjs --film <film-root> --shot S<n> --version vNNN [--every 12 | --frame <n>] [--fps 30] [--greycard] [--plate]
+const USAGE = `usage: node look-render.mjs --film <film-root> --shot S<n> --version vNNN [--every 12 | --frame <n>] [--fps 30] [--greycard] [--plate] [--preview]
 Renders the sampled frames of one shot with their id, depth and light passes, and writes render-log.json. Exit 0 pass, 3 on a render assert refusal, 1 on any other FAIL.`;
-const args = parseArgs(process.argv.slice(2), { value: ['film', 'shot', 'version', 'every', 'frame', 'fps'], bool: ['greycard', 'plate'] }, GATE, USAGE);
+const args = parseArgs(process.argv.slice(2), { value: ['film', 'shot', 'version', 'every', 'frame', 'fps'], bool: ['greycard', 'plate', 'preview'] }, GATE, USAGE);
 toolCall('look-render.mjs', process.argv.slice(2));
 const { shot, version } = args;
 if (!shot || !version) fail(GATE, 'needs --shot and --version');
@@ -77,7 +79,7 @@ const NEED_CLASSES = [...new Set([...(man?.masks ?? []), 'face', 'accent', 'cont
 const rendererSha = sha256(fs.readFileSync(path.join(here, 'render-assert.mjs')));
 const postChain = ['render/mask-pass.mjs'].map((p) => ({ path: p, sha256: sha256(fs.readFileSync(path.join(here, '..', p))) }));
 const maskSrc = fs.readFileSync(path.join(here, 'mask-pass.mjs'), 'utf8');
-const { assertRenderer, assertFrame, assertSharp, assertContact, snapshotFrame } = await import('./render-assert.mjs');
+const { assertRenderer, assertFrame, previewFrame, assertSharp, assertContact, snapshotFrame } = await import('./render-assert.mjs');
 const { lapVar, measureMask } = await import('../tools/measure/sharp.mjs');
 const { writeMasks, encodePng } = await import('./mask-pass.mjs');
 
@@ -139,7 +141,7 @@ const out = { frames: path.dirname(c.at('frame_png' + GC, { version, shot, frame
 { const stamp = new Date().toISOString().replace(/[:.]/g, '-'), hold = path.join(filmRoot, 'production/look/hold', stamp);
   for (const [tag, d] of [['frames', out.frames], ['masks', out.masks]]) if (fs.existsSync(d)) { const to = path.join(hold, `${tag}-${version}-${shot}`); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.renameSync(d, to); console.log(`HOLD ${path.relative(filmRoot, d)} -> ${path.relative(filmRoot, to)}`); } }
 fs.mkdirSync(out.frames, { recursive: true });
-const log = { version, shot, ...(GC ? { pass: 'greycard' } : {}), renderer_sha256: rendererSha, pipeline_sha256: sha256(fs.readFileSync(c.at('pipeline_json', { version }))), fps, size: [480, 854], exit_code: 0, frames_saved: [], frames_stopped: 0, post_chain: postChain, workaround: 'previs-remap (root fix: layout lead)', asserts: [] };
+const log = { version, shot, ...(GC ? { pass: 'greycard' } : {}), ...(args.preview ? { preview: true } : {}), renderer_sha256: rendererSha, pipeline_sha256: sha256(fs.readFileSync(c.at('pipeline_json', { version }))), fps, size: [480, 854], exit_code: 0, frames_saved: [], frames_stopped: 0, post_chain: postChain, workaround: 'previs-remap (root fix: layout lead)', asserts: [] };
 const writeLog = () => fs.writeFileSync(path.join(out.frames, 'render-log.json'), JSON.stringify(log, null, 1) + '\n');
 const done = async (code) => { writeLog(); try { await browser.close(); } catch {} closeServer(); process.exit(code); };
 
@@ -289,7 +291,8 @@ for (const f of sample) {
   const meas = {}; for (const [k, pred] of [['face', (x) => x.class === 'face' || /^face:/.test(x.id)], ['text', (x) => x.class === 'text' || /^text:/.test(x.id)]]) { const m = maskOf(pred); if (m.some((v) => v)) meas[k] = measureMask(luma, 480, 854, m); }
   log.frames_saved.push(frame);
   try {
-    log.asserts.push(assertFrame({ data, w: 480, h: 854 }, { roadPct: (100 * road) / (480 * 854), cars, lapVar: lapVar(luma, 480, 854).var }, frameP));
+    { const fl = (args.preview ? previewFrame : assertFrame)({ data, w: 480, h: 854 }, { roadPct: (100 * road) / (480 * 854), cars, lapVar: lapVar(luma, 480, 854).var }, frameP);
+      if (fl.preview_refused) console.log(`PREVIEW ${fl.preview_refused} (frame ${frame} kept, --preview)`); log.asserts.push(fl); }
     log.asserts.push({ ...assertSharp(meas, sharpP), frame });
     if (Array.isArray(r.contacts)) { const cl = assertContact(r.contacts, contactP); log.asserts.push({ ...cl, frame, contact_list: r.contacts.map((x) => x.id) }); }
     else log.asserts.push({ gate: 'G237', kind: 'contact', frame, contacts: [], skipped: r.contacts?.error ?? 'window.castProbe missing' });

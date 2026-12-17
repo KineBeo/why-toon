@@ -173,3 +173,11 @@ test('G233 a log outside any film is refused with a clear reason', withFilm((t, 
   base(f); const log = f.write('render-log.json', testLog());
   refused(t, run('render/render-assert.mjs', ['--check', log, '--film', '/', '--gate', 'G233']), 'G233', 'no film root');
 }));
+
+// --preview: the G235 refusal becomes a logged line, the frame is kept; every other failure still throws
+test('G235 preview: a blown-white frame returns a preview_refused line instead of throwing', (t) => {
+  const r = RA.previewFrame(RGBA(60, 100, (x, y) => (y < 5 ? [255, 255, 255] : [(x * 13 + y * 7) % 200, 40, 40])), okInfo, { ...FP, lumaStd: [1, 255] });
+  t.assert.strictEqual(r.gate, 'G235'); t.assert.match(r.preview_refused, /FAIL G235 .*255/); t.assert.ok(r.clip_pct > 4);
+});
+test('G235 preview: a frame inside every bound has no preview_refused', (t) => { const r = RA.previewFrame(busy(), okInfo, { ...FP, lumaStd: [1, 255] }); t.assert.strictEqual(r.preview_refused, undefined); });
+test('G235 preview: an error that is not a refusal still throws', (t) => t.assert.throws(() => RA.previewFrame(null, okInfo, FP)));

@@ -125,6 +125,14 @@ export function assertFrame(frame, info, p) {
   if (info.roadPct > p.roadShareMin && info.cars < p.carsMinRoad) refuse('G235', `${info.cars} cars on a frame with ${info.roadPct.toFixed(1)} % road, floor ${p.carsMinRoad} (look.pyr.cars_min_road)`);
   return { gate: 'G235', kind: 'frame', ...f, lap_var: info.lapVar, road_pct: info.roadPct, cars: info.cars };
 }
+// --preview (look-render): the same G235 frame check, but a refusal is logged on the line (preview_refused) instead of thrown, so a review frame
+// that clips or sits outside the luma band is still written and seen. Delivery runs never pass --preview.
+export function previewFrame(frame, info, p) {
+  try { return assertFrame(frame, info, p); } catch (e) {
+    if (e.code !== 3) throw e;
+    return { gate: 'G235', kind: 'frame', ...frameFacts(frame), lap_var: info.lapVar, road_pct: info.roadPct, cars: info.cars, preview_refused: e.message };
+  }
+}
 export function assertSharp(m, p) {
   const parts = ['face', 'text'].filter((k) => m[k]);
   if (!parts.length) return { gate: 'G238', kind: 'sharp', skipped: 'no-face' };
