@@ -23,6 +23,12 @@ export function propAt(C, id, f) {
   const ql = Math.hypot(...v.slice(3)) || 1;
   return { p: v.slice(0, 3), q: v.slice(3).map((x) => x / ql) };
 }
+export function nodeAngleDeg(C, id, f) {
+  const o = allProps(C)[id], pr = o && o.pr; if (!pr || !pr.node) return null;
+  const v = evalKeys(pr.keys, retimeFrame(o.take.retime, f), 'linear'); if (!v) return null;
+  return 2 * Math.atan2(Math.hypot(v[0], v[1], v[2]), v[3]) * 180 / Math.PI;
+}
+export const doorProps = (C) => Object.entries(allProps(C)).filter(([, o]) => o.pr && o.pr.node && /^pivot-door/.test(o.pr.node)).map(([id, o]) => ({ id, node: o.pr.node }));
 export const propIds = (C) => Object.entries(allProps(C)).filter(([, o]) => o.pr && !o.pr.node).map(([k]) => k);
 export function siblingTakes(T) {
   const dir = path.join(T.film, 'production/animation/acting', T.shot), out = [], pin = Object.fromEntries((process.env.SIBLING_VERSIONS || '').split(',').filter(Boolean).map((x) => x.split('=')));

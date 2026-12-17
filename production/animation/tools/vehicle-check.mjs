@@ -8,7 +8,7 @@
 import { pathToFileURL } from 'node:url';
 import { FailClosed, pget, len, gateMain, openTake, segSeg, sphereBoxDepth } from './limb-check.mjs';
 import { seatedFn } from './flight.mjs';
-import { attachSiblings, heldAt, propAt, propBox, propIds, boxSd, holders, bodySpheres, capsules } from './grip-check.mjs';
+import { nodeAngleDeg, doorProps, attachSiblings, heldAt, propAt, propBox, propIds, boxSd, holders, bodySpheres, capsules } from './grip-check.mjs';
 
 const SHELL_PARTS = ['proxy-cab', 'proxy-hood', 'proxy-box', 'proxy-pod'];   // truck v012 split proxies (Kai/orchestrator 17/12); chassis and mirrors are not shell parts of the seat check. A vehicle with lane params proxies (params.proxies.<name>.boxes) uses all its boxes.
 const inside = (p, b) => [0, 1, 2].every((i) => Math.abs(p[i] - b.c[i]) <= b.h[i]);
@@ -24,6 +24,16 @@ function seatOf(C) { // the seat socket the character sits at: the anchor socket
 function failBoxes(bad, tol) { // every box a part crosses beyond the limit: "head: proxy-roof 3.1 cm (f12), proxy-dash 1.2 cm (f9)"
   const m = {}; for (const [d, f, p, n] of bad) { if (d <= tol) continue; const k = p.replace(/[RL]$/, ''); m[k] ||= {}; if (!m[k][n] || d > m[k][n].d) m[k][n] = { d, f }; }
   return Object.entries(m).map(([k, v]) => `${k}: ${Object.entries(v).sort((x, y) => y[1].d - x[1].d).map(([n, o]) => `${n} ${(o.d * 100).toFixed(1)} cm (f${o.f})`).join(', ')}`).join('; ') || 'none'; }
+const laneKey = (P, k) => pget(P, 'lane.' + k);
+const poke = (s, b) => Math.max(...[0, 1, 2].map((i) => Math.abs(s.c[i] - b.c[i]) + s.r - b.h[i]));
+function cabDepth(C, s, b, f, dFull) { // a part inside the solid cab box on a not-seated frame: legal only inside the interior box, or through the doorway of an open door on its side
+  const P = C.P, wall = laneKey(P, 'cab_wall_m'), open = laneKey(P, 'door_open_deg'), dw = laneKey(P, 'cab_door_width_m'), dh = laneKey(P, 'cab_door_height_m');
+  let best = poke(s, { c: b.c, h: b.h.map((x) => x - wall) });
+  for (const { id, node } of doorProps(C)) { const piv = C.veh.sockets[node]; if (!piv || Math.sign(piv.p[0]) !== Math.sign(s.c[0])) continue; const ang = nodeAngleDeg(C, id, f); if (ang === null || ang <= open) continue;
+    const sx = Math.sign(piv.p[0]), hx = b.h[0] + 0.6, lo = b.c[1] - b.h[1] - 0.5;
+    best = Math.min(best, poke(s, { c: [sx * hx / 2, lo + (dh + 0.5) / 2, piv.p[2] - dw / 2], h: [hx / 2, (dh + 0.5) / 2, dw / 2] })); }
+  return Math.min(best, dFull);
+}
 function shell(C, skipTorso, st, onlySeated) { // worst depth of body spheres and leg tube samples into the vehicle proxy boxes; on a seated frame the box the seat sits inside is skipped
   const names = C.veh.fromParams ? Object.keys(C.veh.proxies) : SHELL_PARTS, all = Object.entries(C.veh.proxies).filter(([n]) => names.includes(n));
   if (!all.length) throw new FailClosed(`${C.take.anchor.object} has no proxy boxes to measure against (proxy source: ${C.veh.source})`);
@@ -33,7 +43,7 @@ function shell(C, skipTorso, st, onlySeated) { // worst depth of body spheres an
   let used = 0; const isSeated = seatedFn(C);
   for (const fr of C.frames) { const seated = isSeated(fr); if (onlySeated && !seated) continue; if (seated) used++;
     for (const s of [...bodySpheres(C, fr), ...legSpheres(C, fr), ...(hat ? hatSpheres(fr) : [])]) { if (skipTorso && seated && s.part === 'torso') continue; const isLeg = /^leg/.test(s.part);
-      for (const [n, b] of all) { if (!isLeg && floorBox(n)) continue; if (seated && seatBox.has(n)) continue; const d = sphereBoxDepth(s.c, s.r, b.c, b.h); if (d > worst.d) worst = { d, at: `f${fr.f} ${s.part} in ${n}` }; const k = s.part.replace(/[RL]$/, ''); if (!byPart[k] || d > byPart[k].d) byPart[k] = { d, at: `f${fr.f} ${s.part} in ${n}` }; bad.push([d, fr.f, s.part, n]); } } }
+      for (const [n, b] of all) { if (!isLeg && floorBox(n)) continue; if (seated && seatBox.has(n)) continue; let d = sphereBoxDepth(s.c, s.r, b.c, b.h); if (!seated && n === 'proxy-cab' && d > 0 && C.veh.fromParams !== true) d = cabDepth(C, s, b, fr.f, d); if (d > worst.d) worst = { d, at: `f${fr.f} ${s.part} in ${n}` }; const k = s.part.replace(/[RL]$/, ''); if (!byPart[k] || d > byPart[k].d) byPart[k] = { d, at: `f${fr.f} ${s.part} in ${n}` }; bad.push([d, fr.f, s.part, n]); } } }
   worst.byPart = Object.entries(byPart).filter(([, v]) => v.d > -9).sort((a, b) => b[1].d - a[1].d).slice(0, 5).map(([k, v]) => `${k} ${(v.d * 100).toFixed(1)} cm (${v.at})`).join('; ');
   return { worst, bad, skipped, boxes: all.map(([n]) => n), used };
 }
