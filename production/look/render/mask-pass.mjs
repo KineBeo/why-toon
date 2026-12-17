@@ -7,6 +7,10 @@
 // Pass encodings: ID = 24-bit index in RGB (0 = no id); depth = view distance in R (high byte) and G (low byte) over [near, far], B = third (0 near, 127 mid, 255 far);
 //   light = 255 where N.L > 0 for the sun direction, else 0 (G), R = 255 on pixels with any id.
 
+// The object words of a colour-script accent name: colour words, numbers, units and generic plates/signs dropped, plural s cut ("yellow taxi" -> ['taxi'], "white cars" -> ['car'], "orange barrier" -> ['barrier']).
+// 'sign' and 'plate' are dropped because the set carries many signs; a sign accent needs the manifest hero list.
+const NOT_OBJECT = /^(red|orange|yellow|green|teal|blue|purple|pink|white|black|grey|gray|brown|cream|dark|bright|light|min|sign|plate)$/i;
+export const accentWordsOf = (name) => String(name ?? '').split(/[^a-z0-9]+/i).filter((w) => w.length >= 3 && !/^\d+$/.test(w) && !NOT_OBJECT.test(w)).map((w) => w.toLowerCase().replace(/s$/, ''));
 export const MASK_CLASSES = ['character', 'face', 'hero', 'accent', 'metal', 'sky', 'house', 'contact', 'far', 'near', 'road', 'lamp'];
 const idRgb = (n) => [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 
@@ -32,13 +36,15 @@ export function createMaskPass(THREE, renderer, scene, camera, { width, height, 
     #endif`;
   const depthMat = new THREE.ShaderMaterial({
     uniforms: { nearD: { value: camera.near }, farD: { value: camera.far } },
-    vertexShader: `${VERT_HEAD}varying float vD; void main(){ ${VERT_SHAPE}
+    vertexShader: `${VERT_HEAD}varying float vD; void main(){
+${VERT_SHAPE}
       vec4 mv = modelViewMatrix * shapePos; vD = -mv.z; gl_Position = projectionMatrix * mv; }`,
     fragmentShader: 'varying float vD; uniform float nearD, farD; void main(){ float t = clamp((vD-nearD)/(farD-nearD),0.,1.); float hi = floor(t*255.)/255.; float lo = fract(t*255.); gl_FragColor = vec4(hi, lo, 0., 1.); }',
   });
   const lightMat = new THREE.ShaderMaterial({
     uniforms: { sun: { value: new THREE.Vector3(...sunDir).normalize() } },
-    vertexShader: `${VERT_HEAD}varying vec3 vN; void main(){ ${VERT_SHAPE}
+    vertexShader: `${VERT_HEAD}varying vec3 vN; void main(){
+${VERT_SHAPE}
       vN = normalize(mat3(modelMatrix) * shapeNormal); gl_Position = projectionMatrix * modelViewMatrix * shapePos; }`,
     fragmentShader: 'varying vec3 vN; uniform vec3 sun; void main(){ float l = dot(normalize(vN), sun) > 0. ? 1. : 0.; gl_FragColor = vec4(1., l, 0., 1.); }',
   });

@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-// G11 G35 G41 G50 G58 G145 G173: a params.json key is present with a value, and the value sits inside its bound.
+// G11 G35 G41 G45 G50 G58 G145 G173: a params.json key is present with a value, and the value sits inside its bound.
 // G11 part: params handoff.version set. G35: paintovers.count >= n1 per shot named in params rejected.shots. G41: hdri.id and sun.elevation set, elevation inside look.film.sun_elevation +- tolerance.
+// G45: colorScript.<shot> for 100 % of shots, each with look.colorscript.fields (4) non-empty fields: main, accent, value, warmcool (SOP 02 K1 measurable part).
 // G50: colorScript.<shot>.mood and .warmcool; neighbour step <= n1, arc span >= n2. G58: review.size set and 480x854. G145: share of light parameters equal to the master rig >= n1 and <= n2.
 // G173: shot overrides per shot <= n1, each with a reason. Bounds come from params.json keys look.<step>.<keyword>.nK; no default.
 import { begin, pget, pneed, numOf, need, shotList, pass, fail, paramNum, param, readJsonOpt } from './_gate.mjs';
 import { loadParams } from '../_lib.mjs';
 
-const { c, gate, kind, val, version } = begin('params-keys.mjs', ['G11', 'G35', 'G41', 'G50', 'G58', 'G145', 'G173'],
+const { c, gate, kind, val, version } = begin('params-keys.mjs', ['G11', 'G35', 'G41', 'G45', 'G50', 'G58', 'G145', 'G173'],
   'Reads params.json (tree key params). G145 also reads lighting/<version>/rig.json: { master: {param: value}, shots: {S1: {param: value}} }. G173 reads params overrides.<shot>: [{param, reason}] or {param: {value, reason}}.');
 const params = loadParams(c);
 const K = { G11: 'look.s00.k01_asset_handoff_turnover', G35: 'look.s01.k08_paintover', G41: 'look.s01.k12_hdri_and_light_reference', G50: 'look.s02.k05_emotional_arc_of_colour', G145: 'look.s07.k12_rig_reuse', G173: 'look.s09.k01_sequence_lighting_first_shot_tweaks_second' };
@@ -37,6 +38,16 @@ if (gate === 'G41') {
   const tol = Number(f.text.match(/\+-\s*(\d+(?:\.\d+)?)/)?.[1] ?? n(1));
   if (Math.abs(el - plan) > tol) fail(gate, `sun.elevation ${el} is ${Math.abs(el - plan)} deg from the plan ${plan}, tolerance ${tol}`);
   pass(gate, `hdri.id ${id}, sun.elevation ${el} within ${plan} +- ${tol}`);
+}
+if (gate === 'G45') {
+  want('film');
+  const FIELDS = ['main', 'accent', 'value', 'warmcool'];
+  const need4 = paramNum(params, 'look.colorscript.fields', gate);
+  const empty = (v) => v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length) || (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length);
+  const shots = shotList(c), bad = [];
+  for (const s of shots) { const have = FIELDS.filter((f) => !empty(pget(params, `colorScript.${s}.${f}`))); if (have.length < need4) bad.push(`${s} has ${have.length} of ${need4} fields (missing ${FIELDS.filter((f) => !have.includes(f)).join(', ')})`); }
+  if (bad.length) fail(gate, `colorScript incomplete for ${bad.length} of ${shots.length} shots: ${bad.slice(0, 4).join('; ')}`);
+  pass(gate, `colorScript present for ${shots.length} of ${shots.length} shots, ${need4} of ${need4} fields each (look.colorscript.fields)`);
 }
 if (gate === 'G50') {
   const shots = shotList(c);

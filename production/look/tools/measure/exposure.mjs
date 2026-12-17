@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 // Exposure measures. G68 (film:all): exposureEV identical in every shot grade file (range <= n1) and grey card luma inside look.q.grey_card. G69 (shot): grey card patch luma inside look.q.grey_card.
 // G124 (shot): pixels >= n1 (254) at most n2 % and pixels <= n3 (2) at most n4 % of every frame (false colour). G139 (film:all): per-shot mean luma spread <= n1 (8-bit) and one exposure value.
-// Grey card = ID class `greycard` (or an id containing grey-card); none in the pass is a FAIL. Exposure values come from grade/<version>/<shot>.json (exposureEV, toneMappingExposure), else rig.json exposure_delta_ev.
+// Grey card = ID class `greycard` in the grey card pass frames/<v>/<shot>/greycard/ (look-render --greycard) (or an id containing grey-card); none in the pass is a FAIL. Exposure values come from grade/<version>/<shot>.json (exposureEV, toneMappingExposure), else rig.json exposure_delta_ev.
 import { measureBegin, pn, pr, loadFrames, loadPasses, idMask, count, lumaStats, lumaAt, f2, shotOf, verdict, shotList, fail, sizeCheck, readJsonOpt } from './_img.mjs';
 
 const b = measureBegin('exposure.mjs', ['G68', 'G69', 'G124', 'G139'], 'shot:S1 for G69 G124; film:all for G68 G139.');
 const fails = [];
 const cardLuma = (shot) => {
   const v = [];
-  for (const f of loadFrames(b, shot)) {
-    const m = idMask(loadPasses(b, shot, f), (e) => e.class === 'greycard' || String(e.id).includes('grey-card')); sizeCheck(b, f.img, m, 'grey card mask');
+  for (const f of loadFrames(b, shot, 'greycard')) {   // SOP 03 K7: the card lives only in the grey card review pass
+    const m = idMask(loadPasses(b, shot, f, ['id'], 'greycard'), (e) => e.class === 'greycard' || String(e.id).includes('grey-card')); sizeCheck(b, f.img, m, 'grey card mask');
     if (count(m)) v.push(lumaStats(f.img, m).mean / 255);
   }
   return v;

@@ -65,6 +65,7 @@
    "handoff-check.mjs",
    "lookdev-scene.mjs",
    "material-check.mjs",
+   "mutant-count.mjs",
    "params-keys.mjs",
    "ref-gates.mjs",
    "sample-count.mjs",
@@ -81,6 +82,7 @@
    "blob.mjs",
    "char-match.mjs",
    "chart.mjs",
+   "checker.mjs",
    "clip.mjs",
    "contrast.py",
    "contrast2.py",
@@ -170,7 +172,8 @@
    "rick-fRiuArwaa5E",
    "segmentzero-UnAZfyqz26w",
    "segmentzero-g4ryx5D0G3o"
-  ]
+  ],
+  "signed": "(pins|sizes)"
  },
  "film": {
   "root": "production/look",
@@ -953,6 +956,73 @@
     "step": "01",
     "gates": [
      "G31"
+    ]
+   },
+   "review_verdict_signed": {
+    "path": "review/verdicts/{signed}-{version}.json",
+    "step": "00",
+    "gates": [
+     "G1",
+     "G16"
+    ]
+   },
+   "frame_png_final": {
+    "path": "frames/{version}/{shot}/final/{frame}.png",
+    "step": "03",
+    "gates": [
+     "G75"
+    ]
+   },
+   "pipeline_checker_scene": {
+    "path": "pipeline/{version}/reference-checker-scene.png",
+    "step": "03",
+    "gates": [
+     "G71"
+    ]
+   },
+   "frame_png_greycard": {
+    "path": "frames/{version}/{shot}/greycard/{frame}.png",
+    "step": "03",
+    "gates": [
+     "G69",
+     "G68"
+    ]
+   },
+   "frame_log_greycard": {
+    "path": "frames/{version}/{shot}/greycard/render-log.json",
+    "step": "03",
+    "gates": [
+     "G69"
+    ]
+   },
+   "mask_greycard": {
+    "path": "masks/{version}/{shot}/greycard/{frame}.png",
+    "step": "03",
+    "gates": [
+     "G69",
+     "G68"
+    ]
+   },
+   "mask_depth_greycard": {
+    "path": "masks/{version}/{shot}/greycard/{frame}.depth.png",
+    "step": "03",
+    "gates": [
+     "G69"
+    ]
+   },
+   "mask_light_greycard": {
+    "path": "masks/{version}/{shot}/greycard/{frame}.light.png",
+    "step": "03",
+    "gates": [
+     "G69"
+    ]
+   },
+   "mask_frame_ids_greycard": {
+    "path": "masks/{version}/{shot}/greycard/{frame}.ids.json",
+    "step": "03",
+    "gates": [
+     "G69",
+     "G68"
     ]
    }
   }

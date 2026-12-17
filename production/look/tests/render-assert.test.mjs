@@ -158,3 +158,18 @@ test('G234 snapshot frame is the shot first frame (S4 = 1072), and a manifest wi
   t.assert.throws(() => snapshotFrame({ camera: {} }), /FAIL G234/);
   t.assert.throws(() => snapshotFrame(null), /FAIL G234/);
 });
+
+// film root: the lane folder given as --film, or no --film at all, must resolve to the film root, never to production/look/production/look/tree.json
+test('G233 --film given as the lane folder resolves to the film root (no doubled production/look)', withFilm((t, f) => {
+  base(f); const log = f.write('render-log.json', testLog());
+  const r = run('render/render-assert.mjs', ['--check', log, '--film', '.', '--gate', 'G233'], { cwd: f.lane });
+  t.assert.doesNotMatch(r.out, /production\/look\/production\/look/); passed(t, r, 'G233');
+}));
+test('G233 --check without --film walks up from the log to the film root', withFilm((t, f) => {
+  base(f); const log = f.write('render-log.json', testLog());
+  passed(t, run('render/render-assert.mjs', ['--check', log, '--gate', 'G233'], { cwd: f.lane }), 'G233');
+}));
+test('G233 a log outside any film is refused with a clear reason', withFilm((t, f) => {
+  base(f); const log = f.write('render-log.json', testLog());
+  refused(t, run('render/render-assert.mjs', ['--check', log, '--film', '/', '--gate', 'G233']), 'G233', 'no film root');
+}));

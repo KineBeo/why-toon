@@ -17,7 +17,10 @@ const needColour = paramNum(params, 'look.s03.k02_texture_colorspace.n1', G), ne
 const COLOUR = /^(albedo|basecolor|base_color|diffuse|emissive|color|colour)$/i;
 const DATA = /^(normal|roughness|metalness|metallic|ao|occlusion|height|displacement|curvature|wear|grime|mask|opacity|alpha|specular|detail)/i;
 
-const dir = path.dirname(c.at('material_file', { material: 'x', version: a.version }));
+// the folder comes from a real material id of the tree enum (a placeholder id is refused by the strict tree)
+const anyId = a.material ?? [].concat(c.tree.variables?.material ?? [])[0];
+if (typeof anyId !== 'string' || !anyId || anyId.startsWith('ENUM')) fail(G, 'the film tree lists no material id');
+const dir = path.dirname(c.at('material_file', { material: anyId, version: a.version }));
 const ids = a.all ? (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, '')) : []) : [a.material];
 if (!ids.length) fail(G, `no material file under ${dir}`);
 let colour = [0, 0], data = [0, 0];
