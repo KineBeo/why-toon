@@ -41,7 +41,7 @@ export function qcLogs(c, version) {
   const out = [];
   for (const d of fs.existsSync(qc) ? fs.readdirSync(qc) : []) {
     const f = path.join(qc, d, 'log.txt');
-    const m = d.match(/^(\d{4}-\d{2}-\d{2})-([a-z0-9]+)-(g\d+)$/);
+    const m = d.match(/^(\d{4}-\d{2}-\d{2})-([a-z0-9]+)-(g\d+)$/i);
     if (!m || !fs.existsSync(f)) continue;
     const txt = fs.readFileSync(f, 'utf8');
     const cut = txt.indexOf('\n}\n');
@@ -50,7 +50,13 @@ export function qcLogs(c, version) {
     const body = txt.slice(cut + 3);
     out.push({ dir: d, date: m[1], run: m[2], gate: String(header.gate ?? m[3]).toUpperCase(), scope: header.scope, header, pass: /^PASS G\d+/m.test(body) && !/^FAIL /m.test(body) });
   }
-  return out;
+  // only the newest log of each gate and scope decides (date, then run id)
+  const newest = new Map();
+  for (const l of out) {
+    const k = `${l.gate}|${l.scope}`, o = newest.get(k);
+    if (!o || `${l.date}|${l.run}` > `${o.date}|${o.run}`) newest.set(k, l);
+  }
+  return [...newest.values()];
 }
 // scope strings a gate of a given kind must be run for
 export function scopesFor(c, kind) {

@@ -17,7 +17,7 @@
 // 2 CLI. node render-assert.mjs <film-root> <G-id> <scope> <vNNN>   (check.sh call shape; G233 and G66 scope film:all, G234 to G238 scope shot:S)
 //   node render-assert.mjs --check <render-log.json> --film <film-root> [--gate G23x]   (read one render log against the bounds of params.json)
 //   Reads the log the renderer wrote, compares every value with the bound of params.json, requires renderer_sha256 of each assert line to equal the pin in pins.json,
-//   re-derives the sun elevation and kelvin from lighting/<v>/rig.json (G234), re-measures every saved sampled frame from its PNG and mask pass (G235), and counts frames
+//   re-derives the sun elevation and kelvin from lighting/<v>/rig.json (G234), re-measures every frame of log.frames_saved from its PNG and mask pass (G235), and counts frames
 //   saved on a mismatch. A missing log is a FAIL: nothing here invents a render result.
 //
 // Shapes of the two render logs (written by the renderer, never by hand, never by a builder):
@@ -93,6 +93,7 @@ export function assertRenderer(renderer, scene, camera, params) {
     const d = [sun.position.x - sun.target.position.x, sun.position.y - sun.target.position.y, sun.position.z - sun.target.position.z];
     const el = (Math.asin(d[1] / Math.hypot(...d)) * 180) / Math.PI;
     const { elevation, tol, kelvin } = params.sun;
+    if (!Number.isFinite(el)) refuse('G234', 'sun elevation is not a finite number (zero or missing direction)');
     if (Math.abs(el - elevation) > tol) refuse('G234', `sun elevation ${el.toFixed(2)} deg is outside ${elevation} +-${tol} deg (look.film.sun_elevation)`);
     const k = sun.userData?.kelvin;
     if (!(k >= kelvin[0] && k <= kelvin[1])) refuse('G234', `sun colour temperature ${k} K is outside ${kelvin[0]} to ${kelvin[1]} K (look.pyr.sun_kelvin)`);
@@ -226,6 +227,7 @@ Reads the render log the renderer wrote and compares it with the bounds of param
     const sun = (rig.shots?.[val]?.lights ?? []).find((l) => l.kind === 'sun') ?? fail(G, `rig.json has no sun light for ${val}`);
     const d = sun.direction ?? fail(G, `rig.json sun of ${val} has no direction`);
     const el = (Math.asin(d[1] / Math.hypot(...d)) * 180) / Math.PI;
+    if (!Number.isFinite(el)) fail(G, `${val} rig.json sun direction gives no finite elevation`);
     const target = pn('look.film.sun_elevation', G);
     const tolM = String(paramOpt(params, 'look.film.sun_elevation').text).match(/\+-\s*(\d+(?:\.\d+)?)/) ?? fail(G, 'look.film.sun_elevation has no tolerance');
     const tol = Number(tolM[1]), [klo, khi] = pr('look.pyr.sun_kelvin', G);
@@ -276,7 +278,10 @@ Reads the render log the renderer wrote and compares it with the bounds of param
     const clipMax = pn('look.q.clip_frame', G), band = pr('look.pyr.frame_luma_std_band', G), roadMin = pn('look.pyr.road_share_min', G), carsMin = pn('look.pyr.cars_min_road', G);
     const lim = pn('look.pyr.out_of_band_saved_frames', G), nSample = pn('look.sample.min_frames', G);
     const out = []; let worstStd = [Infinity, -Infinity];
-    for (const f of shotFrames({ c, G, version, val }, nSample)) {
+    const savedAll = (log.frames_saved ?? []).map(String);
+    if (!savedAll.length) fail(G, `${val}: render log lists no frames_saved to re-measure`);
+    const { loadFrame } = await import('../tools/measure/_img2.mjs');
+    for (const f of savedAll.map((n) => loadFrame(c, G, version, val, n))) {
       const facts = frameFacts({ data: f.img.rgba, w: f.w, h: f.h });
       worstStd = [Math.min(worstStd[0], facts.luma_std), Math.max(worstStd[1], facts.luma_std)];
       if (facts.clip_pct > clipMax) out.push(`frame ${f.frame} clip ${facts.clip_pct.toFixed(3)} % above ${clipMax} % (look.q.clip_frame)`);

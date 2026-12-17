@@ -87,7 +87,7 @@ const cur = {}; let bad = 0; const why = [];
 lines.forEach((l, i) => {
   let e; try { e = JSON.parse(l); } catch { bad++; why.push(`line ${i + 1} is not JSON`); return; }
   const from = cur[e.version] ?? null;
-  const ok = from === null ? (e.to === 'wip' || seen.has(`wip>${e.to}`)) : seen.has(`${from}>${e.to}`);
+  const ok = from === null ? e.to === 'wip' : seen.has(`${from}>${e.to}`);
   if (!ok) { bad++; why.push(`line ${i + 1}: ${from ?? 'start'} to ${e.to} for ${e.version}`); }
   if (e.to === 'approved' && !e.signoff_hash) { bad++; why.push(`line ${i + 1}: approved with no sign-off hash`); }
   cur[e.version] = e.to;
