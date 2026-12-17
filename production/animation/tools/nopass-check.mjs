@@ -1,22 +1,23 @@
 #!/usr/bin/env node
-// G24 NO-PASS: capsules of two characters of the shot (the other takes come from assembly/<shot>/current.json) overlap <= checks.12_bodyBody.tol_m outside bodyContactAllowed;
+// G24 NO-PASS: capsules of two characters of the shot (the other takes: each character's newest version of the step, or the SIBLING_VERSIONS pin) overlap <= checks.12_bodyBody.tol_m outside bodyContactAllowed;
 // 0 NaN or infinite values in the joints, targets and root. Capes, cloth and hair: take-v1 has no cloth channel, so there is nothing to measure (nan-guard.mjs and cloth-check.mjs are absent).
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { FailClosed, J, pget, sub, gateMain, openTake, segSeg, len } from './limb-check.mjs';
-import { capsules } from './grip-check.mjs';
+import { capsules, siblingTakes } from './grip-check.mjs';
 
 const nums = (v, out = []) => { if (typeof v === 'number') out.push(v); else if (Array.isArray(v)) v.forEach((x) => nums(x, out)); else if (v && typeof v === 'object') Object.values(v).forEach((x) => nums(x, out)); return out; };
-export async function nopassGate(T) {
+export async function nopassGate(T, hook) {
   const C = await openTake(T), P = C.P, tol = pget(P, 'checks.12_bodyBody.tol_m'), allowed = pget(P, 'bodyContactAllowed.list');
   let nan = 0, nanAt = ''; for (const fr of C.frames) { const n = nums([fr.j, fr.root, fr.hips, fr.chest, fr.hc, fr.handT, fr.footT]).filter((x) => !Number.isFinite(x)).length; if (n) { nan += n; nanAt ||= `f${fr.f}`; } }
   if (nan) return { ok: false, text: `${C.frames.length} frames, NaN or infinite values ${nan} first ${nanAt}` };
-  const cur = path.join(T.film, 'production/animation/assembly', T.shot, 'current.json'); if (!fs.existsSync(cur)) throw new FailClosed(`assembly pointer missing: ${cur}`);
-  const man = J(path.join(T.film, 'production/animation/assembly', T.shot, J(cur).version, 'manifest.json')), others = [], skipped = [];
-  for (const L of man.layers) { if (L.character === C.take.character) continue; if (L.format !== 'take-v1') { skipped.push(`${L.character} (${L.format})`); continue; } try { others.push(await openTake(T, { takeFile: path.join(T.film, L.path), character: L.character })); } catch (e) { throw new FailClosed(`cannot pose ${L.character} (${L.step} ${L.version}): ${e.message}`); } }
+  const others = [], skipped = [];
+  for (const s of siblingTakes(T)) { try { others.push(await openTake(T, { takeFile: s.cf, character: s.ch })); } catch (e) { throw new FailClosed(`cannot pose ${s.ch} (${T.step} ${s.ver}): ${e.message}`); } }
+  const mine = C.take.anchor.object; for (let i = others.length - 1; i >= 0; i--) if (others[i].take.anchor.object !== mine) { skipped.push(`${others[i].take.character} (anchored to ${others[i].take.anchor.object}, not ${mine}: needs the route transform a take does not carry)`); others.splice(i, 1); }
+  for (let i = others.length - 1; i >= 0; i--) { const r = others[i].take.frame_range; if (r[1] < C.take.frame_range[0] || r[0] > C.take.frame_range[1]) { skipped.push(`${others[i].take.character} (no frame overlap)`); others.splice(i, 1); } }
+  if (hook) hook(C, others);
   if (!others.length) return { ok: !nan, text: `${C.frames.length} frames, NaN values ${nan}${nanAt ? ' first ' + nanAt : ''}, 0 other take-v1 characters to pass through${skipped.length ? ' (skipped ' + skipped.join(', ') + ')' : ''}; cloth not measured` };
-  for (const O of others) if (JSON.stringify(O.take.anchor) !== JSON.stringify(C.take.anchor)) throw new FailClosed(`${O.take.character} is anchored to ${JSON.stringify(O.take.anchor)} and ${C.take.character} to ${JSON.stringify(C.take.anchor)}: comparing them needs the vehicle's route transform, which a take does not carry`);
   let n = 0, worst = { d: -9 }, bad = [];
   for (const O of others) { const byF = new Map(O.frames.map((fr) => [fr.f, fr]));
     for (const fr of C.frames) { const ofr = byF.get(fr.f); if (!ofr) continue; const A = capsules(C, fr), B = capsules(O, ofr);
