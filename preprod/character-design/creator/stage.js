@@ -5,6 +5,7 @@ import { makeToon } from '../engine/toon.js';
 import { makeDresser } from '../engine/dress.js';
 import { resolveRules } from '../engine/resolve.js';
 import * as KIT from '../../world/kit/craft/index.js';
+import { makeFaceTween } from '../engine/face-tween/face-tween.js';
 import { makeTakePlayer } from '../../production/animation/tools/take-player.js';
 
 let FILM, FQ;
@@ -115,6 +116,8 @@ async function openActing(ids) {
   for (const { a, take } of takes) {
     const castFile = `production/assets/characters/casts/${a.character}.json`, c = await fj(castFile);
     const f = await dress(c); cast[a.character] = f; f.rig.root.name = a.character; TP.add(take);
+    if (take.face_tween && take.faces?.length) { const sched = []; for (const q of take.faces) if (!sched.length || sched[sched.length - 1][1] !== q[1]) sched.push([q[0], q[1]]);
+      f.ft = makeFaceTween(f.body, THREE, { base: new URL('../engine/face-tween/tex/adult/', import.meta.url).href, schedule: sched }); await f.ft.ready; }
   }
   const f0 = Math.min(...takes.map(t => t.take.frame_range[0])), f1 = Math.max(...takes.map(t => t.take.frame_range[1]));
   ST.range = [f0, f1]; ST.fps = takes[0].take.frame_rate || 30; ST.x = f0;
