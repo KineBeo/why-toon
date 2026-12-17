@@ -51,7 +51,7 @@ if (!/^#[0-9a-fA-F]{6}$/.test(swatch ?? '')) fail(G, `shot ${a.shot} manifest ha
 const manifestHero = manifest.hero ?? [];
 if (!manifestHero.includes(a.asset)) fail(G, `${a.asset} is not in the hero list of shot ${a.shot}`);
 let maskHero = null;
-const idsFile = readMaskIds(path.dirname(c.at('mask_frame_ids', { shot: a.shot, version: a.version, frame: '0' }))); // null until the id pass is written
+const idsFile = readMaskIds(path.dirname(c.at('mask_frame_ids', { shot: a.shot, version: a.version, frame: '00000' }))); // null until the id pass is written
 if (idsFile) maskHero = idsFile.filter((i) => (i.class ?? i.kind) === 'hero').map((i) => i.id);
 if (maskHero && [...maskHero].sort().join() !== [...manifestHero].sort().join()) {
   fail(G, `hero set mismatch: manifest ${manifestHero.join(',')} vs object-ID pass ${maskHero.join(',')}`);

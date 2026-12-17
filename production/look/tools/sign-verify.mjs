@@ -57,7 +57,7 @@ laneFiles(path.dirname(c.at('palette_file', { version: V })), (f) => f.endsWith(
 laneFiles(path.dirname(c.at('material_file', { material: 'x', version: V })), (f) => f.endsWith('.json')).forEach(addJson);
 addJson(c.at('lighting_rig', { version: V }));
 laneFiles(path.dirname(c.at('grade', { version: V, shot: 'S1' })), (f) => f.endsWith('.json')).forEach(addJson);
-const qcRoot = path.dirname(path.dirname(c.at('qc_log', { date: QC_DATE_SENTINEL, run: 'x', gate: 'x' })));
+const qcRoot = path.dirname(path.dirname(c.at('qc_log', { date: QC_DATE_SENTINEL, run: 'run00', gate: 'G0' })));
 for (const d of fs.existsSync(qcRoot) ? fs.readdirSync(qcRoot) : []) {
   const f = path.join(qcRoot, d, 'log.txt');
   if (!fs.existsSync(f)) continue;

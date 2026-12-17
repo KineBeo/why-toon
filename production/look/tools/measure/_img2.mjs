@@ -148,7 +148,7 @@ export const count = (mask) => { let n = 0; for (let i = 0; i < mask.length; i++
 
 // ---------- frames and masks ----------
 export function maskFrames(c, G, version, shot, max = 8) {
-  const dir = path.dirname(c.at('mask_frame_ids', { version, shot, frame: '0' }));
+  const dir = path.dirname(c.at('mask_frame_ids', { version, shot, frame: '00000' }));
   let names = [];
   try { names = fs.readdirSync(dir).filter((f) => f.endsWith('.ids.json')).map((f) => f.slice(0, -'.ids.json'.length)).sort((x, y) => Number(x) - Number(y)); } catch { /* none */ }
   if (!names.length) fail(G, `no mask frames in ${path.relative(c.filmRoot, dir)} (render/mask-pass.mjs writes them)`);

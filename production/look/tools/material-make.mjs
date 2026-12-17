@@ -73,6 +73,14 @@ const imageSize = (file) => { // longest side in px, read from the PNG or JPEG h
   return fail(G, `map ${file} is not a readable PNG or JPEG`);
 };
 const tex = (file, space) => file ? { file: path.basename(file), colorSpace: space, size: imageSize(file) } : null;
+// a map the measures read is copied to its canonical resource_map path and the material stores that name (provenance keeps the Poly Haven name)
+const mapTex = (file, space, mapkind) => {
+  if (!file) return null;
+  const size = imageSize(file);
+  const dest = c.at('resource_map', { version: a.version, material: a.material, mapkind });
+  if (path.resolve(file) !== path.resolve(dest)) { fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.copyFileSync(file, dest); }
+  return { file: path.basename(dest), colorSpace: space, size };
+};
 const givenMaps = [['albedo', a.albedo], ['normal', a.normal], ['roughness', a['roughness-map']], ['detail', a.detail]].filter(([, f]) => f);
 const provMaps = {};
 if (givenMaps.length) { // provenance is needed only for a map that is given
@@ -92,7 +100,7 @@ const mat = {
   id: a.material, made_by: 'material-make', kind: a.kind, version: a.version,
   surface: { area_m2: Number(area.toFixed(3)), measured_on: asset.handoffHash, large },
   layers: stack, layer_count: stack.length,
-  maps: { albedo: tex(a.albedo, 'srgb'), normal: tex(a.normal, 'linear'), roughness: tex(a['roughness-map'], 'linear') },
+  maps: { albedo: mapTex(a.albedo, 'srgb', 'albedo'), normal: mapTex(a.normal, 'linear', 'normal'), roughness: mapTex(a['roughness-map'], 'linear', 'roughness') },
   tile_m: tileM,
   provenance: { source: 'Poly Haven', maps: provMaps },
   three: { type: 'MeshStandardMaterial', roughness: rough, metalness: a.kind === 'metal' ? 1 : 0, specularIntensity: specMax, dielectric_f0_max: f0Max },

@@ -5,10 +5,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs, context, fail, sha256, writeFileMk, toolCall } from './_lib.mjs';
 import { loadAsset } from './look-load.mjs';
+import { loadTree, TEMPLATE_PATH } from './paths.mjs';
 
 const G = 'G196';
+const FAMILIES = (() => { // the family enum of the film's tree.json, else of tree.template.json
+  const i = process.argv.indexOf('--film');
+  let v;
+  try { v = loadTree(path.resolve(i >= 0 ? process.argv[i + 1] : process.cwd())).variables.family; } catch { v = JSON.parse(fs.readFileSync(TEMPLATE_PATH, 'utf8')).variables.family; }
+  return Array.isArray(v) ? v.join('|') : String(v).replace(/^\(|\)$/g, '');
+})();
 const USAGE = `usage: node publish.mjs [--film <film-root>] --check --version v002   (re-read every published folder of the version)
-       node publish.mjs [--film <film-root>] --family assignment|lookdev|lighting|... --version v002 --from <source dir> --note "<change note>" [--mesh-hash <sha256>] [--handoff-glb <handoff model.glb>]
+       node publish.mjs [--film <film-root>] --family ${FAMILIES} --version v002 --from <source dir> --note "<change note>" [--mesh-hash <sha256>] [--handoff-glb <handoff model.glb>]
 Copies <source dir> to <family>/<version> (folder of tree.json template publish_change), writes CHANGE.json (note, files, sha256 of each, mesh hash, review due time),
 tree-hash.txt (sha256 over sorted path and file hash) and sets every file read-only. Refuses an existing target folder, a name not v + 3 digits, an empty note,
 an empty source, a mesh hash that differs from the look-load mesh hash of --handoff-glb (either flag alone is accepted). Exit 0 on pass; exit 1 with "FAIL G196 <reason>".`;

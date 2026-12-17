@@ -24,7 +24,7 @@ const STEPS = {
     f('style_moodboard_image'), f('style_moodboard_sources'), ...['S1', 'S2', 'S4', 'S5'].map((s) => f('style_frame', { shot: s }))] },
   '02': { needs: ['01'], in: [f('style_visual_bible'), f('style_looktarget')], out: [f('color_script_strip'), f('color_script_shots')] },
   '03': { needs: ['02'], in: [f('color_script_shots'), f('params')], out: [f('pipeline_json'), f('pipeline_checker')] },
-  '04': { needs: ['01', '03'], in: [f('pipeline_json'), f('style_visual_bible')], out: [d('material_file', { material: c.tree.variables.material[0] }), f('resource_provenance'), f('resource_swatch')] },
+  '04': { needs: ['01', '03'], in: [f('pipeline_json'), f('style_visual_bible')], out: [{ type: 'd', key: 'material_file', firstMaterial: true }, f('resource_provenance'), f('resource_swatch')] },
   '05': { needs: ['03', '04'], in: [f('pipeline_json'), f('resource_provenance'), f('handoff_manifest')], out: [f('assignment_report'), d('assignment_shot_frame')] },
   '06': { needs: ['00', '01', '04', '05'], in: [f('lookdev_scene'), f('resource_provenance'), f('assignment_report')], out: [{ type: 'A', key: 'lookdev_asset_sheet' }] },
   '07': { needs: ['06', '02'], in: [{ type: 'A', key: 'lookdev_asset_sheet' }, f('color_script_shots')], out: [f('lighting_rig'), perShot('lighting_lit')] },
@@ -51,6 +51,11 @@ const expand = (it) => {
     return ids.map((asset) => ({ p: c.at(it.key, { ...vv, asset }), kind: 'f' }));
   }
   const vars = { ...vv, shot: 'S1', ...(it.vars ?? {}) };
+  if (it.firstMaterial) { // read only by the rows that need it (step 04 EXIT): a tree with no material list still runs every other gate
+    const mats = c.tree.variables.material;
+    if (!Array.isArray(mats) || !mats.length) fail(gate, 'no material in tree.json variables (the material list the film approves)');
+    vars.material = mats[0];
+  }
   const p = c.at(it.key, vars);
   return [{ p: it.type === 'd' ? path.dirname(p) : p, kind: it.type }];
 };

@@ -37,7 +37,7 @@ export function acInfo(c) {
 }
 // qc logs of one version: [{ dir, date, run, header, pass, fail }]
 export function qcLogs(c, version) {
-  const qc = path.dirname(path.dirname(c.at('qc_log', { date: '2000-01-01', run: 'x', gate: 'x' })));
+  const qc = path.dirname(path.dirname(c.at('qc_log', { date: '2000-01-01', run: 'run00', gate: 'G0' })));
   const out = [];
   for (const d of fs.existsSync(qc) ? fs.readdirSync(qc) : []) {
     const f = path.join(qc, d, 'log.txt');

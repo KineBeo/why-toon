@@ -3,10 +3,10 @@
  "variables": {
   "version": "v[0-9]{3}",
   "shot": "S(10|[1-9])",
-  "frame": "[0-9]{1,4}",
+  "frame": "[0-9]{5}",
   "asset": "ENUM:handoff asset ids (film lists them)",
   "material": "ENUM:approved materials (film lists them)",
-  "family": "(resource-pack|lighting|toon|grade|review)",
+  "family": "(resource-pack|assignment|lookdev|lighting|toon|grade|review)",
   "gate": "G[0-9]{1,4}",
   "date": "[0-9]{4}-[0-9]{2}-[0-9]{2}",
   "run": "run[0-9]{2}",

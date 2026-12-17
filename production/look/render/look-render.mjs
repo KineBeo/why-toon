@@ -114,7 +114,7 @@ catch (e) { if (quitting) await quit(); console.error(`window.READY never became
 const lost = await glLost(page);
 if (lost) { console.error(`the WebGL context (${lost}) was lost before the first frame: ${GL_LOST_HELP}`); await quit(); }
 
-const out = { frames: path.dirname(c.at('frame_png', { version, shot, frame: '0' })), masks: path.dirname(c.at('mask', { version, shot, frame: '0' })) };
+const out = { frames: path.dirname(c.at('frame_png', { version, shot, frame: '00000' })), masks: path.dirname(c.at('mask', { version, shot, frame: '00000' })) };
 // R11: the old frames and masks of this shot go to a hold folder (never deleted), so readers see only this run
 { const stamp = new Date().toISOString().replace(/[:.]/g, '-'), hold = path.join(filmRoot, 'production/look/hold', stamp);
   for (const [tag, d] of [['frames', out.frames], ['masks', out.masks]]) if (fs.existsSync(d)) { const to = path.join(hold, `${tag}-${version}-${shot}`); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.renameSync(d, to); console.log(`HOLD ${path.relative(filmRoot, d)} -> ${path.relative(filmRoot, to)}`); } }

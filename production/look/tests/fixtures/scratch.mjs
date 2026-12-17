@@ -8,6 +8,7 @@ import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { buildFilmTree, TEMPLATE_PATH } from '../../tools/paths.mjs';
 
 export const LOOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
@@ -29,7 +30,11 @@ export function mkFilm({ mutate } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'look-test-film-'));
   const lane = path.join(root, 'production/look');
   fs.mkdirSync(lane, { recursive: true });
-  fs.copyFileSync(path.join(src, 'production/look/tree.json'), path.join(lane, 'tree.json'));
+  // the film's own enum lists (assets, shots, materials) on top of the canonical template, so the fixture never lags the film tree
+  const filmTree = JSON.parse(fs.readFileSync(path.join(src, 'production/look/tree.json'), 'utf8'));
+  const canon = JSON.parse(fs.readFileSync(TEMPLATE_PATH, 'utf8'));
+  const enums = Object.fromEntries(Object.entries(filmTree.variables).filter(([k, v]) => ['asset', 'shot', 'material'].includes(k) && Array.isArray(v)));
+  fs.writeFileSync(path.join(lane, 'tree.json'), JSON.stringify(buildFilmTree(canon, enums)));
   const params = JSON.parse(fs.readFileSync(path.join(src, 'production/look/params.json'), 'utf8'));
   mutate?.(params);
   fs.writeFileSync(path.join(lane, 'params.json'), JSON.stringify(params, null, 1));
