@@ -26,3 +26,11 @@ test('place-api: size comes from the glb; scale 2 and a size argument are refuse
   const bad = tool('place-api', ['check', '--placements', wj(d, 'bad.json', [p])]);
   assert.equal(bad.code, 1); assert.match(bad.out, /FAIL G61/);
 });
+
+test('place-api: a placement with no size_m or a 2-element size_m is refused, not compared as NaN', () => {
+  const d = tmp(), g = path.join(d, 'taxi.glb'); glb(g, [-1, 0, -2], [1, 1.5, 2]);
+  for (const size_m of [undefined, [2, 1.5], [2, 'a', 4], [2, null, 4]]) {
+    const r = tool('place-api', ['check', '--placements', wj(d, 'p.json', [{ id: 't', glb: g, pos: [0, 0, 0], yaw_deg: 0, scale: 1, size_m }])]);
+    assert.equal(r.code, 1, JSON.stringify(size_m)); assert.match(r.out, /FAIL G61 .*size_m must be 3 finite numbers/);
+  }
+});

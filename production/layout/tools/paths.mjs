@@ -2,9 +2,10 @@
 // One path resolver of the layout lane (AC-layout G1, G14, G25, G27). The film's layout tree.json is the single source; the film root is LEMO_FILM or an argument.
 // node paths.mjs resolve [--film <root>] [--tree <rel>] <key> name=value ...  -> one path
 // node paths.mjs parse   [--film <root>] [--tree <rel>] <path>                -> {side, key, vars} or FAIL
-// node paths.mjs deps    [--film <root>] [--tree <rel>] [--deps <rel>]        -> every path of deps.json exists, is not empty and stays inside the film; prints "scanned N"
+// node paths.mjs deps    [--film <root>] [--tree <rel>] [--deps <rel>]        -> every path of deps.json exists, is not empty, stays inside the film and matches its sha256 pin; prints "scanned N"
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 
 export const TREE_REL = 'production/layout/tree.json';
@@ -82,21 +83,29 @@ export function parse(tree, p) {
   throw new Error(`no template matches ${p}`);
 }
 
-// deps.json: { "<name>": "<path relative to the film root>" } or { "inputs": { ... } }. A path leaving the film, a missing or empty file = FAIL G1.
+// deps.json is { "pins": [{ role, path, sha256? }] } (the film's file), or { "<name>": "<path>" } / { "inputs": {...} } (path-only). Returns [{ name, path, sha256|null }].
+export function readDeps(filmRoot, depsRel = DEPS_REL) {
+  const d = JSON.parse(fs.readFileSync(path.join(filmRoot, depsRel), 'utf8'));
+  if (Array.isArray(d.pins)) return { pins: d.pins.map((p) => ({ name: p.role ?? p.path, path: p.path, sha256: p.sha256 ?? null })) };
+  return { pins: Object.entries(d.inputs ?? d).map(([name, rel]) => ({ name, path: rel, sha256: null })) };
+}
+
+// Every dep path must exist inside the film, be non-empty, and match its sha256 pin when it has one. Else FAIL G1.
 export function checkDeps(filmRoot, depsRel = DEPS_REL) {
   const out = [];
-  let d;
-  try { d = JSON.parse(fs.readFileSync(path.join(filmRoot, depsRel), 'utf8')); } catch (e) { return { scanned: 0, violations: [`cannot read ${depsRel}: ${e.message}`] }; }
-  const entries = Object.entries(d.inputs ?? d);
-  for (const [name, rel] of entries) {
+  let pins;
+  try { pins = readDeps(filmRoot, depsRel).pins; } catch (e) { return { scanned: 0, violations: [`cannot read ${depsRel}: ${e.message}`] }; }
+  for (const { name, path: rel, sha256 } of pins) {
     if (typeof rel !== 'string') { out.push(`${name}: not a path string`); continue; }
     const abs = path.resolve(filmRoot, rel);
     if (path.isAbsolute(rel) || path.relative(filmRoot, abs).startsWith('..')) { out.push(`${name}: ${rel} leaves the film root`); continue; }
     let st;
     try { st = fs.statSync(abs); } catch { out.push(`${name}: ${rel} does not exist`); continue; }
     if (st.isFile() && st.size === 0) out.push(`${name}: ${rel} is zero bytes`);
+    if (sha256 && st.isFile() && crypto.createHash('sha256').update(fs.readFileSync(abs)).digest('hex') !== sha256) out.push(`${name}: ${rel} sha256 differs from the pin`);
+    if (sha256 && !st.isFile()) out.push(`${name}: ${rel} has a sha256 pin but is not a file`);
   }
-  return { scanned: entries.length, violations: out };
+  return { scanned: pins.length, violations: out };
 }
 
 function main(argv) {
