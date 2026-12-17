@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { mkFilm, run, refused, glb, png, manifest, sha256, LOOK } from './fixtures/scratch.mjs';
 
 const V = 'v001';
+const realBaseline = (p) => { const k = (key, v) => { p.look[key] = { ...(p.look[key] ?? {}), value: v, value_text: v }; }; k('baseline.id', 'reel 2026-12-16'); k('report.handoff_version', 'v001'); k('measure.script_id', 'measure-v1'); };
 const withFilm = (fn, opts) => async (t) => { const f = mkFilm(opts); try { await fn(t, f); } finally { f.cleanup(); } };
 const idsFile = (f, shot, ids) => f.write(`masks/${V}/${shot}/0001.ids.json`, { ids });
 
@@ -102,9 +103,10 @@ test('G216 sun-rig refuses a lamp the shot manifest does not list', withFilm((t,
   f.write('shots/S4.json', manifest('S4'));
   refused(t, run('tools/sun-rig.mjs', ['--film', f.root, '--shot', 'S4', '--version', V, '--hdri-azimuth', '90', '--lamps', 'lantern']), 'G216');
 }));
-test('G216 sun-rig --check refuses a rig whose sun is out of the kelvin band', withFilm((t, f) => {
-  f.write(`lighting/${V}/rig.json`, { shots: { S4: { sun_elevation_deg: 28, lights: [{ id: 'sun', kind: 'sun', kelvin: 2200, intensity: 3, motivation: 'sun', sig: null, direction: [0, -1, 0] }] } } });
-  refused(t, run('tools/sun-rig.mjs', ['--film', f.root, '--shot', 'S4', '--version', V, '--check']), 'G216');
+test('G216 sun-rig --check refuses a rig whose sun is out of the kelvin band (reported as G140)', withFilm((t, f) => {
+  const l = (kind, kelvin, intensity) => ({ id: kind, kind, kelvin, intensity, motivation: kind, sig: null, ...(kind === 'sun' ? { direction: [0, -1, 0] } : {}) });
+  f.write(`lighting/${V}/rig.json`, { shots: { S4: { sun_elevation_deg: 28, sun_azimuth_deg: 90, ao: true, character_key: { direction: [0, -1, 0], kelvin: 5800 }, lights: [l('sun', 2200, 3), l('sky', 6500, 1), l('fill', 6500, 1), l('rim', 6000, 1)] } } });
+  refused(t, run('tools/sun-rig.mjs', ['--film', f.root, '--shot', 'S4', '--version', V, '--check']), 'G140');
 }));
 
 // G217 light-grade-masked: a call with no mask id, a mask id outside masks-spec.json, entries with no mask id or no signature
@@ -137,13 +139,13 @@ test('G218 report-header refuses a baseline key with no date', withFilm((t, f) =
 test('G218 report-header --check refuses a log header that differs from params', withFilm((t, f) => {
   f.write('qc/2000-01-01-r1-g212/log.txt', JSON.stringify({ baseline_id: '13/12', measure_script_id: 'x', handoff_version: 'v000' }, null, 1) + '\n');
   refused(t, run('tools/report-header.mjs', ['--film', f.root, '--version', V, '--check']), 'G218');
-}));
+}, { mutate: realBaseline }));
 
 // G219 assign-run: shading never starts while the style-frame hash is not the signed one
 const guardFilm = (f, entry) => {
   f.write('pins.json', { signoffs_copy: 'signoffs.json' });
   f.write(`review/sheets/01-${V}.png`, png(4, 4, () => [10, 20, 30]));
-  f.write('signoffs.json', { entries: entry ? [entry] : [] });
+  f.write('../../signoffs.json', { entries: entry ? [entry] : [] });
 };
 const entryFor = (sheetHash) => ({ kind: 'style-frames', version: V, quote: 'ok', message_id: 'm1', frames: ['S1', 'S2', 'S4', 'S5'], sheet_sha256: sheetHash });
 test('G219 assign-run refuses with no sign-off copy', withFilm((t, f) => {
@@ -168,7 +170,7 @@ test('G219 assign-run control: the signed hash lets --check pass', withFilm((t, 
   const sheet = png(4, 4, () => [10, 20, 30]);
   f.write('pins.json', { signoffs_copy: 'signoffs.json' });
   f.write(`review/sheets/01-${V}.png`, sheet);
-  f.write('signoffs.json', { entries: [entryFor(sha256(sheet))] });
+  f.write('../../signoffs.json', { entries: [entryFor(sha256(sheet))] });
   const r = run('tools/assign-run.mjs', ['--film', f.root, '--version', V, '--check']);
   t.assert.strictEqual(r.status, 0, r.out);
 }));

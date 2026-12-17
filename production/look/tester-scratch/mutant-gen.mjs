@@ -98,7 +98,7 @@ const CASES = [
   ['p229', 'G229', 'pyramid', T('schema-check.mjs'), (c) => { const ls = [L('sun', 5800), L('fill', 6500), L('rim', 6000)]; delete ls[Math.floor(rnd() * 3)].motivation; c.w(`lighting/${V}/rig.json`, rig(ls)); return ['--film', c.root, '--schema', 'rig', '--version', V, '--shot', 'S4']; }],
   ['p230', 'G230', 'pyramid', T('measure/moodboard-warm.mjs'), (c) => { const warm = 0.08 + 0.02 + rnd() * 0.1; c.w(`style-frames/${V}/moodboard/a.png`, png(40, 40, (x, y) => (x * y < 1600 * warm * 3 ? [230, 120, 20] : [90, 120, 150]))); return ['--film', c.root, '--version', V]; }],
   ['p231', 'G231', 'pyramid', T('status-write.mjs'), (c) => { const bad = pick(['wip>approved', 'review>wip', 'approved>review', 'superseded>approved']).split('>'); c.w('status.json', { versions: { [V]: { status: bad[0] } }, history: [] }); return ['--film', c.root, '--version', V, '--to', bad[1], '--signoff', 'm1']; }],
-  ['p232', 'G232', 'pyramid', 'acceptance-criteria/checks/dag-check.py', (c) => { c.w('../../ac.md', `| ENTRY | s01 needs s02 |\n| ENTRY | s02 needs s01 |\n`); return [path.join(c.dir, 'ac.md')]; }],
+  ['p232', 'G232', 'pyramid', 'film:acceptance-criteria/checks/dag-check.py', (c) => { c.w('../../ac.md', `| G10 | 01 ENTRY | its upstream (steps 02) |\n| G11 | 02 ENTRY | its upstream (steps 01) |\n`); return [path.join(c.dir, 'ac.md')]; }],
   ['p233', 'G233', 'pyramid', 'render/render-assert.mjs', (c) => ra(c, 'G233', { shot: false, line: { exposure: 1.5 + rnd() * 2 } })],
   ['p234', 'G234', 'pyramid', 'render/render-assert.mjs', (c) => { const d = pick([8 + rnd() * 10, 33 + rnd() * 20]); return ra(c, 'G234', { rigSun: { direction: upDir(d), kelvin: 5800 }, extra: [{ gate: 'G234', kind: 'sun', elevation_deg: d, key_kelvin: 5800, renderer_sha256: 'p' }] }); }],
   ['p235', 'G235', 'pyramid', 'render/render-assert.mjs', (c) => ra(c, 'G235', { shot: true })],
@@ -106,12 +106,12 @@ const CASES = [
   ['p237', 'G237', 'pyramid', 'render/render-assert.mjs', (c) => ra(c, 'G237', { extra: [{ gate: 'G237', kind: 'contact', frame: '1', contacts: [{ id: 'foot', gap_cm: bound('look.pyr.contact_gap_cm', 0, 2) + 0.5 + rnd() * 3, slip_cm: 0, shadow: true }], contact_list: ['foot'], toon_contact_list: ['foot'] }] })],
   ['p238', 'G238', 'pyramid', 'render/render-assert.mjs', (c) => ra(c, 'G238', { extra: [{ gate: 'G238', kind: 'sharp', frame: '1', face_lap_var: 1 + rnd() * 5, text_lap_var: null, noise_ratio: 2 }] })],
   ['p240', 'G240', 'pyramid', 'tools/sop-atoms.py', (c) => [c.w('../../atoms.json', { atoms: [{ id: `a${Math.floor(rnd() * 99)}`, text: 'a rule with no excerpt', excerpt: '' }] }), '--check']],
-  ['p241', 'G241', 'pyramid', 'tools/gate/file-serves.mjs', (c) => ['--film', c.root, '--file', `tools/orphan-${Math.floor(rnd() * 99)}.mjs`]],
+  ['p241', 'G241', 'pyramid', 'film:acceptance-criteria/checks/tree-check.py', (c) => { c.w('../../ac.md', `| G900 | 00 X | construction |\n`); c.w('../../files.json', { files: [{ path: `tools/orphan-${Math.floor(rnd() * 99)}.mjs`, gates: [], tier: 1 }] }); c.w('../../pyr.json', {}); return [path.join(c.dir, 'ac.md'), path.join(c.dir, 'files.json'), path.join(c.dir, 'pyr.json')]; }],
   ['p242', 'G242', 'pyramid', T('sign-verify.mjs'), (c) => { c.w(`assignment/${V}/houses-S5.json`, { houses: [{ house: 'a', hex: '#B5651D', sig: `typed-${Math.floor(rnd() * 999)}` }], record: { tool: 'palette-assign', version: V, input_sha256: sha('x'), output_sha256: sha('y'), signed: true, signature: 'hand' } }); return ['--film', c.root, '--version', V]; }],
-  ['p243', 'G243', 'pyramid', T('measure/depth-order.mjs'), (c) => ['--film', c.root, '--shot', 'S4', '--version', V]],
-  ['p244', 'G244', 'pyramid', T('measure/detail-density.mjs'), (c) => ['--film', c.root, '--shot', 'S4', '--version', V]],
-  ['p245', 'G245', 'pyramid', T('measure/hue-spread.mjs'), (c) => ['--film', c.root, '--shot', 'S4', '--version', V]],
-  ['p246', 'G246', 'pyramid', T('measure/key-fill-ratio.mjs'), (c) => ['--film', c.root, '--shot', 'S4', '--version', V]],
+  ['p243', 'G243', 'pyramid', T('measure/shadow-hue.mjs'), (c) => [c.root, 'G243', 'shot:S1', V]],
+  ['p244', 'G244', 'pyramid', T('measure/char-match.mjs'), (c) => [c.root, 'G244', 'shot:S4', V]],
+  ['p245', 'G245', 'pyramid', T('measure/toon-shape.mjs'), (c) => [c.root, 'G245', 'shot:S4', V]],
+  ['p246', 'G246', 'pyramid', T('measure/wear-grime.mjs'), (c) => [c.root, 'G246', 'material:wall', V]],
   // the 12 bypass attempts
   ['b01', 'G212', 'bypass', T('palette-assign.mjs'), (c) => { c.w(`masks/${V}/S5/0001.ids.json`, { ids: [{ id: 'a', class: 'house' }, { id: 'b', class: 'house' }] }); c.w(`assignment/${V}/houses-S5.json`, { houses: [{ house: 'a', base: '#B5651D', hex: '#B5651D', sig: null }, { house: 'b', base: '#B8681F', hex: '#B8681F', sig: null }] }); return ['--film', c.root, '--shot', 'S5', '--version', V, '--check']; }],
   ['b02', 'G213', 'bypass', T('hero-material.mjs'), (c) => { c.w('shots/S4.json', manifest('S4', { swatches: { taxi: '#E0A800' } })); return ['--film', c.root, '--shot', 'S4', '--asset', 'taxi', '--version', V, '--value-ratio', '0.3']; }],
@@ -134,7 +134,7 @@ for (const [id, gate, family, tool, build] of CASES) {
   const c = mkCase(id);
   const args = build(c);
   const isPy = tool.endsWith('.py');
-  const toolAbs = tool.startsWith('acceptance-criteria/') ? path.join(c.lane, tool) : path.join(CORE, tool);
+  const toolAbs = tool.startsWith('film:') ? path.join(FILM_SRC, 'production/look', tool.slice(5)) : path.join(CORE, tool);
   fs.writeFileSync(path.join(c.dir, 'case.json'), JSON.stringify({ id, gate, family, tool, toolAbs, runner: isPy ? 'python' : 'node', argv: args, expect: { exit_nonzero: true } }, null, 1) + '\n');
 }
 
