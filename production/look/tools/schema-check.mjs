@@ -143,7 +143,7 @@ function postChecks(name, inst, ctx) { // returns [{ gate, msg }]
     const byId = {}; // frame keys may carry a label ("S1 indoor"): the id is the S-number prefix
     for (const [k, v] of Object.entries(inst.refs?.frames ?? {})) { const id = (k.match(/^S(?:10|[1-9])/) ?? [k])[0]; if (byId[id]) out.push({ gate: 'G226', msg: `frame ${id} appears twice` }); byId[id] = v; }
     const f = byId;
-    const want = resolveParams({ $param: 'look.film.style_frames', as: 'enum' }, params, 'G226');
+    const want = resolveParams({ $param: 'look.film.style_frames', as: 'enum' }, params, 'G226').map((s) => (s.match(/^S(?:10|[1-9])/) ?? [s])[0]);
     for (const s of want) if (!f[s]) out.push({ gate: 'G226', msg: `frame ${s} is missing` });
     if (Object.keys(f).length !== want.length) out.push({ gate: 'G226', msg: `${Object.keys(f).length} frames, needs ${want.length}` });
     if (f.S2 && f.S5 && f.S2.traffic_state === f.S5.traffic_state && f.S2.accent === f.S5.accent) out.push({ gate: 'G226', msg: 'S2 and S5 are equal in traffic state and accent colour' });

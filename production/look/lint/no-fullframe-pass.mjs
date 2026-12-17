@@ -10,6 +10,7 @@ const OK_PASS = /^(beauty|id|object-?id|depth|light)/i;
 
 run({
   gate: 'G222', name: 'no-fullframe-pass', exts: ['.mjs', '.js', '.json'],
+  skipFile: (rel) => /^schema\/[\w-]+\.schema\.json$/.test(rel), // the schemas are the files that forbid curves and LUTs
   about: 'Rejects: a curve, LUT, split tone or vignette in code or json; an addPass call or a passes[] entry with no mask id (beauty, id, depth and light passes are allowed); an import of the Layout light-grade.js.',
   code(rel, { code, strs, lines, lineAt }, push) {
     eachMatch(code, IDENT, lineAt, (m, ln) => push(ln, `full-frame pass code: ${m[0]}`));

@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs, context, fail, sha256, readJsonOpt } from './_lib.mjs';
 
 const G = 'G242';
+const QC_DATE_SENTINEL = '2000-01-01'; // placeholder date used only to find the qc folder
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const USAGE = `usage: node sign-verify.mjs [--film <film-root>] --version v001 --scratch <tester scratch dir> --tool-log <tool-calls.log> [--key-file <hmac key>] [--sign]
 Verifies every signature of the version in the assignment, hero material, rig, grade and report header files and re-runs the producing tool on the logged inputs in --scratch.
@@ -56,7 +57,7 @@ laneFiles(path.dirname(c.at('palette_file', { version: V })), (f) => f.endsWith(
 laneFiles(path.dirname(c.at('material_file', { material: 'x', version: V })), (f) => f.endsWith('.json')).forEach(addJson);
 addJson(c.at('rig_file', { version: V }));
 laneFiles(path.dirname(c.at('grade', { version: V, shot: 'S1' })), (f) => f.endsWith('.json')).forEach(addJson);
-const qcRoot = path.dirname(path.dirname(c.at('qc_log', { date: '2000-01-01', run: 'x', gate: 'x' })));
+const qcRoot = path.dirname(path.dirname(c.at('qc_log', { date: QC_DATE_SENTINEL, run: 'x', gate: 'x' })));
 for (const d of fs.existsSync(qcRoot) ? fs.readdirSync(qcRoot) : []) {
   const f = path.join(qcRoot, d, 'log.txt');
   if (!fs.existsSync(f)) continue;

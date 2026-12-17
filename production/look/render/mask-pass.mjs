@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // G7: the renderer writes every mask a gate reads: an object-ID pass, a depth pass and a light-only pass, for the frame measured. Never drawn by hand.
-// Browser side (three.js): import { createMaskPass } from './mask-pass.mjs'; const mp = createMaskPass(THREE, renderer, scene, camera, { width: 480, height: 854, sunDir });
+// Browser side (three.js): import { createMaskPass } from './mask-pass.mjs'; const mp = createMaskPass(THREE, renderer, scene, camera, { width: 480, height: 854, sunDir, clear });  // clear: the [r,g,b] of masks-spec.json key clear
 //   const passes = mp.render();   // { id: Uint8Array RGBA, depth: Uint8Array RGBA, light: Uint8Array RGBA, ids: [{ id, class, rgb }] }
 //   Objects are tagged with obj.userData.lookId and obj.userData.lookClass (character face hero accent metal sky house contact far near ...).
 // Node side: await writeMasks({ outDir, shot, frame, width, height, passes, skyMax })  -> masks/<version>/<shot>/<frame>.png (ID), <frame>.depth.png, <frame>.light.png, <frame>.ids.json (one per frame, never overwritten)
@@ -10,7 +10,8 @@
 export const MASK_CLASSES = ['character', 'face', 'hero', 'accent', 'metal', 'sky', 'house', 'contact', 'far', 'near', 'road', 'lamp'];
 const idRgb = (n) => [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 
-export function createMaskPass(THREE, renderer, scene, camera, { width, height, sunDir }) {
+export function createMaskPass(THREE, renderer, scene, camera, { width, height, sunDir, clear }) {
+  if (!Array.isArray(clear) || clear.length !== 3) throw new Error('createMaskPass needs clear: [r,g,b] 0-255 from masks-spec.json (key clear)');
   const rt = new THREE.WebGLRenderTarget(width, height, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true, samples: 0, type: THREE.UnsignedByteType });
   const idOf = (o) => { for (let p = o; p; p = p.parent) if (p.userData?.lookId) return { id: p.userData.lookId, cls: p.userData.lookClass ?? 'near' }; return null; };
   // vertex chain shared by depth and light: morph targets, skinning and instancing, so the passes see the same shape as the lit render
@@ -53,7 +54,7 @@ export function createMaskPass(THREE, renderer, scene, camera, { width, height, 
     });
     const prev = { tm: renderer.toneMapping, cs: renderer.outputColorSpace, rt: renderer.getRenderTarget(), bg: scene.background, fog: scene.fog, ac: renderer.getClearColor(new THREE.Color()), aa: renderer.getClearAlpha() };
     renderer.toneMapping = THREE.NoToneMapping; renderer.outputColorSpace = THREE.LinearSRGBColorSpace; scene.background = null; scene.fog = null;
-    renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 1); renderer.clear();
+    renderer.setRenderTarget(rt); renderer.setClearColor(new THREE.Color(clear[0] / 255, clear[1] / 255, clear[2] / 255), 1); renderer.clear();
     renderer.render(scene, camera);
     const buf = new Uint8Array(width * height * 4);
     renderer.readRenderTargetPixels(rt, 0, 0, width, height, buf);
