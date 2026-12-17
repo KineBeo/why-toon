@@ -24,11 +24,17 @@ export function propAt(C, id, f) {
   return { p: v.slice(0, 3), q: v.slice(3).map((x) => x / ql) };
 }
 export const propIds = (C) => Object.entries(allProps(C)).filter(([, o]) => o.pr && !o.pr.node).map(([k]) => k);
-export async function attachSiblings(C, T) {
-  const dir = path.join(T.film, 'production/animation/acting', T.shot), loaded = [], sib = {};
+export function siblingTakes(T) {
+  const dir = path.join(T.film, 'production/animation/acting', T.shot), out = [], pin = Object.fromEntries((process.env.SIBLING_VERSIONS || '').split(',').filter(Boolean).map((x) => x.split('=')));
   for (const ch of fs.existsSync(dir) ? fs.readdirSync(dir).sort() : []) { if (ch === T.character) continue;
-    const stepDir = path.join(dir, ch, T.step), pin = Object.fromEntries((process.env.SIBLING_VERSIONS || '').split(',').filter(Boolean).map((x) => x.split('='))),
+    const stepDir = path.join(dir, ch, T.step),
       vers = fs.existsSync(stepDir) ? fs.readdirSync(stepDir).filter((x) => /^v\d+$/.test(x) && fs.existsSync(path.join(stepDir, x, 'curves.json'))).sort() : [], ver = pin[ch] || vers[vers.length - 1]; if (!ver) continue; const cf = path.join(stepDir, ver, 'curves.json'); if (!fs.existsSync(cf)) continue;
+    out.push({ ch, ver, cf }); }
+  return out;
+}
+export async function attachSiblings(C, T) {
+  const loaded = [], sib = {};
+  for (const { ch, ver, cf } of siblingTakes(T)) {
     const t = J(cf); if (!t.props || !Object.keys(t.props).length || !t.anchor || t.anchor.object !== (C.take.anchor && C.take.anchor.object)) continue;
     if (t.frame_range[1] < C.take.frame_range[0] || t.frame_range[0] > C.take.frame_range[1]) continue;
     for (const [id, pr] of Object.entries(t.props)) if (!(C.take.props || {})[id]) { ownerOf(C, t, id); sib[id] = { pr, take: t, owner: `${ch} ${ver}` }; }
