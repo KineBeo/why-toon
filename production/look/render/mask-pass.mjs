@@ -32,13 +32,15 @@ export function createMaskPass(THREE, renderer, scene, camera, { width, height, 
     #endif`;
   const depthMat = new THREE.ShaderMaterial({
     uniforms: { nearD: { value: camera.near }, farD: { value: camera.far } },
-    vertexShader: `${VERT_HEAD}varying float vD; void main(){ ${VERT_SHAPE}
+    vertexShader: `${VERT_HEAD}varying float vD; void main(){
+${VERT_SHAPE}
       vec4 mv = modelViewMatrix * shapePos; vD = -mv.z; gl_Position = projectionMatrix * mv; }`,
     fragmentShader: 'varying float vD; uniform float nearD, farD; void main(){ float t = clamp((vD-nearD)/(farD-nearD),0.,1.); float hi = floor(t*255.)/255.; float lo = fract(t*255.); gl_FragColor = vec4(hi, lo, 0., 1.); }',
   });
   const lightMat = new THREE.ShaderMaterial({
     uniforms: { sun: { value: new THREE.Vector3(...sunDir).normalize() } },
-    vertexShader: `${VERT_HEAD}varying vec3 vN; void main(){ ${VERT_SHAPE}
+    vertexShader: `${VERT_HEAD}varying vec3 vN; void main(){
+${VERT_SHAPE}
       vN = normalize(mat3(modelMatrix) * shapeNormal); gl_Position = projectionMatrix * modelViewMatrix * shapePos; }`,
     fragmentShader: 'varying vec3 vN; uniform vec3 sun; void main(){ float l = dot(normalize(vN), sun) > 0. ? 1. : 0.; gl_FragColor = vec4(1., l, 0., 1.); }',
   });
