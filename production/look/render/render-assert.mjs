@@ -69,21 +69,22 @@ export function assertRenderer(renderer, scene, camera, params) {
   const sz = renderer.getSize ? renderer.getSize({ set(a, b) { this.x = a; this.y = b; }, x: 0, y: 0 }) : { x: renderer.domElement?.width, y: renderer.domElement?.height };
   const pr = renderer.getPixelRatio ? renderer.getPixelRatio() : 1;
   if (Math.round(sz.x * pr) !== w || Math.round(sz.y * pr) !== h) refuse('G233', `drawing buffer is ${Math.round(sz.x * pr)}x${Math.round(sz.y * pr)}, the review size is ${w}x${h}`);
-  const textures = [];
+  const textures = [], bad = [];
   const seen = new Set();
   scene.traverse((o) => {
     for (const m of [].concat(o.material ?? [])) {
       if (!m || seen.has(m)) continue; seen.add(m);
       for (const s of COLOUR_SLOTS) if (m[s]) {
         textures.push({ slot: `${m.name ?? ''}.${s}`, kind: 'colour', colorSpace: m[s].colorSpace });
-        if (m[s].colorSpace !== 'srgb') refuse('G233', `colour texture ${m.name ?? ''}.${s} is tagged "${m[s].colorSpace}", must be srgb`);
+        if (m[s].colorSpace !== 'srgb') bad.push(`colour texture ${m.name ?? ''}.${s} is tagged "${m[s].colorSpace}", must be srgb`);
       }
       for (const s of DATA_SLOTS) if (m[s]) {
         textures.push({ slot: `${m.name ?? ''}.${s}`, kind: 'data', colorSpace: m[s].colorSpace });
-        if (m[s].colorSpace === 'srgb') refuse('G233', `data texture ${m.name ?? ''}.${s} is tagged srgb, must be linear`);
+        if (m[s].colorSpace === 'srgb') bad.push(`data texture ${m.name ?? ''}.${s} is tagged srgb, must be linear`);
       }
     }
   });
+  if (bad.length) refuse('G233', `${bad.length} texture(s) mis-tagged: ${bad.join('; ')}`);   // all at once, so one fix round covers every texture
   lines.push({ gate: 'G233', kind: 'pipeline', tone_map: tm, exposure: renderer.toneMappingExposure, output_space: renderer.outputColorSpace, textures, renderer_sha256: params.rendererSha256 ?? null });
   if (params.sun) {
     const dirs = [];
