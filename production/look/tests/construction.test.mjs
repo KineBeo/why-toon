@@ -139,7 +139,7 @@ test('G216 sun-rig picks ONE azimuth for a scene: two bridge shots get the same 
   t.assert.equal(rig.master.scenes.bridge.sun_azimuth_deg, rig.shots.S2.sun_azimuth_deg);
   t.assert.equal(rig.shots.S2.sun_trim_deg, 0);
   for (const s of ['S2', 'S3']) t.assert.ok(rig.shots[s].key_angle_deg >= 30 && rig.shots[s].key_angle_deg <= 60);
-  t.assert.equal(rig.shots.S2.lights.find((l) => l.kind === 'sky').azimuth_deg, rig.master.scenes.bridge.sun_azimuth_deg);
+  t.assert.equal(rig.shots.S2.lights.find((l) => l.kind === 'sky').azimuth_deg, rig.shots.S2.sun_azimuth_deg);
   passed(t, sunRig(f, 'S2', '--check'), 'G216');
 }));
 test('G216 sun-rig trims a shot toward the band inside the K12 allowance and passes', withFilm((t, f) => {
@@ -162,6 +162,14 @@ test('G216 sun-rig --check fails two shots of one scene with a 90 deg sun gap an
   const one = (az) => ({ sun_elevation_deg: 28, sun_azimuth_deg: az, ao: true, lights: [l('sun', 5800, 3), l('sky', 6500, 1), l('fill', 6500, 1), l('rim', 6000, 1)] });
   f.write(`lighting/${V}/rig.json`, { shots: { S2: one(135), S3: one(225) } });   // both 45 deg from the camera side (180), on opposite sides
   refused(t, sunRig(f, 'S3', '--check'), 'G216', 'S3 and S2.*90 deg');
+}));
+test('G216 sun-rig --check fails a sky azimuth more than 5 deg from the sun (SOP 07 K4)', withFilm((t, f) => {
+  f.write('shots/S4.json', manifest('S4'));
+  passed(t, sunRig(f, 'S4'), 'G216');
+  const rig = JSON.parse(fs.readFileSync(sunPath(f), 'utf8'));
+  rig.shots.S4.lights.find((l) => l.kind === 'sky').azimuth_deg += 20;
+  fs.writeFileSync(sunPath(f), JSON.stringify(rig));
+  refused(t, sunRig(f, 'S4', '--check'), 'G216', 'sky azimuth');
 }));
 test('G216 sun-rig fails with the key name when look.film.sun_trim_max_deg is missing', withFilm((t, f) => {
   f.write('shots/S4.json', manifest('S4'));

@@ -8,7 +8,7 @@ const G = 'G216';
 const USAGE = `usage: node sun-rig.mjs [--film <film-root>] --shot S4 --version v001 [--elevation 28] [--hdri-azimuth <deg>] [--lamps id,id]
 With --check [--shot S]: re-reads rig.json (all shots without --shot) against the bands.
 Merges one shot into lighting/<version>/rig.json: sun, sky, fill, rim and each named lamp. --elevation defaults to look.film.sun_elevation and is refused outside its tolerance.
-One sun azimuth per scene (key look.film.sun_scenes, SOP 07 K4): it is the azimuth that puts most shots of the scene inside the key band look.film.key_angle (30 to 60 deg from the camera side), and the sky/HDRI azimuth equals it. --hdri-azimuth or key look.film.hdri_sun_azimuth_deg overrides the scene pick. A shot outside the band trims its sun toward the band by at most look.film.sun_trim_max_deg (SOP 07 K12); still outside, it prints BACKLIT and --check fails (needs Layout staging or a viewer decision). The camera is never changed.
+One sun azimuth per scene (key look.film.sun_scenes, SOP 07 K4): it is the azimuth that puts most shots of the scene inside the key band after the allowed trim look.film.key_angle (30 to 60 deg from the camera side), and the sky/HDRI azimuth equals the shot's (trimmed) sun azimuth, within 5 deg (K4). --hdri-azimuth or key look.film.hdri_sun_azimuth_deg overrides the scene pick. A shot outside the band trims its sun toward the band by at most look.film.sun_trim_max_deg (SOP 07 K12); still outside, it prints BACKLIT and --check fails (needs Layout staging or a viewer decision). The camera is never changed.
 A lamp is written only for an object the shot manifest lists as lamp or window. There is no colour argument. Exit 0 on pass; exit 1 with "FAIL G216 <reason>".`;
 const a = parseArgs(process.argv.slice(2), { value: ['film', 'shot', 'version', 'elevation', 'hdri-azimuth', 'lamps'], bool: ['check'] }, G, USAGE);
 if (!a.version || (!a.shot && !a.check)) fail(G, 'needs --shot and --version');
@@ -46,13 +46,18 @@ const trimMax = paramNum(params, 'look.film.sun_trim_max_deg', G);
 const scenes = Object.fromEntries(String(param(params, 'look.film.sun_scenes', G).text).split(';').map((x) => x.trim()).filter(Boolean).map((x) => { const [n, l = ''] = x.split(':'); return [n.trim(), l.trim().split(/\s+/).filter(Boolean)]; }));
 const sceneOf = (shot) => Object.keys(scenes).find((n) => scenes[n].includes(shot)) ?? fail(G, `look.film.sun_scenes has no scene for ${shot}`);
 const kaOf = (azimuth, side) => Math.abs(wrap180(azimuth - side));
-// the scene azimuth: whole degrees, most shots inside the band, then the smallest sum of distances to the band middle, then the lowest azimuth
+// the scene azimuth: whole degrees; most shots reaching the band after a trim <= trimMax, then the smallest total trim, then most style-frame shots in band, then the smallest distance of the shots to the band middle, then the lowest azimuth
+const styleShots = new Set((paramOpt(params, 'look.film.style_frames')?.text ?? '').match(/\bS\d+\b/g) ?? []);
 const pickSceneAz = (sides) => {
-  const mid = (kaLo + kaHi) / 2; let best = null;
+  let best = null;
   for (let d = 0; d < 360; d++) {
-    let n = 0, dist = 0;
-    for (const sd of sides) { const k = kaOf(d, sd); if (k >= kaLo && k <= kaHi) { n++; dist += Math.abs(k - mid); } }
-    if (!best || n > best.n || (n === best.n && dist < best.dist - 1e-9)) best = { d, n, dist };
+    let n = 0, trim = 0, style = 0, mid = 0;
+    for (const [shot, sd] of sides) {
+      const k = kaOf(d, sd), need = k < kaLo ? kaLo - k : k > kaHi ? k - kaHi : 0;
+      if (need <= trimMax + 1e-9) { n++; trim += need; mid += Math.abs(k - (kaLo + kaHi) / 2); if (styleShots.has(shot)) style++; }
+    }
+    const better = !best || n > best.n || (n === best.n && (trim < best.trim - 1e-9 || (Math.abs(trim - best.trim) <= 1e-9 && (style > best.style || (style === best.style && mid < best.mid - 1e-9)))));
+    if (better) best = { d, n, trim, style, mid };
   }
   return best.d;
 };
@@ -88,6 +93,8 @@ if (a.check) { // re-read the rig of one shot (or all shots): elevation, kelvin 
     if (cam === null || !Number.isFinite(r.sun_azimuth_deg)) fail(G, `${s} key angle cannot be measured: ${cam === null ? 'the shot manifest has no camera azimuth' : 'rig.json has no sun_azimuth_deg'}`);
     const ka = Math.abs(wrap180(r.sun_azimuth_deg - (cam + 180)));
     if (ka < kaLo || ka > kaHi) backlitLines.push({ line: backlit(s, ka, sceneOf(s)), msg: `${s} key angle ${ka.toFixed(0)} deg from the camera side is outside ${kaLo} to ${kaHi}${ka > 90 ? ' (the sun is behind the subject, backlight)' : ''}` });
+    const sky = r.lights.find((l) => l.kind === 'sky');
+    if (sky && Math.abs(wrap180(sky.azimuth_deg - r.sun_azimuth_deg)) > 5) fail(G, `${s} sun azimuth ${r.sun_azimuth_deg} and sky azimuth ${sky.azimuth_deg} differ by more than 5 deg (SOP 07 K4)`);
     for (const l of r.lights) if (!('sig' in l)) fail(G, `${s} light ${l.id} has no signature slot (hand-set light)`);
   }
   for (const b of backlitLines) console.log(b.line);
@@ -109,7 +116,7 @@ if (camAz === null) fail(G, `${a.shot} manifest has neither camera.pos+target no
 const camSide = (camAz + 180) % 360;
 const scene = sceneOf(a.shot);
 const sidesOf = Object.fromEntries(scenes[scene].map((s) => [s, s === a.shot ? camSide : (() => { const m = readJsonOpt(c.at('shot_manifest', { shot: s })); const ca = camAzOf(m?.camera); return ca === null ? null : (ca + 180) % 360; })()]).filter(([, v]) => v !== null));
-if (az === null) az = pickSceneAz(Object.values(sidesOf));   // no azimuth given: the scene pick
+if (az === null) az = pickSceneAz(Object.entries(sidesOf));   // no azimuth given: the scene pick
 const sceneAz = az;
 const trim = trimOf(sceneAz, camSide);
 az = ((sceneAz + trim) % 360 + 360) % 360;
@@ -121,7 +128,7 @@ const sunAngularDeg = 0.53;
 
 const lights = [
   { id: 'sun', kind: 'sun', kelvin: kelvin.sun, color: kelvinToRgb(kelvin.sun), intensity: key, direction: dir, shadow: { radius: Number((sunAngularDeg * shadowPxPerDeg).toFixed(3)), bias: -0.0005 } },
-  { id: 'sky', kind: 'sky', hdri: 'morning', azimuth_deg: sceneAz, intensity: 1 },
+  { id: 'sky', kind: 'sky', hdri: 'morning', azimuth_deg: az, intensity: 1 },
   { id: 'fill', kind: 'fill', kelvin: kelvin.fill, color: kelvinToRgb(kelvin.fill), intensity: Number((0.35 * key).toFixed(3)) },
   { id: 'rim', kind: 'rim', kelvin: kelvin.rim, color: kelvinToRgb(kelvin.rim), intensity: Number((0.6 * key).toFixed(3)) },
 ];
