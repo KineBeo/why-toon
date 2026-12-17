@@ -955,6 +955,13 @@
      "G1",
      "G16"
     ]
+   },
+   "frame_png_final": {
+    "path": "frames/{version}/{shot}/final/{frame}.png",
+    "step": "03",
+    "gates": [
+     "G75"
+    ]
    }
   }
  },
