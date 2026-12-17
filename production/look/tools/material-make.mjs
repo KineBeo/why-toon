@@ -10,14 +10,16 @@ import { readImage, lin1 } from './measure/_img2.mjs';
 const G = 'G215';
 const USAGE = `usage: node material-make.mjs [--film <film-root>] --material <id> --kind asphalt|concrete|brick|plaster|metal|other --version v001 --glb <handoff.glb>
        --albedo <file> [--normal <file>] [--roughness-map <file>] [--orm <file>] [--detail <file>] [--scale-m <m per tile>] [--layers 2..4] [--roughness 0.8] [--lods LOD0,LOD1,LOD2 material ids, all equal]
-       [--uv-mode triplanar|uv] [--ramp default|<toon ramp>] [--ink] [--distance near|mid|far] [--anisotropy 4..16] [--source-row <PBR database row> | --source-photo <ref id>]
+       [--uv-mode triplanar|uv] [--ramp default|<toon ramp>] [--decals <id>:<kind>:<png>[:opacity],...] [--ink] [--distance near|mid|far] [--anisotropy 4..16] [--source-row <PBR database row> | --source-photo <ref id>]
 There is no colour argument: baseColor is the measured mean of the albedo map (SOP 04 K3), so the colour lives in the map (Layout: an albedo map turns baseColor white).
 --orm is one packed map, glTF order r occlusion, g roughness, b metallic (SOP 04 K10); it is written to the roughness slot with packed: true.
 The surface area is measured on the handoff mesh (--glb), never read from a manifest field.
 Over 1 m2: macro variation, detail map and triplanar node are all written (look.film.large_surface_layers = 3). Fewer than look.film.large_surface_min_layers layers: refused.
+--decals (SOP 05 K7): story detail over the base material, each an sRGB PNG with alpha, kind marking|crossing|sign|stain|crack|wear|story;
+copied to tree key resource_decal; more than look.film.decal_max decals: refused (G104).
 With --check (needs only --material --version): re-reads the made material file against the same rules.
 Writes resource-pack/<version>/materials/<material>.json. Exit 0 on pass; exit 1 with "FAIL G215 <reason>".`;
-const a = parseArgs(process.argv.slice(2), { value: ['film', 'material', 'kind', 'version', 'glb', 'albedo', 'normal', 'roughness-map', 'orm', 'detail', 'scale-m', 'layers', 'roughness', 'lods', 'uv-mode', 'ramp', 'distance', 'anisotropy', 'source-row', 'source-photo'], bool: ['check', 'ink'] }, G, USAGE);
+const a = parseArgs(process.argv.slice(2), { value: ['film', 'material', 'kind', 'version', 'glb', 'albedo', 'normal', 'roughness-map', 'orm', 'detail', 'scale-m', 'layers', 'roughness', 'lods', 'uv-mode', 'ramp', 'distance', 'anisotropy', 'source-row', 'source-photo', 'decals'], bool: ['check', 'ink'] }, G, USAGE);
 for (const k of a.check ? ['material', 'version'] : ['material', 'kind', 'version', 'glb', 'albedo']) if (!a[k]) fail(G, `needs --${k}`);
 const c = context(a, G);
 const params = loadParams(c);
@@ -27,6 +29,8 @@ const maxLayers = paramNum(params, 'look.s04.k07_detail_and_macro_layers.n2', G)
 const roughMin = paramNum(params, 'look.film.rough_min', G);
 const specMax = paramNum(params, 'look.pyr.specular_scale_max', G);
 const f0Max = paramNum(params, 'look.pyr.dielectric_f0_max', G);
+const decalMax = paramNum(params, 'look.film.decal_max', 'G104');
+const DECAL_KINDS = ['marking', 'crossing', 'sign', 'stain', 'crack', 'wear', 'story'];
 
 if (a.check) { // re-read a made material: the factory made it, layer floor, large-surface layers, one material id over the LODs
   const m = readJsonOpt(c.at('material_file', { material: a.material, version: a.version }));
@@ -38,9 +42,23 @@ if (a.check) { // re-read a made material: the factory made it, layer floor, lar
   const l = m.lods ?? {};
   if (!(l.LOD0 === m.id && l.LOD1 === m.id && l.LOD2 === m.id)) fail('G106', `${a.material} LOD material ids differ`);
   if (!(m.three?.roughness >= roughMin)) fail(G, `${a.material} roughness is under ${roughMin}`);
+  if ((m.decals ?? []).length > decalMax) fail('G104', `${a.material} has ${m.decals.length} decals, decalMax ${decalMax}`);
   console.log(`PASS ${G} ${a.material} ${n} layers re-read`);
   process.exit(0);
 }
+const decalSpecs = (a.decals ? a.decals.split(',') : []).map((d) => { // id:kind:png[:opacity], parsed before any write
+  const [id, kind, file, op] = d.split(':');
+  if (!/^[a-z][a-z0-9_]{1,23}$/.test(id ?? '')) fail('G104', `decal id "${id}" is not a tree decal name`);
+  if (!DECAL_KINDS.includes(kind)) fail('G104', `decal ${id} kind "${kind}" is not one of ${DECAL_KINDS.join('|')}`);
+  if (!file || !fs.existsSync(file)) fail('G104', `decal ${id} map ${file} does not exist`);
+  const b = fs.readFileSync(file);
+  if (b.readUInt32BE(0) !== 0x89504e47 || ![4, 6].includes(b[25])) fail('G104', `decal ${id} map is not a PNG with alpha`);
+  const opacity = op === undefined ? 1 : Number(op);
+  if (!(opacity >= 0 && opacity <= 1)) fail('G104', `decal ${id} opacity ${op} is outside 0 to 1`);
+  return { id, kind, file, opacity };
+});
+if (decalSpecs.length > decalMax) fail('G104', `${decalSpecs.length} decals, decalMax ${decalMax} (SOP 05 K7)`);
+if (new Set(decalSpecs.map((d) => d.id)).size !== decalSpecs.length) fail('G104', 'two decals share one id');
 const asset = loadAsset(a.glb, undefined, G);
 const area = meshArea(asset);
 const large = area > 1;
@@ -127,6 +145,11 @@ const mat = {
   provenance: { source: 'Poly Haven', maps: provMaps },
   three: { type: 'MeshStandardMaterial', roughness: rough, metalness: a.kind === 'metal' ? 1 : 0, specularIntensity: specMax, dielectric_f0_max: f0Max },
   lods: { LOD0: lods[0], LOD1: lods[1], LOD2: lods[2] },
+  decals: decalSpecs.length ? decalSpecs.map((d) => {
+    const dest = c.at('resource_decal', { version: a.version, material: a.material, decal: d.id });
+    if (path.resolve(d.file) !== path.resolve(dest)) { fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.copyFileSync(d.file, dest); }
+    return { id: d.id, kind: d.kind, map: { path: path.relative(c.laneDir, dest).split(path.sep).join('/'), colorSpace: 'srgb' }, opacity: d.opacity };
+  }) : undefined,
 };
 const bytes = JSON.stringify(mat, null, 1) + '\n';
 mat.record = unsignedRecord('material-make', a.version, sha256(`${a.material}|${asset.handoffHash}|${layers}|${tileM}|${rough}`), bytes);

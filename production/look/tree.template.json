@@ -163,6 +163,7 @@
   ],
   "ac_version": "v[0-9]{1,2}",
   "mapkind": "(albedo|normal|roughness|metalness|wear|grime|curvature|ao)",
+  "decal": "[a-z][a-z0-9_]{1,23}",
   "golden_id": [
    "rick-VS1Z_Q-Klt8",
    "rick-7xS87iActkU",
@@ -549,6 +550,13 @@
      "G64",
      "G89",
      "G99"
+    ]
+   },
+   "resource_decal": {
+    "path": "resource-pack/{version}/textures/{material}-decal-{decal}.png",
+    "step": "05",
+    "gates": [
+     "G104"
     ]
    },
    "resource_provenance": {

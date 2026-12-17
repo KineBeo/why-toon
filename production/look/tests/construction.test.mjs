@@ -294,6 +294,26 @@ test('G82 material-make refuses a metal with no database row or photo (SOP 04 K3
 test('G215 material-make refuses anisotropy outside the SOP 04 K8 band', withFilm((t, f) => {
   refused(t, mm(f, mmFilm(f), ['--anisotropy', '32']), 'G215', 'anisotropy');
 }));
+// G104 + G221 material-make --decals (SOP 05 K7): decals copied to tree key resource_decal, schema-valid; over decalMax, no alpha, a bad kind: refused
+test('G104 material-make writes decals at the resource_decal path and the material passes G221', withFilm((t, f) => {
+  const x = mmFilm(f), d = f.write('../../dash.png', png(8, 8, (u) => [243, 241, 234, u < 2 ? 255 : 0], true));
+  passed(t, mm(f, x, ['--decals', `lane_dash:marking:${d}:0.9`]), 'G215');
+  const m = JSON.parse(fsMM.readFileSync(path.join(f.root, `production/look/resource-pack/${V}/materials/mm_plain.json`), 'utf8'));
+  t.assert.deepStrictEqual(m.decals, [{ id: 'lane_dash', kind: 'marking', map: { path: `resource-pack/${V}/textures/mm_plain-decal-lane_dash.png`, colorSpace: 'srgb' }, opacity: 0.9 }]);
+  t.assert.ok(fsMM.existsSync(path.join(f.root, 'production/look', m.decals[0].map.path)));
+  passed(t, run('tools/schema-check.mjs', ['--film', f.root, '--schema', 'material', '--version', V, '--material', 'mm_plain']), 'G221');
+}));
+test('G104 material-make refuses more decals than look.film.decal_max', withFilm((t, f) => {
+  const x = mmFilm(f), d = f.write('../../dash.png', png(4, 4, () => [243, 241, 234, 255], true));
+  const many = Array.from({ length: 5 }, (_, i) => `d${i}x:marking:${d}`).join(',');
+  refused(t, mm(f, x, ['--decals', many]), 'G104', 'decalMax');
+  t.assert.ok(!fsMM.existsSync(path.join(f.root, `production/look/resource-pack/${V}/materials/mm_plain.json`)), 'a refused run writes no material');
+}));
+test('G104 material-make refuses a decal map with no alpha and a decal kind outside the schema', withFilm((t, f) => {
+  const x = mmFilm(f), rgb = f.write('../../rgb.png', png(4, 4, () => [243, 241, 234])), rgba = f.write('../../rgba.png', png(4, 4, () => [1, 2, 3, 255], true));
+  refused(t, mm(f, x, ['--decals', `lane_dash:marking:${rgb}`]), 'G104', 'alpha');
+  refused(t, mm(f, x, ['--decals', `lane_dash:graffiti:${rgba}`]), 'G104', 'kind');
+}));
 test('G215 material-make refuses --orm and --roughness-map together', withFilm((t, f) => {
   const x = mmFilm(f); refused(t, mm(f, x, ['--orm', x.orm, '--roughness-map', x.orm]), 'G215', 'both');
 }));
