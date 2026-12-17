@@ -6,12 +6,14 @@ import path from 'node:path';
 import { parseArgs, context, loadParams, param, paramNum, fail, sha256, writeFileMk, unsignedRecord, toolCall, readJsonOpt } from './_lib.mjs';
 import { loadAsset, meshArea } from './look-load.mjs';
 import { readImage, lin1 } from './measure/_img2.mjs';
+import { bakeSeamless, tileStats } from './tile-bake.mjs';
+import { encodePng } from '../render/mask-pass.mjs';
 
 const G = 'G215';
 const USAGE = `usage: node material-make.mjs [--film <film-root>] --material <id> --kind asphalt|concrete|brick|plaster|metal|other --version v001 --glb <handoff.glb>
        --albedo <file> [--normal <file>] [--roughness-map <file>] [--orm <file>] [--detail <file>] [--scale-m <m per tile>] [--layers 2..4] [--roughness 0.8] [--lods LOD0,LOD1,LOD2 material ids, all equal]
        [--uv-mode triplanar|uv] [--ramp default|<toon ramp>] [--decals <id>:<kind>:<png>[:opacity],...] [--place <id>=<cx>,<cz>,<w>,<d>[,<rotDeg>];...] [--ink]
-       [--macro <grey png> [--macro-m 10..60, default 23] [--macro-strength 0..1, default 0.35]]
+       [--macro <grey png> [--macro-m 10..60, default 23] [--macro-strength 0..1, default 0.35]] [--seamless]
        node material-make.mjs [--film <film-root>] --material <id> --version v001 --add [--macro ...] [--decals ...] [--place ...]   (adds to a factory-made material, keeps the rest) [--distance near|mid|far] [--anisotropy 4..16] [--source-row <PBR database row> | --source-photo <ref id>]
 There is no colour argument: baseColor is the measured mean of the albedo map (SOP 04 K3), so the colour lives in the map (Layout: an albedo map turns baseColor white).
 --orm is one packed map, glTF order r occlusion, g roughness, b metallic (SOP 04 K10); it is written to the roughness slot with packed: true.
@@ -22,9 +24,11 @@ copied to tree key resource_decal; more than look.film.decal_max decals: refused
 --macro (SOP 04 K7 macro variation): one grey map (r = g = b, mean 0.5 +- 0.03, linear) laid from above in world xz at --macro-m metres per tile;
 Layout multiplies the albedo by mix(1, macro * 2, strength). Needs an albedo map and a provenance entry. Copied to tree key resource_map (mapkind macro).
 --place gives a decal of this run (or one the material already has, with --add) one world rectangle: center [cx, cz], size [w, d] metres, rotation about up.
+--seamless (SOP 04 K2 K6, G81 G86): bakes the albedo map (tools/tile-bake.mjs): the scan's low-frequency light is divided out with a wrap-around blur, so no
+brighter border repeats as a line every tile, and texels under the albedo floor are lifted to it with their hue kept. With --add it re-bakes the material's own albedo.
 With --check (needs only --material --version): re-reads the made material file against the same rules.
 Writes resource-pack/<version>/materials/<material>.json. Exit 0 on pass; exit 1 with "FAIL G215 <reason>".`;
-const a = parseArgs(process.argv.slice(2), { value: ['film', 'material', 'kind', 'version', 'glb', 'albedo', 'normal', 'roughness-map', 'orm', 'detail', 'scale-m', 'layers', 'roughness', 'lods', 'uv-mode', 'ramp', 'distance', 'anisotropy', 'source-row', 'source-photo', 'decals', 'macro', 'macro-m', 'macro-strength', 'place'], bool: ['check', 'ink', 'add'] }, G, USAGE);
+const a = parseArgs(process.argv.slice(2), { value: ['film', 'material', 'kind', 'version', 'glb', 'albedo', 'normal', 'roughness-map', 'orm', 'detail', 'scale-m', 'layers', 'roughness', 'lods', 'uv-mode', 'ramp', 'distance', 'anisotropy', 'source-row', 'source-photo', 'decals', 'macro', 'macro-m', 'macro-strength', 'place'], bool: ['check', 'ink', 'add', 'seamless'] }, G, USAGE);
 for (const k of a.check || a.add ? ['material', 'version'] : ['material', 'kind', 'version', 'glb', 'albedo']) if (!a[k]) fail(G, `needs --${k}`);
 const c = context(a, G);
 const params = loadParams(c);
@@ -71,6 +75,18 @@ const provEntry = (f) => { // G91: every source map has a Poly Haven provenance 
   if (e.source !== 'Poly Haven') fail('G91', `${path.basename(f)} source is "${e.source}", not Poly Haven`);
   return { file: path.basename(f), id: e.id ?? null, source: e.source, author: e.author ?? null, licence: e.licence ?? e.license ?? null, url: e.url ?? null };
 };
+const meanHex = (file) => { // SOP 04 K3: base colour = linear mean of the albedo texels, back to sRGB hex
+  const img = readImage(file, c, G), acc = [0, 0, 0]; let n = 0;
+  for (let i = 0; i < img.rgba.length; i += 4) { for (let k = 0; k < 3; k++) acc[k] += lin1(img.rgba[i + k]); n++; }
+  const srgb = (v) => Math.round(255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055));
+  return '#' + acc.map((v) => srgb(v / n).toString(16).padStart(2, '0')).join('').toUpperCase();
+};
+const [albFloor, albCeil] = [paramNum(params, 'look.s04.k02_albedo_range.n1', G), paramNum(params, 'look.s04.k02_albedo_range.n2', G)];
+async function bakeFile(src, dest) { // --seamless: flatten the scan's low-frequency light and lift texels under the floor; prints the before/after numbers
+  const img = readImage(src, c, G), before = tileStats(img, { floor: albFloor, ceil: albCeil }), out = bakeSeamless(img, { floor: albFloor, ceil: albCeil }), after = tileStats(out, { floor: albFloor, ceil: albCeil });
+  fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, await encodePng(out.w, out.h, out.rgba));
+  console.log(`BAKE ${path.basename(dest)} border-interior ${before.borderMinusInterior.toFixed(1)} -> ${after.borderMinusInterior.toFixed(1)} luma, in range ${before.inRangePct.toFixed(1)} -> ${after.inRangePct.toFixed(1)} %`);
+}
 const macroMap = (spec) => { // copy to resource_map mapkind macro; the material stores the canonical path
   const dest = c.at('resource_map', { version: a.version, material: a.material, mapkind: 'macro' });
   if (path.resolve(spec.file) !== path.resolve(dest)) { fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.copyFileSync(spec.file, dest); }
@@ -121,7 +137,7 @@ const writeDecal = (d) => {
   return { id: d.id, kind: d.kind, map: { path: path.relative(c.laneDir, dest).split(path.sep).join('/'), colorSpace: 'srgb' }, opacity: d.opacity };
 };
 if (a.add) { // add a macro map, decals or placements to a factory-made material; every other field stays as the factory wrote it
-  if (!macro && !decalSpecs.length && !Object.keys(place).length) fail(G, '--add needs --macro, --decals or --place');
+  if (!macro && !decalSpecs.length && !Object.keys(place).length && !a.seamless) fail(G, '--add needs --macro, --decals, --place or --seamless');
   const file = c.at('material_file', { material: a.material, version: a.version });
   const m = readJsonOpt(file);
   if (!m) fail(G, `no material file for ${a.material} ${a.version}`);
@@ -134,9 +150,13 @@ if (a.add) { // add a macro map, decals or placements to a factory-made material
   const decals = applyPlace([...old, ...decalSpecs.map(writeDecal)], place);
   if (macro) { m.maps.macro = macroMap(macro); m.provenance = { ...(m.provenance ?? { source: 'Poly Haven' }), maps: { ...(m.provenance?.maps ?? {}), macro: macroProv } }; }
   if (decals.length) m.decals = decals;
+  if (a.seamless) {
+    if (!m.maps?.albedo?.path) fail(G, `${a.material} has no albedo map to bake`);
+    const af = path.join(c.laneDir, m.maps.albedo.path); await bakeFile(af, af); m.maps.albedo.baked = 'seamless'; m.baseColor = meanHex(af);
+  }
   delete m.record;
   const bytes = JSON.stringify(m, null, 1) + '\n';
-  m.record = unsignedRecord('material-make', a.version, sha256(`${a.material}|add|${macro ? `${macro.metresPerTile}|${macro.strength}` : ''}|${JSON.stringify(decals)}`), bytes);
+  m.record = unsignedRecord('material-make', a.version, sha256(`${a.material}|add|${a.seamless ? 'seamless|' : ''}${macro ? `${macro.metresPerTile}|${macro.strength}` : ''}|${JSON.stringify(decals)}`), bytes);
   writeFileMk(file, JSON.stringify(m, null, 1) + '\n');
   toolCall('material-make', process.argv.slice(2));
   console.log(`PASS ${G} ${a.material} added${macro ? ` macro ${macro.metresPerTile} m x ${macro.strength}` : ''}${decalSpecs.length ? ` ${decalSpecs.length} decals` : ''}${Object.keys(place).length ? ` ${Object.keys(place).length} placements` : ''}, wrote ${file}`);
@@ -185,12 +205,6 @@ const mapTex = (file, space, mapkind) => {
   const dest = c.at('resource_map', { version: a.version, material: a.material, mapkind });
   if (path.resolve(file) !== path.resolve(dest)) { fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.copyFileSync(file, dest); }
   return { file: path.basename(dest), path: path.relative(c.laneDir, dest).split(path.sep).join('/'), colorSpace: space, size };
-};
-const meanHex = (file) => { // SOP 04 K3: base colour = linear mean of the albedo texels, back to sRGB hex
-  const img = readImage(file, c, G), acc = [0, 0, 0]; let n = 0;
-  for (let i = 0; i < img.rgba.length; i += 4) { for (let k = 0; k < 3; k++) acc[k] += lin1(img.rgba[i + k]); n++; }
-  const srgb = (v) => Math.round(255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055));
-  return '#' + acc.map((v) => srgb(v / n).toString(16).padStart(2, '0')).join('').toUpperCase();
 };
 if (a.orm && a['roughness-map']) fail(G, '--orm and --roughness-map both fill the roughness slot; pass one');
 const uvMode = a['uv-mode'] ?? 'triplanar';

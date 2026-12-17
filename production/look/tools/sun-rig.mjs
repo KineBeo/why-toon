@@ -80,12 +80,14 @@ const pickSceneAz = (sides) => {
   }
   return best.d;
 };
-// the trim of one shot: toward the band, at most trimMax
-const trimOf = (sceneAz, side) => {
+// SOP 07 K4 (lead 17/12): consecutive shots of one scene differ by at most SCENE_STEP_DEG, so a shot trims at most half of it; trimMax applies only to a one-shot scene
+export const SCENE_STEP_DEG = 5;
+// the trim of one shot: toward the band, at most trimMax (half the scene step when the scene has more shots)
+const trimOf = (sceneAz, side, cap = trimMax) => {
   const k = kaOf(sceneAz, side);
   if (k >= kaLo && k <= kaHi) return 0;
   const need = k < kaLo ? kaLo - k : k - kaHi;
-  const t = Math.min(need, trimMax), dist = (x) => { const q = kaOf(x, side); return q < kaLo ? kaLo - q : q > kaHi ? q - kaHi : 0; };
+  const t = Math.min(need, cap), dist = (x) => { const q = kaOf(x, side); return q < kaLo ? kaLo - q : q > kaHi ? q - kaHi : 0; };
   return dist(sceneAz + t) <= dist(sceneAz - t) ? t : -t;
 };
 const backlit = (shot, ka, scene) => `BACKLIT ${shot} key angle ${Math.round(ka)} deg (scene ${scene}): needs Layout staging (SOP 04, 05) or a viewer decision`;
@@ -138,12 +140,14 @@ if (a.check) { // re-read the rig of one shot (or all shots): elevation, kelvin 
   }
   for (const b of backlitLines) console.log(b.line);
   if (backlitLines.length) fail(G, backlitLines.map((b) => b.msg).join('; '));
-  // one shadow direction per scene (SOP 07 K4): two shots of one scene may differ by at most 2 x the trim
-  const inRig = Object.keys(rigFile.shots ?? {}).filter((x) => Number.isFinite(rigFile.shots[x]?.sun_azimuth_deg) && Object.values(scenes).some((l) => l.includes(x)));
-  for (const s of shots) for (const o of inRig) {
-    if (o === s || sceneOf(o) !== sceneOf(s) || (shots.length > 1 && o < s && shots.includes(o))) continue;
-    const gap = Math.abs(wrap180(rigFile.shots[s].sun_azimuth_deg - rigFile.shots[o].sun_azimuth_deg));
-    if (gap > 2 * trimMax) fail(G, `${s} and ${o} are in scene ${sceneOf(s)} but their sun azimuths differ by ${gap.toFixed(0)} deg (more than 2 x ${trimMax}, one shadow direction per scene)`);
+  // one shadow direction per scene (SOP 07 K4): consecutive shots of one scene (film order) differ by at most SCENE_STEP_DEG
+  const num = (x) => Number(x.slice(1));
+  for (const [sc, list] of Object.entries(scenes)) {
+    const inRig = list.filter((x) => Number.isFinite(rigFile.shots?.[x]?.sun_azimuth_deg)).sort((p, q) => num(p) - num(q));
+    for (let i = 1; i < inRig.length; i++) {
+      const s = inRig[i - 1], o = inRig[i], gap = Math.abs(wrap180(rigFile.shots[s].sun_azimuth_deg - rigFile.shots[o].sun_azimuth_deg));
+      if ((shots.includes(s) || shots.includes(o)) && gap > SCENE_STEP_DEG + 1e-9) fail(G, `${s} and ${o} are consecutive in scene ${sc} but their sun azimuths differ by ${gap.toFixed(1)} deg (more than ${SCENE_STEP_DEG}, one shadow direction per scene)`);
+    }
   }
   for (const s of shots) { // last, so the light, band and scene faults above report first
     const rd = rigFile.shots[s].lights.find((l) => l.kind === 'rim').direction;
@@ -161,7 +165,7 @@ const scene = sceneOf(a.shot);
 const sidesOf = Object.fromEntries(scenes[scene].map((s) => [s, s === a.shot ? camSide : (() => { const ca = camAzForShot(s).az; return ca === null ? null : (ca + 180) % 360; })()]).filter(([, v]) => v !== null));
 if (az === null) az = pickSceneAz(Object.entries(sidesOf));   // no azimuth given: the scene pick
 const sceneAz = az;
-const trim = trimOf(sceneAz, camSide);
+const trim = trimOf(sceneAz, camSide, scenes[scene].length > 1 ? Math.min(trimMax, SCENE_STEP_DEG / 2) : trimMax);
 az = ((sceneAz + trim) % 360 + 360) % 360;
 const kelvin = { sun: sunLo + 0.5 * (sunHi - sunLo), fill: frLo + 0.75 * (frHi - frLo), rim: frLo + 0.5 * (frHi - frLo), lamp: lampLo + 0.5 * (lampHi - lampLo) };
 const key = 0.6 * sunMax;

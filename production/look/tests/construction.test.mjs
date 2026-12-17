@@ -161,7 +161,19 @@ test('G216 sun-rig --check fails two shots of one scene with a 90 deg sun gap an
   const l = (kind, kelvin, intensity) => ({ id: kind, kind, kelvin, intensity, motivation: kind, sig: null });
   const one = (az) => ({ sun_elevation_deg: 28, sun_azimuth_deg: az, ao: true, lights: [l('sun', 5800, 3), l('sky', 6500, 1), l('fill', 6500, 1), l('rim', 6000, 1)] });
   f.write(`lighting/${V}/rig.json`, { shots: { S2: one(135), S3: one(225) } });   // both 45 deg from the camera side (180), on opposite sides
-  refused(t, sunRig(f, 'S3', '--check'), 'G216', 'S3 and S2.*90 deg');
+  refused(t, sunRig(f, 'S3', '--check'), 'G216', 'S2 and S3 are consecutive.*90.0 deg');
+}));
+// SOP 07 K4 (lead 17/12): consecutive shots of one scene differ by at most 5 deg; a shot of a many-shot scene trims at most 2.5 deg
+test('G216 sun-rig caps the trim in a many-shot scene at 2.5 deg and --check refuses a 6 deg step between consecutive shots (planted fault)', withFilm((t, f) => {
+  f.write('shots/S2.json', manifest('S2', { camera: camAt(0) })); f.write('shots/S3.json', manifest('S3', { camera: camAt(0) }));
+  const r = sunRig(f, 'S3', '--hdri-azimuth', '110');   // 70 off the camera side: needs 10, a lone shot would trim 10
+  passed(t, r, 'G216'); t.assert.equal(Math.abs(JSON.parse(fs.readFileSync(sunPath(f), 'utf8')).shots.S3.sun_trim_deg), 2.5);
+  const l = (kind, kelvin, intensity) => ({ id: kind, kind, kelvin, intensity, motivation: kind, sig: null, ...(kind === 'rim' ? { direction: [0, 1, 0] } : {}) });
+  const one = (az) => ({ sun_elevation_deg: 28, sun_azimuth_deg: az, ao: true, lights: [l('sun', 5800, 3), l('sky', 6500, 1), l('fill', 6500, 1), l('rim', 6000, 1)] });
+  f.write(`lighting/${V}/rig.json`, { shots: { S2: one(135), S3: one(141) } });
+  refused(t, sunRig(f, 'S3', '--check'), 'G216', 'S2 and S3 are consecutive.*6.0 deg');
+  f.write(`lighting/${V}/rig.json`, { shots: { S2: one(135), S3: one(139) } });
+  t.assert.doesNotMatch(sunRig(f, 'S3', '--check').out, /consecutive/);
 }));
 test('G216 sun-rig --check fails a sky azimuth more than 5 deg from the sun (SOP 07 K4)', withFilm((t, f) => {
   f.write('shots/S4.json', manifest('S4'));
