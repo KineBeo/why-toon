@@ -381,3 +381,29 @@ test('G104 material-make --add puts a macro map and a placed decal on a made mat
   schemaOk(t, f);
   refused(t, add(['--decals', `tar_seam:wear:${d}`]), 'G104', 'already has');
 }));
+// G134 sun-rig rim direction (SOP 07 K1, SOP 08 K6): from behind the subject toward the sun side, at most 45 deg turn; backlit = the sun azimuth; --check refuses a rim with no direction
+test('G134 sun-rig writes a rim direction from behind the subject, turned at most 45 deg toward the sun, at the sun elevation', withFilm((t, f) => {
+  f.write('shots/S4.json', manifest('S4', { camera: camAt(0) }));
+  passed(t, sunRig(f, 'S4', '--hdri-azimuth', '135'), 'G216');
+  const rig = JSON.parse(fs.readFileSync(sunPath(f), 'utf8')), L = rig.shots.S4.lights, rim = L.find((l) => l.kind === 'rim'), sun = L.find((l) => l.kind === 'sun');
+  const azOf = (d) => ((Math.atan2(d[0], d[2]) * 180) / Math.PI + 360) % 360;
+  t.assert.ok(Math.abs(Math.hypot(...rim.direction) - 1) < 1e-3);
+  t.assert.ok(Math.abs(rim.direction[1] - sun.direction[1]) < 1e-4, 'rim at the sun elevation');
+  t.assert.ok(Math.abs(azOf(rim.direction) - 45) < 0.5, `front-lit: rim azimuth = heading 0 turned 45 toward the sun at 135, got ${azOf(rim.direction)}`);
+  passed(t, sunRig(f, 'S4', '--check'), 'G216');
+}));
+test('G134 sun-rig backlit shot: the rim takes the sun azimuth', withFilm((t, f) => {
+  f.write('shots/S4.json', manifest('S4', { camera: camAt(0) }));
+  const r = sunRig(f, 'S4', '--hdri-azimuth', '20');
+  const rig = JSON.parse(fs.readFileSync(sunPath(f), 'utf8')), L = rig.shots.S4.lights, rim = L.find((l) => l.kind === 'rim'), sun = L.find((l) => l.kind === 'sun');
+  t.assert.deepStrictEqual(rim.direction, sun.direction, r.out);
+}));
+test('G134 sun-rig --check refuses a rim with no direction and a rim under the horizon (planted faults)', withFilm((t, f) => {
+  f.write('shots/S4.json', manifest('S4', { camera: camAt(0) }));
+  passed(t, sunRig(f, 'S4', '--hdri-azimuth', '135'), 'G216');
+  const rig = JSON.parse(fs.readFileSync(sunPath(f), 'utf8')), rim = rig.shots.S4.lights.find((l) => l.kind === 'rim');
+  delete rim.direction; fs.writeFileSync(sunPath(f), JSON.stringify(rig));
+  refused(t, sunRig(f, 'S4', '--check'), 'G134', 'direction');
+  rim.direction = [0.8, -0.6, 0]; fs.writeFileSync(sunPath(f), JSON.stringify(rig));
+  refused(t, sunRig(f, 'S4', '--check'), 'G134', 'horizon');
+}));

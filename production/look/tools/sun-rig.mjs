@@ -90,6 +90,13 @@ const backlitIntended = new Set(String(paramOpt(params, 'look.film.backlit_inten
 const skyFillHue = (() => { const p = paramOpt(params, 'look.film.sky_fill_hue'); const v = p ? Number(Array.isArray(p.value) ? p.value[0] : p.value) : NaN; return Number.isFinite(v) ? v : null; })();
 const hslHex = (h, s, l) => { const a = s * Math.min(l, 1 - l), f = (n) => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); }; return '#' + [f(0), f(8), f(4)].map((x) => x.toString(16).padStart(2, '0')).join('').toUpperCase(); };
 const hueOfHex = (h) => { const n = parseInt(h.slice(1), 16), r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; if (!d) return null; const x = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return (x * 60 + 360) % 360; };
+// SOP 07 K1 + SOP 08 K6: the rim comes from behind the subject (the camera heading), turned toward the sun side by at most 45 deg, at the sun elevation.
+// A backlit shot (sun within 45 deg of the heading) gets the sun's own azimuth: the rim is the sun. Direction = unit vector from the subject toward the light (Layout scene.js:514).
+const RIM_MAX_TURN_DEG = 45;
+function rimDirOf(camAz, sunAz, elevation) {
+  const turn = Math.max(-RIM_MAX_TURN_DEG, Math.min(RIM_MAX_TURN_DEG, wrap180(sunAz - camAz))), r = ((camAz + turn) * Math.PI) / 180, e = (elevation * Math.PI) / 180;
+  return [Math.cos(e) * Math.sin(r), Math.sin(e), Math.cos(e) * Math.cos(r)].map((v) => Number(v.toFixed(5)));
+}
 const SUN_NORMAL_BIAS = 0.04;   // Look lead 17/12: the value Layout scene.js:34 runs with (SOP 07 K8, no peter-panning gap)
 
 if (a.check) { // re-read the rig of one shot (or all shots): elevation, kelvin bands, strengths, one signature slot per light
@@ -132,6 +139,10 @@ if (a.check) { // re-read the rig of one shot (or all shots): elevation, kelvin 
     const gap = Math.abs(wrap180(rigFile.shots[s].sun_azimuth_deg - rigFile.shots[o].sun_azimuth_deg));
     if (gap > 2 * trimMax) fail(G, `${s} and ${o} are in scene ${sceneOf(s)} but their sun azimuths differ by ${gap.toFixed(0)} deg (more than 2 x ${trimMax}, one shadow direction per scene)`);
   }
+  for (const s of shots) { // last, so the light, band and scene faults above report first
+    const rd = rigFile.shots[s].lights.find((l) => l.kind === 'rim').direction;
+    if (!(Array.isArray(rd) && rd.length === 3 && rd.every(Number.isFinite) && Math.abs(Math.hypot(...rd) - 1) < 0.01 && rd[1] > 0)) fail('G134', `${s} rim has no unit direction above the horizon (Layout adds no rim light without one)`);
+  }
   console.log(`PASS ${G} ${shots.length} shot rigs re-read`);
   process.exit(0);
 }
@@ -156,7 +167,7 @@ const lights = [
   { id: 'sun', kind: 'sun', kelvin: kelvin.sun, color: kelvinToRgb(kelvin.sun), intensity: key, direction: dir, shadow: { radius: Number((sunAngularDeg * shadowPxPerDeg).toFixed(3)), bias: -0.0005, normalBias: SUN_NORMAL_BIAS } },
   { id: 'sky', kind: 'sky', hdri: 'morning', azimuth_deg: az, intensity: 1 },
   { id: 'fill', kind: 'fill', kelvin: kelvin.fill, color: skyFillHue === null ? kelvinToRgb(kelvin.fill) : hslHex(skyFillHue, 0.6, 0.86), intensity: Number((0.35 * key).toFixed(3)) },
-  { id: 'rim', kind: 'rim', kelvin: kelvin.rim, color: kelvinToRgb(kelvin.rim), intensity: Number((0.6 * key).toFixed(3)) },
+  { id: 'rim', kind: 'rim', kelvin: kelvin.rim, color: kelvinToRgb(kelvin.rim), intensity: Number((0.6 * key).toFixed(3)), direction: rimDirOf(camAz, az, elevation) },
   // SOP 07 K11: a weak warm bounce from the sunlit ground, the warm end of the sun band, a third of the fill
   { id: 'bounce', kind: 'point', kelvin: sunLo, color: kelvinToRgb(sunLo), intensity: Number((0.35 * key / 3).toFixed(3)) },
 ];
