@@ -859,6 +859,54 @@
      "G7"
     ]
    },
+   "hold_frame_png_greycard": {
+    "path": "hold/{timestamp}/frames-{version}-{shot}/greycard/{frame}.png",
+    "step": "09",
+    "gates": [
+     "G6",
+     "G7"
+    ]
+   },
+   "hold_frame_log_greycard": {
+    "path": "hold/{timestamp}/frames-{version}-{shot}/greycard/render-log.json",
+    "step": "09",
+    "gates": [
+     "G6",
+     "G7"
+    ]
+   },
+   "hold_mask_greycard": {
+    "path": "hold/{timestamp}/masks-{version}-{shot}/greycard/{frame}.png",
+    "step": "09",
+    "gates": [
+     "G6",
+     "G7"
+    ]
+   },
+   "hold_mask_depth_greycard": {
+    "path": "hold/{timestamp}/masks-{version}-{shot}/greycard/{frame}.depth.png",
+    "step": "09",
+    "gates": [
+     "G6",
+     "G7"
+    ]
+   },
+   "hold_mask_light_greycard": {
+    "path": "hold/{timestamp}/masks-{version}-{shot}/greycard/{frame}.light.png",
+    "step": "09",
+    "gates": [
+     "G6",
+     "G7"
+    ]
+   },
+   "hold_mask_frame_ids_greycard": {
+    "path": "hold/{timestamp}/masks-{version}-{shot}/greycard/{frame}.ids.json",
+    "step": "09",
+    "gates": [
+     "G6",
+     "G7"
+    ]
+   },
    "review_sheet": {
     "path": "review/{version}/sheet.png",
     "step": "10",

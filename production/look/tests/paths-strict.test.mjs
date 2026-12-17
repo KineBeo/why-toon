@@ -57,6 +57,15 @@ test('(d) a clean fixture built from tree.template.json passes with 0 violations
   t.assert.match(r.out, /STRICT \d+ files, 0 violations/);
 }));
 
+test('(d2) frames and masks moved to hold/ with their greycard pass pass strict; a stray file in a hold folder fails', withFx((t, f) => {
+  for (const rel of ['hold/2026-12-17T12-45-29-303Z/frames-v001-S1/greycard/00003.png', 'hold/2026-12-17T12-45-29-303Z/frames-v001-S1/greycard/render-log.json',
+    'hold/2026-12-17T12-45-29-303Z/masks-v001-S1/greycard/00003.png', 'hold/2026-12-17T12-45-29-303Z/masks-v001-S1/greycard/00003.depth.png',
+    'hold/2026-12-17T12-45-29-303Z/masks-v001-S1/greycard/00003.light.png', 'hold/2026-12-17T12-45-29-303Z/masks-v001-S1/greycard/00003.ids.json']) f.put(rel);
+  const ok = strict(f); t.assert.strictEqual(ok.status, 0, ok.out);
+  f.put('hold/2026-12-17T12-45-29-303Z/frames-v001-S1/greycard/notes.txt');
+  const bad = strict(f); t.assert.notStrictEqual(bad.status, 0); t.assert.match(bad.out, /greycard\/notes\.txt: no template/);
+}));
+
 test('(e) an external HDRI with a bad name fails: external name does not match', withFx((t, f) => {
   f.put('resource-pack/v001/sources/hdri/My Sky (final).hdr');
   const r = strict(f);
