@@ -61,7 +61,7 @@ test('(e) an external HDRI with a bad name fails: external name does not match',
   f.put('resource-pack/v001/sources/hdri/My Sky (final).hdr');
   const r = strict(f);
   t.assert.strictEqual(r.status, 1, r.out);
-  t.assert.match(r.out, /FAIL G10 resource-pack\/v001\/sources\/hdri\/My Sky \(final\)\.hdr: external name does not match its pattern under resource-pack\//);
+  t.assert.match(r.out, /FAIL G10 resource-pack\/v001\/sources\/hdri\/My Sky \(final\)\.hdr: external name does not match its pattern under resource-pack\/\{version\}\/sources\/hdri\n/);
 }));
 
 test('(f) an asset id outside the enum fails', withFx((t, f) => {
@@ -79,3 +79,48 @@ test('template has no open variable outside external, and diff shows 0 missing f
     if (!/DIFF 0 missing, 0 extra/.test(r.stdout)) throw new Error(r.stdout);
   } finally { f.cleanup(); }
 });
+
+test('(g) our own bad file under an external-looking folder says no template, not external name', withFx((t, f) => {
+  f.put('resource-pack/v001/materials/not_in_enum.json');
+  const r = strict(f);
+  t.assert.strictEqual(r.status, 1, r.out);
+  t.assert.match(r.out, /FAIL G10 resource-pack\/v001\/materials\/not_in_enum\.json: no template for this file/);
+  t.assert.doesNotMatch(r.out, /external name/);
+}));
+
+test('(h) a template with an undefined variable before {version} gives FAIL G10 and the summary, no stack trace', withFx((t, f) => {
+  f.put('README.md');
+  const r = strict(f);
+  t.assert.strictEqual(r.status, 1, r.out);
+  t.assert.match(r.out, /FAIL G10 odd: unknown variable \{foo\}/);
+  t.assert.match(r.out, /STRICT \d+ files, 1 violations/);
+  t.assert.doesNotMatch(r.out, /TypeError|at .*\.mjs/);
+}, (tree) => { tree.film.templates.odd = '{foo}/{version}/x.json'; }));
+
+test('(i) a tree shaped like tree.template.json (external block, template objects) accepts a valid Poly Haven file', () => {
+  const f = fixture();
+  try {
+    const tree = { ...canon, variables: { ...canon.variables, ...coreEnums, ...ENUMS } };
+    fs.writeFileSync(path.join(f.root, 'production/look/tree.json'), JSON.stringify(tree));
+    f.put('resource-pack/v001/sources/hdri/rustig_koppie_puresky_2k.hdr');
+    const r = strict(f);
+    if (r.status !== 0 || !/STRICT 2 files, 0 violations/.test(r.out)) throw new Error(r.out);
+  } finally { f.cleanup(); }
+});
+
+for (const [label, pat] of [['spaces and uppercase', '[A-Za-z ()]+'], ['\\S', '\\S+'], ['negated class', '[^.]+']]) {
+  test(`(j) variable ${label} (${pat}) fails: not bounded`, withFx((t, f) => {
+    const r = strict(f);
+    t.assert.strictEqual(r.status, 1, r.out);
+    t.assert.match(r.out, /FAIL G10 frame_png: variable \{frame\} is not bounded/);
+  }, (tree) => { tree.variables.frame = pat; }));
+}
+
+test('(k) one template with an unknown variable gives exactly one FAIL and real files still match', withFx((t, f) => {
+  f.put('params.json');
+  f.put('assignment/v001/palette.json');
+  const r = strict(f);
+  t.assert.strictEqual(r.status, 1, r.out);
+  const fails = r.out.split('\n').filter((l) => l.startsWith('FAIL'));
+  t.assert.deepStrictEqual(fails, ['FAIL G10 readme: unknown variable {oops}']);
+}, (tree) => { tree.film.templates.readme = '{oops}.md'; }));
