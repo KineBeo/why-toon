@@ -180,13 +180,14 @@ SP.api = {
   speed(s) { S.speed = s; },
   loop(on) { S.loop = on; },
   hide(key, on) { if (on) S.hidden.add(key); else { S.hidden.delete(key); showKey(key); } S.dirty = true; },
-  cam(mode) { S.cam = mode; controls.enabled = mode === 'orbit'; if (mode === 'orbit') S.resetOrbit = true; S.dirty = true; },
+  cam(mode) { if (mode === S.cam) return; S.cam = mode; controls.enabled = mode === 'orbit'; if (mode === 'orbit') S.resetOrbit = true; S.dirty = true; },
   resetCam() { if (S.cam === 'orbit') S.resetOrbit = true; S.dirty = true; },
   onion(o) { Object.assign(S.onion, o); S.dirty = true; },
   async light(on) { S.light = on; await setLod(on); S.dirty = true; },
   frameActing(ids, view = '3/4') {
     if (!controls) return false;
-    ids = (Array.isArray(ids) ? ids : ids ? [ids] : []).filter(i => CHARS[i]); if (!ids.length) ids = Object.keys(CHARS);
+    const vis = Object.keys(CHARS).filter(i => !S.hidden.has('char:' + i));
+    ids = (Array.isArray(ids) ? ids : ids ? [ids] : []).filter(i => vis.includes(i)); if (!ids.length) ids = vis;
     if (!ids.length) return false;
     G.setState(S.x); const box = new THREE.Box3(), bb = new THREE.Box3();
     for (const i of ids) { CHARS[i].root.updateMatrixWorld(true); bb.setFromObject(CHARS[i].root); if (!bb.isEmpty()) box.union(bb); }

@@ -30,7 +30,7 @@ const css = `
 #sp .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
 #sp .chip{height:28px;padding:0 10px;font-size:12px}#sp .chip.off{opacity:.45;text-decoration:line-through}
 #sp .it{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:6px;cursor:pointer;font:500 12px var(--font)}#sp .it:hover{background:var(--hov)}
-#sp .it.sel{background:var(--hov);box-shadow:inset 2px 0 var(--acc-t)}#sp .it .ic{width:16px;height:16px;color:var(--acc-t)}#sp .it.off .ic{color:var(--dim)}#sp .it.off b{color:var(--dim);text-decoration:line-through}
+#sp .it.sel{background:var(--hov);box-shadow:inset 3px 0 var(--acc-t)}#sp .it.sel b{color:var(--acc-t)}#sp .it .ic{width:16px;height:16px;color:var(--acc-t)}#sp .it.off .ic{color:var(--dim)}#sp .it.off b{color:var(--dim);text-decoration:line-through}
 #sp .it small{margin-left:auto;font:400 11px var(--font);color:var(--dim);text-align:right}#sp .it small.new{color:#e5a54b}
 #sp .lab{font:400 11px var(--font);color:var(--dim);margin:2px 0 8px;line-height:1.45}#sp .lab b{color:var(--txt);font-weight:500}
 #sp .tb{grid-column:1/-1;display:flex;align-items:center;gap:6px;padding:8px 12px;border-top:1px solid var(--line);background:var(--panel)}
@@ -72,7 +72,7 @@ function build() {
   for (const b of el.querySelectorAll('[data-spd]')) b.onclick = () => { U.speed = +b.dataset.spd; api()?.speed(U.speed); sync(); };
   $('#sploop').onclick = () => { U.loop = !U.loop; api()?.loop(U.loop); sync(); };
   $('#spcs').onclick = () => { U.cam = 'shot'; api()?.cam('shot'); sync(); };
-  $('#spco').onclick = () => { U.cam = 'orbit'; api()?.cam('orbit'); sync(); };
+  $('#spco').onclick = () => { if (U.cam === 'orbit') return; U.cam = 'orbit'; api()?.cam('orbit'); sync(); };
   $('#spcf').onclick = () => { U.cam = 'orbit'; api()?.frameActing([...U.sel]); sync(); };
   $('#spcr').onclick = () => { api()?.resetCam(); };
   $('#splight').onclick = () => setLight(true); $('#spfull').onclick = () => setLight(false);
@@ -104,7 +104,7 @@ function lists() {
   const s = cur, st = frameWin?.ACT_INFO; if (!s || !st) return;
   const chars = st.characters;
   $('#spchars').innerHTML = chars.map(c => { const k = 'char:' + c.id;
-    return `<div class="it${U.hidden.has(k) ? ' off' : ''}${U.sel.has(c.id) ? ' sel' : ''}" data-hide="${k}" role="button" title="${esc(c.take)}">${ic('eye')}<b>${esc(c.id)}${c.walkers > 1 ? ` ×${c.walkers}` : ''}</b><small>${esc(c.step)} ${esc(c.version)} · ${esc(c.status)}</small></div>`; }).join('');
+    return `<div class="it${U.hidden.has(k) ? ' off' : ''}${U.sel.has(c.id) ? ' sel' : ''}" data-hide="${k}" role="button" title="Chọn để ⌖ · ${esc(c.take)}">${ic('eye')}<b>${esc(c.id)}${c.walkers > 1 ? ` ×${c.walkers}` : ''}</b><small>${esc(c.step)} ${esc(c.version)} · ${esc(c.status)}</small></div>`; }).join('');
   $('#spveh').innerHTML = vehLabel();
   $('#spcars').innerHTML = s.cars.length > 40 ? `<div class="lab">${s.cars.length} vehicles: use "Hide all" / "Show all".</div>` : `<div class="row">${s.cars.map(c => `<button class="btn chip${U.hidden.has('car:' + c.i) ? ' off' : ' on'}" data-hide="car:${c.i}" title="${esc(KIND[c.kind] || c.kind)}">${esc(c.id)}</button>`).join('')}</div>`;
   const g = $('#spgof'); g.innerHTML = chars.map(c => `<option value="${esc(c.id)}"${c.id === U.ghostOf ? ' selected' : ''}>${esc(c.id)}</option>`).join('');
@@ -149,7 +149,9 @@ async function pick(id) {
     const st = frameWin.ACT_INFO; $('#spmsg').textContent = st.gaps.length ? `${st.gaps.length} gaps: ${st.gaps[0]}` : '';
   }
   loading(null); api().setShot(s.f0, s.f1, data.fps); api().onion({ on: U.onion, n: U.n, id: U.ghostOf });
-  const sc = $('#spscrub'); sc.min = s.f0; sc.max = s.f1 - 1; sc.value = s.f0; lists(); onion(); sync();
+  const sc = $('#spscrub'); sc.min = s.f0; sc.max = s.f1 - 1; sc.value = s.f0; lists(); for (const i of [...U.sel]) if (!frameWin.ACT_INFO.characters.some(c => c.id === i)) U.sel.delete(i);
+  if (U.cam === 'orbit') api().frameActing([...U.sel]);
+  onion(); sync();
 }
 
 export async function toggle(on = !el?.classList.contains('open')) {
