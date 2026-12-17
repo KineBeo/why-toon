@@ -32,7 +32,7 @@ if (gate === 'G65') {
   pass(gate, `${val}: ${Object.values(maps).filter(Boolean).length} maps, ${bad.length} violations (ceiling ${max})`);
 }
 
-const pipe = need(c, 'pipeline', { version, file: 'pipeline.json' }, 'pipeline.json');
+const pipe = need(c, 'pipeline_json', { version }, 'pipeline.json');
 const shots = shotList(c);
 const logOf = (s) => readJsonOpt(c.at('frame_log', { version, shot: s }));
 const distinct = (vals) => [...new Set(vals.map((v) => JSON.stringify(v)))];

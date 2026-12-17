@@ -17,7 +17,7 @@ const skip = (why) => { console.log(`SKIP ${G} ${id} ${why}`); process.exit(0); 
 if (G === 'G99') {
   const max = pn(params, 'look.s05.k04_edge_wear.n1', G);
   if (!m.maps?.wear?.file) skip('has no wear mask');
-  const p = S.c.at('resource_textures', { version: S.version, rest: m.maps.wear.file });
+  const p = S.c.at('resource_map', { version: S.version, material: id, mapkind: 'wear' });
   if (!fs.existsSync(p)) fail(G, `${id} wear map ${m.maps.wear.file} does not exist`);
   const img = readImage(p, S.c, G); let n = 0;
   for (let i = 0; i < img.w * img.h; i++) if (img.rgba[i * 4] > 127) n++;
@@ -30,6 +30,6 @@ if (G === 'G99') {
   if (!layer || typeof layer.strength !== 'number') fail(G, `${id} has a grime mask but no grime-mask layer with a strength`);
   const dark = layer.strength * 100, bad = [];
   if (dark < lo || dark > hi) bad.push(`${id} dirt darkens albedo by ${f3(dark)} %, outside ${lo} to ${hi} % (look.s05.k05_dirt_and_grime_masks)`);
-  if (m.maps?.grime?.file && !fs.existsSync(S.c.at('resource_textures', { version: S.version, rest: m.maps.grime.file }))) bad.push(`${id} grime map ${m.maps.grime.file} does not exist`);
+  if (m.maps?.grime?.file && !fs.existsSync(S.c.at('resource_map', { version: S.version, material: id, mapkind: 'grime' }))) bad.push(`${id} grime map ${m.maps.grime.file} does not exist`);
   done(G, 'mask-coverage', [`${id} dirt darkening ${f3(dark)} % (${lo} to ${hi} %)`], bad);
 }

@@ -74,7 +74,7 @@ if (a.to === 'approved') {
 
 const prev = status.history.length ? sha256(JSON.stringify(status.history[status.history.length - 1])) : '0'.repeat(64);
 const line = { prev_sha256: prev, at: new Date().toISOString(), version: a.version, from: isNew ? null : from, to: a.to, ...(signoffHash ? { signoff_hash: signoffHash } : {}) };
-const channel = process.env.LOOK_STATUS_CHANNEL ?? c.at('status_history');
+const channel = process.env.LOOK_STATUS_CHANNEL ?? c.at('qc_status_history');
 fs.mkdirSync(path.dirname(channel), { recursive: true });
 fs.appendFileSync(channel, JSON.stringify(line) + '\n');
 status.history.push(line);

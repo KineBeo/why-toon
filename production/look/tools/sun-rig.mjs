@@ -37,7 +37,7 @@ const [kaLo, kaHi] = paramRange(params, 'look.film.key_angle', G);
 const shadowPxPerDeg = paramNum(params, 'look.film.shadow_px_per_deg', G);
 
 if (a.check) { // re-read the rig of one shot (or all shots): elevation, kelvin bands, strengths, one signature slot per light
-  const rigFile = readJsonOpt(c.at('rig_file', { version: a.version }));
+  const rigFile = readJsonOpt(c.at('lighting_rig', { version: a.version }));
   if (!rigFile) fail(G, `no rig.json for ${a.version}`);
   const shots = a.shot ? [a.shot] : Object.keys(rigFile.shots ?? {});
   if (!shots.length) fail(G, 'rig.json has no shot');
@@ -85,7 +85,7 @@ if (typeof camAz === 'number') {
   if (keyAngle < kaLo || keyAngle > kaHi) fail(G, `key angle ${keyAngle.toFixed(0)} deg from the camera axis is outside ${kaLo} to ${kaHi}`);
 }
 
-const dest = c.at('rig_file', { version: a.version });
+const dest = c.at('lighting_rig', { version: a.version });
 const rig = fs.existsSync(dest) ? readJson(dest, G, 'rig.json') : { version: a.version, tone: 'Neutral', exposure_delta_ev: 0, shots: {} };
 rig.master ??= { sun_elevation_deg: elevNom, ao: true }; // the master rig G145 compares every shot with
 rig.shots[a.shot] = { sun_elevation_deg: elevation, sun_azimuth_deg: az, key_angle_deg: keyAngle, ao: true, character_key: { direction: dir, kelvin: kelvin.sun }, lights };

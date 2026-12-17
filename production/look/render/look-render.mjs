@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { parseArgs, context, fail, readJsonOpt, paramNum, param, paramOpt, loadParams, sha256, toolCall } from '../tools/_lib.mjs';
+import { parseArgs, context, fail, readJsonOpt, paramNum, paramRange, param, paramOpt, loadParams, sha256, toolCall } from '../tools/_lib.mjs';
 
 const GATE = 'G7';
 const USAGE = `usage: node look-render.mjs --film <film-root> --shot S<n> --version vNNN [--every 12] [--fps 30]
@@ -41,8 +41,8 @@ const sample = [...new Set([...Array.from({ length: Math.floor((last - first) / 
 const pad = (f) => String(f).padStart(5, '0');
 
 // asserts inputs
-const pipeline = JSON.parse(fs.readFileSync(c.at('pipeline', { version, file: 'pipeline.json' }), 'utf8'));
-const rig = readJsonOpt(c.at('rig_file', { version }));
+const pipeline = JSON.parse(fs.readFileSync(c.at('pipeline_json', { version }), 'utf8'));
+const rig = readJsonOpt(c.at('lighting_rig', { version }));
 const toneEnum = String(param(params, 'look.q.tone_map_enum', GATE).text).match(/film:\s*(\w+)/)?.[1] ?? fail(GATE, 'look.q.tone_map_enum has no "film: <name>" value');
 const skyMax = paramNum(params, 'look.mask.sky_max', GATE);
 const sunP = param(params, 'look.film.sun_elevation', GATE);
@@ -62,7 +62,6 @@ const postChain = ['render/mask-pass.mjs'].map((p) => ({ path: p, sha256: sha256
 const maskSrc = fs.readFileSync(path.join(here, 'mask-pass.mjs'), 'utf8');
 const { assertRenderer, assertFrame, assertSharp, assertContact } = await import('./render-assert.mjs');
 const { lapVar, measureMask } = await import('../tools/measure/sharp.mjs');
-const { paramRange } = await import('../tools/_lib.mjs');
 const { writeMasks, encodePng } = await import('./mask-pass.mjs');
 
 // Workaround (root fix: layout lead): the film cleanup removed previs/v3, so core openDemo cannot be used. Same browser, server, READY wait and fatal-error rules, plus a route that
@@ -115,12 +114,12 @@ catch (e) { if (quitting) await quit(); console.error(`window.READY never became
 const lost = await glLost(page);
 if (lost) { console.error(`the WebGL context (${lost}) was lost before the first frame: ${GL_LOST_HELP}`); await quit(); }
 
-const out = { frames: path.dirname(c.at('frame_file', { version, shot, rest: 'x.png' })), masks: c.at('mask_dir', { version, shot }) };
+const out = { frames: path.dirname(c.at('frame_png', { version, shot, frame: '00000' })), masks: path.dirname(c.at('mask', { version, shot, frame: '00000' })) };
 // R11: the old frames and masks of this shot go to a hold folder (never deleted), so readers see only this run
 { const stamp = new Date().toISOString().replace(/[:.]/g, '-'), hold = path.join(filmRoot, 'production/look/hold', stamp);
   for (const [tag, d] of [['frames', out.frames], ['masks', out.masks]]) if (fs.existsSync(d)) { const to = path.join(hold, `${tag}-${version}-${shot}`); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.renameSync(d, to); console.log(`HOLD ${path.relative(filmRoot, d)} -> ${path.relative(filmRoot, to)}`); } }
 fs.mkdirSync(out.frames, { recursive: true });
-const log = { version, shot, renderer_sha256: rendererSha, pipeline_sha256: sha256(fs.readFileSync(c.at('pipeline', { version, file: 'pipeline.json' }))), fps, size: [480, 854], exit_code: 0, frames_saved: [], frames_stopped: 0, post_chain: postChain, workaround: 'previs-remap (root fix: layout lead)', asserts: [] };
+const log = { version, shot, renderer_sha256: rendererSha, pipeline_sha256: sha256(fs.readFileSync(c.at('pipeline_json', { version }))), fps, size: [480, 854], exit_code: 0, frames_saved: [], frames_stopped: 0, post_chain: postChain, workaround: 'previs-remap (root fix: layout lead)', asserts: [] };
 const writeLog = () => fs.writeFileSync(path.join(out.frames, 'render-log.json'), JSON.stringify(log, null, 1) + '\n');
 const done = async (code) => { writeLog(); try { await browser.close(); } catch {} closeServer(); process.exit(code); };
 
@@ -130,6 +129,7 @@ await page.evaluate((cfg) => {
   window.__lookR = null;
   const proto = D.THREE.WebGLRenderer.prototype, orig = proto.render;
   proto.render = function (...a) { window.__lookR = this; return orig.apply(this, a); };
+  { const prev = D.scene.onBeforeRender; D.scene.onBeforeRender = function (r, ...a) { window.__lookR = r; return prev?.call(this, r, ...a); }; }   // three defines render() per instance, so the prototype patch alone never fires
   const td = HTMLCanvasElement.prototype.toDataURL; window.__lookClean = null;
   HTMLCanvasElement.prototype.toDataURL = function (t, ...r) { if (t === 'image/jpeg' && !window.__lookClean) window.__lookClean = this; return td.call(this, t, ...r); };
   window.__lookB64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
@@ -181,14 +181,14 @@ await page.evaluate(() => window.renderFrame(0));   // one draw so the renderer 
 const snap = await page.evaluate(() => {
   const r = window.__lookR, sc = window.DBG.scene; if (!r) return null;
   const mats = new Map();
-  sc.traverse((o) => { for (const m of [].concat(o.material ?? [])) if (m && !mats.has(m)) { const t = {}; for (const s of ['map', 'emissiveMap', 'sheenColorMap', 'specularColorMap', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'bumpMap', 'displacementMap']) if (m[s]) t[s] = m[s].colorSpace; if (Object.keys(t).length) mats.set(m, { name: m.name ?? '', t }); } });
+  sc.traverse((o) => { for (const m of [].concat(o.material ?? [])) if (m && !mats.has(m)) { const t = {}; for (const s of ['map', 'emissiveMap', 'sheenColorMap', 'specularColorMap', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'bumpMap', 'displacementMap']) if (m[s]) t[s] = m[s].colorSpace; if (Object.keys(t).length) mats.set(m, { name: m.name || `${m.type}@${o.name || o.parent?.name || o.type}[${Object.entries(t).map(([k]) => `${k}:${m[k].constructor.name}${m[k].image?.width ? ` ${m[k].image.width}x${m[k].image.height}` : ''}${m[k].name ? ` ${m[k].name}` : ''}`).join(',')}]`, t }); } });
   const dirs = []; sc.traverse((o) => { if (o.isDirectionalLight) dirs.push(o); });
   const sun = dirs.find((o) => o.userData?.lookKind === 'sun') ?? dirs[0];
-  const sz = r.getSize({ set(a, b) { this.x = a; this.y = b; } , x: 0, y: 0 });
+  const sz = r.getSize(new window.DBG.THREE.Vector2());
   return { toneMapping: r.toneMapping, exposure: r.toneMappingExposure, cs: r.outputColorSpace, w: sz.x, h: sz.y, pr: r.getPixelRatio(), mats: [...mats.values()],
     sun: sun ? { pos: sun.position.toArray(), tg: sun.target.position.toArray(), kelvin: sun.userData?.kelvin ?? null } : null };
 });
-if (!snap) { log.exit_code = 1; await done(1); }
+if (!snap) { console.error(`FAIL ${GATE} ${shot}: renderer not captured after renderFrame(0)`); log.exit_code = 1; await done(1); }
 const sunObj = snap.sun && { isDirectionalLight: true, position: { x: snap.sun.pos[0], y: snap.sun.pos[1], z: snap.sun.pos[2] }, target: { position: { x: snap.sun.tg[0], y: snap.sun.tg[1], z: snap.sun.tg[2] } }, userData: { lookKind: 'sun', kelvin: snap.sun.kelvin ?? rigKelvin } };
 const objs = [...snap.mats.map((m) => ({ material: Object.assign({ name: m.name }, Object.fromEntries(Object.entries(m.t).map(([k, v]) => [k, { colorSpace: v }]))) })), ...(sunObj ? [sunObj] : [])];
 const mock = { toneMapping: snap.toneMapping, toneMappingExposure: snap.exposure, outputColorSpace: snap.cs, getSize: () => ({ x: snap.w, y: snap.h }), getPixelRatio: () => snap.pr };

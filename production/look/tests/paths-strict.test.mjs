@@ -49,9 +49,9 @@ test('(c) a folder assignment/V1/ fails: version folder is not v[0-9]{3}', withF
 }));
 
 test('(d) a clean fixture built from tree.template.json passes with 0 violations', withFx((t, f) => {
-  for (const rel of ['README.md', 'params.json', 'assignment/v001/palette.json', 'assignment/v001/houses-S1.json', 'assignment/v001/taxi.json', 'frames/v002/S1/render-log.json', 'frames/v002/S1/12.png',
+  for (const rel of ['README.md', 'params.json', 'assignment/v001/palette.json', 'assignment/v001/houses-S1.json', 'assignment/v001/taxi.json', 'frames/v002/S1/render-log.json', 'frames/v002/S1/00012.png',
     'resource-pack/v001/sources/hdri/rustig_koppie_puresky_2k.hdr', 'resource-pack/v001/sources/tex/asphalt_02_diff_1k.jpg', 'resource-pack/v001/sources/meta_asphalt_02.json', 'resource-pack/v001/sources/urls.txt',
-    'hold/2026-12-17T10-11-12-123Z/frames-v001-S1/3.png', 'qc/2026-12-17-run01-G10/log.txt', 'review/sheets/05-v001.png', 'lookdev/v001/taxi/turntable/world-001.png', 'grade/v001/S2.json']) f.put(rel);
+    'hold/2026-12-17T10-11-12-123Z/frames-v001-S1/00003.png', 'qc/2026-12-17-run01-G10/log.txt', 'review/sheets/05-v001.png', 'lookdev/v001/taxi/turntable/world-00001.png', 'grade/v001/S2.json']) f.put(rel);
   const r = strict(f);
   t.assert.strictEqual(r.status, 0, r.out);
   t.assert.match(r.out, /STRICT \d+ files, 0 violations/);

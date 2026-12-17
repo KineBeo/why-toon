@@ -69,21 +69,22 @@ export function assertRenderer(renderer, scene, camera, params) {
   const sz = renderer.getSize ? renderer.getSize({ set(a, b) { this.x = a; this.y = b; }, x: 0, y: 0 }) : { x: renderer.domElement?.width, y: renderer.domElement?.height };
   const pr = renderer.getPixelRatio ? renderer.getPixelRatio() : 1;
   if (Math.round(sz.x * pr) !== w || Math.round(sz.y * pr) !== h) refuse('G233', `drawing buffer is ${Math.round(sz.x * pr)}x${Math.round(sz.y * pr)}, the review size is ${w}x${h}`);
-  const textures = [];
+  const textures = [], bad = [];
   const seen = new Set();
   scene.traverse((o) => {
     for (const m of [].concat(o.material ?? [])) {
       if (!m || seen.has(m)) continue; seen.add(m);
       for (const s of COLOUR_SLOTS) if (m[s]) {
         textures.push({ slot: `${m.name ?? ''}.${s}`, kind: 'colour', colorSpace: m[s].colorSpace });
-        if (m[s].colorSpace !== 'srgb') refuse('G233', `colour texture ${m.name ?? ''}.${s} is tagged "${m[s].colorSpace}", must be srgb`);
+        if (m[s].colorSpace !== 'srgb') bad.push(`colour texture ${m.name ?? ''}.${s} is tagged "${m[s].colorSpace}", must be srgb`);
       }
       for (const s of DATA_SLOTS) if (m[s]) {
         textures.push({ slot: `${m.name ?? ''}.${s}`, kind: 'data', colorSpace: m[s].colorSpace });
-        if (m[s].colorSpace === 'srgb') refuse('G233', `data texture ${m.name ?? ''}.${s} is tagged srgb, must be linear`);
+        if (m[s].colorSpace === 'srgb') bad.push(`data texture ${m.name ?? ''}.${s} is tagged srgb, must be linear`);
       }
     }
   });
+  if (bad.length) refuse('G233', `${bad.length} texture(s) mis-tagged: ${bad.join('; ')}`);   // all at once, so one fix round covers every texture
   lines.push({ gate: 'G233', kind: 'pipeline', tone_map: tm, exposure: renderer.toneMappingExposure, output_space: renderer.outputColorSpace, textures, renderer_sha256: params.rendererSha256 ?? null });
   if (params.sun) {
     const dirs = [];
@@ -191,12 +192,12 @@ Reads the render log the renderer wrote and compares it with the bounds of param
   if (!GATES.includes(G)) fail(G ?? 'G233', `render-assert.mjs serves ${GATES.join(' ')}, not ${G}`);
   if (!/^v\d{3}$/.test(version ?? '')) fail(G, `version ${version} is not vNNN`);
   const [kind, ...r] = String(scope ?? '').split(':'); const val = r.join(':');
-  const pipePath = c.at('pipeline', { version, file: 'pipeline.json' });
+  const pipePath = c.at('pipeline_json', { version });
   const pl = readJsonOpt(pipePath) ?? fail(G, `missing pipeline.json ${path.relative(c.filmRoot, pipePath)}`);
 
   if (G === 'G233') {
     if (kind !== 'film') fail(G, 'scope must be film:all');
-    const p = c.at('pipeline', { version, file: 'test-render-log.json' });
+    const p = c.at('pipeline_test_log', { version });
     const log = a._log ?? readJsonOpt(p) ?? fail(G, `missing test render log ${path.relative(c.filmRoot, p)} (the renderer writes it on the test scene)`);
     pipelineLine(log, pl, 'test scene', G);
     const lim = pn('look.pyr.assert_mismatch_frames', G);
@@ -223,7 +224,7 @@ Reads the render log the renderer wrote and compares it with the bounds of param
   if (G === 'G234') {
     const L = asserts('G234')[0] ?? fail(G, `${val}: no sun assert line in ${path.relative(c.filmRoot, logPath)}`);
     checkSha(L, val, G);
-    const rig = readJsonOpt(c.at('rig_file', { version })) ?? fail(G, `missing rig.json for ${version}`);
+    const rig = readJsonOpt(c.at('lighting_rig', { version })) ?? fail(G, `missing rig.json for ${version}`);
     const sun = (rig.shots?.[val]?.lights ?? []).find((l) => l.kind === 'sun') ?? fail(G, `rig.json has no sun light for ${val}`);
     const d = sun.direction ?? fail(G, `rig.json sun of ${val} has no direction`);
     const el = (Math.asin(d[1] / Math.hypot(...d)) * 180) / Math.PI;

@@ -20,16 +20,16 @@ const d = (key, vars) => ({ type: 'd', key, vars });
 const perShot = (key) => ({ type: 'S', key });
 const STEPS = {
   '00': { needs: [], in: [f('handoff_manifest'), f('sizes'), f('masks_spec')], out: [f('lookdev_scene'), f('lookdev_changes'), perShot('lookdev_grey')] },
-  '01': { needs: ['00'], in: [f('lookdev_scene')], out: [f('style_file', { file: 'refs.json' }), f('style_file', { file: 'visual-bible.md' }), f('style_file', { file: 'looktarget.json' }), f('style_file', { file: 'golden.json' }),
-    f('style_moodboard', { file: 'board.jpg' }), f('style_moodboard', { file: 'sources.md' }), ...['S1', 'S2', 'S4', 'S5'].map((s) => f('style_frame', { shot: s }))] },
-  '02': { needs: ['01'], in: [f('style_file', { file: 'visual-bible.md' }), f('style_file', { file: 'looktarget.json' })], out: [f('color_script', { file: 'strip.png' }), f('color_script', { file: 'shots.json' })] },
-  '03': { needs: ['02'], in: [f('color_script', { file: 'shots.json' }), f('params')], out: [f('pipeline', { file: 'pipeline.json' }), f('pipeline', { file: 'reference-checker.png' })] },
-  '04': { needs: ['01', '03'], in: [f('pipeline', { file: 'pipeline.json' }), f('style_file', { file: 'visual-bible.md' })], out: [d('resource_materials', { rest: 'x.json' }), f('resource_provenance'), f('resource_swatch')] },
-  '05': { needs: ['03', '04'], in: [f('pipeline', { file: 'pipeline.json' }), f('resource_provenance'), f('handoff_manifest')], out: [f('assignment_report'), d('assignment_shot_frames', { rest: 'x.png' })] },
-  '06': { needs: ['00', '01', '04', '05'], in: [f('lookdev_scene'), f('resource_provenance'), f('assignment_report')], out: [{ type: 'A', key: 'lookdev_asset', rest: 'sheet.png' }] },
-  '07': { needs: ['06', '02'], in: [{ type: 'A', key: 'lookdev_asset', rest: 'sheet.png' }, f('color_script', { file: 'shots.json' })], out: [f('lighting_rig'), perShot('lighting_lit')] },
+  '01': { needs: ['00'], in: [f('lookdev_scene')], out: [f('style_refs'), f('style_visual_bible'), f('style_looktarget'), f('style_golden'),
+    f('style_moodboard_image'), f('style_moodboard_sources'), ...['S1', 'S2', 'S4', 'S5'].map((s) => f('style_frame', { shot: s }))] },
+  '02': { needs: ['01'], in: [f('style_visual_bible'), f('style_looktarget')], out: [f('color_script_strip'), f('color_script_shots')] },
+  '03': { needs: ['02'], in: [f('color_script_shots'), f('params')], out: [f('pipeline_json'), f('pipeline_checker')] },
+  '04': { needs: ['01', '03'], in: [f('pipeline_json'), f('style_visual_bible')], out: [{ type: 'd', key: 'material_file', firstMaterial: true }, f('resource_provenance'), f('resource_swatch')] },
+  '05': { needs: ['03', '04'], in: [f('pipeline_json'), f('resource_provenance'), f('handoff_manifest')], out: [f('assignment_report'), d('assignment_shot_frame')] },
+  '06': { needs: ['00', '01', '04', '05'], in: [f('lookdev_scene'), f('resource_provenance'), f('assignment_report')], out: [{ type: 'A', key: 'lookdev_asset_sheet' }] },
+  '07': { needs: ['06', '02'], in: [{ type: 'A', key: 'lookdev_asset_sheet' }, f('color_script_shots')], out: [f('lighting_rig'), perShot('lighting_lit')] },
   '08': { needs: ['07', '01'], in: [f('lighting_rig'), ...['S1', 'S2', 'S4', 'S5'].map((s) => f('style_frame', { shot: s }))], out: [f('toon'), f('toon_test_frame')] },
-  '09': { needs: ['07', '08', '02', '01'], in: [f('lighting_rig'), f('toon'), f('color_script', { file: 'strip.png' })], out: [perShot('grade'), perShot('frame_log')] },
+  '09': { needs: ['07', '08', '02', '01'], in: [f('lighting_rig'), f('toon'), f('color_script_strip')], out: [perShot('grade'), perShot('frame_log')] },
 };
 const DEFERRED = new Set(['G18', 'G19', 'G39', 'G64', 'G65', 'G67', 'G70']); // AC "Deferred checks" table: each is blocked by one later gate
 
@@ -43,14 +43,19 @@ const rel = (p) => path.relative(c.filmRoot, p);
 const missing = [];
 const expand = (it) => {
   const vv = { version };
-  if (it.type === 'S') return shotList(c).map((shot) => ({ p: c.at(it.key, { ...vv, shot, rest: `${shot}.png` }), kind: 'f' }));
+  if (it.type === 'S') return shotList(c).map((shot) => ({ p: c.at(it.key, { ...vv, shot }), kind: 'f' }));
   if (it.type === 'A') {
     const h = readJsonOpt(c.at('handoff_manifest'));
     const ids = (h?.assets ?? []).map((x) => (typeof x === 'string' ? x : x.id ?? x.asset)).filter(Boolean);
     if (!ids.length) { missing.push('handoff.json lists no asset'); return []; }
-    return ids.map((asset) => ({ p: c.at(it.key, { ...vv, asset, rest: it.rest }), kind: 'f' }));
+    return ids.map((asset) => ({ p: c.at(it.key, { ...vv, asset }), kind: 'f' }));
   }
   const vars = { ...vv, shot: 'S1', ...(it.vars ?? {}) };
+  if (it.firstMaterial) { // read only by the rows that need it (step 04 EXIT): a tree with no material list still runs every other gate
+    const mats = c.tree.variables.material;
+    if (!Array.isArray(mats) || !mats.length) fail(gate, 'no material in tree.json variables (the material list the film approves)');
+    vars.material = mats[0];
+  }
   const p = c.at(it.key, vars);
   return [{ p: it.type === 'd' ? path.dirname(p) : p, kind: it.type }];
 };

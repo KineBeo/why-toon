@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // G212 (G98 G103 G113): the only writer of house colours. Every colour comes from look.film.palette; there is no colour argument.
 // Faults made impossible: SAME-BROWN (two neighbouring houses in one hue family), FLAT-CITY colour half (fewer than 4 hues in a row, grey houses).
+import path from 'node:path';
 import { parseArgs, context, loadParams, param, paramNum, fail, HEX, hsv, fromHsv, hueGap, sha256, writeFileMk, unsignedRecord, toolCall, readJson, readJsonOpt, readMaskIds, paramOpt } from './_lib.mjs';
 
 const G = 'G212';
@@ -26,7 +27,7 @@ const jitterV = [0.03, paramNum(params, 'look.s05.k06_per_instance_variation.n1'
 const jitterHmax = paramNum(params, 'look.s05.k06_per_instance_variation.n2', G);
 
 if (a.check) {
-  const idf = readMaskIds(c.at('mask_dir', { shot: a.shot, version: a.version }));
+  const idf = readMaskIds(path.dirname(c.at('mask_frame_ids', { shot: a.shot, version: a.version, frame: '00000' })));
   const ids = idf ? idf.filter((i) => (i.class ?? i.kind) === 'house') : [];
   if (!ids.length) { console.log(`PASS ${G} ${a.shot} shows no house row`); process.exit(0); }
   const f = readJsonOpt(c.at('house_colours', { shot: a.shot, version: a.version }));
@@ -56,7 +57,7 @@ if (byFam.size < famMin) fail(G, `palette has ${byFam.size} hue families of ${wi
 let houses;
 if (a.houses) houses = a.houses.split(',').map((s) => s.trim()).filter(Boolean);
 else {
-  const ids = readMaskIds(c.at('mask_dir', { shot: a.shot, version: a.version }));
+  const ids = readMaskIds(path.dirname(c.at('mask_frame_ids', { shot: a.shot, version: a.version, frame: '00000' })));
   if (!ids) fail(G, `no <frame>.ids.json in masks/${a.version}/${a.shot}; pass --houses or run the mask pass`);
   houses = ids.filter((i) => (i.class ?? i.kind) === 'house').sort((p, q) => (p.order ?? 0) - (q.order ?? 0)).map((i) => i.id);
 }

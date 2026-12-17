@@ -21,7 +21,7 @@ const runtime = new Set(Object.keys(layers).filter((g) => layers[g] === 'runtime
 const shots = shotList(c);
 const digits = (x) => { const m = String(x).match(/(\d+)(?:\.\w+)?$/); return m ? Number(m[1]) : null; };
 const shotOfEntry = (x) => String(x).match(/\bS(10|[1-9])\b/)?.[0] ?? null;
-const rendered = (shot) => { const d = path.dirname(c.at('frame_file', { version, shot, rest: 'x.png' })); try { return fs.readdirSync(d).map((n) => n.match(/^(\d+)\.png$/)?.[1]).filter(Boolean).map(Number).sort((x, y) => x - y); } catch { return []; } };
+const rendered = (shot) => { const d = path.dirname(c.at('frame_png', { version, shot, frame: '00000' })); try { return fs.readdirSync(d).map((n) => n.match(/^(\d+)\.png$/)?.[1]).filter(Boolean).map(Number).sort((x, y) => x - y); } catch { return []; } };
 const need = {};
 const needFor = (shot) => {
   if (need[shot]) return need[shot];

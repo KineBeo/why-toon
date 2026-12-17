@@ -17,7 +17,7 @@ export function gateTable(c) {
 }
 // AC text: layers of gate rows and the step lines
 export function acInfo(c) {
-  const f = c.at('acceptance_criteria', { file: 'AC-look.md' });
+  const f = c.at('ac_look');
   let src; try { src = fs.readFileSync(f, 'utf8'); } catch { return fail(c.gate, `cannot read ${path.relative(c.filmRoot, f)}`); }
   const layers = {};
   for (const l of src.split('\n')) { const m = l.match(/^\| (G\d+) \| [^|]+\|[^|]+\| (static|runtime) \|/); if (m) layers[m[1]] = m[2]; }
@@ -37,7 +37,7 @@ export function acInfo(c) {
 }
 // qc logs of one version: [{ dir, date, run, header, pass, fail }]
 export function qcLogs(c, version) {
-  const qc = path.dirname(path.dirname(c.at('qc_log', { date: '2000-01-01', run: 'x', gate: 'x' })));
+  const qc = path.dirname(path.dirname(c.at('qc_log', { date: '2000-01-01', run: 'run00', gate: 'G0' })));
   const out = [];
   for (const d of fs.existsSync(qc) ? fs.readdirSync(qc) : []) {
     const f = path.join(qc, d, 'log.txt');

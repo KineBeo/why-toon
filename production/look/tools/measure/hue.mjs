@@ -118,7 +118,7 @@ if (b.gate === 'G98') {
   msg = `${sa} to ${sb} delta E ${f2(de)} <= ${lim}`;
 } else if (b.gate === 'G56') {
   const te = pn(b, 'look.s02.k11_one_time_of_day_for_all_shots.n1'), th = pn(b, 'look.s02.k11_one_time_of_day_for_all_shots.n2');
-  const rig = readJsonOpt(b.c.at('rig_file', { version: b.version })) ?? fail(b.gate, `missing rig.json for ${b.version}`);
+  const rig = readJsonOpt(b.c.at('lighting_rig', { version: b.version })) ?? fail(b.gate, `missing rig.json for ${b.version}`);
   const rows = Object.entries(rig.shots ?? {}).map(([s, r]) => {
     if (!Number.isFinite(r.sun_elevation_deg)) fail(b.gate, `${s} sun_elevation_deg is missing or not a finite number`);
     const col = (r.lights ?? []).find((l) => l.kind === 'sun')?.color;
@@ -136,7 +136,7 @@ if (b.gate === 'G98') {
   const id = b.val, tol = b.gate === 'G126' ? pn(b, 'look.s06.k10_reference_photo_a_b_compare.n1') : pn(b, 'look.s06.k13_hue_drift.n1');
   let want;
   if (b.gate === 'G126') {
-    let rp; try { rp = b.c.at('reference_patch', { asset: id }); } catch { fail(b.gate, 'tree.json has no film template reference_patch ({asset})'); }
+    let rp; try { rp = b.c.at('style_reference_patch', { version: b.version, asset: id }); } catch { fail(b.gate, 'tree.json has no film template style_reference_patch ({asset})'); }
     if (!fs.existsSync(rp)) fail(b.gate, `reference patch ${rp} does not exist`);
     const im = decodePng(rp, b.gate); want = hueSat(im, null, SAT_FLOOR).hue;
   } else {

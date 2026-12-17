@@ -148,7 +148,7 @@ export const count = (mask) => { let n = 0; for (let i = 0; i < mask.length; i++
 
 // ---------- frames and masks ----------
 export function maskFrames(c, G, version, shot, max = 8) {
-  const dir = c.at('mask_dir', { version, shot });
+  const dir = path.dirname(c.at('mask_frame_ids', { version, shot, frame: '00000' }));
   let names = [];
   try { names = fs.readdirSync(dir).filter((f) => f.endsWith('.ids.json')).map((f) => f.slice(0, -'.ids.json'.length)).sort((x, y) => Number(x) - Number(y)); } catch { /* none */ }
   if (!names.length) fail(G, `no mask frames in ${path.relative(c.filmRoot, dir)} (render/mask-pass.mjs writes them)`);
@@ -156,7 +156,7 @@ export function maskFrames(c, G, version, shot, max = 8) {
   return Array.from({ length: max }, (_, i) => names[Math.round((i * (names.length - 1)) / (max - 1))]);
 }
 export function loadFrame(c, G, version, shot, frame, { framePath } = {}) {
-  const fp = framePath ?? c.at('frame_file', { version, shot, rest: `${frame}.png` });
+  const fp = framePath ?? c.at('frame_png', { version, shot, frame });
   const img = readImage(fp, c, G);
   const idp = readImage(c.at('mask', { version, shot, frame }), c, G);
   if (idp.w !== img.w || idp.h !== img.h) fail(G, `frame ${shot}/${frame} is ${img.w}x${img.h} but its mask is ${idp.w}x${idp.h}`);

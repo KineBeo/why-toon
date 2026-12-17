@@ -38,22 +38,22 @@ test('G220 a rig with a per-shot exposure other than the pinned delta fails', wi
 }));
 
 // G221 material
-const mat = (three = {}, rest = {}) => ({ id: 'wall', made_by: 'material-make', three: { roughness: 0.8, metalness: 0, ...three }, ...rest });
+const mat = (three = {}, rest = {}) => ({ id: 'brick_wall_001', made_by: 'material-make', three: { roughness: 0.8, metalness: 0, ...three }, ...rest });
 test('G221 a glossy-flat material under the roughness floor fails', withFilm((t, f) => {
-  f.write(`resource-pack/${V}/materials/wall.json`, mat({ roughness: 0.0 }));
-  const r = check(f, 'material', ['--material', 'wall']); refused(t, r, 'G221'); names(t, r, /roughness/);
+  f.write(`resource-pack/${V}/materials/brick_wall_001.json`, mat({ roughness: 0.0 }));
+  const r = check(f, 'material', ['--material', 'brick_wall_001']); refused(t, r, 'G221'); names(t, r, /roughness/);
 }));
 test('G221 a metal under the metal roughness floor fails', withFilm((t, f) => {
-  f.write(`resource-pack/${V}/materials/wall.json`, mat({ roughness: 0.1, metalness: 1 }));
-  const r = check(f, 'material', ['--material', 'wall']); refused(t, r, 'G221'); names(t, r, /roughness/);
+  f.write(`resource-pack/${V}/materials/brick_wall_001.json`, mat({ roughness: 0.1, metalness: 1 }));
+  const r = check(f, 'material', ['--material', 'brick_wall_001']); refused(t, r, 'G221'); names(t, r, /roughness/);
 }));
 test('G221 a material made by hand fails', withFilm((t, f) => {
-  f.write(`resource-pack/${V}/materials/wall.json`, mat({}, { made_by: 'hand' }));
-  const r = check(f, 'material', ['--material', 'wall']); refused(t, r, 'G221'); names(t, r, /made_by/);
+  f.write(`resource-pack/${V}/materials/brick_wall_001.json`, mat({}, { made_by: 'hand' }));
+  const r = check(f, 'material', ['--material', 'brick_wall_001']); refused(t, r, 'G221'); names(t, r, /made_by/);
 }));
 test('G221 a hero albedo far from its swatch fails', withFilm((t, f) => {
-  f.write(`resource-pack/${V}/materials/wall.json`, mat({}, { albedo: { luma_ratio: 0.2, hue_gap_deg: 90 } }));
-  const r = check(f, 'material', ['--material', 'wall']); refused(t, r, 'G221'); names(t, r, /luma_ratio|hue_gap_deg/);
+  f.write(`resource-pack/${V}/materials/brick_wall_001.json`, mat({}, { albedo: { luma_ratio: 0.2, hue_gap_deg: 90 } }));
+  const r = check(f, 'material', ['--material', 'brick_wall_001']); refused(t, r, 'G221'); names(t, r, /luma_ratio|hue_gap_deg/);
 }));
 
 // G225 shot manifest

@@ -34,7 +34,7 @@ const date = dm ? dm[0] : null;
 if (a.date !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(a.date)) fail(G, `--date ${a.date} is not YYYY-MM-DD`);
 
 if (a.check) { // every log header under qc/ must carry the baseline of params and the measurement script id
-  const qc = path.dirname(path.dirname(c.at('qc_log', { date: QC_DATE_SENTINEL, run: 'x', gate: 'x' })));
+  const qc = path.dirname(path.dirname(c.at('qc_log', { date: QC_DATE_SENTINEL, run: 'run00', gate: 'G0' })));
   let n = 0;
   for (const d of fs.existsSync(qc) ? fs.readdirSync(qc) : []) {
     const f = path.join(qc, d, 'log.txt');

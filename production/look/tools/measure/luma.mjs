@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Luma measures on rendered frames. Gates: G175 (std per shot), G57 (std range and clip), G47 (notan p5 and p95), G190 (mean luma against the baseline frame),
 // G209 (reel median of the per-shot std), G174 (mean luma jump across a cut). Luma is 8-bit Rec.709 on encoded RGB; std in 8-bit code values.
-// G190 reads the baseline frame of each shot from the tree.json film template `baseline_frame` ({shot}); no template or no file is a FAIL.
+// G190 reads the baseline frame of each shot from the tree.json film template `style_baseline_frame` ({shot}); no template or no file is a FAIL.
 import fs from 'node:fs';
 import { measureBegin, pn, pr, loadFrames, lumaStats, lumaAt, decodePng, median, mean, f2, shotOf, verdict, shotList, fail, pneed } from './_img.mjs';
 
@@ -40,7 +40,7 @@ if (b.gate === 'G175') {
 } else if (b.gate === 'G190') {
   const shot = shotOf(b.val, b.gate), tol = pn(b, 'look.film.exposure_vs_baseline');
   let bp;
-  try { bp = b.c.at('baseline_frame', { shot }); } catch { fail(b.gate, 'tree.json has no film template baseline_frame ({BASELINE} frame of the shot)'); }
+  try { bp = b.c.at('style_baseline_frame', { version: b.version, shot }); } catch { fail(b.gate, 'tree.json has no film template style_baseline_frame ({BASELINE} frame of the shot)'); }
   if (!fs.existsSync(bp)) fail(b.gate, `baseline frame ${bp} does not exist`);
   const base = lumaStats(decodePng(bp, b.gate)).mean;
   const fr = loadFrames(b, shot);
