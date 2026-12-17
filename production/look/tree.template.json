@@ -1,0 +1,921 @@
+{
+ "about": "Strict canonical tree of the look lane for any film. Every template has only closed variables (enum or bounded regex); no {file}/{rest}/{name}. Each template: path, step (00..10 SOP step or tooling), gates. A film tree.json is built from this: asset, material, shot are enums the film lists. Third-party download names live only in \"external\". Lint: node tools/paths.mjs strict|diff <film-root>.",
+ "variables": {
+  "version": "v[0-9]{3}",
+  "shot": "S(10|[1-9])",
+  "frame": "[0-9]{1,4}",
+  "asset": "ENUM:handoff asset ids (film lists them)",
+  "material": "ENUM:approved materials (film lists them)",
+  "family": "(resource-pack|lighting|toon|grade|review)",
+  "gate": "G[0-9]+",
+  "date": "[0-9]{4}-[0-9]{2}-[0-9]{2}",
+  "run": "run[0-9]{2}",
+  "step": "(0[0-9]|10)",
+  "lightmode": "(camera|world)",
+  "tex": "(albedo|normal|rough)",
+  "timestamp": "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}-[0-9]{2}-[0-9]{2}-[0-9]{3}Z",
+  "holdkind": "(frames|masks)",
+  "sop_file": [
+   "00-input.md",
+   "01-reference.md",
+   "02-color-script.md",
+   "03-color-management.md",
+   "04-material-library.md",
+   "05-shading-assignment.md",
+   "06-lookdev-validation.md",
+   "07-lighting.md",
+   "08-toon-layer.md",
+   "09-shot-look.md",
+   "10-publish-approve.md",
+   "FORMAT.md",
+   "README.md"
+  ],
+  "tool_file": [
+   "_lib.mjs",
+   "asset-immutable.mjs",
+   "assign-run.mjs",
+   "gen-workspace.mjs",
+   "handoff-write.mjs",
+   "hero-material.mjs",
+   "light-grade-masked.mjs",
+   "look-load.mjs",
+   "material-make.mjs",
+   "migrate.mjs",
+   "palette-assign.mjs",
+   "params-from-ac.mjs",
+   "paths.mjs",
+   "pins-propose.mjs",
+   "publish.mjs",
+   "report-header.mjs",
+   "schema-check.mjs",
+   "sheet.mjs",
+   "sign-verify.mjs",
+   "sop-atoms.py",
+   "status-write.mjs",
+   "sun-rig.mjs",
+   "validation-report.mjs"
+  ],
+  "tool_gate_file": [
+   "_gate.mjs",
+   "_steps.mjs",
+   "changelog-check.mjs",
+   "colour-chain.mjs",
+   "entry-exit.mjs",
+   "film-set.mjs",
+   "handoff-check.mjs",
+   "lookdev-scene.mjs",
+   "material-check.mjs",
+   "params-keys.mjs",
+   "sample-count.mjs",
+   "scale-check.mjs",
+   "stale-detect.mjs",
+   "toon-check.mjs"
+  ],
+  "tool_measure_file": [
+   "_img.mjs",
+   "_img2.mjs",
+   "accent-area.mjs",
+   "albedo.mjs",
+   "banding.mjs",
+   "blob.mjs",
+   "char-match.mjs",
+   "chart.mjs",
+   "clip.mjs",
+   "contrast.py",
+   "contrast2.py",
+   "depth-tone.mjs",
+   "edge-noise.mjs",
+   "exposure.mjs",
+   "face-luma.mjs",
+   "focal-contrast.mjs",
+   "focus.mjs",
+   "grade-offon.mjs",
+   "grade-params.mjs",
+   "hue.mjs",
+   "luma.mjs",
+   "mask-coverage.mjs",
+   "outline.mjs",
+   "pixdiff.py",
+   "rim.mjs",
+   "safe-area.mjs",
+   "saturation.mjs",
+   "set-match.mjs",
+   "shadow-hue.mjs",
+   "shadow.mjs",
+   "sharp.mjs",
+   "texel.mjs",
+   "toon-shape.mjs",
+   "variation.mjs",
+   "wear-grime.mjs"
+  ],
+  "render_file": [
+   "look-render.mjs",
+   "mask-pass.mjs",
+   "render-assert.mjs"
+  ],
+  "schema_file": [
+   "grade.schema.json",
+   "material.schema.json",
+   "params.schema.json",
+   "pipeline.schema.json",
+   "rig.schema.json",
+   "shot-manifest.schema.json",
+   "status.schema.json",
+   "style-frames.schema.json",
+   "toon.schema.json"
+  ],
+  "lint_file": [
+   "lint-lib.mjs",
+   "no-assert-bypass.mjs",
+   "no-fullframe-pass.mjs",
+   "no-geometry-write.mjs",
+   "no-literal-baseline.mjs",
+   "no-literal-colour.mjs",
+   "only-tool-imports.mjs",
+   "slot-names.mjs",
+   "texture-colorspace.mjs",
+   "uv-valid.mjs"
+  ],
+  "formal_file": [
+   "status-machine.mjs",
+   "status-moves.json"
+  ],
+  "test_file": [
+   "construction.test.mjs",
+   "copies.test.mjs",
+   "formal.test.mjs",
+   "lint.test.mjs",
+   "paths-strict.test.mjs",
+   "render-assert.test.mjs",
+   "schema.test.mjs"
+  ],
+  "fixture_file": [
+   "scratch.mjs"
+  ],
+  "scratch_file": [
+   "mutant-gen.mjs"
+  ]
+ },
+ "film": {
+  "root": "production/look",
+  "templates": {
+   "readme": {
+    "path": "README.md",
+    "step": "tooling",
+    "gates": [
+     "G240"
+    ]
+   },
+   "params": {
+    "path": "params.json",
+    "step": "tooling",
+    "gates": [
+     "G2"
+    ]
+   },
+   "params_ac": {
+    "path": "params.ac.json",
+    "step": "tooling",
+    "gates": [
+     "G2"
+    ]
+   },
+   "pins": {
+    "path": "pins.json",
+    "step": "tooling",
+    "gates": [
+     "G1"
+    ]
+   },
+   "pins_unsigned": {
+    "path": "pins-unsigned.json",
+    "step": "tooling",
+    "gates": [
+     "G1"
+    ]
+   },
+   "status": {
+    "path": "status.json",
+    "step": "tooling",
+    "gates": [
+     "G5",
+     "G231"
+    ]
+   },
+   "check": {
+    "path": "check.sh",
+    "step": "tooling",
+    "gates": [
+     "G1",
+     "G3"
+    ]
+   },
+   "tree": {
+    "path": "tree.json",
+    "step": "tooling",
+    "gates": [
+     "G10",
+     "G195"
+    ]
+   },
+   "workspace": {
+    "path": "workspace.json",
+    "step": "tooling",
+    "gates": [
+     "G10"
+    ]
+   },
+   "sizes": {
+    "path": "sizes.json",
+    "step": "tooling",
+    "gates": [
+     "G1",
+     "G15"
+    ]
+   },
+   "scale": {
+    "path": "scale.json",
+    "step": "tooling",
+    "gates": [
+     "G1",
+     "G83"
+    ]
+   },
+   "masks_spec": {
+    "path": "masks-spec.json",
+    "step": "tooling",
+    "gates": [
+     "G1",
+     "G7"
+    ]
+   },
+   "size_classes": {
+    "path": "size-classes.json",
+    "step": "tooling",
+    "gates": [
+     "G1"
+    ]
+   },
+   "workarounds_remaps": {
+    "path": "workarounds/remaps.json",
+    "step": "tooling",
+    "gates": [
+     "G10"
+    ]
+   },
+   "ac_look": {
+    "path": "acceptance-criteria/AC-look.md",
+    "step": "tooling",
+    "gates": [
+     "G2"
+    ]
+   },
+   "ac_coverage": {
+    "path": "acceptance-criteria/AC-look.coverage.json",
+    "step": "tooling",
+    "gates": [
+     "G240"
+    ]
+   },
+   "ac_files": {
+    "path": "acceptance-criteria/AC-look.files.json",
+    "step": "tooling",
+    "gates": [
+     "G241"
+    ]
+   },
+   "ac_pyramid": {
+    "path": "acceptance-criteria/AC-look.pyramid.json",
+    "step": "tooling",
+    "gates": [
+     "G241"
+    ]
+   },
+   "ac_check_cover": {
+    "path": "acceptance-criteria/checks/cover-check.py",
+    "step": "tooling",
+    "gates": [
+     "G240"
+    ]
+   },
+   "ac_check_atoms": {
+    "path": "acceptance-criteria/checks/atoms.json",
+    "step": "tooling",
+    "gates": [
+     "G240"
+    ]
+   },
+   "ac_check_tree": {
+    "path": "acceptance-criteria/checks/tree-check.py",
+    "step": "tooling",
+    "gates": [
+     "G241"
+    ]
+   },
+   "ac_check_dag": {
+    "path": "acceptance-criteria/checks/dag-check.py",
+    "step": "tooling",
+    "gates": [
+     "G232"
+    ]
+   },
+   "qc_status_history": {
+    "path": "qc/status-history.log",
+    "step": "tooling",
+    "gates": [
+     "G231"
+    ]
+   },
+   "qc_tool_calls": {
+    "path": "qc/tool-calls.log",
+    "step": "tooling",
+    "gates": [
+     "G242",
+     "G214",
+     "G219"
+    ]
+   },
+   "qc_asset_manifest": {
+    "path": "qc/asset-manifest.json",
+    "step": "tooling",
+    "gates": [
+     "G3"
+    ]
+   },
+   "qc_log": {
+    "path": "qc/{date}-{run}-{gate}/log.txt",
+    "step": "tooling",
+    "gates": [
+     "G3"
+    ]
+   },
+   "qc_verdict": {
+    "path": "qc/{date}-{run}-{gate}/verdict.json",
+    "step": "tooling",
+    "gates": [
+     "G3"
+    ]
+   },
+   "handoff_manifest": {
+    "path": "handoff.json",
+    "step": "00",
+    "gates": [
+     "G225",
+     "G24"
+    ]
+   },
+   "shot_manifest": {
+    "path": "shots/{shot}.json",
+    "step": "00",
+    "gates": [
+     "G225"
+    ]
+   },
+   "style_frame": {
+    "path": "style-frames/{version}/{shot}.png",
+    "step": "01",
+    "gates": [
+     "G29",
+     "G40"
+    ]
+   },
+   "style_moodboard_image": {
+    "path": "style-frames/{version}/moodboard/board.jpg",
+    "step": "01",
+    "gates": [
+     "G27",
+     "G230"
+    ]
+   },
+   "style_moodboard_sources": {
+    "path": "style-frames/{version}/moodboard/sources.md",
+    "step": "01",
+    "gates": [
+     "G27"
+    ]
+   },
+   "style_refs": {
+    "path": "style-frames/{version}/refs.json",
+    "step": "01",
+    "gates": [
+     "G226",
+     "G30"
+    ]
+   },
+   "style_visual_bible": {
+    "path": "style-frames/{version}/visual-bible.md",
+    "step": "01",
+    "gates": [
+     "G31"
+    ]
+   },
+   "style_looktarget": {
+    "path": "style-frames/{version}/looktarget.json",
+    "step": "01",
+    "gates": [
+     "G34",
+     "G226"
+    ]
+   },
+   "style_golden": {
+    "path": "style-frames/{version}/golden.json",
+    "step": "01",
+    "gates": [
+     "G32"
+    ]
+   },
+   "color_script_strip": {
+    "path": "color-script/{version}/strip.png",
+    "step": "02",
+    "gates": [
+     "G46"
+    ]
+   },
+   "color_script_shots": {
+    "path": "color-script/{version}/shots.json",
+    "step": "02",
+    "gates": [
+     "G45",
+     "G60"
+    ]
+   },
+   "pipeline_json": {
+    "path": "pipeline/{version}/pipeline.json",
+    "step": "03",
+    "gates": [
+     "G227",
+     "G233"
+    ]
+   },
+   "pipeline_test_log": {
+    "path": "pipeline/{version}/test-render-log.json",
+    "step": "03",
+    "gates": [
+     "G233"
+    ]
+   },
+   "pipeline_checker": {
+    "path": "pipeline/{version}/reference-checker.png",
+    "step": "03",
+    "gates": [
+     "G71"
+    ]
+   },
+   "resource_sources_license": {
+    "path": "resource-pack/{version}/sources/LICENSE.txt",
+    "step": "04",
+    "gates": [
+     "G91"
+    ]
+   },
+   "resource_sources_urls": {
+    "path": "resource-pack/{version}/sources/urls.txt",
+    "step": "04",
+    "gates": [
+     "G91"
+    ]
+   },
+   "material_file": {
+    "path": "resource-pack/{version}/materials/{material}.json",
+    "step": "04",
+    "gates": [
+     "G215",
+     "G221"
+    ]
+   },
+   "resource_texture": {
+    "path": "resource-pack/{version}/textures/{material}-{tex}.png",
+    "step": "04",
+    "gates": [
+     "G64",
+     "G89"
+    ]
+   },
+   "resource_provenance": {
+    "path": "resource-pack/{version}/provenance.json",
+    "step": "04",
+    "gates": [
+     "G91"
+    ]
+   },
+   "resource_swatch": {
+    "path": "resource-pack/{version}/swatch-sheet.png",
+    "step": "04",
+    "gates": [
+     "G93"
+    ]
+   },
+   "hdris_missing": {
+    "path": "resource-pack/{version}/hdris-missing.json",
+    "step": "04",
+    "gates": [
+     "G119"
+    ]
+   },
+   "palette_file": {
+    "path": "assignment/{version}/palette.json",
+    "step": "05",
+    "gates": [
+     "G212",
+     "G98",
+     "G103"
+    ]
+   },
+   "house_colours": {
+    "path": "assignment/{version}/houses-{shot}.json",
+    "step": "05",
+    "gates": [
+     "G212",
+     "G213"
+    ]
+   },
+   "assignment_asset": {
+    "path": "assignment/{version}/{asset}.json",
+    "step": "05",
+    "gates": [
+     "G212",
+     "G213",
+     "G96"
+    ]
+   },
+   "assignment_report": {
+    "path": "assignment/{version}/validation-report.json",
+    "step": "05",
+    "gates": [
+     "G114"
+    ]
+   },
+   "assignment_shot_frame": {
+    "path": "assignment/{version}/shot-frames/{shot}.png",
+    "step": "05",
+    "gates": [
+     "G114"
+    ]
+   },
+   "lookdev_scene": {
+    "path": "lookdev/{version}/scene.json",
+    "step": "06",
+    "gates": [
+     "G119"
+    ]
+   },
+   "lookdev_changes": {
+    "path": "lookdev/{version}/change-requests.json",
+    "step": "06",
+    "gates": [
+     "G24"
+    ]
+   },
+   "lookdev_grey": {
+    "path": "lookdev/{version}/grey/{shot}.png",
+    "step": "06",
+    "gates": [
+     "G123"
+    ]
+   },
+   "lookdev_asset_record": {
+    "path": "lookdev/{version}/{asset}/asset.json",
+    "step": "06",
+    "gates": [
+     "G206",
+     "G104",
+     "G105"
+    ]
+   },
+   "lookdev_asset_sheet": {
+    "path": "lookdev/{version}/{asset}/sheet.png",
+    "step": "06",
+    "gates": [
+     "G118",
+     "G131"
+    ]
+   },
+   "lookdev_turntable_frame": {
+    "path": "lookdev/{version}/{asset}/turntable/{lightmode}-{frame}.png",
+    "step": "06",
+    "gates": [
+     "G118",
+     "G199"
+    ]
+   },
+   "lighting_rig": {
+    "path": "lighting/{version}/rig.json",
+    "step": "07",
+    "gates": [
+     "G220",
+     "G229",
+     "G233"
+    ]
+   },
+   "lighting_lit": {
+    "path": "lighting/{version}/lit/{shot}.png",
+    "step": "07",
+    "gates": [
+     "G147"
+    ]
+   },
+   "toon": {
+    "path": "toon/{version}/toon.json",
+    "step": "08",
+    "gates": [
+     "G150",
+     "G170",
+     "G237"
+    ]
+   },
+   "toon_test_frame": {
+    "path": "toon/{version}/test-frame.png",
+    "step": "08",
+    "gates": [
+     "G170"
+    ]
+   },
+   "grade": {
+    "path": "grade/{version}/{shot}.json",
+    "step": "09",
+    "gates": [
+     "G217",
+     "G193"
+    ]
+   },
+   "frame_log": {
+    "path": "frames/{version}/{shot}/render-log.json",
+    "step": "09",
+    "gates": [
+     "G77",
+     "G234",
+     "G235",
+     "G236",
+     "G237"
+    ]
+   },
+   "frame_png": {
+    "path": "frames/{version}/{shot}/{frame}.png",
+    "step": "09",
+    "gates": [
+     "G193"
+    ]
+   },
+   "mask": {
+    "path": "masks/{version}/{shot}/{frame}.png",
+    "step": "09",
+    "gates": [
+     "G7"
+    ]
+   },
+   "mask_depth": {
+    "path": "masks/{version}/{shot}/{frame}.depth.png",
+    "step": "09",
+    "gates": [
+     "G7"
+    ]
+   },
+   "mask_light": {
+    "path": "masks/{version}/{shot}/{frame}.light.png",
+    "step": "09",
+    "gates": [
+     "G7"
+    ]
+   },
+   "mask_frame_ids": {
+    "path": "masks/{version}/{shot}/{frame}.ids.json",
+    "step": "09",
+    "gates": [
+     "G7"
+    ]
+   },
+   "hold_frame_png": {
+    "path": "hold/{timestamp}/frames-{version}-{shot}/{frame}.png",
+    "step": "09",
+    "gates": [
+     "G6",
+     "G7"
+    ]
+   },
+   "hold_frame_log": {
+    "path": "hold/{timestamp}/frames-{version}-{shot}/render-log.json",
+    "step": "09",
+    "gates": [
+     "G6",
+     "G7"
+    ]
+   },
+   "hold_mask": {
+    "path": "hold/{timestamp}/masks-{version}-{shot}/{frame}.png",
+    "step": "09",
+    "gates": [
+     "G6",
+     "G7"
+    ]
+   },
+   "hold_mask_depth": {
+    "path": "hold/{timestamp}/masks-{version}-{shot}/{frame}.depth.png",
+    "step": "09",
+    "gates": [
+     "G6",
+     "G7"
+    ]
+   },
+   "hold_mask_light": {
+    "path": "hold/{timestamp}/masks-{version}-{shot}/{frame}.light.png",
+    "step": "09",
+    "gates": [
+     "G6",
+     "G7"
+    ]
+   },
+   "hold_mask_frame_ids": {
+    "path": "hold/{timestamp}/masks-{version}-{shot}/{frame}.ids.json",
+    "step": "09",
+    "gates": [
+     "G6",
+     "G7"
+    ]
+   },
+   "review_sheet": {
+    "path": "review/{version}/sheet.png",
+    "step": "10",
+    "gates": [
+     "G201",
+     "G210"
+    ]
+   },
+   "review_sheet_sha": {
+    "path": "review/{version}/sheet.png.sha256",
+    "step": "10",
+    "gates": [
+     "G28"
+    ]
+   },
+   "review_tree_hash": {
+    "path": "review/{version}/tree-hash.txt",
+    "step": "10",
+    "gates": [
+     "G210",
+     "G197"
+    ]
+   },
+   "review_step_sheet": {
+    "path": "review/sheets/{step}-{version}.png",
+    "step": "10",
+    "gates": [
+     "G5"
+    ]
+   },
+   "review_step_sheet_sha": {
+    "path": "review/sheets/{step}-{version}.png.sha256",
+    "step": "10",
+    "gates": [
+     "G28"
+    ]
+   },
+   "review_turntable": {
+    "path": "review/{version}/{asset}-turntable.png",
+    "step": "10",
+    "gates": [
+     "G118",
+     "G201"
+    ]
+   },
+   "review_turntable_sha": {
+    "path": "review/{version}/{asset}-turntable.png.sha256",
+    "step": "10",
+    "gates": [
+     "G28"
+    ]
+   },
+   "publish_change": {
+    "path": "{family}/{version}/CHANGE.json",
+    "step": "10",
+    "gates": [
+     "G201"
+    ]
+   }
+  }
+ },
+ "core": {
+  "root": "production/look",
+  "templates": {
+   "sop": {
+    "path": "sop/{sop_file}",
+    "step": "tooling",
+    "gates": [
+     "G10"
+    ]
+   },
+   "tool": {
+    "path": "tools/{tool_file}",
+    "step": "tooling",
+    "gates": [
+     "G10"
+    ]
+   },
+   "tool_gate": {
+    "path": "tools/gate/{tool_gate_file}",
+    "step": "tooling",
+    "gates": [
+     "G10"
+    ]
+   },
+   "tool_measure": {
+    "path": "tools/measure/{tool_measure_file}",
+    "step": "tooling",
+    "gates": [
+     "G10"
+    ]
+   },
+   "render": {
+    "path": "render/{render_file}",
+    "step": "tooling",
+    "gates": [
+     "G10"
+    ]
+   },
+   "schema": {
+    "path": "schema/{schema_file}",
+    "step": "tooling",
+    "gates": [
+     "G10"
+    ]
+   },
+   "lint": {
+    "path": "lint/{lint_file}",
+    "step": "tooling",
+    "gates": [
+     "G10"
+    ]
+   },
+   "formal": {
+    "path": "formal/{formal_file}",
+    "step": "tooling",
+    "gates": [
+     "G10"
+    ]
+   },
+   "test": {
+    "path": "tests/{test_file}",
+    "step": "tooling",
+    "gates": [
+     "G10"
+    ]
+   },
+   "test_fixture": {
+    "path": "tests/fixtures/{fixture_file}",
+    "step": "tooling",
+    "gates": [
+     "G10"
+    ]
+   },
+   "tester_scratch": {
+    "path": "tester-scratch/{scratch_file}",
+    "step": "tooling",
+    "gates": [
+     "G10"
+    ]
+   },
+   "template_tree": {
+    "path": "tree.template.json",
+    "step": "tooling",
+    "gates": [
+     "G10"
+    ]
+   }
+  }
+ },
+ "external": {
+  "about": "Third-party downloads whose names we do not choose. Each pattern is bounded (chars, suffix, resolution) so a stray name still fails.",
+  "variables": {
+   "polyhaven_id": "[a-z0-9]+(_[a-z0-9]+)*",
+   "polyhaven_hdri": "[a-z0-9]+(_[a-z0-9]+)*_(1k|2k|4k)\\.(hdr|exr)",
+   "polyhaven_tex": "[a-z0-9]+(_[a-z0-9]+)*_(diff|diffuse|nor_gl|nor_dx|rough|disp|ao|arm|metal)_(1k|2k|4k)\\.(jpg|png|exr)"
+  },
+  "templates": {
+   "resource_sources_hdri": {
+    "path": "resource-pack/{version}/sources/hdri/{polyhaven_hdri}",
+    "step": "04",
+    "gates": [
+     "G91",
+     "G119"
+    ],
+    "reason": "Poly Haven HDRI file name is the Poly Haven id plus resolution; we do not choose it"
+   },
+   "resource_sources_tex": {
+    "path": "resource-pack/{version}/sources/tex/{polyhaven_tex}",
+    "step": "04",
+    "gates": [
+     "G91",
+     "G89"
+    ],
+    "reason": "Poly Haven texture map name is id_mapkind_resolution; we do not choose it"
+   },
+   "resource_sources_meta": {
+    "path": "resource-pack/{version}/sources/meta_{polyhaven_id}.json",
+    "step": "04",
+    "gates": [
+     "G91"
+    ],
+    "reason": "metadata json named after the Poly Haven asset id"
+   }
+  }
+ }
+}
