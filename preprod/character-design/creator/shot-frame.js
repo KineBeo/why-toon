@@ -180,17 +180,30 @@ SP.api = {
   speed(s) { S.speed = s; },
   loop(on) { S.loop = on; },
   hide(key, on) { if (on) S.hidden.add(key); else { S.hidden.delete(key); showKey(key); } S.dirty = true; },
-  cam(mode) { S.cam = mode; controls.enabled = mode === 'orbit'; if (mode === 'orbit') S.resetOrbit = true; S.dirty = true; },
+  cam(mode) { if (mode === S.cam) return; S.cam = mode; controls.enabled = mode === 'orbit'; if (mode === 'orbit') S.resetOrbit = true; S.dirty = true; },
   resetCam() { if (S.cam === 'orbit') S.resetOrbit = true; S.dirty = true; },
   onion(o) { Object.assign(S.onion, o); S.dirty = true; },
   async light(on) { S.light = on; await setLod(on); S.dirty = true; },
-  frameActing(id, view = '3/4') {
-    const c = CHARS[id] || Object.values(CHARS)[0]; if (!c || !controls) return false;
-    G.setState(S.x); c.root.updateMatrixWorld(true);
-    const b = new THREE.Box3().setFromObject(c.root); if (b.isEmpty()) return false;
-    const ctr = b.getCenter(new THREE.Vector3()), r = Math.max(0.35, b.getBoundingSphere(new THREE.Sphere()).radius);
+  frameActing(ids, view = '3/4') {
+    if (!controls) return false;
+    const vis = Object.keys(CHARS).filter(i => !S.hidden.has('char:' + i));
+    const want = (Array.isArray(ids) ? ids : ids ? [ids] : []).filter(i => vis.includes(i));
+    if (!vis.length) return false;
+    G.setState(S.x); G.camera.updateMatrixWorld(true);
+    const fr = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(G.camera.projectionMatrix, G.camera.matrixWorldInverse));
+    const bb = new THREE.Box3(), box = new THREE.Box3(), boxOf = o => { o.updateMatrixWorld(true); return bb.setFromObject(o); };
+    const inView = o => { const b = boxOf(o); return !b.isEmpty() && fr.containsPoint(b.getCenter(new THREE.Vector3())); };
+    let roots = want.map(i => CHARS[i].root);
+    if (!roots.length) {
+      roots = vis.map(i => CHARS[i].root).filter(inView);
+      if (!roots.length) roots = vis.map(i => CHARS[i].root);
+      else roots.push(...CARS.filter(g => g.visible && inView(g)));
+    }
+    for (const o of roots) { const b = boxOf(o); if (!b.isEmpty()) box.union(b); }
+    if (box.isEmpty()) return false;
+    const ctr = box.getCenter(new THREE.Vector3()), r = Math.max(0.35, box.getBoundingSphere(new THREE.Sphere()).radius);
     const yaw = { front: 0, side: Math.PI / 2, '3/4': Math.PI / 5, top: 0 }[view] ?? Math.PI / 5, pitch = view === 'top' ? 1.35 : view === '3/4' ? 0.22 : 0.12;
-    const f = new THREE.Vector3(0, 0, 1).applyQuaternion(c.root.getWorldQuaternion(new THREE.Quaternion())).setY(0).normalize().applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+    const f = new THREE.Vector3(0, 0, 1).applyQuaternion(roots[0].getWorldQuaternion(new THREE.Quaternion())).setY(0).normalize().applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
     f.y = Math.tan(pitch); f.normalize();
     oc.fov = G.camera.fov; oc.aspect = G.camera.aspect; oc.near = 0.05; oc.far = 2000; oc.updateProjectionMatrix();
     const vf = THREE.MathUtils.degToRad(oc.fov) / 2, hf = Math.atan(Math.tan(vf) * oc.aspect), d = r / Math.sin(Math.min(vf, hf)) * 1.08;

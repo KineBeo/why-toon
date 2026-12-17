@@ -6,7 +6,7 @@ window.SP_SCENE = new URLSearchParams(location.hash.slice(1)).get('scene');
 if (window.SP_SCENE) document.write('<base href="' + window.SP_SCENE.replace(/"/g, '') + '">');
 </script>
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
-<style>html,body{margin:0;height:100%;background:#0e0f11;overflow:hidden}#stage{position:absolute;inset:0;display:grid;place-items:center}
+<style>html,body{margin:0;height:100%;background:#0e0f11;overflow:hidden}#stage{position:absolute;inset:0;display:grid;grid-template:100%/100%;place-items:center}
 #stage canvas{height:100%!important;width:auto!important;max-width:100%;aspect-ratio:var(--ar,480/854);object-fit:contain;display:block;touch-action:none}</style>
 </head><body><div id="stage"></div>
 <script type="module">import(window.SP_SELF + 'shot-frame.js').catch(e => { window.SP_ERROR = String(e && e.stack || e); console.error(e); });</script>
