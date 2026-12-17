@@ -1,0 +1,101 @@
+#!/usr/bin/env node
+// G7: the renderer writes every mask a gate reads: an object-ID pass, a depth pass and a light-only pass, for the frame measured. Never drawn by hand.
+// Browser side (three.js): import { createMaskPass } from './mask-pass.mjs'; const mp = createMaskPass(THREE, renderer, scene, camera, { width: 480, height: 854, sunDir });
+//   const passes = mp.render();   // { id: Uint8Array RGBA, depth: Uint8Array RGBA, light: Uint8Array RGBA, ids: [{ id, class, rgb }] }
+//   Objects are tagged with obj.userData.lookId and obj.userData.lookClass (character face hero accent metal sky house contact far near ...).
+// Node side: await writeMasks({ outDir, shot, frame, width, height, passes, skyMax })  -> masks/<version>/<shot>/<frame>.png (ID), <frame>.depth.png, <frame>.light.png, ids.json
+// Pass encodings: ID = 24-bit index in RGB (0 = no id); depth = view distance in R (high byte) and G (low byte) over [near, far], B = third (0 near, 127 mid, 255 far);
+//   light = 255 where N.L > 0 for the sun direction, else 0 (G), R = 255 on pixels with any id.
+
+export const MASK_CLASSES = ['character', 'face', 'hero', 'accent', 'metal', 'sky', 'house', 'contact', 'far', 'near', 'road', 'lamp'];
+const idRgb = (n) => [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+
+export function createMaskPass(THREE, renderer, scene, camera, { width, height, sunDir }) {
+  const rt = new THREE.WebGLRenderTarget(width, height, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true, samples: 0, type: THREE.UnsignedByteType });
+  const idOf = (o) => { for (let p = o; p; p = p.parent) if (p.userData?.lookId) return { id: p.userData.lookId, cls: p.userData.lookClass ?? 'near' }; return null; };
+  const depthMat = new THREE.ShaderMaterial({
+    uniforms: { nearD: { value: camera.near }, farD: { value: camera.far } },
+    vertexShader: 'varying float vD; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.); vD = -mv.z; gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'varying float vD; uniform float nearD, farD; void main(){ float t = clamp((vD-nearD)/(farD-nearD),0.,1.); float hi = floor(t*255.)/255.; float lo = fract(t*255.); gl_FragColor = vec4(hi, lo, 0., 1.); }',
+  });
+  const lightMat = new THREE.ShaderMaterial({
+    uniforms: { sun: { value: new THREE.Vector3(...sunDir).normalize() } },
+    vertexShader: 'varying vec3 vN; void main(){ vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+    fragmentShader: 'varying vec3 vN; uniform vec3 sun; void main(){ float l = dot(normalize(vN), sun) > 0. ? 1. : 0.; gl_FragColor = vec4(1., l, 0., 1.); }',
+  });
+
+  function draw(swap) {
+    const saved = [];
+    scene.traverse((o) => { if (o.isMesh || o.isSkinnedMesh || o.isInstancedMesh) { saved.push([o, o.material]); o.material = swap(o); } });
+    const prev = { tm: renderer.toneMapping, cs: renderer.outputColorSpace, rt: renderer.getRenderTarget(), bg: scene.background, fog: scene.fog, ac: renderer.getClearColor(new THREE.Color()), aa: renderer.getClearAlpha() };
+    renderer.toneMapping = THREE.NoToneMapping; renderer.outputColorSpace = THREE.LinearSRGBColorSpace; scene.background = null; scene.fog = null;
+    renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 1); renderer.clear();
+    renderer.render(scene, camera);
+    const buf = new Uint8Array(width * height * 4);
+    renderer.readRenderTargetPixels(rt, 0, 0, width, height, buf);
+    renderer.setRenderTarget(prev.rt); renderer.toneMapping = prev.tm; renderer.outputColorSpace = prev.cs; scene.background = prev.bg; scene.fog = prev.fog; renderer.setClearColor(prev.ac, prev.aa);
+    for (const [o, m] of saved) o.material = m;
+    return flipY(buf);
+  }
+  const flipY = (b) => { const o = new Uint8Array(b.length), row = width * 4; for (let y = 0; y < height; y++) o.set(b.subarray(y * row, (y + 1) * row), (height - 1 - y) * row); return o; };
+
+  return {
+    render() {
+      const ids = [], byId = new Map(), mats = new Map();
+      scene.traverse((o) => { const t = idOf(o); if (t && !byId.has(t.id)) { const rec = { id: t.id, class: t.cls, rgb: idRgb(byId.size + 1), order: byId.size }; byId.set(t.id, rec); ids.push(rec); } });
+      const id = draw((o) => {
+        const t = idOf(o); const rec = t ? byId.get(t.id) : null; const key = rec ? rec.id : '';
+        if (!mats.has(key)) { const m = new THREE.MeshBasicMaterial({ toneMapped: false, fog: false }); m.color.setRGB(...(rec ? rec.rgb : [0, 0, 0]).map((v) => v / 255), THREE.NoColorSpace); mats.set(key, m); }
+        return mats.get(key);
+      });
+      const depth = draw(() => depthMat);
+      const light = draw(() => lightMat);
+      for (let i = 0; i < width * height; i++) { if (id[i * 4] | id[i * 4 + 1] | id[i * 4 + 2]) light[i * 4] = 255; else light[i * 4 + 1] = 0; }
+      // thirds of the depth range over pixels that carry an id
+      let lo = 65535, hi = 0;
+      for (let i = 0; i < width * height; i++) { if (!(id[i * 4] | id[i * 4 + 1] | id[i * 4 + 2])) continue; const d = depth[i * 4] * 256 + depth[i * 4 + 1]; if (d < lo) lo = d; if (d > hi) hi = d; }
+      for (let i = 0; i < width * height; i++) { const d = depth[i * 4] * 256 + depth[i * 4 + 1]; const t = hi > lo ? (d - lo) / (hi - lo) : 0; depth[i * 4 + 2] = t < 1 / 3 ? 0 : t < 2 / 3 ? 127 : 255; }
+      for (const m of mats.values()) m.dispose();
+      return { id, depth, light, ids };
+    },
+    dispose() { rt.dispose(); depthMat.dispose(); lightMat.dispose(); },
+  };
+}
+
+export async function encodePng(width, height, rgba) {
+  const zlib = await import('node:zlib');
+  const raw = Buffer.alloc((width * 4 + 1) * height);
+  for (let y = 0; y < height; y++) { raw[y * (width * 4 + 1)] = 0; Buffer.from(rgba.buffer, rgba.byteOffset + y * width * 4, width * 4).copy(raw, y * (width * 4 + 1) + 1); }
+  const crcT = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+  const crc = (b) => { let c = 0xffffffff; for (const x of b) c = crcT[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+  const chunk = (type, data) => { const l = Buffer.alloc(4); l.writeUInt32BE(data.length); const td = Buffer.concat([Buffer.from(type), data]); const c = Buffer.alloc(4); c.writeUInt32BE(crc(td)); return Buffer.concat([l, td, c]); };
+  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(width, 0); ihdr.writeUInt32BE(height, 4); ihdr[8] = 8; ihdr[9] = 6;
+  return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
+}
+
+// Node side: refuses a frame whose sky share is over skyMax (look.mask.sky_max = 25 %), then writes the three passes and ids.json.
+export async function writeMasks({ outDir, shot, frame, width, height, passes, skyMax }) {
+  const fs = await import('node:fs'); const path = await import('node:path');
+  const sky = passes.ids.find((i) => i.class === 'sky');
+  if (sky) {
+    let n = 0; const [r, g, b] = sky.rgb;
+    for (let i = 0; i < width * height; i++) if (passes.id[i * 4] === r && passes.id[i * 4 + 1] === g && passes.id[i * 4 + 2] === b) n++;
+    const share = (100 * n) / (width * height);
+    if (share > skyMax) throw new Error(`FAIL G7 sky share ${share.toFixed(1)} % of frame ${shot}/${frame} is over ${skyMax} %`);
+  }
+  const dir = path.join(outDir, shot);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, `${frame}.png`), await encodePng(width, height, passes.id));
+  fs.writeFileSync(path.join(dir, `${frame}.depth.png`), await encodePng(width, height, passes.depth));
+  fs.writeFileSync(path.join(dir, `${frame}.light.png`), await encodePng(width, height, passes.light));
+  fs.writeFileSync(path.join(dir, 'ids.json'), JSON.stringify({ shot, frame, width, height, ids: passes.ids }, null, 1) + '\n');
+}
+
+const { pathToFileURL } = await import('node:url').catch(() => ({}));
+if (pathToFileURL && typeof process !== 'undefined' && process.argv?.[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  if (process.argv.includes('--help') || process.argv.length < 3) {
+    console.log(`usage: import { createMaskPass, writeMasks } from './mask-pass.mjs'   (library; the renderer calls it, see the header)
+node mask-pass.mjs --help | --classes     print this text, or the id classes: ${MASK_CLASSES.join(' ')}`);
+  } else if (process.argv.includes('--classes')) console.log(MASK_CLASSES.join('\n'));
+  else { console.error('FAIL G7 mask-pass.mjs is a library of the renderer; it has no other command'); process.exit(1); }
+}

@@ -1,0 +1,63 @@
+#!/usr/bin/env node
+// G5 (G202 G231): the only writer of status.json. It reads the one move table formal/status-moves.json (the file the proof reads too), refuses any move
+// outside it, and refuses approved without a matching sign-off entry in the tester's read-only copy. Every write goes first to the tester-owned
+// append-only channel, then to status.json, whose history lines carry the sha256 of the line before (hash chain).
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseArgs, context, loadParams, param, fail, sha256, writeFileMk, toolCall, readJson } from './_lib.mjs';
+
+const G = 'G231';
+const USAGE = `usage: node status-write.mjs [--film <film-root>] --version v001 --to wip|review|approved|stale|superseded [--signoff <message id>] [--step 01] [--under-test]
+Moves from formal/status-moves.json only (7 moves; stale to stale writes nothing). approved needs --signoff: the entry of the read-only sign-off copy
+(pins.json signoffs_copy) with the same version, Kai's verbatim quote, and the sha256 of the sheet in review/sheets/. approvedBy is look.film.director_id.
+Channel: env LOOK_STATUS_CHANNEL, else qc/status-history.log. Exit 0 on pass; exit 1 with "FAIL G231 <reason>".`;
+const a = parseArgs(process.argv.slice(2), { value: ['film', 'version', 'to', 'signoff', 'step'], bool: ['under-test'] }, G, USAGE);
+if (!a.version || !a.to) fail(G, 'needs --version and --to');
+if (!/^v\d{3}$/.test(a.version)) fail(G, `version ${a.version} is not vNNN`);
+const here = path.dirname(fileURLToPath(import.meta.url));
+const movesFile = path.join(here, '..', 'formal', 'status-moves.json');
+if (!fs.existsSync(movesFile)) fail(G, `move table ${movesFile} does not exist`);
+const mj = readJson(movesFile, G, 'move table');
+const moves = (mj.moves ?? mj).map((m) => (Array.isArray(m) ? m : [m.from, m.to]).join('>'));
+const c = context(a, G);
+const params = loadParams(c);
+const statusPath = c.at('status');
+const status = fs.existsSync(statusPath) ? readJson(statusPath, G, 'status.json') : { versions: {}, history: [] };
+const from = status.versions?.[a.version]?.status ?? 'wip';
+const isNew = !status.versions?.[a.version];
+
+if (from === 'stale' && a.to === 'stale') { console.log(`PASS ${G} ${a.version} already stale, nothing written`); process.exit(0); }
+if (!(isNew && a.to === 'wip') && !moves.includes(`${from}>${a.to}`)) fail(G, `move ${from} to ${a.to} is not in the move table`);
+
+let signoffHash = null, approvedBy = status.versions?.[a.version]?.approvedBy ?? null;
+if (a.to === 'approved') {
+  if (!a.signoff) fail('G5', 'approved needs --signoff <message id> of an entry in the sign-off copy');
+  const pins = readJson(c.at('pins'), G, 'pins.json');
+  const copy = pins.signoffs_copy ?? pins.signoffs;
+  if (!copy || !fs.existsSync(copy)) fail('G5', 'pins.json has no readable signoffs_copy');
+  const j = readJson(copy, G, 'sign-off copy');
+  const e = (Array.isArray(j) ? j : j.entries ?? []).find((x) => String(x.message_id) === a.signoff && x.version === a.version);
+  if (!e) fail('G5', `no sign-off entry for message ${a.signoff} and ${a.version}`);
+  if (!e.quote || !e.at) fail('G5', 'entry has no verbatim quote or date and time');
+  if (e.writer_role && e.writer_role !== 'orchestrator') fail('G5', `entry written by ${e.writer_role}, only the orchestrator appends`);
+  const director = param(params, 'look.film.director_id', 'G202').text.match(/^[A-Za-z]+/)?.[0];
+  if (e.approver && director && e.approver !== director) fail('G202', `approver ${e.approver} is not the director ${director}`);
+  const sheet = c.at('review_sheet', { step: a.step ?? '10', version: a.version });
+  if (!fs.existsSync(sheet)) fail('G5', `no frame sheet at ${sheet}`);
+  if (sha256(fs.readFileSync(sheet)) !== e.sheet_sha256) fail('G5', 'the signed sheet hash differs from the sheet in review/sheets/');
+  signoffHash = sha256(JSON.stringify(e));
+  approvedBy = director ?? 'Kai';
+}
+
+const prev = status.history.length ? sha256(JSON.stringify(status.history[status.history.length - 1])) : '0'.repeat(64);
+const line = { prev_sha256: prev, at: new Date().toISOString(), version: a.version, from: isNew ? null : from, to: a.to, signoff_hash: signoffHash };
+const channel = process.env.LOOK_STATUS_CHANNEL ?? c.at('status_history');
+fs.mkdirSync(path.dirname(channel), { recursive: true });
+fs.appendFileSync(channel, JSON.stringify(line) + '\n');
+status.history.push(line);
+status.versions ??= {};
+status.versions[a.version] = { status: a.to, approvedBy, signoffHash, underTest: Boolean(a['under-test']) };
+writeFileMk(statusPath, JSON.stringify(status, null, 1) + '\n');
+toolCall('status-write', process.argv.slice(2));
+console.log(`PASS ${G} ${a.version}: ${from} to ${a.to}`);
