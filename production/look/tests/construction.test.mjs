@@ -110,9 +110,13 @@ test('G216 sun-rig --check refuses a rig whose sun is out of the kelvin band (re
 }));
 
 // G216 key angle is measured from the camera side (subject -> camera = camera azimuth + 180): SOP 07 K1, 30 to 60 deg
-test('G216 sun-rig refuses a sun behind the subject and names the angle', withFilm((t, f) => {
+test('G216 sun-rig writes a backlit shot, prints BACKLIT with the angle, and --check fails it', withFilm((t, f) => {
   f.write('shots/S4.json', manifest('S4'));   // camera looks along +z (azimuth 0); a sun at azimuth 0 is behind the subject
-  refused(t, run('tools/sun-rig.mjs', ['--film', f.root, '--shot', 'S4', '--version', V, '--hdri-azimuth', '0']), 'G216', '180 deg from the camera side');
+  const r = run('tools/sun-rig.mjs', ['--film', f.root, '--shot', 'S4', '--version', V, '--hdri-azimuth', '0']);
+  t.assert.match(r.out, /BACKLIT S4 key angle 165 deg \(scene street\): needs Layout staging/);
+  const c = run('tools/sun-rig.mjs', ['--film', f.root, '--shot', 'S4', '--version', V, '--check']);
+  refused(t, c, 'G216', '165 deg from the camera side');
+  t.assert.match(c.out, /^BACKLIT S4 /m);
 }));
 test('G216 sun-rig passes a front-side key, and picks 45 deg from the camera side with no azimuth', withFilm((t, f) => {
   f.write('shots/S4.json', manifest('S4'));
@@ -123,6 +127,46 @@ test('G216 sun-rig passes a front-side key, and picks 45 deg from the camera sid
   const rig2 = JSON.parse(fs.readFileSync(path.join(f.root, `production/look/lighting/${V}/rig.json`), 'utf8')).shots.S4;
   t.assert.equal(Math.round(rig2.key_angle_deg), 45);
 }));
+const camAt = (az) => ({ pos: [0, 8, -40], target: [40 * Math.sin(az * Math.PI / 180), 0, -40 + 40 * Math.cos(az * Math.PI / 180)], azimuth_deg: az, frame_first: 1, frame_last: 2 });
+const sunPath = (f) => path.join(f.root, `production/look/lighting/${V}/rig.json`);
+const sunRig = (f, shot, ...more) => run('tools/sun-rig.mjs', ['--film', f.root, '--shot', shot, '--version', V, ...more]);
+test('G216 sun-rig picks ONE azimuth for a scene: two bridge shots get the same sun and both sit in the key band', withFilm((t, f) => {
+  f.write('shots/S2.json', manifest('S2', { camera: camAt(0) }));
+  f.write('shots/S3.json', manifest('S3', { camera: camAt(20) }));
+  passed(t, sunRig(f, 'S2'), 'G216'); passed(t, sunRig(f, 'S3'), 'G216');
+  const rig = JSON.parse(fs.readFileSync(sunPath(f), 'utf8'));
+  t.assert.equal(rig.shots.S2.sun_azimuth_deg, rig.shots.S3.sun_azimuth_deg);
+  t.assert.equal(rig.master.scenes.bridge.sun_azimuth_deg, rig.shots.S2.sun_azimuth_deg);
+  t.assert.equal(rig.shots.S2.sun_trim_deg, 0);
+  for (const s of ['S2', 'S3']) t.assert.ok(rig.shots[s].key_angle_deg >= 30 && rig.shots[s].key_angle_deg <= 60);
+  t.assert.equal(rig.shots.S2.lights.find((l) => l.kind === 'sky').azimuth_deg, rig.master.scenes.bridge.sun_azimuth_deg);
+  passed(t, sunRig(f, 'S2', '--check'), 'G216');
+}));
+test('G216 sun-rig trims a shot toward the band inside the K12 allowance and passes', withFilm((t, f) => {
+  f.write('shots/S4.json', manifest('S4'));   // camera side 180; scene sun 110 is 70 off it, band edge 60: trim 10 of 15
+  const r = sunRig(f, 'S4', '--hdri-azimuth', '110');
+  passed(t, r, 'G216'); t.assert.doesNotMatch(r.out, /BACKLIT/);
+  const rig = JSON.parse(fs.readFileSync(sunPath(f), 'utf8')).shots.S4;
+  t.assert.equal(Math.round(rig.sun_trim_deg), 10); t.assert.equal(Math.round(rig.key_angle_deg), 60);
+  passed(t, sunRig(f, 'S4', '--check'), 'G216');
+}));
+test('G216 sun-rig: a shot past the trim prints BACKLIT and --check fails', withFilm((t, f) => {
+  f.write('shots/S4.json', manifest('S4'));   // scene sun 100 is 80 off the camera side: needs 20, the trim gives 15
+  const r = sunRig(f, 'S4', '--hdri-azimuth', '100');
+  t.assert.match(r.out, /BACKLIT S4 key angle 65 deg \(scene street\)/);
+  refused(t, sunRig(f, 'S4', '--check'), 'G216', '65 deg from the camera side');
+}));
+test('G216 sun-rig --check fails two shots of one scene with a 90 deg sun gap and names both', withFilm((t, f) => {
+  f.write('shots/S2.json', manifest('S2', { camera: camAt(0) })); f.write('shots/S3.json', manifest('S3', { camera: camAt(0) }));
+  const l = (kind, kelvin, intensity) => ({ id: kind, kind, kelvin, intensity, motivation: kind, sig: null });
+  const one = (az) => ({ sun_elevation_deg: 28, sun_azimuth_deg: az, ao: true, lights: [l('sun', 5800, 3), l('sky', 6500, 1), l('fill', 6500, 1), l('rim', 6000, 1)] });
+  f.write(`lighting/${V}/rig.json`, { shots: { S2: one(135), S3: one(225) } });   // both 45 deg from the camera side (180), on opposite sides
+  refused(t, sunRig(f, 'S3', '--check'), 'G216', 'S3 and S2.*90 deg');
+}));
+test('G216 sun-rig fails with the key name when look.film.sun_trim_max_deg is missing', withFilm((t, f) => {
+  f.write('shots/S4.json', manifest('S4'));
+  refused(t, sunRig(f, 'S4'), 'G216', 'sun_trim_max_deg');
+}, { mutate: (p) => { delete p.look?.['film.sun_trim_max_deg']; delete p['film.sun_trim_max_deg']; } }));
 test('G216 sun-rig refuses an azimuth that is not a number instead of picking one', withFilm((t, f) => {
   f.write('shots/S4.json', manifest('S4'));
   refused(t, run('tools/sun-rig.mjs', ['--film', f.root, '--shot', 'S4', '--version', V, '--hdri-azimuth', '13o']), 'G216', 'is not a number');
