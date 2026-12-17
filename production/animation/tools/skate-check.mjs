@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // G21 SKATE: collects every frame (step 1). A skate frame is a foot lower than checks.8_footSkate.height_m above the ground moving faster than checks.8_footSkate.speed_mps (no upper cap).
+// Pops: no ankle moves faster than lane.foot_pop_mps between two frames, in the air or on the ground (a foot snap reads as skating).
 // 0 runs longer than lane.skate_run_max_frames; skate frames <= lane.skate_frame_ratio_max of contact frames. Ground = the rig root height (take-format: root on the floor).
 // A take anchored to a vehicle is measured in the vehicle frame: the ground is the highest surface under the foot (vehicle ground 0, proxy box tops, step sockets, bumper top).
 import { pathToFileURL } from 'node:url';
@@ -24,10 +25,14 @@ export function skateStats(C, hMax, vMin) {
 }
 export async function skateGate(T) {
   const C = await openTake(T), P = C.P, hMax = pget(P, 'checks.8_footSkate.height_m'), vMin = pget(P, 'checks.8_footSkate.speed_mps'), runMax = pget(P, 'lane.skate_run_max_frames'), ratioMax = pget(P, 'lane.skate_frame_ratio_max');
+  const popMax = pget(P, 'lane.foot_pop_mps'); let pop = { v: 0 }, nPop = 0;
+  for (let k = 1; k < C.frames.length; k++) { const a = C.frames[k], b = C.frames[k - 1]; if (a.f !== b.f + 1) continue;
+    for (const s of 'RL') { const p = a.j['ankle_' + s], q = b.j['ankle_' + s], v = Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) * 30; if (v > popMax) nPop++; if (v > pop.v) pop = { v, at: `f${a.f} foot${s}` }; } }
+  const popText = `, foot pops ${nPop} (fastest ${pop.v.toFixed(1)} m/s${pop.at ? ' ' + pop.at : ''}, limit ${popMax})`;
   const S = skateStats(C, hMax, vMin), longest = S.runs.reduce((m, r) => Math.max(m, r.n), 0), bad = S.runs.filter((r) => r.n > runMax), ratio = S.contact ? S.skate / S.contact : 0;
-  if (!S.contact && C.take.anchor.object !== 'world') return { ok: true, text: `${C.frames.length} frames, take anchored to ${C.take.anchor.object}: 0 contact frames (no foot within ${hMax} m of a vehicle surface or the ground), skate n/a` };
+  if (!S.contact && C.take.anchor.object !== 'world') return { ok: !nPop, text: `${C.frames.length} frames, take anchored to ${C.take.anchor.object}: 0 contact frames (no foot within ${hMax} m of a vehicle surface or the ground), skate n/a${popText}` };
   if (!S.contact) return { ok: false, text: `0 contact frames in ${C.frames.length}: no foot is within ${hMax} m of the ground` };
-  const ok = !bad.length && ratio <= ratioMax;
-  return { ok, text: `${C.frames.length} frames${C.take.anchor.object !== 'world' ? ` (vehicle frame, ${C.take.anchor.object})` : ''}, ${S.contact} contact frames, ${S.skate} skate frames (ratio ${ratio.toFixed(4)} limit ${ratioMax}), longest run ${longest} limit ${runMax}${S.worst.at ? `, fastest ${S.worst.v.toFixed(2)} m/s (${S.worst.at})` : ''}${bad[0] ? `, first bad run f${bad[0].start} foot${bad[0].foot} ${bad[0].n} frames` : ''}` };
+  const ok = !bad.length && ratio <= ratioMax && !nPop;
+  return { ok, text: `${C.frames.length} frames${C.take.anchor.object !== 'world' ? ` (vehicle frame, ${C.take.anchor.object})` : ''}, ${S.contact} contact frames, ${S.skate} skate frames (ratio ${ratio.toFixed(4)} limit ${ratioMax}), longest run ${longest} limit ${runMax}${S.worst.at ? `, fastest ${S.worst.v.toFixed(2)} m/s (${S.worst.at})` : ''}${bad[0] ? `, first bad run f${bad[0].start} foot${bad[0].foot} ${bad[0].n} frames` : ''}${popText}` };
 }
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) await gateMain({ skate: skateGate });
