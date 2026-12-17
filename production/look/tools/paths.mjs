@@ -13,8 +13,22 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 export const TREE_REL = 'production/look/tree.json';
 const SKIP = new Set(['.git', '.DS_Store']);
 
+const tplPath = (t) => (typeof t === 'string' ? t : t.path);
+
+// one loader for every command: template objects become path strings, and an external {variables, templates} block
+// (tree.template.json shape) is merged into variables and film.templates; tree.external is then the list of its keys
+export function normalizeTree(tree) {
+  const ext = tree.external;
+  const extTpl = ext && !Array.isArray(ext) ? ext.templates ?? {} : {};
+  const out = { ...tree, variables: { ...(ext && !Array.isArray(ext) ? ext.variables ?? {} : {}), ...tree.variables } };
+  for (const side of ['film', 'core']) out[side] = { ...tree[side], templates: Object.fromEntries(Object.entries(tree[side].templates).map(([k, t]) => [k, tplPath(t)])) };
+  for (const [k, t] of Object.entries(extTpl)) out.film.templates[k] = tplPath(t);
+  out.external = Array.isArray(ext) ? ext : Object.keys(extTpl);
+  return out;
+}
+
 export function loadTree(filmRoot, treeRel = TREE_REL) {
-  return JSON.parse(fs.readFileSync(path.join(filmRoot, treeRel), 'utf8'));
+  return normalizeTree(JSON.parse(fs.readFileSync(path.join(filmRoot, treeRel), 'utf8')));
 }
 
 function varPattern(tree, name) {
@@ -61,7 +75,9 @@ export function parse(tree, p) {
     if (idx !== 0 && !(idx > 0 && rel[idx - 1] === '/')) continue;
     const inner = rel.slice(idx + root.length + 1);
     for (const [key, template] of Object.entries(templates)) {
-      const { re, names } = templateRegex(tree, template);
+      let rx;
+      try { rx = templateRegex(tree, template); } catch { continue; } // a broken template (unknown variable) matches nothing; strict reports it
+      const { re, names } = rx;
       const m = inner.match(re);
       if (m) return { side, key, vars: Object.fromEntries(names.map((n, i) => [n, m[i + 1]])) };
     }
@@ -93,12 +109,28 @@ export function lint(filmRoot, treeRel = TREE_REL) {
 export const TEMPLATE_PATH = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'tree.template.json');
 const OPEN_NAMES = new Set(['file', 'rest', 'name']);
 const ENUM_NAMES = ['asset', 'shot', 'material'];
-const isOpenPattern = (v) => typeof v === 'string' && /\[\^\/\]|\.\*|\.\+/.test(v);
-const pathOf = (t) => (typeof t === 'string' ? t : t.path);
+const pathOf = tplPath;
 const externalKeys = (tree) => new Set(Array.isArray(tree.external) ? tree.external : Object.keys(tree.external?.templates ?? {}));
 
 function allTemplates(tree) {
-  return { ...tree.film.templates, ...tree.core.templates, ...(tree.external?.templates ?? {}) };
+  return { ...tree.film.templates, ...tree.core.templates, ...(!Array.isArray(tree.external) ? tree.external?.templates ?? {} : {}) };
+}
+
+// closed = an enum list, or a regex made only of: classes of a-z 0-9 _ -, fixed {n} / {n,m} quantifiers, groups, alternation, escaped dots and plain letters/digits/_/-.
+// + and * are allowed only inside the external block.
+export function isClosedPattern(v, external = false) {
+  if (Array.isArray(v)) return v.every((x) => typeof x === 'string');
+  if (typeof v !== 'string' || v === '') return false;
+  let rest = v.replace(/\[(?:a-z|0-9|_|-)+\]/g, '').replace(/\{\d+(?:,\d+)?\}/g, '').replace(/\\\./g, '').replace(/[()|]/g, '');
+  if (external) rest = rest.replace(/[+*]/g, '');
+  return /^[A-Za-z0-9_-]*$/.test(rest);
+}
+
+// a plain alternation like (a|b|c) or an enum list, else null
+function alternatives(pat) {
+  if (Array.isArray(pat)) return pat;
+  const m = typeof pat === 'string' && pat.match(/^\(([A-Za-z0-9_-]+(?:\|[A-Za-z0-9_-]+)*)\)$/);
+  return m ? m[1].split('|') : null;
 }
 
 // every violation of the strict rules, as FAIL G10 lines
@@ -108,37 +140,41 @@ export function strict(filmRoot, treeRel = TREE_REL) {
   const out = [];
   const closedUse = new Set();
   for (const side of ['film', 'core']) for (const [key, t] of Object.entries(tree[side].templates)) if (!ext.has(key)) for (const [, n] of pathOf(t).matchAll(/\{(\w+)\}/g)) closedUse.add(n);
+  const broken = new Set();
   for (const side of ['film', 'core']) {
     for (const [key, t] of Object.entries(tree[side].templates)) {
-      if (ext.has(key)) continue;
+      const isExt = ext.has(key);
       for (const [, name] of pathOf(t).matchAll(/\{(\w+)\}/g)) {
         const pat = tree.variables[name];
-        if (pat === undefined) out.push(`FAIL G10 ${key}: unknown variable {${name}}`);
-        else if (OPEN_NAMES.has(name) || isOpenPattern(pat)) out.push(`FAIL G10 ${key}: open variable {${name}}`);
-        else if (ENUM_NAMES.includes(name) && !Array.isArray(pat)) out.push(`FAIL G10 ${key}: variable {${name}} must be an enum list in this film`);
+        if (pat === undefined) { broken.add(key); out.push(`FAIL G10 ${key}: unknown variable {${name}}`); continue; }
+        if (isExt && closedUse.has(name)) continue; // shared variables are judged under the closed rules
+        if (!isExt && OPEN_NAMES.has(name)) out.push(`FAIL G10 ${key}: open variable {${name}}`);
+        else if (isExt && !isClosedPattern(pat, true)) out.push(`FAIL G10 ${key}: external variable {${name}} is not a bounded pattern`);
+        else if (!isExt && !isClosedPattern(pat)) out.push(`FAIL G10 ${key}: variable {${name}} is not bounded (use an enum list or a fixed-width pattern)`);
+        else if (!isExt && ENUM_NAMES.includes(name) && !Array.isArray(pat)) out.push(`FAIL G10 ${key}: variable {${name}} must be an enum list in this film`);
       }
     }
   }
-  for (const key of ext) {
-    for (const [, name] of pathOf(allTemplates(tree)[key] ?? '').matchAll(/\{(\w+)\}/g)) {
-      const pat = tree.variables[name];
-      if (closedUse.has(name)) continue;
-      if (typeof pat !== 'string' || isOpenPattern(pat) || !/^\[a-z0-9\]/.test(pat)) out.push(`FAIL G10 ${key}: external variable {${name}} is not a bounded pattern`);
-    }
-  }
-  // version folders: the segment where {version} sits must be v\d{3}; prefixes come from the templates
+  // version folders: the segment where {version} sits must match the version variable; prefixes come from the templates
   const prefixes = new Set();
-  for (const t of Object.values(tree.film.templates)) {
+  const versionPat = tree.variables.version;
+  if (versionPat === undefined) out.push('FAIL G10 variables: no {version} variable');
+  for (const [key, t] of Object.entries(tree.film.templates)) {
+    if (broken.has(key)) continue;
     const segs = pathOf(t).split('/');
     const i = segs.indexOf('{version}');
     if (i < 0) continue;
-    const heads = segs.slice(0, i).map((x) => { const m = x.match(/^\{(\w+)\}$/); return m ? (Array.isArray(tree.variables[m[1]]) ? tree.variables[m[1]] : tree.variables[m[1]].replace(/^\(|\)$/g, '').split('|')) : [x]; });
-    if (heads.every((h) => h.length)) for (const h of heads.reduce((acc, opts) => acc.flatMap((a) => opts.map((o) => [...a, o])), [[]])) prefixes.add(h.join('/'));
+    const heads = segs.slice(0, i).map((x) => { const m = x.match(/^\{(\w+)\}$/); return m ? alternatives(tree.variables[m[1]]) : [x]; });
+    if (heads.every((h) => h && h.length)) for (const h of heads.reduce((acc, opts) => acc.flatMap((a) => opts.map((o) => [...a, o])), [[]])) prefixes.add(h.join('/'));
   }
   const siblings = new Set(); // literal folders that sit beside the version folders (review/sheets)
   for (const t of Object.values(tree.film.templates)) { const segs = pathOf(t).split('/'); for (const p of prefixes) { const n = p.split('/').length; if (segs.length > n + 1 && segs.slice(0, n).join('/') === p && !/^\{/.test(segs[n])) siblings.add(`${p}/${segs[n]}`); } }
-  const versionRe = new RegExp(`^(?:${tree.variables.version})$`);
-  const extDirs = [...ext].map((k) => pathOf(allTemplates(tree)[k]).replace(/\{.*$/, '').replace(/[^/]*$/, ''));
+  const versionRe = new RegExp(`^(?:${versionPat === undefined ? 'v[0-9]{3}' : alternatives(versionPat) ? alternatives(versionPat).join('|') : versionPat})$`);
+  // an external file sits under the template's own folder (template minus its last segment, variables resolved)
+  const extDirs = [...ext].filter((k) => !broken.has(k) && tree.film.templates[k]).map((k) => {
+    const dir = pathOf(tree.film.templates[k]).split('/').slice(0, -1).join('/');
+    return { dir, re: new RegExp(`${templateRegex(tree, dir).re.source.replace(/\$$/, '')}/`) };
+  });
   const laneDir = path.join(filmRoot, tree.film.root);
   const walkAll = (dir, acc) => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { if (SKIP.has(e.name)) continue; const full = path.join(dir, e.name); acc.push([path.relative(laneDir, full).split(path.sep).join('/'), e.isDirectory()]); if (e.isDirectory()) walkAll(full, acc); } return acc; };
   const badDirs = new Set();
@@ -149,7 +185,7 @@ export function strict(filmRoot, treeRel = TREE_REL) {
     if (bad !== undefined) {
       const n = bad === '' ? 0 : bad.split('/').length;
       const dir = segs.slice(0, n + 1).join('/');
-      if (!badDirs.has(dir)) { badDirs.add(dir); out.push(`FAIL G10 ${dir}: version folder "${segs[n]}" is not ${tree.variables.version}`); }
+      if (!badDirs.has(dir)) { badDirs.add(dir); out.push(`FAIL G10 ${dir}: version folder "${segs[n]}" is not ${versionPat}`); }
       continue;
     }
     if (isDir) continue;
@@ -157,8 +193,8 @@ export function strict(filmRoot, treeRel = TREE_REL) {
     let hit = null;
     try { hit = parse(tree, `${tree.film.root}/${rel}`); } catch { /* no template */ }
     if (hit && hit.side === 'film') continue;
-    const ed = extDirs.find((d) => d && rel.startsWith(d));
-    out.push(ed ? `FAIL G10 ${rel}: external name does not match its pattern under ${ed}` : `FAIL G10 ${rel}: no template for this file`);
+    const ed = extDirs.find((d) => d.re.test(rel));
+    out.push(ed ? `FAIL G10 ${rel}: external name does not match its pattern under ${ed.dir}` : `FAIL G10 ${rel}: no template for this file`);
   }
   return { files, violations: out };
 }
