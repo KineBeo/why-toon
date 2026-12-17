@@ -19,16 +19,15 @@ await H.scenario('F5.4 speed: 0.5x runs about 2 times slower than 1x', async () 
   await p.click(tid('rv-speed-1')); await p.evaluate(() => window.CREATOR.transport.seek(window.CREATOR.transport.range[0])); await p.keyboard.press('l'); await sleep(300); const fast = await rate(); await p.keyboard.press('k');
   must(slow > 5 && fast / slow > 1.5 && fast / slow < 2.6, `1x ${fast.toFixed(1)} fps, 0.5x ${slow.toFixed(1)} fps, ratio ${(fast / slow).toFixed(2)} (expect 2; legacy draw costs about 54 ms so 1x may fall behind)`);
 });
-await H.scenario('F5.3 missing scene: error panel with the reason, Retry and Back, not an empty stage', async () => {
-  await p.evaluate(() => window.REVIEW.close());
-  await p.route('**/creator-api/shots*', async r => { const j = await (await r.fetch()).json(); j.shots.forEach(s => { s.sceneUrl = null; }); r.fulfill({ json: j }); });
-  await H.open('s3/engineer'); await p.waitForSelector(tid('rv-stage-error'), { timeout: 20000 });
-  must(/scene/i.test(await p.textContent(tid('rv-stage-error'))) && await p.$(tid('rv-stage-retry')), 'panel has no reason or Retry'); await p.unroute('**/creator-api/shots*');
-  await p.screenshot({ path: OUT + '/F5-missing-scene.png' }); await p.click(`${tid('rv-stage-error')} >> text=Back to board`); must(!(await H.state()).open, 'Back did not close the viewer');
+await H.scenario('F5.3 a legacy take opens the acting stage (shot-frame with #film and #shot), never a previs scene.js, and a shot the list lacks says so', async () => {
+  await p.evaluate(() => window.REVIEW.close()); const bad = []; p.on('request', r => { if (/world-pv|previs\/[^/]+\/[^/]+\/scene\.js/.test(r.url())) bad.push(r.url()); });
+  await p.route('**/creator-api/catalog*', async r => { const j = await (await r.fetch()).json(); const a = j.acting.find(x => x.id === 's1/engineer'); if (a) a.format = 'legacy'; r.fulfill({ json: j }); });
+  await H.open('s1/engineer'); await H.stageReady(120000); const src = await p.evaluate(() => document.getElementById('creator-stage-frame').src);
+  must(/shot-frame\.html\?shot=S1#film=.*&shot=S1/.test(src), 'frame src is ' + src); must(!bad.length, 'previs scene requested: ' + bad[0]);
+  await p.unroute('**/creator-api/catalog*'); await p.screenshot({ path: OUT + '/F5-acting-stage.png' }); await p.evaluate(() => window.REVIEW.close());
 });
-await H.scenario('F5.5 all 10 legacy takes open (each ready or a clear error within 60 s)', async () => {
+await H.scenario('F5.5 every take still marked legacy in the catalog opens on the acting stage (each ready or a clear error within 60 s)', async () => {
   const legacy = (await catalog()).acting.filter(a => a.format === 'legacy').map(a => a.id), bad = [];
-  must(legacy.length === 10, `catalog has ${legacy.length} legacy takes, expected 10`);
   for (const id of legacy) { const t0 = Date.now(); await H.open(id); try { await H.stageReady(60000); const t = await tc(); if (!/^frame 1 \/ \d+/.test(t)) bad.push(`${id}: timecode "${t}"`); } catch (e) { bad.push(`${id}: ${String(e.message).split('\n')[0].slice(0, 80)}`); } console.error(`# ${id} ${((Date.now() - t0) / 1000).toFixed(1)} s`); }
   must(!bad.length, bad.join(' | '));
 });

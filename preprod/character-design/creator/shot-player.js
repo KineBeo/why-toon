@@ -41,13 +41,13 @@ const css = `
 #sp .btn:disabled{opacity:.35}
 `;
 let el = null, data = null, film = null, frameWin = null, sceneUrl = null, cur = null, uiT = 0;
-const U = { acting: true, veh: {}, playing: false, speed: 1, loop: true, cam: 'shot', light: true, onion: false, n: 3, ghostOf: null, hidden: new Set() };
+const U = { playing: false, speed: 1, loop: true, cam: 'shot', light: true, onion: false, n: 3, ghostOf: null, hidden: new Set() };
 const $ = s => el.querySelector(s), api = () => frameWin?.SP?.ready ? frameWin.SP.api : null;
 
 function build() {
   const st = document.createElement('style'); st.textContent = css; document.head.append(st);
   el = document.createElement('div'); el.id = 'sp'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Shot player');
-  el.innerHTML = `<div class="hd">${ic('cam')}<b>Shot player</b><span class="lab" id="spfilm" style="margin:0 0 0 8px"></span><span class="lab" id="spscene" style="margin:0 0 0 12px" title="The previs scene used to view acting, not the Stuttgart set of the final build"></span><span class="grow"></span><button class="btn chip on" id="spmode" title="Acting only: no set, keeps held props and the character's vehicle">Acting only</button><span class="lab" id="spmsg" style="margin:0"></span><button class="ibtn" id="spx" title="Close (Esc)" aria-label="Close">${ic('x')}</button></div>
+  el.innerHTML = `<div class="hd">${ic('cam')}<b>Shot player</b><span class="lab" id="spfilm" style="margin:0 0 0 8px"></span><span class="lab" id="spscene" style="margin:0 0 0 12px" title="Acting stage: the shot's characters, the models they use, the shot camera, a grey floor"></span><span class="grow"></span><span class="lab" id="spmsg" style="margin:0"></span><button class="ibtn" id="spx" title="Close (Esc)" aria-label="Close">${ic('x')}</button></div>
   <div class="col l" id="spshots" aria-label="Shot list"></div>
   <div class="view"><iframe id="spf" title="Shot scene"></iframe><div class="ld" id="spld">Pick a shot on the left</div><div class="fps" id="spfps" title="Frames drawn per second, time to draw one frame">FPS –</div></div>
   <div class="col r">
@@ -64,7 +64,6 @@ function build() {
    <button class="btn" data-spd="0.25">0.25×</button><button class="btn" data-spd="0.5">0.5×</button><button class="btn on" data-spd="1">1×</button><span class="sep"></span><button class="btn on" id="sploop">${ic('loop')}Loop</button></div>`;
   document.body.append(el);
   $('#spx').onclick = () => toggle(false);
-  $('#spmode').onclick = () => { U.acting = !U.acting; sceneUrl = null; sync(); if (cur) pick(cur.id); };
   $('#spshots').onclick = e => { const b = e.target.closest('[data-shot]'); if (b) pick(b.dataset.shot); };
   $('#spplay').onclick = () => { U.playing = !U.playing; api()?.play(U.playing); sync(); };
   $('#spprev').onclick = () => { U.playing = false; api()?.step(-1); };
@@ -94,37 +93,25 @@ function hide(key, on = !U.hidden.has(key)) { if (on) U.hidden.add(key); else U.
 
 function shotList() {
   $('#spshots').innerHTML = data.shots.map(s => `<button class="sh${cur?.id === s.id ? ' on' : ''}" data-shot="${s.id}"><b>${s.id}</b><span>${((s.f1 - s.f0) / data.fps).toFixed(1)}s</span>
-    <small>frames ${s.f0}–${s.f1 - 1} · ${s.chars.length} people${s.cars.length ? ` · ${s.cars.length} vehicles` : ''}${s.scene !== data.shots[0].scene && s.scene ? ' · ' + esc(s.scene.split('/').pop()) : ''}</small></button>`).join('');
+    <small>frames ${s.f0}–${s.f1 - 1}</small></button>`).join('');
 }
-const carsOf = (s, k) => [...new Set(data.shots.filter(x => x.sceneUrl === s.sceneUrl).flatMap(x => x.cars.filter(c => c.kind === k).map(c => c.i)))];
-const vehPick = k => { const v = data.vehicles[k]; return U.veh[k] ?? v?.passed?.ver ?? 'previs'; };
-async function applyVeh(k) { const v = data.vehicles[k], ver = vehPick(k), m = v?.versions?.find(x => x.ver === ver); await frameWin?.SP.api.heroPick(k, m ? `${data.url}${m.lod1}` : null, carsOf(cur, k)); }
-function vehLabel(s) {
-  const kinds = [...new Set(s.cars.map(c => c.kind))];
-  return kinds.map(k => {
-    const v = data.vehicles[k], inScene = s.hero[k], n = s.cars.filter(c => c.kind === k).length;
-    const use = v?.passed ? `<b>hero ${v.passed.ver}</b> (qua tester)` : inScene ? `<b>version in the scene</b> (hero ${inScene})` : '<b>previs version of the scene</b>';
-    const why = v && !v.passed ? ` · latest ${v.newest}: ${v.newestStatus ? esc(v.newestStatus) : 'no status'}, not passed by the tester` : '';
-    const sel = `<select data-veh="${esc(k)}" aria-label="Vehicle version ${esc(k)}"><option value="previs">previs (scene blocks)</option>${(v?.versions || []).slice().reverse().map(x => `<option value="${x.ver}"${vehPick(k) === x.ver ? ' selected' : ''}>${x.ver} · ${x.passed ? 'passed' : 'in review'}</option>`).join('')}</select>`;
-    return `<div class="lab">${KIND[k] || esc(k)} ×${n}: ${use}${why}<br>${sel}</div>`;
-  }).join('') || '<div class="lab">This shot has no vehicles.</div>';
+function vehLabel() {
+  const vs = frameWin?.ACT_INFO?.vehicles || [];
+  return vs.map(v => `<div class="lab"><b>${esc(KIND[v.kind] || v.kind)}</b>: model ${v.version ? `<b>${esc(v.version)}</b>` : 'version unknown'} as loaded on the stage${v.car ? '' : ' (no car path in the shot)'}</div>`).join('') || '<div class="lab">This shot has no vehicles.</div>';
 }
 function lists() {
-  const s = cur; if (!s) return;
-  const live = api()?.info().chars || [];
-  const chars = s.chars.filter(c => live.includes(c.id) || c.take);
-  $('#spchars').innerHTML = chars.map(c => { const k = 'char:' + c.id, t = c.take, newer = t && t.newestOnDisk && t.newestOnDisk > t.ver;
-    return `<div class="it${U.hidden.has(k) ? ' off' : ''}" data-hide="${k}" role="button" title="${t ? esc(t.path) : 'no take in the lane'}">${ic('eye')}<b>${esc(c.id)}</b><small class="${newer ? 'new' : ''}">${t ? `${esc(t.step)} ${t.ver}${newer ? ` · has ${t.newestOnDisk}` : ''}` : 'no take'}</small></div>`; }).join('')
-    + (s.extras ? `<div class="it${U.hidden.has('extras') ? ' off' : ''}" data-hide="extras" role="button">${ic('eye')}<b>Passers-by</b><small>${s.extras} outfits</small></div>` : '');
-  $('#spveh').innerHTML = vehLabel(s);
-  const vs = $('#spveh').querySelectorAll('[data-veh]'); for (const e of vs) { if (vehPick(e.dataset.veh) === 'previs') e.value = 'previs'; e.onchange = async () => { U.veh[e.dataset.veh] = e.value; await applyVeh(e.dataset.veh); }; }
+  const s = cur, st = frameWin?.ACT_INFO; if (!s || !st) return;
+  const chars = st.characters;
+  $('#spchars').innerHTML = chars.map(c => { const k = 'char:' + c.id;
+    return `<div class="it${U.hidden.has(k) ? ' off' : ''}" data-hide="${k}" role="button" title="${esc(c.take)}">${ic('eye')}<b>${esc(c.id)}${c.walkers > 1 ? ` ×${c.walkers}` : ''}</b><small>${esc(c.step)} ${esc(c.version)} · ${esc(c.status)}</small></div>`; }).join('');
+  $('#spveh').innerHTML = vehLabel();
   $('#spcars').innerHTML = s.cars.length > 40 ? `<div class="lab">${s.cars.length} vehicles: use "Hide all" / "Show all".</div>` : `<div class="row">${s.cars.map(c => `<button class="btn chip${U.hidden.has('car:' + c.i) ? ' off' : ' on'}" data-hide="car:${c.i}" title="${esc(KIND[c.kind] || c.kind)}">${esc(c.id)}</button>`).join('')}</div>`;
-  const g = $('#spgof'); g.innerHTML = chars.filter(c => live.includes(c.id)).map(c => `<option value="${esc(c.id)}"${c.id === U.ghostOf ? ' selected' : ''}>${esc(c.id)}</option>`).join('');
+  const g = $('#spgof'); g.innerHTML = chars.map(c => `<option value="${esc(c.id)}"${c.id === U.ghostOf ? ' selected' : ''}>${esc(c.id)}</option>`).join('');
   if (!chars.some(c => c.id === U.ghostOf)) { U.ghostOf = g.value || null; api()?.onion({ id: U.ghostOf }); }
 }
 function sync() {
   if (!el) return;
-  $('#spplay').innerHTML = ic(U.playing ? 'pause' : 'play'); $('#spmode').classList.toggle('on', U.acting); $('#spmode').textContent = U.acting ? 'Acting only' : 'Whole scene';
+  $('#spplay').innerHTML = ic(U.playing ? 'pause' : 'play');
   for (const b of el.querySelectorAll('[data-spd]')) b.classList.toggle('on', +b.dataset.spd === U.speed);
   $('#sploop').classList.toggle('on', U.loop); $('#spcs').classList.toggle('on', U.cam === 'shot'); $('#spco').classList.toggle('on', U.cam === 'orbit'); $('#spcr').disabled = U.cam !== 'orbit';
   $('#splight').classList.toggle('on', U.light); $('#spfull').classList.toggle('on', !U.light);
@@ -141,28 +128,23 @@ function onFrame(f) {
   if (U.playing !== f.playing) { U.playing = f.playing; sync(); }
 }
 const loading = (msg, bad = false) => { const l = $('#spld'); l.hidden = !msg; l.textContent = msg || ''; l.classList.toggle('bad', bad); };
-function waitFrame() {
-  return new Promise((res, rej) => { const t0 = performance.now(); const go = () => { const w = $('#spf').contentWindow, sp = w?.SP;
-    if (sp?.ready) return res(w); if (sp?.error || w?.SP_ERROR) return rej(new Error(sp?.error || w.SP_ERROR)); if (performance.now() - t0 > 180000) return rej(new Error('the scene took over 3 minutes to load'));
+function waitFrame(id) {
+  return new Promise((res, rej) => { const t0 = performance.now(); const go = () => { const w = $('#spf').contentWindow, sp = w?.SP?.shot === id ? w.SP : null;
+    if (sp?.ready) return res(w); if (sp?.error || (w?.SP_ERROR && !w.SP)) return rej(new Error(sp?.error || w.SP_ERROR)); if (performance.now() - t0 > 180000) return rej(new Error('the scene took over 3 minutes to load'));
     setTimeout(go, 250); }; go(); });
 }
 async function pick(id) {
   const s = data.shots.find(x => x.id === id); if (!s) return;
-  if (!s.sceneUrl) return loading('The film is outside the library: its previs scene cannot play yet (see INTEGRATE-player.md).', true);
-  cur = s; U.playing = false; shotList(); sync(); $('#spscene').innerHTML = `Previs acting scene: <b>${esc(s.scene.split('/').pop())}</b>`;
-  const key = (U.acting ? 'acting:' : '') + s.sceneUrl;
-  if (sceneUrl !== key) {
-    sceneUrl = key; frameWin = null; sync(); loading(`LOADING SCENE ${s.scene.split('/').pop()}…`);
-    $('#spf').src = `${new URL('shot-frame.html', import.meta.url).href}#scene=${encodeURIComponent(new URL(s.sceneUrl, location.origin).href)}${U.acting ? '&acting=1' : ''}`;
-    try { frameWin = await waitFrame(); } catch (e) { frameWin = null; sceneUrl = null; return loading('Scene failed to load:\n' + e.message, true); }
+  cur = s; U.playing = false; shotList(); sync(); $('#spscene').innerHTML = 'Acting stage: characters, their models, shot camera';
+  if (sceneUrl !== s.id) {
+    sceneUrl = s.id; frameWin = null; sync(); loading(`LOADING ${s.id}…`);
+    $('#spf').src = `${new URL('shot-frame.html', import.meta.url).href}?shot=${encodeURIComponent(s.id)}#film=${encodeURIComponent(film)}&shot=${encodeURIComponent(s.id)}`;
+    try { frameWin = await waitFrame(s.id); } catch (e) { frameWin = null; sceneUrl = null; return loading('Scene failed to load:\n' + e.message, true); }
     if (cur !== s) return;
     const A = frameWin.SP.api; frameWin.SP.onFrame = onFrame;
     A.loop(U.loop); A.speed(U.speed); A.cam(U.cam); await A.light(U.light); for (const k of U.hidden) A.hide(k, true);
-    const heroes = Object.entries(data.vehicles).filter(([, v]) => v.passed?.glb).map(([kind, v]) => ({ kind, glb: `${data.url}${v.passed.glb}`, cars: [...new Set(data.shots.filter(x => x.sceneUrl === s.sceneUrl).flatMap(x => x.cars.filter(c => c.kind === kind).map(c => c.i)))] }));
-    for (const k of Object.keys(U.veh)) await applyVeh(k);
-    if (heroes.length) $('#spmsg').textContent = 'xe hero: ' + JSON.stringify(await A.hero(heroes));
-    const info = A.info(), maxI = Math.max(-1, ...data.shots.flatMap(x => x.cars.map(c => c.i)));
-    if (info.cars <= maxI) $('#spmsg').textContent = `the scene has ${info.cars} vehicles, the list needs ${maxI + 1}: hide buttons may point at the wrong vehicle`;
+    s.cars = A.info().carKinds.map((k, i) => ({ i, id: k, kind: k }));
+    const st = frameWin.ACT_INFO; $('#spmsg').textContent = st.gaps.length ? `${st.gaps.length} gaps: ${st.gaps[0]}` : '';
   }
   loading(null); api().setShot(s.f0, s.f1, data.fps); api().onion({ on: U.onion, n: U.n, id: U.ghostOf });
   const sc = $('#spscrub'); sc.min = s.f0; sc.max = s.f1 - 1; sc.value = s.f0; lists(); onion(); sync();

@@ -40,8 +40,8 @@ function create(filmOf) {
   async function mountLegacy(tok, item) {
     const shots = await getJson(`/creator-api/shots?film=${encodeURIComponent(filmOf())}`), sh = shots.shots.find(x => x.id.toLowerCase() === item.shot);
     if (tok !== seq) return;
-    if (!sh?.sceneUrl) throw new Error(`No scene data for shot ${item.shot}: /creator-api/shots has no sceneUrl for it, so this legacy take cannot be shown.`);
-    const mine = frame(`shot-frame.html#scene=${encodeURIComponent(new URL(sh.sceneUrl, location.origin).href)}&acting=1`, '#2b2e33');
+    if (!sh) throw new Error(`No shot ${item.shot} in /creator-api/shots, so this take cannot be shown.`);
+    const mine = frame(`shot-frame.html?shot=${encodeURIComponent(sh.id)}#film=${encodeURIComponent(filmOf())}&shot=${encodeURIComponent(sh.id)}`, '#2b2e33');
     const f0 = item.frames?.[0] ?? sh.f0, f1 = item.frames?.[1] ?? sh.f1 - 1;
     timer = setInterval(() => {
       if (tok !== seq) return clearInterval(timer);
