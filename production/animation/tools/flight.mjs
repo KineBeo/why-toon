@@ -34,10 +34,10 @@ export function findFlights(C, supported, P) {
 }
 export const flightText = (R) => `${R.flights.length} flights${R.flights.length ? `, worst parabola fit error ${(R.worst * 100).toFixed(1)} cm, fastest landing ${R.landV.toFixed(1)} m/s` : ''}`;
 
-// the foot height above the surface under it: world frame = above the lowest ankle of the take (the floor), never above the root (a whole-body lift moves the root too);
+// the foot height above the surface under it: world frame = above the take's floor (the lowest root height of the take: the root stands on the floor, so one sunk ankle moves nothing, and a whole-body lift cannot lower it);
 // vehicle frame = above the highest surface under the foot
 export function groundGap(C, surfaceUnder, footGap) {
-  if (C.take.anchor.object === 'world') { let g0 = Infinity; for (const fr of C.frames) for (const s of 'RL') g0 = Math.min(g0, fr.j['ankle_' + s][1]); return (fr, i) => fr.j['ankle_' + 'RL'[i]][1] - g0; }
+  if (C.take.anchor.object === 'world') { let g0 = Infinity; for (const fr of C.frames) g0 = Math.min(g0, fr.root[1]); return (fr, i) => fr.j['ankle_' + 'RL'[i]][1] - g0; }
   return (fr, i) => { const a = fr.j['ankle_' + 'RL'[i]]; return a[1] - surfaceUnder(C.veh, a); };
 }
 // hips on a seat socket (shared by G20 and G21)
