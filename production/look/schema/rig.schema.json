@@ -9,8 +9,7 @@
     "id",
     "kind",
     "intensity",
-    "sig",
-    "motivation"
+    "sig"
    ],
    "properties": {
     "id": {
@@ -129,6 +128,27 @@
         }
        }
       }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "enum": [
+         "lamp",
+         "point",
+         "spot"
+        ]
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "required": [
+       "motivation"
+      ]
      }
     },
     {

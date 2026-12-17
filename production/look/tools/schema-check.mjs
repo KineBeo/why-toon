@@ -124,10 +124,12 @@ function postChecks(name, inst, ctx) { // returns [{ gate, msg }]
       const sun = r.lights.find((l) => l.kind === 'sun'), fill = r.lights.find((l) => l.kind === 'fill');
       const sd = sunDir(r.sun_elevation_deg, r.sun_azimuth_deg);
       for (const l of r.lights) {
+        const natural = ['sun', 'sky', 'fill', 'rim'].includes(l.kind) && (!l.motivation || ['sun', 'sky'].includes(l.motivation)); // sun, sky, fill and rim name no manifest object
+        if (l.kind === 'sun' && Array.isArray(l.direction) && angle(l.direction, sd) > dirTol) out.push({ gate: 'G229', msg: `${s} sun direction is ${angle(l.direction, sd).toFixed(1)} deg off the set sun (tolerance ${dirTol})` });
+        if (natural) continue;
         if (!l.motivation) { out.push({ gate: 'G229', msg: `${s} light ${l.id} has no motivation id` }); continue; }
         const o = objs.get(l.motivation);
         if (!o) { out.push({ gate: 'G229', msg: `${s} light ${l.id} names ${l.motivation}, which is not an object of the shot manifest` }); continue; }
-        if (l.kind === 'sun' && Array.isArray(l.direction) && angle(l.direction, sd) > dirTol) out.push({ gate: 'G229', msg: `${s} sun direction is ${angle(l.direction, sd).toFixed(1)} deg off the set sun (tolerance ${dirTol})` });
         if (['lamp', 'point', 'spot'].includes(l.kind)) {
           if (!Array.isArray(l.position) || !Array.isArray(o.position)) out.push({ gate: 'G229', msg: `${s} light ${l.id} or its object ${l.motivation} has no position` });
           else if (Math.hypot(...l.position.map((x, i) => x - o.position[i])) > posTol) out.push({ gate: 'G229', msg: `${s} light ${l.id} lies more than ${posTol} m from ${l.motivation}` });

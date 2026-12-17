@@ -10,29 +10,49 @@ const REGEX_PREV = new Set(['', '(', ',', '=', ':', '[', '!', '&', '|', '?', '{'
 
 export function lex(src) {
   const out = []; const strs = [];
-  let i = 0, prev = '';
   const n = src.length;
   const blank = (s) => s.replace(/[^\n]/g, ' ');
-  const lineOf = (k) => src.slice(0, k).split('\n').length;
-  while (i < n) {
-    const c = src[i], d = src[i + 1];
-    if (c === '/' && d === '/') { let j = src.indexOf('\n', i); if (j < 0) j = n; out.push(blank(src.slice(i, j))); i = j; continue; }
-    if (c === '/' && d === '*') { let j = src.indexOf('*/', i + 2); j = j < 0 ? n : j + 2; out.push(blank(src.slice(i, j))); i = j; continue; }
-    if (c === '"' || c === "'" || c === '`') {
-      let j = i + 1;
-      while (j < n && src[j] !== c) { if (src[j] === '\\') j++; j++; }
-      strs.push({ text: src.slice(i + 1, j), line: lineOf(i) });
-      out.push(c + blank(src.slice(i + 1, j)) + c); i = j + 1; prev = c; continue;
+  let nl = 0, nlAt = 0; // running line counter
+  const lineOf = (k) => { for (; nlAt < k; nlAt++) if (src[nlAt] === '\n') nl++; return nl + 1; };
+  // code(i, inTemplate): lex code from i; when inTemplate, stop at the unmatched } that closes a ${ ; returns the index of that }
+  function code(i, inTemplate) {
+    let prev = '', depth = 0;
+    while (i < n) {
+      const c = src[i], d = src[i + 1];
+      if (inTemplate) { if (c === '{') depth++; else if (c === '}') { if (depth === 0) return i; depth--; } }
+      if (c === '/' && d === '/') { let j = src.indexOf('\n', i); if (j < 0) j = n; out.push(blank(src.slice(i, j))); i = j; continue; }
+      if (c === '/' && d === '*') { let j = src.indexOf('*/', i + 2); j = j < 0 ? n : j + 2; out.push(blank(src.slice(i, j))); i = j; continue; }
+      if (c === '"' || c === "'") {
+        let j = i + 1;
+        while (j < n && src[j] !== c && src[j] !== '\n') { if (src[j] === '\\') j++; j++; }
+        strs.push({ text: src.slice(i + 1, j), line: lineOf(i) });
+        out.push(c + blank(src.slice(i + 1, j)) + c); i = j + 1; prev = c; continue;
+      }
+      if (c === '`') { i = template(i); prev = c; continue; }
+      if (c === '/' && (REGEX_PREV.has(prev) || /\b(return|typeof|case)\s*$/.test(out.join('').slice(-8)))) {
+        let j = i + 1, cls = false;
+        while (j < n && src[j] !== '\n' && (cls || src[j] !== '/')) { if (src[j] === '\\') j++; else if (src[j] === '[') cls = true; else if (src[j] === ']') cls = false; j++; }
+        if (src[j] === '/') { j++; while (/[a-z]/i.test(src[j] ?? '')) j++; out.push(blank(src.slice(i, j))); i = j; prev = ')'; continue; }
+      }
+      out.push(c);
+      if (!/\s/.test(c)) prev = c;
+      i++;
     }
-    if (c === '/' && (REGEX_PREV.has(prev) || /\b(return|typeof|case)\s*$/.test(out.join('').slice(-8)))) {
-      let j = i + 1, cls = false;
-      while (j < n && src[j] !== '\n' && (cls || src[j] !== '/')) { if (src[j] === '\\') j++; else if (src[j] === '[') cls = true; else if (src[j] === ']') cls = false; j++; }
-      if (src[j] === '/') { j++; while (/[a-z]/i.test(src[j] ?? '')) j++; out.push(blank(src.slice(i, j))); i = j; prev = ')'; continue; }
-    }
-    out.push(c);
-    if (!/\s/.test(c)) prev = c;
-    i++;
+    return i;
   }
+  // template(i): src[i] is the opening backtick; literal parts become strings, ${ ... } is lexed as code (nested templates included); returns the index after the closing backtick
+  function template(i) {
+    out.push('`'); let j = i + 1, start = j;
+    const flush = (end) => { strs.push({ text: src.slice(start, end), line: lineOf(start) }); out.push(blank(src.slice(start, end))); };
+    while (j < n && src[j] !== '`') {
+      if (src[j] === '\\') { j += 2; continue; }
+      if (src[j] === '$' && src[j + 1] === '{') { flush(j); out.push('${'); j = code(j + 2, true); out.push('}'); j++; start = j; continue; }
+      j++;
+    }
+    flush(Math.min(j, n)); out.push('`');
+    return j + 1;
+  }
+  code(0, false);
   return { code: out.join(''), strs };
 }
 
@@ -92,16 +112,4 @@ export function eachMatch(code, re, lineAt, fn) {
 export function walkJson(v, fn, keyPath = []) {
   if (Array.isArray(v)) v.forEach((x, i) => walkJson(x, fn, [...keyPath, i]));
   else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { fn(k, x, [...keyPath, k], v); walkJson(x, fn, [...keyPath, k]); }
-}
-
-// the newest vNNN/model.glb of one asset (production/assets/hero/<id> or models/<group>/<id>), or null
-export function findGlb(filmRoot, id) {
-  const base = path.join(filmRoot, 'production', 'assets');
-  const dirs = (d) => { try { return fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name); } catch { return []; } };
-  const cands = [path.join(base, 'hero', id), ...dirs(path.join(base, 'models')).map((g) => path.join(base, 'models', g, id))];
-  for (const d of cands) {
-    const vs = dirs(d).filter((v) => /^v\d+$/.test(v)).sort((x, y) => Number(y.slice(1)) - Number(x.slice(1)));
-    for (const v of vs) { const f = path.join(d, v, 'model.glb'); if (fs.existsSync(f)) return f; }
-  }
-  return null;
 }
