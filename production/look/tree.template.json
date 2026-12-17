@@ -169,7 +169,8 @@
    "rick-fRiuArwaa5E",
    "segmentzero-UnAZfyqz26w",
    "segmentzero-g4ryx5D0G3o"
-  ]
+  ],
+  "signed": "(pins|sizes)"
  },
  "film": {
   "root": "production/look",
@@ -945,6 +946,14 @@
     "step": "01",
     "gates": [
      "G31"
+    ]
+   },
+   "review_verdict_signed": {
+    "path": "review/verdicts/{signed}-{version}.json",
+    "step": "00",
+    "gates": [
+     "G1",
+     "G16"
     ]
    }
   }

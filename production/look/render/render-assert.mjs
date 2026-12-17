@@ -155,6 +155,10 @@ Reads the render log the renderer wrote and compares it with the bounds of param
   let G = a.gate, scope = a.scope, version = a.version, file = a.check ?? null;
   if (a._.length >= 4) { [a.film, G, scope, version] = a._; }
   else if (a._.length) fail('G233', 'positional form is <film-root> <gate> <scope> <version>');
+  // the film root is the folder that holds production/look/tree.json: a lane folder (production/look) or a log path given as --film, or no --film with --check, walks up to it
+  const fsm = await import('node:fs'); const pathm = await import('node:path');
+  const filmRootOf = (start) => { for (let d = pathm.resolve(start); ; d = pathm.dirname(d)) { if (fsm.existsSync(pathm.join(d, 'production', 'look', 'tree.json'))) return d; if (pathm.dirname(d) === d) return null; } };
+  if (a.film || file) a.film = filmRootOf(a.film ?? pathm.dirname(file)) ?? fail(G ?? 'G233', `no film root (a folder with production/look/tree.json) at or above ${a.film ?? file}`);
   if (!a.film) fail(G ?? 'G233', 'needs a film root');
   const c = context(a, G ?? 'G233');
   const params = readJsonOpt(c.at('params')) ?? fail(G ?? 'G233', 'missing params.json');
