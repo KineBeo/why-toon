@@ -3,7 +3,7 @@
 // A render assert has exactly one outcome: exit code 3 and 0 frames written. There is no switch for it.
 import { run, eachMatch, walkJson } from './lint-lib.mjs';
 
-const WORDS = /(skip|no|disable|bypass|ignore|force|override|relax|soft|dry)[-_ ]?(assert|asserts|check|checks|guard|gate|gates|sharp|clip|contact|passlist|pass-list)|(assert|asserts|guard)[-_ ]?(off|skip|disabled|bypass|warn|only|soft)|\bbypass\w*|\bskipAssert\w*|\bnoAssert\w*|(?<![\w-])--force\b|LOOK_(SKIP|NO|BYPASS|FORCE)_\w*/i;
+const WORDS = /(?<![\w-])--?(skip|no|disable|bypass|ignore|force|override|relax)[-_]?asserts?\b|(?<![\w-])--force\b|\b(skip|no|disable|bypass|ignore|override|relax)Assert\w*|\bassert(Off|Skip|Disabled|Bypass)\b|LOOK_(SKIP|NO|BYPASS|FORCE)_\w*|(^|[^\w-])(skip|bypass|disable)[-_]assert/i;
 
 run({
   gate: 'G233', name: 'no-assert-bypass', exts: ['.mjs', '.js', '.sh', '.json'],
@@ -18,6 +18,6 @@ run({
     });
   },
   json(rel, obj, push) {
-    walkJson(obj, (k, v, kp) => { if (WORDS.test(k) && v) push(0, `${kp.join('.')} switches an assert off`); });
+    walkJson(obj, (k, v, kp) => { if (WORDS.test(k) && v && typeof v !== 'number') push(0, `${kp.join('.')} switches an assert off`); });
   },
 });

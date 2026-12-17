@@ -8,7 +8,7 @@ const NAMED = 'red|green|blue|black|white|grey|gray|brown|orange|yellow|purple|p
 const HEX_STR = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6})\b/;
 const FUNC_STR = /\b(?:rgba?|hsla?|hsv|oklch|lab)\s*\(\s*[\d.]/i;
 const COLOUR_KEY = '(?:color|colour|albedo|diffuse|emissive|tint|base_?color|swatch|hex)\\w*';
-const PACKED = new RegExp(`(?:\\b(?:Color|setHex|setRGB|setHSL|\\w*${COLOUR_KEY})\\s*[(:=]\\s*)0x[0-9a-fA-F]{6}\\b`, 'i');
+const PACKED = new RegExp(`(?:\\b(?:Color|setHex|setRGB|setHSL|setClearColor|\\w*${COLOUR_KEY})\\s*[(:=]\\s*)0x[0-9a-fA-F]{1,8}\\b|\\b(?:color|colour|emissive|albedo|tint|diffuse)\\w*(?:\\.\\w+)*\\.(?:set|setHex)\\s*\\(\\s*0x[0-9a-fA-F]{1,8}\\b`, 'i');
 const TRIPLE = new RegExp(`(?:\\b(?:Color|setRGB|setHSL|vec3|Vector3)\\s*\\(|\\b${COLOUR_KEY}\\s*[:=]\\s*\\[)\\s*-?[\\d.]+\\s*,\\s*-?[\\d.]+\\s*,\\s*-?[\\d.]+`, 'i');
 const NAMED_FIELD = new RegExp(`\\b${COLOUR_KEY}\\s*[:=]\\s*(['"\`])(?:${NAMED})\\1|\\bnew\\s+(?:THREE\\.)?Color\\s*\\(\\s*(['"\`])(?:${NAMED})\\2`, 'i');
 

@@ -38,7 +38,7 @@ export const need = (c, key, vars, what) => {
 export function pget(params, dotted) {
   for (const blk of [params, params.look, params.keys, params.lane, params.params]) {
     if (!blk || typeof blk !== 'object') continue;
-    let cur = blk[dotted];
+    let cur = blk[dotted] ?? blk[dotted.replace(/^look\./, '')];
     if (cur === undefined) {
       cur = blk;
       for (const k of dotted.split('.')) { cur = cur && typeof cur === 'object' ? cur[k] : undefined; if (cur === undefined) break; }

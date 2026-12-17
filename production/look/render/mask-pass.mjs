@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // G7: the renderer writes every mask a gate reads: an object-ID pass, a depth pass and a light-only pass, for the frame measured. Never drawn by hand.
-// Browser side (three.js): import { createMaskPass } from './mask-pass.mjs'; const mp = createMaskPass(THREE, renderer, scene, camera, { width: 480, height: 854, sunDir });
+// Browser side (three.js): import { createMaskPass } from './mask-pass.mjs'; const mp = createMaskPass(THREE, renderer, scene, camera, { width: 480, height: 854, sunDir, clear });  // clear: the [r,g,b] of masks-spec.json key clear
 //   const passes = mp.render();   // { id: Uint8Array RGBA, depth: Uint8Array RGBA, light: Uint8Array RGBA, ids: [{ id, class, rgb }] }
 //   Objects are tagged with obj.userData.lookId and obj.userData.lookClass (character face hero accent metal sky house contact far near ...).
 // Node side: await writeMasks({ outDir, shot, frame, width, height, passes, skyMax })  -> masks/<version>/<shot>/<frame>.png (ID), <frame>.depth.png, <frame>.light.png, <frame>.ids.json (one per frame, never overwritten)
@@ -10,7 +10,8 @@
 export const MASK_CLASSES = ['character', 'face', 'hero', 'accent', 'metal', 'sky', 'house', 'contact', 'far', 'near', 'road', 'lamp'];
 const idRgb = (n) => [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 
-export function createMaskPass(THREE, renderer, scene, camera, { width, height, sunDir }) {
+export function createMaskPass(THREE, renderer, scene, camera, { width, height, sunDir, clear }) {
+  if (!Array.isArray(clear) || clear.length !== 3) throw new Error('createMaskPass needs clear: [r,g,b] 0-255 from masks-spec.json (key clear)');
   const rt = new THREE.WebGLRenderTarget(width, height, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true, samples: 0, type: THREE.UnsignedByteType });
   const idOf = (o) => { for (let p = o; p; p = p.parent) if (p.userData?.lookId) return { id: p.userData.lookId, cls: p.userData.lookClass ?? 'near' }; return null; };
   // vertex chain shared by depth and light: morph targets, skinning and instancing, so the passes see the same shape as the lit render
@@ -42,7 +43,7 @@ export function createMaskPass(THREE, renderer, scene, camera, { width, height, 
     fragmentShader: 'varying vec3 vN; uniform vec3 sun; void main(){ float l = dot(normalize(vN), sun) > 0. ? 1. : 0.; gl_FragColor = vec4(1., l, 0., 1.); }',
   });
 
-  function draw(swap) {
+  function draw(swap, clr = [0, 0, 0]) {
     const saved = [], hidden = [], colours = [];
     scene.traverse((o) => {
       if (o.isPoints || o.isLine || o.isSprite) { hidden.push([o, o.visible]); o.visible = false; return; } // Line covers LineSegments and LineLoop
@@ -53,7 +54,7 @@ export function createMaskPass(THREE, renderer, scene, camera, { width, height, 
     });
     const prev = { tm: renderer.toneMapping, cs: renderer.outputColorSpace, rt: renderer.getRenderTarget(), bg: scene.background, fog: scene.fog, ac: renderer.getClearColor(new THREE.Color()), aa: renderer.getClearAlpha() };
     renderer.toneMapping = THREE.NoToneMapping; renderer.outputColorSpace = THREE.LinearSRGBColorSpace; scene.background = null; scene.fog = null;
-    renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 1); renderer.clear();
+    renderer.setRenderTarget(rt); renderer.setClearColor(new THREE.Color(clr[0] / 255, clr[1] / 255, clr[2] / 255), 1); renderer.clear();
     renderer.render(scene, camera);
     const buf = new Uint8Array(width * height * 4);
     renderer.readRenderTargetPixels(rt, 0, 0, width, height, buf);
@@ -73,13 +74,14 @@ export function createMaskPass(THREE, renderer, scene, camera, { width, height, 
         const t = idOf(o); const rec = t ? byId.get(t.id) : null; const key = rec ? rec.id : '';
         if (!mats.has(key)) { const m = new THREE.MeshBasicMaterial({ toneMapped: false, fog: false }); m.color.setRGB(...(rec ? rec.rgb : [0, 0, 0]).map((v) => v / 255), THREE.NoColorSpace); mats.set(key, m); }
         return mats.get(key);
-      });
+      }, clear); // only the ID pass clears to the spec colour; depth and light stay black
+      const hasId = (i) => id[i * 4] !== clear[0] || id[i * 4 + 1] !== clear[1] || id[i * 4 + 2] !== clear[2];
       const depth = draw(() => depthMat);
       const light = draw(() => lightMat);
-      for (let i = 0; i < width * height; i++) { if (id[i * 4] | id[i * 4 + 1] | id[i * 4 + 2]) light[i * 4] = 255; else { light[i * 4] = 0; light[i * 4 + 1] = 0; } }
+      for (let i = 0; i < width * height; i++) { if (hasId(i)) light[i * 4] = 255; else { light[i * 4] = 0; light[i * 4 + 1] = 0; } }
       // thirds of the depth range over pixels that carry an id
       let lo = 65535, hi = 0;
-      for (let i = 0; i < width * height; i++) { if (!(id[i * 4] | id[i * 4 + 1] | id[i * 4 + 2])) continue; const d = depth[i * 4] * 256 + depth[i * 4 + 1]; if (d < lo) lo = d; if (d > hi) hi = d; }
+      for (let i = 0; i < width * height; i++) { if (!hasId(i)) continue; const d = depth[i * 4] * 256 + depth[i * 4 + 1]; if (d < lo) lo = d; if (d > hi) hi = d; }
       for (let i = 0; i < width * height; i++) { const d = depth[i * 4] * 256 + depth[i * 4 + 1]; const t = hi > lo ? (d - lo) / (hi - lo) : 0; depth[i * 4 + 2] = t < 1 / 3 ? 0 : t < 2 / 3 ? 127 : 255; }
       for (const m of mats.values()) m.dispose();
       return { id, depth, light, ids };

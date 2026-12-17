@@ -27,7 +27,7 @@ if (gate === 'G207') {
   if (missing.length) fail(gate, `published versions with no status: ${missing.join(', ')}`);
   const sc = path.join(here, '..', 'schema-check.mjs'), schema = path.join(here, '..', '..', 'schema', 'status.schema.json');
   if (!fs.existsSync(sc) || !fs.existsSync(schema)) fail(gate, `schema check missing: ${!fs.existsSync(sc) ? sc : schema}`);
-  const r = spawnSync('node', [sc, schema, c.at('status')], { encoding: 'utf8' });
+  const r = spawnSync('node', [sc, '--film', c.filmRoot, '--schema', 'status', '--file', c.at('status')], { encoding: 'utf8' });
   if (r.status !== 0) fail(gate, `status.json fails its schema: ${(r.stdout + r.stderr).trim().split('\n')[0]}`);
   pass(gate, `${version} status ${e.status}, ${all.size} versions each with one status, schema ok`);
 }

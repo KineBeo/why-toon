@@ -124,10 +124,12 @@ function postChecks(name, inst, ctx) { // returns [{ gate, msg }]
       const sun = r.lights.find((l) => l.kind === 'sun'), fill = r.lights.find((l) => l.kind === 'fill');
       const sd = sunDir(r.sun_elevation_deg, r.sun_azimuth_deg);
       for (const l of r.lights) {
+        const natural = ['sun', 'sky', 'fill', 'rim'].includes(l.kind) && (!l.motivation || ['sun', 'sky'].includes(l.motivation)); // sun, sky, fill and rim name no manifest object
+        if (l.kind === 'sun' && Array.isArray(l.direction) && angle(l.direction, sd) > dirTol) out.push({ gate: 'G229', msg: `${s} sun direction is ${angle(l.direction, sd).toFixed(1)} deg off the set sun (tolerance ${dirTol})` });
+        if (natural) continue;
         if (!l.motivation) { out.push({ gate: 'G229', msg: `${s} light ${l.id} has no motivation id` }); continue; }
         const o = objs.get(l.motivation);
         if (!o) { out.push({ gate: 'G229', msg: `${s} light ${l.id} names ${l.motivation}, which is not an object of the shot manifest` }); continue; }
-        if (l.kind === 'sun' && Array.isArray(l.direction) && angle(l.direction, sd) > dirTol) out.push({ gate: 'G229', msg: `${s} sun direction is ${angle(l.direction, sd).toFixed(1)} deg off the set sun (tolerance ${dirTol})` });
         if (['lamp', 'point', 'spot'].includes(l.kind)) {
           if (!Array.isArray(l.position) || !Array.isArray(o.position)) out.push({ gate: 'G229', msg: `${s} light ${l.id} or its object ${l.motivation} has no position` });
           else if (Math.hypot(...l.position.map((x, i) => x - o.position[i])) > posTol) out.push({ gate: 'G229', msg: `${s} light ${l.id} lies more than ${posTol} m from ${l.motivation}` });
@@ -143,7 +145,7 @@ function postChecks(name, inst, ctx) { // returns [{ gate, msg }]
     const byId = {}; // frame keys may carry a label ("S1 indoor"): the id is the S-number prefix
     for (const [k, v] of Object.entries(inst.refs?.frames ?? {})) { const id = (k.match(/^S(?:10|[1-9])/) ?? [k])[0]; if (byId[id]) out.push({ gate: 'G226', msg: `frame ${id} appears twice` }); byId[id] = v; }
     const f = byId;
-    const want = resolveParams({ $param: 'look.film.style_frames', as: 'enum' }, params, 'G226');
+    const want = resolveParams({ $param: 'look.film.style_frames', as: 'enum' }, params, 'G226').map((s) => (s.match(/^S(?:10|[1-9])/) ?? [s])[0]);
     for (const s of want) if (!f[s]) out.push({ gate: 'G226', msg: `frame ${s} is missing` });
     if (Object.keys(f).length !== want.length) out.push({ gate: 'G226', msg: `${Object.keys(f).length} frames, needs ${want.length}` });
     if (f.S2 && f.S5 && f.S2.traffic_state === f.S5.traffic_state && f.S2.accent === f.S5.accent) out.push({ gate: 'G226', msg: 'S2 and S5 are equal in traffic state and accent colour' });

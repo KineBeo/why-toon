@@ -2,7 +2,7 @@
 // G165 G168 (shot scope): the toon material in the engine, and the characters unchanged.
 // toon/<version>/toon.json (tree key toon) = { toonBands, ramp: { filter, bands }, shots: { S1: { ramp_filter, bands } },
 //   characters: { S1: { sample_frame, frame, character_mask, allowed_mask? } } }  (paths relative to the film root)
-// G165: ramp texture filter is nearest, band count equals params toonBands (and sits in 2 to 4). G168: mean absolute error of the character pixels (mask white, outside allowed_mask) between
+// G165: ramp texture filter is nearest, band count sits inside params look.film.toon_bands ([low, high]) and equals toon.json toonBands. G168: mean absolute error of the character pixels (mask white, outside allowed_mask) between
 // the frame and the plan sample frame is <= look.film.char_mae code values; computed with python3 (numpy + PIL).
 import { begin, need, pneed, pass, fail, paramNum, numOf, fs, path } from './_gate.mjs';
 import { loadParams } from '../_lib.mjs';
@@ -13,15 +13,17 @@ if (kind !== 'shot') fail(gate, 'takes scope shot:Sn');
 const params = loadParams(c);
 const toon = need(c, 'toon', { version }, 'toon.json');
 if (gate === 'G165') {
-  const bands = numOf(pneed(params, 'toonBands', gate), gate, 'toonBands');
-  const lo = paramNum(params, 'look.s08.k01_quantized_light_ramp_cel_bands.n1', gate), hi = paramNum(params, 'look.s08.k01_quantized_light_ramp_cel_bands.n2', gate);
-  if (bands < lo || bands > hi) fail(gate, `params toonBands ${bands} outside ${lo} to ${hi}`);
+  const rng = pneed(params, 'look.film.toon_bands', gate);
+  if (!Array.isArray(rng) || rng.length !== 2) fail(gate, 'params look.film.toon_bands is not a [low, high] range');
+  const [lo, hi] = rng.map(Number);
   const s = toon.shots?.[val];
   const filter = s?.ramp_filter ?? toon.ramp?.filter, have = s?.bands ?? toon.ramp?.bands;
   if (filter === undefined || have === undefined) fail(gate, `toon.json names no ramp filter or band count for ${val}`);
   if (String(filter).toLowerCase() !== 'nearest') fail(gate, `${val} ramp texture filter is ${filter}, must be nearest`);
-  if (Number(have) !== bands) fail(gate, `${val} ramp has ${have} bands, params toonBands is ${bands}`);
-  pass(gate, `${val} ramp filter nearest, ${have} bands = toonBands`);
+  const bands = Number(have);
+  if (!(bands >= lo && bands <= hi)) fail(gate, `${val} ramp has ${have} bands, look.film.toon_bands allows ${lo} to ${hi}`);
+  if (toon.toonBands !== undefined && Number(toon.toonBands) !== bands) fail(gate, `toon.json toonBands ${toon.toonBands} differs from the ramp band count ${bands}`);
+  pass(gate, `${val} ramp filter nearest, ${have} bands inside ${lo} to ${hi}`);
 }
 const max = paramNum(params, 'look.film.char_mae', gate);
 const e = toon.characters?.[val];

@@ -8,11 +8,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs, context, loadParams, paramNum, fail, toolCall } from '../tools/_lib.mjs';
 import { loadAsset } from '../tools/look-load.mjs';
-import { findGlb } from './lint-lib.mjs';
+import { findGlb } from '../tools/gate/_gate.mjs'; // the one findGlb: newest passed version
 
 const G = 'G14';
 const USAGE = `usage: node lint/uv-valid.mjs [--film <film-root>] (--glb <file.glb> | --asset <id>) [--stretch-share 0.02] [--overlap-share 0.005]
---asset takes the newest vNNN/model.glb of the asset under production/assets/models/*/<id>/ or production/assets/hero/<id>/.
+--asset takes the newest passed vNNN/model.glb of the asset under production/assets/models/*/<id>/ or production/assets/hero/<id>/.
 Exit 0 and "PASS G14 ..." on pass; exit 1 and "FAIL G14 <reason>" on refusal.`;
 const a = parseArgs(process.argv.slice(2), { value: ['film', 'glb', 'asset', 'stretch-share', 'overlap-share'] }, G, USAGE);
 if (!a.glb && !a.asset) fail(G, 'needs --glb or --asset');

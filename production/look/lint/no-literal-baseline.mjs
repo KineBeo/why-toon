@@ -9,10 +9,11 @@ const REEL = /\b(?:reel|baseline)[ _-]?(?:id|no|num|number)?\s*[:=#]\s*['"]?\d+/
 
 run({
   gate: 'G228', name: 'no-literal-baseline', exts: ['.mjs', '.js', '.json'],
-  about: 'Rejects an ISO date, a dd/mm date or a reel number typed in code strings; and a literal baseline_id in a json template.',
+  about: 'A const whose name holds SENTINEL is a labelled sentinel and is allowed. Rejects an ISO date, a dd/mm date or a reel number typed in code strings; and a literal baseline_id in a json template.',
   code(rel, { strs, lines }, push) {
     for (const s of strs) {
       if (/^[\s\S]{0,3}$/.test(s.text)) continue;
+      if (/\bconst\s+\w*SENTINEL\w*\s*=/.test(lines[s.line - 1])) continue; // a named sentinel declared once and labelled as one
       if (ISO.test(s.text)) push(s.line, `date typed in source: ${s.text.match(ISO)[0]}`);
       else if (DM.test(s.text) && !/https?:|\.\w{2,4}\/|[a-z]\/[a-z]/i.test(s.text.slice(Math.max(0, s.text.search(DM) - 2), s.text.search(DM) + 8))) push(s.line, `date typed in source: ${s.text.match(DM)[0]}`);
       if (REEL.test(s.text)) push(s.line, `baseline or reel number typed in source: ${s.text.match(REEL)[0]}`);

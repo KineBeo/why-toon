@@ -90,7 +90,8 @@ const rig = fs.existsSync(dest) ? readJson(dest, G, 'rig.json') : { version: a.v
 rig.master ??= { sun_elevation_deg: elevNom, ao: true }; // the master rig G145 compares every shot with
 rig.shots[a.shot] = { sun_elevation_deg: elevation, sun_azimuth_deg: az, key_angle_deg: keyAngle, ao: true, character_key: { direction: dir, kelvin: kelvin.sun }, lights };
 delete rig.record; // the output hash covers the body without the record field
-const bytes = JSON.stringify(rig, null, 1) + '\n';
+const nullSigs = (v) => (Array.isArray(v) ? v.map(nullSigs) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'sig' || k === 'signature' ? null : nullSigs(x)])) : v);
+const bytes = JSON.stringify(nullSigs(rig), null, 1) + '\n'; // the canonical bytes sign-verify hashes: no record, every sig and signature null
 rig.record = unsignedRecord('sun-rig', a.version, sha256(`${a.shot}|${elevation}|${az}|${a.lamps ?? ''}`), bytes);
 writeFileMk(dest, JSON.stringify(rig, null, 1) + '\n');
 toolCall('sun-rig', process.argv.slice(2));

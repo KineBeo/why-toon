@@ -29,7 +29,7 @@ if (MAT.has(gate)) {
     pass(gate, `${val} mipmaps on, anisotropy ${a}`);
   }
   if (gate === 'G90') {
-    const maps = m.maps ?? {};
+    const maps = Object.fromEntries(Object.entries(m.maps ?? {}).filter(([, e]) => e));
     const want = pget(params, 'texturePacking.channels') ?? ['occlusion', 'roughness', 'metallic'];
     const packed = Object.entries(maps).filter(([, e]) => e.packed === true);
     if (!packed.length) fail(gate, `${val} has no packed map`);
@@ -37,7 +37,7 @@ if (MAT.has(gate)) {
       const have = [e.channels?.r, e.channels?.g, e.channels?.b];
       if (JSON.stringify(have) !== JSON.stringify(want)) fail(gate, `packed map ${name} channels ${JSON.stringify(have)} differ from the agreed order ${JSON.stringify(want)}`);
     }
-    const loose = Object.entries(maps).filter(([name, e]) => e.role === 'data' && e.packed !== true && !/normal/i.test(name) && !e.packed_in);
+    const loose = Object.entries(maps).filter(([name, e]) => (e.role === 'data' || (!e.role && String(e.colorSpace ?? e.colorspace ?? '').toLowerCase() === 'linear')) && e.packed !== true && !/normal/i.test(name) && !e.packed_in);
     if (loose.length > n(1)) fail(gate, `${loose.length} unpacked data maps in ${val}: ${loose.slice(0, 3).map(([k]) => k).join(', ')}`);
     pass(gate, `${val} packed channel order ${want.join('/')}, ${loose.length} unpacked data maps`);
   }

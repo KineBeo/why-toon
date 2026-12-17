@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs, context, loadParams, paramNum, fail, toolCall, readJsonOpt } from '../tools/_lib.mjs';
 import { loadAsset } from '../tools/look-load.mjs';
-import { findGlb } from './lint-lib.mjs';
+import { findGlb } from '../tools/gate/_gate.mjs'; // the one findGlb: newest passed version
 
 const GATES = { slots: 'G13', names: 'G21', 'material-names': 'G92', 'slot-map': 'G96', 'no-default': 'G97' };
 const USAGE = `usage: node lint/slot-names.mjs [--film <film-root>] --rule slots|names|material-names|slot-map|no-default (--glb <file.glb> | --asset <id>) [--version v001]
