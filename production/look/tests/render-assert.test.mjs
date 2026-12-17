@@ -149,3 +149,12 @@ test('G237 a toon.json contact list that differs from the handoff is refused', w
 test('G238 a log line with a Laplacian variance under the floor is refused', withFilm((t, f) => {
   refused(t, cli(f, shotLog([{ gate: 'G238', kind: 'sharp', frame: '00001', face_lap_var: 2, text_lap_var: null, noise_ratio: 2 }]), 'G238'), 'G238', 'Laplacian');
 }));
+
+// look-render takes its first-draw snapshot at the shot's first frame, not frame 0 (frame 0 belongs to S1)
+test('G234 snapshot frame is the shot first frame (S4 = 1072), and a manifest without one is refused', async (t) => {
+  const { snapshotFrame } = await import(MOD);
+  t.assert.equal(snapshotFrame({ camera: { frame_first: 1072, frame_last: 1300 } }), 1072);
+  t.assert.equal(snapshotFrame({ camera: { frame_first: 0 } }), 0);
+  t.assert.throws(() => snapshotFrame({ camera: {} }), /FAIL G234/);
+  t.assert.throws(() => snapshotFrame(null), /FAIL G234/);
+});

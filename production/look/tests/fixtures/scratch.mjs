@@ -111,6 +111,6 @@ export function manifest(shot = 'S4', over = {}) {
   return {
     shot, objects: [{ id: 'sun', kind: 'sun' }, { id: 'taxi', kind: 'car' }], materials: ['wall_main_plaster'], assets: ['taxi'], hero: ['taxi'],
     swatches: { taxi: '#E0A800' }, prev: shot === 'S1' ? null : 'S3', next: 'S5', masks: ['hero', 'road'], accent: 'taxi',
-    declared: { road: false, house_row: false }, ...over,
+    declared: { road: false, house_row: false }, camera: { pos: [0, 8, -40], target: [0, 0, 0], azimuth_deg: 0, frame_first: 1072, frame_last: 1200 }, ...over,
   };
 }

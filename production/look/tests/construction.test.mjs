@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { mkFilm, run, refused, glb, png, manifest, sha256, LOOK } from './fixtures/scratch.mjs';
+import { mkFilm, run, refused, passed, glb, png, manifest, sha256, LOOK } from './fixtures/scratch.mjs';
 
 const V = 'v001';
 const realBaseline = (p) => { const k = (key, v) => { p.look[key] = { ...(p.look[key] ?? {}), value: v, value_text: v }; }; k('baseline.id', 'reel 2026-12-16'); k('report.handoff_version', 'v001'); k('measure.script_id', 'measure-v1'); };
@@ -107,6 +107,25 @@ test('G216 sun-rig --check refuses a rig whose sun is out of the kelvin band (re
   const l = (kind, kelvin, intensity) => ({ id: kind, kind, kelvin, intensity, motivation: kind, sig: null, ...(kind === 'sun' ? { direction: [0, -1, 0] } : {}) });
   f.write(`lighting/${V}/rig.json`, { shots: { S4: { sun_elevation_deg: 28, sun_azimuth_deg: 90, ao: true, character_key: { direction: [0, -1, 0], kelvin: 5800 }, lights: [l('sun', 2200, 3), l('sky', 6500, 1), l('fill', 6500, 1), l('rim', 6000, 1)] } } });
   refused(t, run('tools/sun-rig.mjs', ['--film', f.root, '--shot', 'S4', '--version', V, '--check']), 'G140');
+}));
+
+// G216 key angle is measured from the camera side (subject -> camera = camera azimuth + 180): SOP 07 K1, 30 to 60 deg
+test('G216 sun-rig refuses a sun behind the subject and names the angle', withFilm((t, f) => {
+  f.write('shots/S4.json', manifest('S4'));   // camera looks along +z (azimuth 0); a sun at azimuth 0 is behind the subject
+  refused(t, run('tools/sun-rig.mjs', ['--film', f.root, '--shot', 'S4', '--version', V, '--hdri-azimuth', '0']), 'G216', '180 deg from the camera side');
+}));
+test('G216 sun-rig passes a front-side key, and picks 45 deg from the camera side with no azimuth', withFilm((t, f) => {
+  f.write('shots/S4.json', manifest('S4'));
+  passed(t, run('tools/sun-rig.mjs', ['--film', f.root, '--shot', 'S4', '--version', V, '--hdri-azimuth', '135']), 'G216');   // camera side = 180; 135 is 45 off it
+  const rig = JSON.parse(fs.readFileSync(path.join(f.root, `production/look/lighting/${V}/rig.json`), 'utf8')).shots.S4;
+  t.assert.equal(Math.round(rig.key_angle_deg), 45);
+  passed(t, run('tools/sun-rig.mjs', ['--film', f.root, '--shot', 'S4', '--version', V]), 'G216');
+  const rig2 = JSON.parse(fs.readFileSync(path.join(f.root, `production/look/lighting/${V}/rig.json`), 'utf8')).shots.S4;
+  t.assert.equal(Math.round(rig2.key_angle_deg), 45);
+}));
+test('G216 sun-rig fails when the shot has neither camera pos+target nor azimuth', withFilm((t, f) => {
+  f.write('shots/S4.json', manifest('S4', { camera: { frame_first: 1, frame_last: 2 } }));
+  refused(t, run('tools/sun-rig.mjs', ['--film', f.root, '--shot', 'S4', '--version', V]), 'G216', 'neither');
 }));
 
 // G217 light-grade-masked: a call with no mask id, a mask id outside masks-spec.json, entries with no mask id or no signature

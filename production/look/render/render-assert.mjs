@@ -300,3 +300,10 @@ Reads the render log the renderer wrote and compares it with the bounds of param
   }
 }
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) await cli();
+
+// The frame whose renderer, scene and sun the first-draw snapshot reads: the shot's own first frame (shots/<S>.json camera.frame_first), never frame 0 (that is S1).
+export function snapshotFrame(manifest) {
+  const f = manifest?.camera?.frame_first;
+  if (!Number.isInteger(f) || f < 0) throw new Error('FAIL G234 shot manifest has no camera.frame_first: the sun elevation cannot be read at the shot first frame');
+  return f;
+}

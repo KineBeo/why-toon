@@ -60,7 +60,7 @@ const NEED_CLASSES = [...new Set([...(man?.masks ?? []), 'face', 'accent', 'cont
 const rendererSha = sha256(fs.readFileSync(path.join(here, 'render-assert.mjs')));
 const postChain = ['render/mask-pass.mjs'].map((p) => ({ path: p, sha256: sha256(fs.readFileSync(path.join(here, '..', p))) }));
 const maskSrc = fs.readFileSync(path.join(here, 'mask-pass.mjs'), 'utf8');
-const { assertRenderer, assertFrame, assertSharp, assertContact } = await import('./render-assert.mjs');
+const { assertRenderer, assertFrame, assertSharp, assertContact, snapshotFrame } = await import('./render-assert.mjs');
 const { lapVar, measureMask } = await import('../tools/measure/sharp.mjs');
 const { writeMasks, encodePng } = await import('./mask-pass.mjs');
 
@@ -177,7 +177,7 @@ await page.evaluate((cfg) => {
     return out;
   };
 }, { hero: heroNames, swatchKeys });
-await page.evaluate(() => window.renderFrame(0));   // one draw so the renderer and the scene are live
+await page.evaluate((f0) => window.renderFrame(f0), snapshotFrame(man));   // one draw at the shot's first frame (G234 reads the sun there; frame 0 is S1); awaited because the world wraps renderFrame as async
 const snap = await page.evaluate(() => {
   const r = window.__lookR, sc = window.DBG.scene; if (!r) return null;
   const mats = new Map();
@@ -188,7 +188,7 @@ const snap = await page.evaluate(() => {
   return { toneMapping: r.toneMapping, exposure: r.toneMappingExposure, cs: r.outputColorSpace, w: sz.x, h: sz.y, pr: r.getPixelRatio(), mats: [...mats.values()],
     sun: sun ? { pos: sun.position.toArray(), tg: sun.target.position.toArray(), kelvin: sun.userData?.kelvin ?? null } : null };
 });
-if (!snap) { console.error(`FAIL ${GATE} ${shot}: renderer not captured after renderFrame(0)`); log.exit_code = 1; await done(1); }
+if (!snap) { console.error(`FAIL ${GATE} ${shot}: renderer not captured after the first draw`); log.exit_code = 1; await done(1); }
 const sunObj = snap.sun && { isDirectionalLight: true, position: { x: snap.sun.pos[0], y: snap.sun.pos[1], z: snap.sun.pos[2] }, target: { position: { x: snap.sun.tg[0], y: snap.sun.tg[1], z: snap.sun.tg[2] } }, userData: { lookKind: 'sun', kelvin: snap.sun.kelvin ?? rigKelvin } };
 const objs = [...snap.mats.map((m) => ({ material: Object.assign({ name: m.name }, Object.fromEntries(Object.entries(m.t).map(([k, v]) => [k, { colorSpace: v }]))) })), ...(sunObj ? [sunObj] : [])];
 const mock = { toneMapping: snap.toneMapping, toneMappingExposure: snap.exposure, outputColorSpace: snap.cs, getSize: () => ({ x: snap.w, y: snap.h }), getPixelRatio: () => snap.pr };
@@ -208,7 +208,7 @@ let stopped = 0; const presentClasses = new Set(), noSwatch = new Set();
 for (const f of sample) {
   const r = await page.evaluate(async ({ f, maskSrc }) => {
     window.__lookClean = null;
-    window.renderFrame(f);
+    await window.renderFrame(f);   // the Stuttgart world wraps renderFrame as async (film.js: await W.prepare, then the original): the jpeg export only happens after the await
     const cv = window.__lookClean; if (!cv) throw new Error('no clean canvas captured');
     const png = cv.toDataURL('image/png').split(',')[1];
     const rgba = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;

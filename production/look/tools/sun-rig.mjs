@@ -8,7 +8,7 @@ const G = 'G216';
 const USAGE = `usage: node sun-rig.mjs [--film <film-root>] --shot S4 --version v001 [--elevation 28] [--hdri-azimuth <deg>] [--lamps id,id]
 With --check [--shot S]: re-reads rig.json (all shots without --shot) against the bands.
 Merges one shot into lighting/<version>/rig.json: sun, sky, fill, rim and each named lamp. --elevation defaults to look.film.sun_elevation and is refused outside its tolerance.
-The sun azimuth is the HDRI sun azimuth (--hdri-azimuth or key look.film.hdri_sun_azimuth_deg), so sun and sky are one system.
+The sun azimuth is the HDRI sun azimuth (--hdri-azimuth or key look.film.hdri_sun_azimuth_deg), so sun and sky are one system; with neither, it is picked 45 deg from the camera side. The key angle (sun vs subject->camera direction) must be 30 to 60 deg.
 A lamp is written only for an object the shot manifest lists as lamp or window. There is no colour argument. Exit 0 on pass; exit 1 with "FAIL G216 <reason>".`;
 const a = parseArgs(process.argv.slice(2), { value: ['film', 'shot', 'version', 'elevation', 'hdri-azimuth', 'lamps'], bool: ['check'] }, G, USAGE);
 if (!a.version || (!a.shot && !a.check)) fail(G, 'needs --shot and --version');
@@ -25,8 +25,15 @@ if (elevation < dayLo || elevation > dayHi) fail(G, `sun elevation ${elevation} 
 
 let az = a['hdri-azimuth'];
 if (az === undefined) { const p = paramOpt(params, 'look.film.hdri_sun_azimuth_deg'); az = p ? Number(p.value) : undefined; }
-if (!a.check && (az === undefined || !Number.isFinite(Number(az)))) fail(G, 'no HDRI sun azimuth: pass --hdri-azimuth or set look.film.hdri_sun_azimuth_deg');
-az = Number(az);
+const wrap180 = (d) => ((((d % 360) + 540) % 360) - 180);
+// camera azimuth = direction camera -> target (0 = +z, 90 = +x). pos/target win over a stored azimuth_deg; a shot with neither has no camera and the rig is refused.
+const camAzOf = (cam) => {
+  const p = cam?.pos, t = cam?.target;
+  if (Array.isArray(p) && Array.isArray(t) && [p[0], p[2], t[0], t[2]].every(Number.isFinite)) return ((Math.atan2(t[0] - p[0], t[2] - p[2]) * 180) / Math.PI + 360) % 360;
+  return Number.isFinite(cam?.azimuth_deg) ? cam.azimuth_deg : null;
+};
+if (a.check) { /* azimuth comes from the stored rig */ } else if (az === undefined || !Number.isFinite(Number(az))) az = null;
+else az = Number(az);
 
 const [sunLo, sunHi] = paramRange(params, 'look.pyr.sun_kelvin', G);
 const [frLo, frHi] = paramRange(params, 'look.pyr.fill_rim_kelvin', G);
@@ -51,12 +58,18 @@ if (a.check) { // re-read the rig of one shot (or all shots): elevation, kelvin 
     if (L.rim.intensity > L.sun.intensity) fail('G134', `${s} rim is brighter than the key`);
     if (L.sun.kelvin < kLo || L.sun.kelvin > kHi) fail('G140', `${s} sun ${L.sun.kelvin} K is outside ${kLo} to ${kHi}`);
     if (L.sun.intensity > sunMax) fail(G, `${s} sun strength is over ${sunMax}`);
+    if (typeof r.key_angle_deg === 'number' && (r.key_angle_deg < kaLo || r.key_angle_deg > kaHi)) fail(G, `${s} key angle ${r.key_angle_deg.toFixed(0)} deg from the camera side is outside ${kaLo} to ${kaHi}`);
     for (const l of r.lights) if (!('sig' in l)) fail(G, `${s} light ${l.id} has no signature slot (hand-set light)`);
   }
   console.log(`PASS ${G} ${shots.length} shot rigs re-read`);
   process.exit(0);
 }
 const manifest = readJson(c.at('shot_manifest', { shot: a.shot }), G, 'shot manifest');
+const camAz = camAzOf(manifest.camera);
+if (camAz === null) fail(G, `${a.shot} manifest has neither camera.pos+target nor camera.azimuth_deg: the key angle cannot be measured`);
+// key angle is measured from the camera side (subject -> camera = camAz + 180), SOP 07 K1; a sun at camAz is behind the subject (180 deg)
+const camSide = (camAz + 180) % 360;
+if (az === null) az = (camSide + (kaLo + kaHi) / 2) % 360;   // no azimuth given: pick the middle of the band on the camera side
 const kelvin = { sun: sunLo + 0.5 * (sunHi - sunLo), fill: frLo + 0.75 * (frHi - frLo), rim: frLo + 0.5 * (frHi - frLo), lamp: lampLo + 0.5 * (lampHi - lampLo) };
 const key = 0.6 * sunMax;
 const rad = (d) => (d * Math.PI) / 180;
@@ -78,12 +91,8 @@ for (const id of a.lamps ? a.lamps.split(',') : []) {
 const motive = { sun: 'sun', sky: 'sky', fill: 'sky', rim: 'sun' };
 for (const l of lights) { l.sig = null; l.motivation = l.kind === 'lamp' ? l.object : motive[l.kind]; }
 
-let keyAngle = null;
-const camAz = manifest.camera?.azimuth_deg;
-if (typeof camAz === 'number') {
-  keyAngle = Math.abs(((az - camAz + 540) % 360) - 180);
-  if (keyAngle < kaLo || keyAngle > kaHi) fail(G, `key angle ${keyAngle.toFixed(0)} deg from the camera axis is outside ${kaLo} to ${kaHi}`);
-}
+const keyAngle = Math.abs(wrap180(az - camSide));
+if (keyAngle < kaLo || keyAngle > kaHi) fail(G, `${a.shot} key angle ${keyAngle.toFixed(0)} deg from the camera side is outside ${kaLo} to ${kaHi} (sun azimuth ${az.toFixed(1)}, camera azimuth ${camAz.toFixed(1)}${keyAngle > 90 ? ': the sun is behind the subject, backlight' : ''})`);
 
 const dest = c.at('lighting_rig', { version: a.version });
 const rig = fs.existsSync(dest) ? readJson(dest, G, 'rig.json') : { version: a.version, tone: 'Neutral', exposure_delta_ev: 0, shots: {} };
