@@ -28,6 +28,29 @@
       "not": {
        "pattern": "^([Cc]urves?|[Ll][Uu][Tt]s?|[Ss]plit_?[Tt]one\\w*|[Vv]ignette\\w*)$"
       }
+     },
+     "properties": {
+      "lift": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 0.06,
+       "description": "linear toe lift before the Neutral tone map, c += lift*(1-c) (Layout light-grade.js:27)"
+      },
+      "sat": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1.5,
+       "description": "saturation about Rec.709 luma, last step (light-grade.js:38-39)"
+      },
+      "satKeep": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       },
+       "uniqueItems": true,
+       "description": "material ids that keep their saturation when sat is not 1 (accent guard, light-grade.js:68)"
+      }
      }
     }
    },

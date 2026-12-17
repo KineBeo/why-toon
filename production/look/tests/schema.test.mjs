@@ -121,6 +121,15 @@ test('G217 a grade entry with no mask id fails the grade schema', withFilm((t, f
   f.write(`grade/${V}/S4.json`, { entries: [{ params: { gain: [1, 1, 1] }, signature: 'abcdefgh12' }] });
   refused(t, check(f, 'grade', ['--shot', 'S4']), 'G217');
 }));
+// Layout light-grade.js 4a784b6: lift 0..0.06, sat 0..1.5, satKeep = material ids (planted faults: each out of band)
+test('G217 grade lift, sat and satKeep pass in band and fail out of band, naming the key', withFilm((t, f) => {
+  const g = (p) => ({ entries: [{ maskId: 'far', params: p, signature: 'abcdefgh12' }] });
+  f.write(`grade/${V}/S4.json`, g({ lift: 0.03, sat: 0.7, satKeep: ['taxi_body'] }));
+  passed(t, check(f, 'grade', ['--shot', 'S4']), 'G217');
+  for (const [p, re] of [[{ lift: 0.1 }, /lift/], [{ sat: 2 }, /sat/], [{ satKeep: 'taxi_body' }, /satKeep/], [{ satKeep: [''] }, /satKeep/]]) {
+    f.write(`grade/${V}/S4.json`, g(p)); const r = check(f, 'grade', ['--shot', 'S4']); refused(t, r, 'G217'); names(t, r, re);
+  }
+}));
 test('G217 a grade entry with no signature fails', withFilm((t, f) => {
   f.write(`grade/${V}/S4.json`, { entries: [{ mask: 'hero', params: {} }] });
   refused(t, check(f, 'grade', ['--shot', 'S4']), 'G217');

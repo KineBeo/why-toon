@@ -29,3 +29,12 @@ test('tile-bake keeps the grain and the mean of a clean scan', (t) => {
   t.assert.ok(Math.abs(m(out.rgba) - m(img.rgba)) < 2, 'mean kept');
   t.assert.ok(sd(out.rgba) > 0.8 * sd(img.rgba), 'grain kept');
 });
+
+test('tile-bake radius 0 (--destripe) removes shutter ribs that radius 3 keeps (planted fault)', (t) => {
+  const w = 64, rgba = new Uint8Array(w * w * 4);
+  for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4, v = 170 + (Math.floor(y / 8) % 2 ? 14 : 0); rgba[i] = v; rgba[i + 1] = v - 30; rgba[i + 2] = 40; rgba[i + 3] = 255; }
+  const rowStd = (o) => { const r = []; for (let y = 0; y < w; y++) { let s = 0; for (let x = 0; x < w; x++) s += o[(y * w + x) * 4 + 1]; r.push(s / w); } const m = r.reduce((a, b) => a + b) / w; return Math.sqrt(r.reduce((a, b) => a + (b - m) ** 2, 0) / w); };
+  t.assert.ok(rowStd(rgba) > 5, 'planted ribs');
+  t.assert.ok(rowStd(bakeSeamless({ w, h: w, rgba }).rgba) > 2, 'radius 3 keeps 8 px ribs');
+  t.assert.ok(rowStd(bakeSeamless({ w, h: w, rgba }, { radius: 0 }).rgba) < 0.6, 'radius 0 removes them');
+});

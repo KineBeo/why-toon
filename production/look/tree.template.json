@@ -11,7 +11,7 @@
   "date": "[0-9]{4}-[0-9]{2}-[0-9]{2}",
   "run": "run[0-9]{2}",
   "step": "(0[0-9]|10)",
-  "lightmode": "(camera|world)",
+  "lightmode": "(camera|world|neutral|rig)",
   "tex": "(albedo|normal|rough)",
   "timestamp": "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}-[0-9]{2}-[0-9]{2}-[0-9]{3}Z",
   "holdkind": "(frames|masks)",
@@ -31,6 +31,7 @@
    "README.md"
   ],
   "tool_file": [
+   "tile-bake.mjs",
    "_lib.mjs",
    "asset-immutable.mjs",
    "assign-run.mjs",
@@ -115,6 +116,7 @@
   ],
   "render_file": [
    "look-render.mjs",
+   "lookdev-render.mjs",
    "mask-pass.mjs",
    "render-assert.mjs"
   ],
@@ -628,6 +630,13 @@
     "step": "05",
     "gates": [
      "G114"
+    ]
+   },
+   "lookdev_report": {
+    "path": "lookdev/{version}/validation-report.json",
+    "step": "06",
+    "gates": [
+     "G131"
     ]
    },
    "lookdev_scene": {

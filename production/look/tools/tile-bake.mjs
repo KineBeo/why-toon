@@ -7,7 +7,7 @@ const ENC = (l) => { const v = l <= 0.0031308 ? l * 12.92 : 1.055 * l ** (1 / 2.
 const lumaLin = (r, g, b) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 
 
-export function bakeSeamless({ w, h, rgba }, { floor = 0.03, ceil = 0.9 } = {}) {
+export function bakeSeamless({ w, h, rgba }, { floor = 0.03, ceil = 0.9, radius = 3 } = {}) {   // radius 0 (--destripe): every row and column pattern goes, for paint that must have no line in it
   const N = w * h, L = new Float64Array(N), lin = new Float64Array(N * 3);
   for (let i = 0; i < N; i++) { for (let k = 0; k < 3; k++) lin[i * 3 + k] = LIN(rgba[i * 4 + k]); L[i] = lumaLin(lin[i * 3], lin[i * 3 + 1], lin[i * 3 + 2]); }
   let mean = 0; for (let i = 0; i < N; i++) mean += L[i]; mean /= N;
@@ -15,7 +15,7 @@ export function bakeSeamless({ w, h, rgba }, { floor = 0.03, ceil = 0.9 } = {}) 
   const col = new Float64Array(w), row = new Float64Array(h);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { col[x] += L[y * w + x] / h; row[y] += L[y * w + x] / w; }
   const smooth = (p, r) => { const n = p.length, o = new Float64Array(n); for (let i = 0; i < n; i++) { let s = 0; for (let k = -r; k <= r; k++) s += p[((i + k) % n + n) % n]; o[i] = s / (2 * r + 1); } return o; };
-  const cs = smooth(col, 3), rs = smooth(row, 3);
+  const cs = smooth(col, radius), rs = smooth(row, radius);
   const out = new Uint8Array(rgba.length), lo = floor * 1.02, hi = ceil * 0.98;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const i = y * w + x, g = (mean * mean) / Math.max(1e-5, cs[x] * rs[y]);
