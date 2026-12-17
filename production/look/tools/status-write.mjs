@@ -73,13 +73,13 @@ if (a.to === 'approved') {
 }
 
 const prev = status.history.length ? sha256(JSON.stringify(status.history[status.history.length - 1])) : '0'.repeat(64);
-const line = { prev_sha256: prev, at: new Date().toISOString(), version: a.version, from: isNew ? null : from, to: a.to, signoff_hash: signoffHash };
+const line = { prev_sha256: prev, at: new Date().toISOString(), version: a.version, from: isNew ? null : from, to: a.to, ...(signoffHash ? { signoff_hash: signoffHash } : {}) };
 const channel = process.env.LOOK_STATUS_CHANNEL ?? c.at('status_history');
 fs.mkdirSync(path.dirname(channel), { recursive: true });
 fs.appendFileSync(channel, JSON.stringify(line) + '\n');
 status.history.push(line);
 status.versions ??= {};
-status.versions[a.version] = { status: a.to, approvedBy, signoffHash, underTest: Boolean(a['under-test']) };
+status.versions[a.version] = { status: a.to, ...(approvedBy ? { approvedBy } : {}), ...(signoffHash ? { signoffHash } : {}), underTest: Boolean(a['under-test']) }; // schema: approvedBy and signoffHash are strings, never null
 writeFileMk(statusPath, JSON.stringify(status, null, 1) + '\n');
 toolCall('status-write', process.argv.slice(2));
 console.log(`PASS ${G} ${a.version}: ${from} to ${a.to}`);
