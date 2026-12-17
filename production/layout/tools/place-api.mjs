@@ -2,7 +2,7 @@
 // there is no size, proxy or block argument. check: every placement's size equals its model's bbox (1%) and scale is 1.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fail, parseArgs, readJson, need, vec, num, out, isMain, filmPath } from './_t1.mjs';
+import { fail, parseArgs, readJson, need, vec, num, out, isMain, filmPath } from './_lib.mjs';
 
 const GATE = 'G61';
 export const SIZE_TOL = 0.01;
@@ -33,8 +33,9 @@ export function checkPlacements(list) {
   const bad = [];
   for (const p of list) {
     if (p.scale !== 1) { bad.push(`${p.id}: scale ${p.scale}`); continue; }
+    if (!Array.isArray(p.size_m) || p.size_m.length !== 3 || !p.size_m.every((v) => typeof v === 'number' && Number.isFinite(v))) { bad.push(`${p.id}: size_m must be 3 finite numbers, got ${JSON.stringify(p.size_m)}`); continue; }
     const real = glbBboxMetres(p.glb);
-    if (real.some((v, i) => Math.abs(v - p.size_m?.[i]) > SIZE_TOL * Math.max(v, 1e-6))) bad.push(`${p.id}: size ${p.size_m} is not the model's ${real.map((v) => +v.toFixed(4))}`);
+    if (real.some((v, i) => Math.abs(v - p.size_m[i]) > SIZE_TOL * Math.max(v, 1e-6))) bad.push(`${p.id}: size ${p.size_m} is not the model's ${real.map((v) => +v.toFixed(4))}`);
   }
   return bad;
 }

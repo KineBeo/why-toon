@@ -23,3 +23,27 @@ test('overlay-api: band is rows 566..633; BADGE-IN-CAPTION is refused in the API
   r = run('overlay-api.mjs', ['--version', 'v001', '--src', src, '--write']);
   assert.equal(r.status, 1); assert.match(r.stderr, /FAIL G84 .*caption band 566..633/);
 });
+
+test('overlay-api: a .jsx file, an alias, a member call, a string use, an orthographic HUD and a camera child are all refused', () => {
+  const cases = {
+    'a.jsx': "placeOverlay('b', 'S1', 10, 570, 80, 40);\n",
+    'b.js': "const p = placeOverlay;\np('b', 'S1', 10, 570, 80, 40);\n",
+    'c.js': "api.placeOverlay('b', 'S1', 10, 570, 80, 40);\n",
+    'd.js': "api['placeOverlay']('b', 'S1', 10, 570, 80, 40);\n",
+    'e.html': "<script>const hud = new THREE.OrthographicCamera(-1, 1, 1, -1);</script>\n",
+    'f.js': "camera.add(badge);\n",
+    'g.ts': "mat = new SpriteMaterial({ sizeAttenuation: false });\n",
+  };
+  for (const [file, src] of Object.entries(cases)) {
+    const { film, w, run } = makeFilm();
+    w('scene/ok.js', "placeOverlay('m', 'S1', 10, 40, 80, 40);\n");
+    w(`scene/${file}`, src);
+    const r = run('overlay-api.mjs', ['--version', 'v001', '--src', path.join(film, 'scene'), '--write']);
+    assert.equal(r.status, 1, `${file}: ${r.stdout}`);
+    assert.match(r.stderr, /FAIL G84 /, file);
+  }
+  const { film, w, run } = makeFilm();
+  w('scene/x.jsx', "import { placeOverlay } from './api';\nplaceOverlay('m', 'S1', 10, 40, 80, 40);\n");
+  const r = run('overlay-api.mjs', ['--version', 'v001', '--src', path.join(film, 'scene'), '--write']);
+  assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /1 files, 1 overlay call sites/);
+});

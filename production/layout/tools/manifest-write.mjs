@@ -2,7 +2,7 @@
 // G10: writes the input manifest with a sha256 of every input, once per version; --check re-hashes every file (zero diffs allowed).
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseArgs, context, fail, sha256, writeFileMk, readJson, toolCall } from './_lib.mjs';
+import { parseArgs, context, fail, sha256, writeFileMk, readJson, toolCall, assertNextVersion, posix } from './_lib.mjs';
 
 const G = 'G10';
 const USAGE = `usage: node manifest-write.mjs [--film <root>] [--tree <rel>] --version v001 --inputs <list.json>   list.json = ["path relative to the film root", ...]
@@ -17,6 +17,7 @@ const abs = (rel) => {
   if (path.isAbsolute(rel) || path.relative(c.filmRoot, p).startsWith('..')) fail(G, `${rel} leaves the film root`);
   return p;
 };
+const norm = (rel) => posix(path.relative(c.filmRoot, abs(rel)));
 if (a.check) {
   const m = readJson(out, G, 'manifest');
   const list = Object.entries(m.files ?? {});
@@ -32,10 +33,12 @@ if (a.check) {
 if (!a.inputs) fail(G, 'needs --inputs');
 const list = readJson(a.inputs, G, 'inputs list');
 if (!Array.isArray(list) || !list.length) fail(G, 'the inputs list is empty');
-if (new Set(list).size !== list.length) fail(G, 'the inputs list has a duplicate');
+const normed = list.map((r) => (typeof r === 'string' ? norm(r) : fail(G, 'the inputs list has an entry that is not a path string')));
+if (new Set(normed).size !== normed.length) fail(G, 'the inputs list has a duplicate (after normalising ../ and ./)');
 if (fs.existsSync(out)) fail(G, `${out} is already written; a manifest is write-once`);
+assertNextVersion(c, a.version, G);
 const files = {};
-for (const rel of [...list].sort()) {
+for (const rel of [...normed].sort()) {
   const p = abs(rel);
   if (!fs.existsSync(p) || !fs.statSync(p).isFile()) fail(G, `input ${rel} does not exist`);
   const b = fs.readFileSync(p);

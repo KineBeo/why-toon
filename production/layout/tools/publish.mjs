@@ -2,13 +2,13 @@
 // G16: write-once version folders. A published vNNN folder is never edited; a change is a new vNNN.
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseArgs, context, fail, sha256, writeFileMk, toolCall, walkFiles } from './_lib.mjs';
+import { parseArgs, context, fail, sha256, writeFileMk, toolCall, walkFiles, assertNextVersion } from './_lib.mjs';
 
 const G = 'G16';
 const USAGE = `usage: node publish.mjs [--film <root>] [--tree <rel>] --version v002 --from <source dir> --note "<change note>"
        node publish.mjs [--film <root>] [--tree <rel>] --version v002 --check
 Copies <source dir> (per-shot layers are its sub-folders) to tree key publish_dir {version}, writes CHANGE.json and tree-hash.txt, sets every file read-only.
-Refuses an existing target, a name that is not v + 3 digits, an empty note, an empty source. --check re-reads every file against CHANGE.json. Exit 1 with "FAIL G16 <reason>".`;
+Refuses an existing target, a name that is not v + 3 digits, a version that is not the next one (no gap), an empty note, an empty source. --check re-reads every file against CHANGE.json. Exit 1 with "FAIL G16 <reason>".`;
 const a = parseArgs(process.argv.slice(2), { value: ['film', 'tree', 'version', 'from', 'note'], bool: ['check'] }, G, USAGE);
 if (!a.version) fail(G, 'needs --version');
 if (!/^v\d{3}$/.test(a.version)) fail(G, `version ${a.version} is not v + three digits`);
@@ -30,9 +30,10 @@ if (a.check) {
   process.exit(0);
 }
 for (const k of ['from', 'note']) if (!a[k]) fail(G, `needs --${k}`);
-if (a.note.trim().length < 8) fail(G, 'the change note is empty or too short');
+if (!a.note.trim()) fail(G, 'the change note is empty');
 if (!fs.existsSync(a.from) || !fs.statSync(a.from).isDirectory()) fail(G, `no source folder ${a.from}`);
 if (fs.existsSync(dest)) fail(G, `${dest} is already published; write a new version instead`);
+assertNextVersion(c, a.version, G);
 const files = walkFiles(a.from).sort();
 if (!files.length) fail(G, 'source folder is empty');
 
