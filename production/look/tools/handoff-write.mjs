@@ -2,14 +2,14 @@
 // Writes handoff.json (tree key handoff_manifest) and sizes.json (tree key sizes) from the asset lane, read-only.
 // handoff.json = { version, assets: { <id>: { glb_sha256, group, version } } }; the glb of each asset is the one tools/gate/_gate.mjs findGlb picks (latest passed, or latest when the asset has no status file).
 // sizes.json = { assets: { <id>: { size_m: [a, b, c], source } } } with the world bounding box of that glb (sorted longest first, as gate scale-check compares). source says it is measured from the glb: the asset lane's own size table was not found, so the row is an estimate until the asset lane publishes one.
-// node handoff-write.mjs [--film <film-root>] [--version h001]   Exit 0 pass; exit 1 with `FAIL G11 <reason>`.
+// node handoff-write.mjs [--film <film-root>] [--version v001]   Exit 0 pass; exit 1 with `FAIL G11 <reason>`.
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs, context, fail, writeFileMk, sha256 } from './_lib.mjs';
 import { findGlb, nodeMatrix } from './gate/_gate.mjs';
 
 const G = 'G11';
-const USAGE = 'usage: node handoff-write.mjs [--film <film-root>] [--version h001]; writes handoff.json and sizes.json from production/assets (read-only). Exit 0 pass, 1 FAIL G11 <reason>';
+const USAGE = 'usage: node handoff-write.mjs [--film <film-root>] [--version v001]; writes handoff.json and sizes.json from production/assets (read-only). Exit 0 pass, 1 FAIL G11 <reason>';
 const a = parseArgs(process.argv.slice(2), { value: ['film', 'version'] }, G, USAGE);
 const c = context(a, G);
 const base = path.join(c.filmRoot, 'production', 'assets');
@@ -49,6 +49,6 @@ for (const [id, group] of [...ids].sort()) {
   if (bb) sizes[id] = { size_m: [...bb].sort((x, y) => y - x).map((v) => Number(v.toFixed(3))), source: `measured from ${path.relative(c.filmRoot, f)} via POSITION accessor min/max (estimate: asset lane publishes no size table)` };
 }
 if (!Object.keys(assets).length) fail(G, 'no handoff glb found');
-writeFileMk(c.at('handoff_manifest'), `${JSON.stringify({ version: a.version ?? 'h001', source: 'production/assets, latest passed version per asset', skipped_no_passed_version: skipped, assets }, null, 1)}\n`);
+writeFileMk(c.at('handoff_manifest'), `${JSON.stringify({ version: a.version ?? 'v001', source: 'production/assets, latest passed version per asset', skipped_no_passed_version: skipped, assets }, null, 1)}\n`);
 writeFileMk(c.at('sizes'), `${JSON.stringify({ assets: sizes }, null, 1)}\n`);
 console.log(`PASS ${G} handoff.json ${Object.keys(assets).length} assets (${skipped.length} with no passed version skipped), sizes.json ${Object.keys(sizes).length} rows`);
