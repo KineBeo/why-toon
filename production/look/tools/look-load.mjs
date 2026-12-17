@@ -132,16 +132,20 @@ async function main() {
   let glb = a.glb;
   const film = path.resolve(a.film ?? process.cwd());
   if (a.all || (!glb && a.asset && (!a.group || !a['handoff-version']))) {
-    // discovery: every model.glb at the latest version of each asset under the assets lane models/ folder
-    const root = path.join(film, 'production', 'assets', 'models');
+    // discovery: the latest vNNN model.glb of each asset, in both asset publish layouts:
+    //   production/assets/models/<group>/<id>/vNNN/model.glb  and  production/assets/hero/<id>/vNNN/model.glb (work/, clay/ and any non-vNNN folder are skipped)
+    const base = path.join(film, 'production', 'assets');
+    const root = path.join(base, 'models');
     const found = [];
     const dirs = (d) => { try { return fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name); } catch { return []; } };
-    for (const g of dirs(root)) for (const id of dirs(path.join(root, g))) {
-      const vs = dirs(path.join(root, g, id)).filter((v) => /^v\d{3}$/.test(v)).sort();
-      const f = vs.length && path.join(root, g, id, vs[vs.length - 1], 'model.glb');
+    const latest = (dir, id) => {
+      const vs = dirs(dir).filter((v) => /^v\d{3}$/.test(v)).sort();
+      const f = vs.length && path.join(dir, vs[vs.length - 1], 'model.glb');
       if (f && fs.existsSync(f) && (a.all || id === a.asset)) found.push(f);
-    }
-    if (!found.length) fail(G, a.all ? `no handoff glb under ${root}` : `no handoff glb for asset ${a.asset} under ${root}`);
+    };
+    for (const g of dirs(root)) for (const id of dirs(path.join(root, g))) latest(path.join(root, g, id), id);
+    for (const id of dirs(path.join(base, 'hero'))) latest(path.join(base, 'hero', id), id);
+    if (!found.length) fail(G, a.all ? `no handoff glb under ${base}` : `no handoff glb for asset ${a.asset} under ${base}`);
     let n = 0;
     for (const f of found) { const as = loadAsset(f); n += a.selftest ? selftest(as) : 0; }
     toolCall('look-load', process.argv.slice(2));
