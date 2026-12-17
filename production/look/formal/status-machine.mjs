@@ -80,7 +80,7 @@ const c = context(a, G);
 const params = readJsonOpt(c.at('params')) ?? fail(G, `missing params.json ${c.at('params')}`);
 const lm = paramOpt(params, 'look.pyr.legal_moves') ?? fail(G, 'params.json has no key look.pyr.legal_moves');
 if (Number(lm.value) !== legal.length) fail(G, `${legal.length} legal moves, look.pyr.legal_moves = ${lm.value}`);
-const channel = c.at('status_history');
+const channel = c.at('qc_status_history');
 if (!fs.existsSync(channel)) fail(G, `append-only channel ${path.relative(c.filmRoot, channel)} does not exist`);
 const lines = fs.readFileSync(channel, 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#'));
 const cur = {}; let bad = 0; const why = [];

@@ -134,6 +134,7 @@
    "only-tool-imports.mjs",
    "slot-names.mjs",
    "texture-colorspace.mjs",
+   "tree-keys.mjs",
    "uv-valid.mjs"
   ],
   "formal_file": [
@@ -147,14 +148,17 @@
    "lint.test.mjs",
    "paths-strict.test.mjs",
    "render-assert.test.mjs",
-   "schema.test.mjs"
+   "schema.test.mjs",
+   "tree-keys.test.mjs"
   ],
   "fixture_file": [
    "scratch.mjs"
   ],
   "scratch_file": [
    "mutant-gen.mjs"
-  ]
+  ],
+  "ac_version": "v[0-9]{1,2}",
+  "mapkind": "(albedo|normal|roughness|metalness|wear|grime|curvature|ao)"
  },
  "film": {
   "root": "production/look",
@@ -319,6 +323,27 @@
      "G232"
     ]
    },
+   "ac_look_version": {
+    "path": "acceptance-criteria/AC-look.{ac_version}.md",
+    "step": "tooling",
+    "gates": [
+     "G2"
+    ]
+   },
+   "ac_illustration": {
+    "path": "acceptance-criteria/AC-look.illustration.png",
+    "step": "tooling",
+    "gates": [
+     "G2"
+    ]
+   },
+   "ac_illustration_version": {
+    "path": "acceptance-criteria/AC-look.{ac_version}.illustration.png",
+    "step": "tooling",
+    "gates": [
+     "G2"
+    ]
+   },
    "qc_status_history": {
     "path": "qc/status-history.log",
     "step": "tooling",
@@ -424,6 +449,21 @@
      "G32"
     ]
    },
+   "style_baseline_frame": {
+    "path": "style-frames/{version}/baseline/{shot}.png",
+    "step": "01",
+    "gates": [
+     "G190",
+     "G191"
+    ]
+   },
+   "style_reference_patch": {
+    "path": "style-frames/{version}/reference-patch/{asset}.png",
+    "step": "01",
+    "gates": [
+     "G126"
+    ]
+   },
    "color_script_strip": {
     "path": "color-script/{version}/strip.png",
     "step": "02",
@@ -489,6 +529,15 @@
     "gates": [
      "G64",
      "G89"
+    ]
+   },
+   "resource_map": {
+    "path": "resource-pack/{version}/textures/{material}-{mapkind}.png",
+    "step": "04",
+    "gates": [
+     "G64",
+     "G89",
+     "G99"
     ]
    },
    "resource_provenance": {
@@ -590,6 +639,41 @@
      "G131"
     ]
    },
+   "lookdev_variation_off": {
+    "path": "lookdev/{version}/{asset}/variation-off.png",
+    "step": "06",
+    "gates": [
+     "G118"
+    ]
+   },
+   "lookdev_variation_on": {
+    "path": "lookdev/{version}/{asset}/variation-on.png",
+    "step": "06",
+    "gates": [
+     "G118"
+    ]
+   },
+   "lookdev_grey_ball": {
+    "path": "lookdev/{version}/{asset}/grey-ball.png",
+    "step": "06",
+    "gates": [
+     "G118"
+    ]
+   },
+   "lookdev_chrome_ball": {
+    "path": "lookdev/{version}/{asset}/chrome-ball.png",
+    "step": "06",
+    "gates": [
+     "G118"
+    ]
+   },
+   "lookdev_chart": {
+    "path": "lookdev/{version}/{asset}/chart.png",
+    "step": "06",
+    "gates": [
+     "G118"
+    ]
+   },
    "lookdev_turntable_frame": {
     "path": "lookdev/{version}/{asset}/turntable/{lightmode}-{frame}.png",
     "step": "06",
@@ -651,6 +735,13 @@
    },
    "frame_png": {
     "path": "frames/{version}/{shot}/{frame}.png",
+    "step": "09",
+    "gates": [
+     "G193"
+    ]
+   },
+   "frame_png_grade_off": {
+    "path": "frames/{version}/{shot}/grade-off/{frame}.png",
     "step": "09",
     "gates": [
      "G193"

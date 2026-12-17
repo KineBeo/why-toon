@@ -15,7 +15,7 @@ const cardLuma = (shot) => {
   return v;
 };
 const exposureValues = (key) => {
-  const rig = readJsonOpt(b.c.at('rig_file', { version: b.version }));
+  const rig = readJsonOpt(b.c.at('lighting_rig', { version: b.version }));
   return shotList(b.c).map((s) => { const g = readJsonOpt(b.c.at('grade', { version: b.version, shot: s })); const v = g?.[key] ?? g?.exposureEV ?? g?.toneMappingExposure ?? rig?.exposure_delta_ev; return { s, v }; });
 };
 const spread = (vals) => { const miss = vals.filter((x) => x.v === undefined || x.v === null); if (miss.length) fail(b.gate, `no exposure value for ${miss.map((x) => x.s).join(' ')}`); const n = vals.map((x) => Number(x.v)); return Math.max(...n) - Math.min(...n); };

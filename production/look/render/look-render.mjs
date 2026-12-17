@@ -41,8 +41,8 @@ const sample = [...new Set([...Array.from({ length: Math.floor((last - first) / 
 const pad = (f) => String(f).padStart(5, '0');
 
 // asserts inputs
-const pipeline = JSON.parse(fs.readFileSync(c.at('pipeline', { version, file: 'pipeline.json' }), 'utf8'));
-const rig = readJsonOpt(c.at('rig_file', { version }));
+const pipeline = JSON.parse(fs.readFileSync(c.at('pipeline_json', { version }), 'utf8'));
+const rig = readJsonOpt(c.at('lighting_rig', { version }));
 const toneEnum = String(param(params, 'look.q.tone_map_enum', GATE).text).match(/film:\s*(\w+)/)?.[1] ?? fail(GATE, 'look.q.tone_map_enum has no "film: <name>" value');
 const skyMax = paramNum(params, 'look.mask.sky_max', GATE);
 const sunP = param(params, 'look.film.sun_elevation', GATE);
@@ -114,12 +114,12 @@ catch (e) { if (quitting) await quit(); console.error(`window.READY never became
 const lost = await glLost(page);
 if (lost) { console.error(`the WebGL context (${lost}) was lost before the first frame: ${GL_LOST_HELP}`); await quit(); }
 
-const out = { frames: path.dirname(c.at('frame_file', { version, shot, rest: 'x.png' })), masks: c.at('mask_dir', { version, shot }) };
+const out = { frames: path.dirname(c.at('frame_png', { version, shot, frame: '0' })), masks: path.dirname(c.at('mask', { version, shot, frame: '0' })) };
 // R11: the old frames and masks of this shot go to a hold folder (never deleted), so readers see only this run
 { const stamp = new Date().toISOString().replace(/[:.]/g, '-'), hold = path.join(filmRoot, 'production/look/hold', stamp);
   for (const [tag, d] of [['frames', out.frames], ['masks', out.masks]]) if (fs.existsSync(d)) { const to = path.join(hold, `${tag}-${version}-${shot}`); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.renameSync(d, to); console.log(`HOLD ${path.relative(filmRoot, d)} -> ${path.relative(filmRoot, to)}`); } }
 fs.mkdirSync(out.frames, { recursive: true });
-const log = { version, shot, renderer_sha256: rendererSha, pipeline_sha256: sha256(fs.readFileSync(c.at('pipeline', { version, file: 'pipeline.json' }))), fps, size: [480, 854], exit_code: 0, frames_saved: [], frames_stopped: 0, post_chain: postChain, workaround: 'previs-remap (root fix: layout lead)', asserts: [] };
+const log = { version, shot, renderer_sha256: rendererSha, pipeline_sha256: sha256(fs.readFileSync(c.at('pipeline_json', { version }))), fps, size: [480, 854], exit_code: 0, frames_saved: [], frames_stopped: 0, post_chain: postChain, workaround: 'previs-remap (root fix: layout lead)', asserts: [] };
 const writeLog = () => fs.writeFileSync(path.join(out.frames, 'render-log.json'), JSON.stringify(log, null, 1) + '\n');
 const done = async (code) => { writeLog(); try { await browser.close(); } catch {} closeServer(); process.exit(code); };
 

@@ -9,7 +9,7 @@ import { loadAsset } from './look-load.mjs';
 const G = 'G196';
 const USAGE = `usage: node publish.mjs [--film <film-root>] --check --version v002   (re-read every published folder of the version)
        node publish.mjs [--film <film-root>] --family assignment|lookdev|lighting|... --version v002 --from <source dir> --note "<change note>" [--mesh-hash <sha256>] [--handoff-glb <handoff model.glb>]
-Copies <source dir> to <family>/<version> (path from tree.json template publish_dir), writes CHANGE.json (note, files, sha256 of each, mesh hash, review due time),
+Copies <source dir> to <family>/<version> (folder of tree.json template publish_change), writes CHANGE.json (note, files, sha256 of each, mesh hash, review due time),
 tree-hash.txt (sha256 over sorted path and file hash) and sets every file read-only. Refuses an existing target folder, a name not v + 3 digits, an empty note,
 an empty source, a mesh hash that differs from the look-load mesh hash of --handoff-glb (either flag alone is accepted). Exit 0 on pass; exit 1 with "FAIL G196 <reason>".`;
 const a = parseArgs(process.argv.slice(2), { value: ['film', 'family', 'version', 'from', 'note', 'mesh-hash', 'handoff-glb'], bool: ['check'] }, G, USAGE);
@@ -44,7 +44,7 @@ if (a['handoff-glb']) { // the recorded mesh hash must be the geometry hash look
   meshHash = handoffMesh;
 }
 const c = context(a, G);
-const dest = c.at('publish_dir', { family: a.family, version: a.version });
+const dest = path.dirname(c.at('publish_change', { family: a.family, version: a.version }));
 if (fs.existsSync(dest)) fail('G197', `${dest} is already published; write a new version instead`);
 
 const walk = (d, base = d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name), base) : [path.relative(base, path.join(d, e.name))]));

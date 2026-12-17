@@ -17,7 +17,7 @@ export function gateTable(c) {
 }
 // AC text: layers of gate rows and the step lines
 export function acInfo(c) {
-  const f = c.at('acceptance_criteria', { file: 'AC-look.md' });
+  const f = c.at('ac_look');
   let src; try { src = fs.readFileSync(f, 'utf8'); } catch { return fail(c.gate, `cannot read ${path.relative(c.filmRoot, f)}`); }
   const layers = {};
   for (const l of src.split('\n')) { const m = l.match(/^\| (G\d+) \| [^|]+\|[^|]+\| (static|runtime) \|/); if (m) layers[m[1]] = m[2]; }

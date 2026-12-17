@@ -46,7 +46,7 @@ for (const id of ids) {
   const m = readJsonOpt(c.at('material_file', { material: id, version: a.version }));
   if (!m) fail(G, `no material file for ${id}`);
   const maps = m.maps ?? {};
-  const file = (k) => (maps[k]?.file ? c.at('resource_textures', { version: a.version, rest: maps[k].file }) : null);
+  const file = (k) => (maps[k]?.file ? c.at('resource_map', { version: a.version, material: id, mapkind: k }) : null);
   const jobs = {};
   if (maps.wear) { if (!file('curvature')) fail(G, `${id} has a wear mask and no baked curvature map`); jobs.wear = [file('wear'), file('curvature'), false]; }
   if (maps.grime) { if (!file('ao')) fail(G, `${id} has a grime mask and no baked ambient-occlusion map`); jobs.grime = [file('grime'), file('ao'), true]; }

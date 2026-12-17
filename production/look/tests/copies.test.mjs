@@ -60,7 +60,7 @@ test('G10 paths resolve refuses a template key that only the old lane had', with
   refused(t, run('tools/paths.mjs', ['resolve', f.root, 'animation_rig', 'version=v001']), 'G10', 'unknown template');
 }));
 test('G10 paths resolve refuses a version that does not match its pattern', withFilm((t, f) => {
-  refused(t, run('tools/paths.mjs', ['resolve', f.root, 'rig_file', 'version=1']), 'G10', 'does not match');
+  refused(t, run('tools/paths.mjs', ['resolve', f.root, 'lighting_rig', 'version=1']), 'G10', 'does not match');
 }));
 test('G10 paths lint refuses a file in the lane that matches no template', withFilm((t, f) => {
   f.write('animation-old/rig.json', {});

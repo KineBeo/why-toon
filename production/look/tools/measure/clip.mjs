@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Clipping measures on rendered frames. G70 (pixels at 255 in all channels, sky excluded, <= ceiling), G191 (clipped share not above the baseline frame and inside look.q.clip_frame),
 // G182 (pixels at luma 255 under n1 %, pixels at 0 under n3 %), G159 (character pixels above luma n1 under n2 % of the character area), G125 (metal pixels at 255 <= n3 %, scope material:<id>, all shots).
-// G191 reads the baseline frame from the tree.json film template `baseline_frame` ({shot}); no template or no file is a FAIL.
+// G191 reads the baseline frame from the tree.json film template `style_baseline_frame` ({shot}); no template or no file is a FAIL.
 import fs from 'node:fs';
 import { measureBegin, pn, loadFrames, loadPasses, classMask, idMask, count, lumaAt, decodePng, f2, shotOf, verdict, shotList, fail, sizeCheck } from './_img.mjs';
 
@@ -21,7 +21,7 @@ if (b.gate === 'G70') {
   msg = `${shot} non-sky pixels at 255 inside ${floor} to ${ceil} % over ${fr.length} frames`;
 } else if (b.gate === 'G191') {
   const shot = shotOf(b.val, b.gate), lim = pn(b, 'look.q.clip_frame');
-  let bp; try { bp = b.c.at('baseline_frame', { shot }); } catch { fail(b.gate, 'tree.json has no film template baseline_frame ({BASELINE} frame of the shot)'); }
+  let bp; try { bp = b.c.at('style_baseline_frame', { version: b.version, shot }); } catch { fail(b.gate, 'tree.json has no film template style_baseline_frame ({BASELINE} frame of the shot)'); }
   if (!fs.existsSync(bp)) fail(b.gate, `baseline frame ${bp} does not exist`);
   const base = share(decodePng(bp, b.gate));
   const fr = loadFrames(b, shot);

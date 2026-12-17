@@ -155,12 +155,12 @@ function postChecks(name, inst, ctx) { // returns [{ gate, msg }]
     if (swatches.size) for (const [s, fr] of Object.entries(f)) if (!swatches.has(fr.accent)) out.push({ gate: 'G226', msg: `frame ${s} accent ${fr.accent} is not a swatch id of the shot manifests` });
   }
   if (name === 'pipeline') {
-    const dir = path.dirname(c.at('pipeline', { version: a.version, file: 'pipeline.json' }));
+    const dir = path.dirname(c.at('pipeline_json', { version: a.version }));
     const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => x.endsWith('.json')) : [];
     if (files.length !== Number(num('look.pyr.pipeline_files'))) out.push({ gate: 'G227', msg: `${files.length} pipeline files in ${dir}, needs ${num('look.pyr.pipeline_files')}` });
   }
   if (name === 'toon') {
-    const rig = readJsonOpt(c.at('rig_file', { version: a.version }));
+    const rig = readJsonOpt(c.at('lighting_rig', { version: a.version }));
     const tol = Number(num('look.s08.k08_light_direction_match.n1'));
     for (const [s, dir] of Object.entries(inst.lightDirection && !Array.isArray(inst.lightDirection) ? inst.lightDirection : a.shot ? { [a.shot]: inst.lightDirection } : {})) {
       const sun = rig?.shots?.[s]?.lights?.find((l) => l.kind === 'sun');
@@ -188,11 +188,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const load = (f) => { const j = readJsonOpt(f); return j ?? fail(G, `cannot read ${f}`); };
   switch (a.schema) {
     case 'params': file = a.file ?? c.at('params'); inst = load(file); break;
-    case 'rig': need('version'); file = a.file ?? c.at('rig_file', { version: a.version }); inst = load(file); if (a.shot) { if (!inst.shots?.[a.shot]) fail(G, `rig.json has no shot ${a.shot}`); inst = { ...inst, shots: { [a.shot]: inst.shots[a.shot] } }; } break;
+    case 'rig': need('version'); file = a.file ?? c.at('lighting_rig', { version: a.version }); inst = load(file); if (a.shot) { if (!inst.shots?.[a.shot]) fail(G, `rig.json has no shot ${a.shot}`); inst = { ...inst, shots: { [a.shot]: inst.shots[a.shot] } }; } break;
     case 'material': need('version'); need('material'); file = a.file ?? c.at('material_file', { material: a.material, version: a.version }); inst = load(file); break;
     case 'shot-manifest': need('shot'); file = a.file ?? c.at('shot_manifest', { shot: a.shot }); inst = load(file); break;
-    case 'style-frames': need('version'); file = c.at('style_file', { version: a.version, file: 'refs.json' }); inst = { refs: load(file), looktarget: load(c.at('style_file', { version: a.version, file: 'looktarget.json' })) }; break;
-    case 'pipeline': need('version'); file = a.file ?? c.at('pipeline', { version: a.version, file: 'pipeline.json' }); inst = load(file); break;
+    case 'style-frames': need('version'); file = c.at('style_refs', { version: a.version }); inst = { refs: load(file), looktarget: load(c.at('style_looktarget', { version: a.version })) }; break;
+    case 'pipeline': need('version'); file = a.file ?? c.at('pipeline_json', { version: a.version }); inst = load(file); break;
     case 'status': file = a.file ?? c.at('status'); inst = load(file); break;
     case 'toon': need('version'); file = a.file ?? c.at('toon', { version: a.version }); inst = load(file); break;
     case 'grade': need('version'); need('shot'); file = a.file ?? c.at('grade', { version: a.version, shot: a.shot }); inst = load(file); break;

@@ -12,7 +12,7 @@ Exit 0 + "PASS <G> ..." or exit 1 + "FAIL <G> <reason>". G141 and G142 read the 
 const S = setup('G141', USAGE);
 wrongGate(S.G, 'shadow', ['G141', 'G142', 'G144']); needShot(S);
 const { G, params } = S, bad = [], lines = [];
-const rig = readJsonOpt(S.c.at('rig_file', { version: S.version }))?.shots?.[S.val] ?? (G === 'G144' ? null : fail(G, `lighting rig has no shot ${S.val}`));
+const rig = readJsonOpt(S.c.at('lighting_rig', { version: S.version }))?.shots?.[S.val] ?? (G === 'G144' ? null : fail(G, `lighting rig has no shot ${S.val}`));
 const frames = shotFrames(S, Number(S.a.frames ?? 4));
 if (G === 'G141') {
   const lo = pn(params, 'look.s07.k08_shadow_softness.n1', G), hi = pn(params, 'look.s07.k08_shadow_softness.n2', G), gap = pn(params, 'look.s07.k08_shadow_softness.n3', G);

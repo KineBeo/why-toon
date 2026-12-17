@@ -24,8 +24,8 @@ const drop = (p, w, h) => {
 };
 const lines = [], bad = [];
 for (const fr of frames) {
-  const onP = S.c.at('frame_file', { version: S.version, shot: S.val, rest: `${fr}.png` });
-  const offP = S.c.at('frame_file', { version: S.version, shot: S.val, rest: `grade-off/${fr}.png` });
+  const onP = S.c.at('frame_png', { version: S.version, shot: S.val, frame: fr });
+  const offP = S.c.at('frame_png_grade_off', { version: S.version, shot: S.val, frame: fr });
   if (!fs.existsSync(offP)) { bad.push(`frame ${fr}: no grade-off render at ${path.relative(S.c.filmRoot, offP)}`); continue; }
   const on = readImage(onP, S.c, S.G), off = readImage(offP, S.c, S.G);
   if (on.w !== off.w || on.h !== off.h) { bad.push(`frame ${fr}: on ${on.w}x${on.h} and off ${off.w}x${off.h} differ in size`); continue; }

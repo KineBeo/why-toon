@@ -63,7 +63,7 @@ if (gate === 'G58') {
 }
 if (gate === 'G145') {
   want('film');
-  const rig = need(c, 'rig_file', { version }, 'master lighting rig');
+  const rig = need(c, 'lighting_rig', { version }, 'master lighting rig');
   const master = rig.master, shots = rig.shots;
   if (!master || typeof master !== 'object' || !shots || typeof shots !== 'object') fail(gate, 'rig.json has no master or shots');
   let same = 0, total = 0;

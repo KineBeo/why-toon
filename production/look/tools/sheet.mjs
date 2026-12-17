@@ -25,7 +25,7 @@ const baseline = param(params, 'look.baseline.id', G).text;
 if (!baseline || /13\/12|2026-12-13/.test(baseline)) fail('G8', `baseline "${baseline}" cannot be printed on a sheet`);
 if (a.check) { // re-read the sheets already written: each png has a sidecar whose hash matches, the baseline is printed from params
   const sheets = a.asset
-    ? [c.at('sheet_out', { version: a.version, name: `${a.asset}-turntable` })]
+    ? [c.at('review_turntable', { version: a.version, asset: a.asset })]
     : (() => { const dir = path.dirname(c.at('review_step_sheet', { step: '00', version: a.version })); return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(`-${a.version}.png`)).map((f) => path.join(dir, f)) : []; })();
   if (!sheets.length) fail(G, `no review sheet of ${a.version}`);
   for (const s of sheets) {
@@ -76,7 +76,7 @@ if (a.mode === 'pairs') {
   for (const [slot, list] of Object.entries(slots)) {
     if (!list.some((f) => seen.has(f))) fail('G118', `material slot ${slot} is visible in no frame`);
   }
-  cfg = { mode: 'turntable', asset: a.asset, modes, baseline, slots: Object.keys(slots), out: c.at('sheet_out', { version: a.version, name: `${a.asset}-turntable` }) };
+  cfg = { mode: 'turntable', asset: a.asset, modes, baseline, slots: Object.keys(slots), out: c.at('review_turntable', { version: a.version, asset: a.asset }) };
 }
 
 const PY = `

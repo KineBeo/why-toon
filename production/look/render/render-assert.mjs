@@ -192,12 +192,12 @@ Reads the render log the renderer wrote and compares it with the bounds of param
   if (!GATES.includes(G)) fail(G ?? 'G233', `render-assert.mjs serves ${GATES.join(' ')}, not ${G}`);
   if (!/^v\d{3}$/.test(version ?? '')) fail(G, `version ${version} is not vNNN`);
   const [kind, ...r] = String(scope ?? '').split(':'); const val = r.join(':');
-  const pipePath = c.at('pipeline', { version, file: 'pipeline.json' });
+  const pipePath = c.at('pipeline_json', { version });
   const pl = readJsonOpt(pipePath) ?? fail(G, `missing pipeline.json ${path.relative(c.filmRoot, pipePath)}`);
 
   if (G === 'G233') {
     if (kind !== 'film') fail(G, 'scope must be film:all');
-    const p = c.at('pipeline', { version, file: 'test-render-log.json' });
+    const p = c.at('pipeline_test_log', { version });
     const log = a._log ?? readJsonOpt(p) ?? fail(G, `missing test render log ${path.relative(c.filmRoot, p)} (the renderer writes it on the test scene)`);
     pipelineLine(log, pl, 'test scene', G);
     const lim = pn('look.pyr.assert_mismatch_frames', G);
@@ -224,7 +224,7 @@ Reads the render log the renderer wrote and compares it with the bounds of param
   if (G === 'G234') {
     const L = asserts('G234')[0] ?? fail(G, `${val}: no sun assert line in ${path.relative(c.filmRoot, logPath)}`);
     checkSha(L, val, G);
-    const rig = readJsonOpt(c.at('rig_file', { version })) ?? fail(G, `missing rig.json for ${version}`);
+    const rig = readJsonOpt(c.at('lighting_rig', { version })) ?? fail(G, `missing rig.json for ${version}`);
     const sun = (rig.shots?.[val]?.lights ?? []).find((l) => l.kind === 'sun') ?? fail(G, `rig.json has no sun light for ${val}`);
     const d = sun.direction ?? fail(G, `rig.json sun of ${val} has no direction`);
     const el = (Math.asin(d[1] / Math.hypot(...d)) * 180) / Math.PI;

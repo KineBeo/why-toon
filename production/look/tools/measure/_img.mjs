@@ -69,7 +69,7 @@ export function decodePng(file, gate = 'G?') {
 
 // ---- frames and masks ----
 export function loadFrames(b, shot) {
-  const dir = path.dirname(b.c.at('frame_file', { version: b.version, shot, rest: 'x.png' }));
+  const dir = path.dirname(b.c.at('frame_png', { version: b.version, shot, frame: '0' }));
   let names = [];
   try { names = fs.readdirSync(dir); } catch { return fail(b.gate, `no rendered frames folder ${path.relative(b.c.filmRoot, dir)} for ${shot}`); }
   const fr = names.map((n) => n.match(/^(\d+)\.png$/)).filter(Boolean).map((m) => ({ digits: m[1], file: path.join(dir, m[0]) }))
@@ -77,12 +77,13 @@ export function loadFrames(b, shot) {
   if (!fr.length) fail(b.gate, `no rendered frame <digits>.png in ${path.relative(b.c.filmRoot, dir)}`);
   return fr.map((f) => ({ ...f, img: decodePng(f.file, b.gate) }));
 }
+const MASK_KEY = { '.png': 'mask', '.ids.json': 'mask_frame_ids', '.depth.png': 'mask_depth', '.light.png': 'mask_light' };
 export function maskFile(b, shot, digits, suffix) {
   for (const d of new Set([digits, String(Number(digits))])) {
-    const p = b.c.at('mask_dir', { version: b.version, shot }) + `/${d}${suffix}`;
+    const p = b.c.at(MASK_KEY[suffix], { version: b.version, shot, frame: d });
     if (fs.existsSync(p)) return p;
   }
-  return fail(b.gate, `no mask ${digits}${suffix} under ${path.relative(b.c.filmRoot, b.c.at('mask_dir', { version: b.version, shot }))}`);
+  return fail(b.gate, `no mask ${digits}${suffix} under ${path.relative(b.c.filmRoot, path.dirname(b.c.at('mask_frame_ids', { version: b.version, shot, frame: '0' })))}`);
 }
 // { id: Uint8Array index per pixel (0 = none), ids: [{id, class, rgb}], depthB: third per pixel, lit: Uint8Array 0/1, any: Uint8Array 0/1 }
 export function loadPasses(b, shot, fr, want = ['id']) {

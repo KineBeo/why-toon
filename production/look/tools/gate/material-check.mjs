@@ -52,7 +52,7 @@ if (MAT.has(gate)) {
   pass(gate, `${val} ${Object.keys(slots).length} albedo slots inside ${r.min} to ${r.max}`);
 }
 if (kind !== 'asset') fail(gate, 'takes scope asset:<id>');
-const rec = need(c, 'lookdev_asset', { version, asset: val, rest: 'asset.json' }, 'look-dev asset record');
+const rec = need(c, 'lookdev_asset_record', { version, asset: val }, 'look-dev asset record');
 if (gate === 'G104') {
   const max = numOf(pget(params, 'decalMax') ?? paramNum(params, 'look.film.decal_max', gate), gate, 'decalMax');
   if (!Array.isArray(rec.decals)) fail(gate, `${val} record has no decals list`);

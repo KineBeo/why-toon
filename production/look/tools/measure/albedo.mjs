@@ -17,7 +17,7 @@ const { G, params } = S, id = S.val;
 const m = readJsonOpt(S.c.at('material_file', { material: id, version: S.version })) ?? fail(G, `no material file for ${id}`);
 const tex = (k) => {
   const f = m.maps?.[k]?.file; if (!f) return null;
-  const p = S.c.at('resource_textures', { version: S.version, rest: f });
+  const p = S.c.at('resource_map', { version: S.version, material: id, mapkind: k });
   if (!fs.existsSync(p)) fail(G, `${id} map ${k} file ${f} does not exist`);
   const img = readImage(p, S.c, G), step = Math.max(1, Math.floor(Math.max(img.w, img.h) / 256)), px = [];
   for (let y = 0; y < img.h; y += step) for (let x = 0; x < img.w; x += step) { const i = (y * img.w + x) * 4; px.push([img.rgba[i], img.rgba[i + 1], img.rgba[i + 2]]); }
