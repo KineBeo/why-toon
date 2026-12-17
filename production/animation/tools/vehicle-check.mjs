@@ -7,7 +7,7 @@
 //      a left-seat torso never crosses the cabin centre line (x = 0). World-anchored takes have 0 seated characters.
 import { pathToFileURL } from 'node:url';
 import { FailClosed, pget, len, gateMain, openTake, segSeg, sphereBoxDepth } from './limb-check.mjs';
-import { propAt, propBox, propIds, boxSd, holders, bodySpheres, capsules } from './grip-check.mjs';
+import { attachSiblings, propAt, propBox, propIds, boxSd, holders, bodySpheres, capsules } from './grip-check.mjs';
 
 const SHELL_PARTS = ['proxy-cab', 'proxy-hood', 'proxy-box', 'proxy-pod'];   // truck v012 split proxies (Kai/orchestrator 17/12); chassis and mirrors are not shell parts of the seat check. A vehicle with lane params proxies (params.proxies.<name>.boxes) uses all its boxes.
 const inside = (p, b) => [0, 1, 2].every((i) => Math.abs(p[i] - b.c[i]) <= b.h[i]);
@@ -39,7 +39,7 @@ function shell(C, skipTorso, st, onlySeated) { // worst depth of body spheres an
   return { worst, bad, skipped, boxes: all.map(([n]) => n), used };
 }
 export async function penetration(T, hook) {
-  const C = await openTake(T); if (hook) hook(C);   // hook: plant a fault in memory (tests)
+  const C = await openTake(T); await attachSiblings(C, T); if (hook) hook(C);   // hook: plant a fault in memory (tests)
   const  P = C.P, tolP = pget(P, 'checks.1_penetration.tol_m'), tolG = pget(P, 'lane.grip_depth_max_m'), tolS = pget(P, 'checks.2_sceneSdf.tol_m'), tolSelf = pget(P, 'checks.6_selfPenetration.capsuleTol_m'), allowed = pget(P, 'selfContactAllowed')[C.take.character] || [];
   const H = holders(C), bad = []; let wP = { d: -9 }, wG = { d: -9 };
   for (const id of propIds(C)) { const box = propBox(T, id); for (const fr of C.frames) { const pr = propAt(C, id, fr.f); if (!pr) continue;
@@ -53,7 +53,7 @@ export async function penetration(T, hook) {
   let sh = '';
   if (C.take.anchor.object !== 'world') { if (!Object.keys(C.veh.proxies).length) throw new FailClosed(`${C.take.anchor.object} has no proxy boxes in the model or in params proxies.${C.take.anchor.object}: its shell cannot be measured`);
     const st = seatOf(C), s = shell(C, true, st, false); sh = `, vehicle ${C.take.anchor.object} proxies from ${C.veh.source} [${s.boxes.join(' ')}] (seat box skipped on seated frames: ${s.skipped.join(' ') || 'none'}), cap shapes ${C.hatCount}, worst ${(s.worst.d * 100).toFixed(1)} cm (${s.worst.at || '-'}) limit ${tolS * 100} cm; worst per part: ${s.worst.byPart}; failing boxes per part: ${failBoxes(s.bad, tolS)}`; for (const [d, f, p, n] of s.bad) if (d > tolS) bad.push(`f${f} ${p} in ${n} ${(d * 100).toFixed(1)} cm`); }
-  const text = `${C.frames.length} frames, props worst ${(wP.d * 100).toFixed(1)} cm (${wP.at || '-'}) limit ${tolP * 100} cm, grip (hand centre inside the prop) worst ${(wG.d * 100).toFixed(1)} cm (${wG.at || '-'}) limit ${tolG * 100} cm, own capsules worst ${(wS.d * 100).toFixed(1)} cm (${wS.at || '-'}) limit ${tolSelf * 100} cm${sh}, faults ${bad.length}${bad[0] ? ' first ' + bad[0] : ''}`;
+  const text = `${C.frames.length} frames, props from ${['own take', ...C.sibLoaded].join(' + ')}, props worst ${(wP.d * 100).toFixed(1)} cm (${wP.at || '-'}) limit ${tolP * 100} cm, grip (hand centre inside the prop) worst ${(wG.d * 100).toFixed(1)} cm (${wG.at || '-'}) limit ${tolG * 100} cm, own capsules worst ${(wS.d * 100).toFixed(1)} cm (${wS.at || '-'}) limit ${tolSelf * 100} cm${sh}, faults ${bad.length}${bad[0] ? ' first ' + bad[0] : ''}`;
   if (C.take.anchor.object === 'world') return { ok: false, closed: true, text: `set meshes need the scene geometry (browser), not available in node; measured: ${text}` };
   return { ok: !bad.length, text };
 }

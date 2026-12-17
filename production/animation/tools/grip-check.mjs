@@ -12,26 +12,40 @@ export const qinv = (q) => [-q[0], -q[1], -q[2], q[3]];
 const PROP_FILE = { clip: 'clipboard', pen_e: 'pen', pen_b: 'pen' };
 // local box of a prop: lo, hi in the prop frame (clipboard: origin at the right grip, board toward +x, +z out of the paper; pen: +z along the pen)
 // props built as production models: the size the model report measured; the player centres the box on the key position
-const PROP_MODEL = { barrier_1: 'production/assets/models/road/barrier-1/v001/report.json', barrier_2: 'production/assets/models/road/barrier-2/v001/report.json' };
+const MODELS = 'production/assets/models/';
+const PROP_MODEL = { barrier_1: MODELS + 'road/barrier-1/v001/report.json', barrier_2: MODELS + 'road/barrier-2/v001/report.json',
+  'pen-e': MODELS + 'desk/engineer-pen/v001/report.json', 'cup-e': MODELS + 'desk/engineer-cup/v001/report.json', cup_d: MODELS + 'desk/driver-cup/v001/report.json' };
 export function propBox(T, id) {
-  if (PROP_MODEL[id]) { const fp = path.join(T.film, PROP_MODEL[id]); if (!fs.existsSync(fp)) throw new FailClosed(`prop model report missing: ${fp}`); const s = J(fp).size_m;
-    if (!s || !(s.width_x > 0 && s.height_y > 0 && s.depth_z > 0)) throw new FailClosed(`prop model report has no size_m: ${fp}`); return { lo: [-s.width_x / 2, -s.height_y / 2, -s.depth_z / 2], hi: [s.width_x / 2, s.height_y / 2, s.depth_z / 2] }; }   // the player (TP.poseProps) puts the model's origin at the centre of the box, so the box sits around the key position
+  if (PROP_MODEL[id]) { const fp = path.join(T.film, PROP_MODEL[id]); if (!fs.existsSync(fp)) throw new FailClosed(`prop model report missing: ${fp}`); const s = J(fp).size_m, dz = s && (s.depth_z || s.length_z);
+    if (!s || !(s.width_x > 0 && s.height_y > 0 && dz > 0)) throw new FailClosed(`prop model report has no size_m: ${fp}`); return { lo: [-s.width_x / 2, -s.height_y / 2, -dz / 2], hi: [s.width_x / 2, s.height_y / 2, dz / 2] }; }   // the player (TP.poseProps) puts the model's origin at the centre of the box, so the box sits around the key position
   const name = PROP_FILE[id]; if (!name) throw new FailClosed(`no box known for prop ${id} (add it to PROP_FILE or PROP_MODEL)`);
   const fp = path.join(T.film, 'preprod/previs/stage/props', `${name}.json`); if (!fs.existsSync(fp)) throw new FailClosed(`prop asset missing: ${fp}`);
   const d = J(fp).dims;
   if (name === 'clipboard') return { lo: [0, -d.height.m / 2, 0], hi: [d.width.m, d.height.m / 2, d.thickness.m] };
   return { lo: [-d.thickness.m / 2, -d.thickness.m / 2, -d.length.m / 2], hi: [d.thickness.m / 2, d.thickness.m / 2, d.length.m / 2] };
 }
-// prop pose at a frame in the take's anchor frame, or null when hidden
+// props of this take plus, once attachSiblings ran (G22), the props other takes of the same shot and anchor own: id -> { pr, owner }
+const allProps = (C) => ({ ...Object.fromEntries(Object.entries(C.sib || {}).map(([k, v]) => [k, { pr: v.pr, owner: v.owner }])), ...Object.fromEntries(Object.entries(C.take.props || {}).map(([k, pr]) => [k, { pr, owner: 'own' }])) });
+// prop pose at a frame in the take's anchor frame (the player's frame: the anchor object's matrix, no socket offset, origin at the key), or null when hidden
 export function propAt(C, id, f) {
-  const pr = C.take.props && C.take.props[id]; if (!pr || pr.node) return null;
+  const pr = (allProps(C)[id] || {}).pr; if (!pr || pr.node) return null;
   if (pr.visible && C.TP.evalKeys(pr.visible, f, 'step') === 0) return null;
   const v = C.TP.evalKeys(pr.keys, f, 'linear'); if (!v) return null;
-  const base = !PROP_MODEL[id] && C.take.anchor && C.take.anchor.socket && C.veh && C.veh.sockets ? C.veh.sockets[C.take.anchor.socket].p : [0, 0, 0];
   const ql = Math.hypot(...v.slice(3)) || 1;
-  return { p: add(v.slice(0, 3), base), q: v.slice(3).map((x) => x / ql) };
+  return { p: v.slice(0, 3), q: v.slice(3).map((x) => x / ql) };
 }
-export const propIds = (C) => Object.keys(C.take.props || {}).filter((k) => C.take.props[k] && !C.take.props[k].node);
+export const propIds = (C) => Object.entries(allProps(C)).filter(([, o]) => o.pr && !o.pr.node).map(([k]) => k);
+// load the props of the other characters' takes of the same shot and the same anchor object (current version in their step status), so a body is tested against props it does not own
+export async function attachSiblings(C, T) {
+  const dir = path.join(T.film, 'production/animation/acting', T.shot), mine = C.take.anchor && C.take.anchor.object, loaded = [], sib = {};
+  for (const ch of fs.existsSync(dir) ? fs.readdirSync(dir).sort() : []) { if (ch === T.character) continue;
+    const sf = path.join(dir, ch, T.step, 'status.json'); if (!fs.existsSync(sf)) continue; const ver = J(sf).version, cf = path.join(dir, ch, T.step, ver, 'curves.json'); if (!ver || !fs.existsSync(cf)) continue;
+    const t = J(cf); if (!t.props || !Object.keys(t.props).length || !t.anchor || t.anchor.object !== mine) continue;
+    if (t.frame_range[1] < C.take.frame_range[0] || t.frame_range[0] > C.take.frame_range[1]) continue;
+    for (const [id, pr] of Object.entries(t.props)) if (!(C.take.props || {})[id]) sib[id] = { pr, owner: `${ch} ${ver}` };
+    loaded.push(`${ch} ${ver} (${Object.keys(t.props).join(', ')})`); }
+  C.sib = sib; C.sibLoaded = loaded; return loaded;
+}
 // distance from a world point to a prop's box (0 inside; negative = depth inside), via the local frame
 export function boxSd(pr, box, pt) {
   const l = qrot(qinv(pr.q), sub(pt, pr.p)), c = mul(add(box.lo, box.hi), 0.5), h = mul(sub(box.hi, box.lo), 0.5), d = [0, 1, 2].map((i) => Math.abs(l[i] - c[i]) - h[i]);
