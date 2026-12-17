@@ -5,6 +5,7 @@
 // A take anchored to a vehicle is measured in the vehicle frame: the ground is the highest surface under the foot (vehicle ground 0, proxy box tops, step sockets, bumper top).
 import { pathToFileURL } from 'node:url';
 import { pget, gateMain, openTake, footGap } from './limb-check.mjs';
+import { findFlights, flightText } from './flight.mjs';
 
 export function surfaceUnder(veh, p) {
   const tops = [0], px = (veh && veh.proxies) || {}, so = (veh && veh.sockets) || {};
@@ -26,9 +27,12 @@ export function skateStats(C, hMax, vMin) {
 export async function skateGate(T) {
   const C = await openTake(T), P = C.P, hMax = pget(P, 'checks.8_footSkate.height_m'), vMin = pget(P, 'checks.8_footSkate.speed_mps'), runMax = pget(P, 'lane.skate_run_max_frames'), ratioMax = pget(P, 'lane.skate_frame_ratio_max');
   const popMax = pget(P, 'lane.foot_pop_mps'); let pop = { v: 0 }, nPop = 0;
+  const gp = C.take.anchor.object === 'world' ? footGap : (fr, i) => { const a = fr.j['ankle_' + 'RL'[i]]; return a[1] - surfaceUnder(C.veh, a); };
+  const FL = findFlights(C, (fr) => Math.min(gp(fr, 0), gp(fr, 1)) <= hMax, P);
   for (let k = 1; k < C.frames.length; k++) { const a = C.frames[k], b = C.frames[k - 1]; if (a.f !== b.f + 1) continue;
+    if (FL.inFlight.has(k) && FL.inFlight.has(k - 1)) continue;
     for (const s of 'RL') { const p = a.j['ankle_' + s], q = b.j['ankle_' + s], v = Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) * 30; if (v > popMax) nPop++; if (v > pop.v) pop = { v, at: `f${a.f} foot${s}` }; } }
-  const popText = `, foot pops ${nPop} (fastest ${pop.v.toFixed(1)} m/s${pop.at ? ' ' + pop.at : ''}, limit ${popMax})`;
+  const popText = `, ${flightText(FL)}, foot pops ${nPop} (fastest ${pop.v.toFixed(1)} m/s${pop.at ? ' ' + pop.at : ''}, limit ${popMax})`;
   const S = skateStats(C, hMax, vMin), longest = S.runs.reduce((m, r) => Math.max(m, r.n), 0), bad = S.runs.filter((r) => r.n > runMax), ratio = S.contact ? S.skate / S.contact : 0;
   if (!S.contact && C.take.anchor.object !== 'world') return { ok: !nPop, text: `${C.frames.length} frames, take anchored to ${C.take.anchor.object}: 0 contact frames (no foot within ${hMax} m of a vehicle surface or the ground), skate n/a${popText}` };
   if (!S.contact) return { ok: false, text: `0 contact frames in ${C.frames.length}: no foot is within ${hMax} m of the ground` };
