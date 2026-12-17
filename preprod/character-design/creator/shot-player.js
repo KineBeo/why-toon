@@ -104,7 +104,7 @@ function lists() {
   const s = cur, st = frameWin?.ACT_INFO; if (!s || !st) return;
   const chars = st.characters;
   $('#spchars').innerHTML = chars.map(c => { const k = 'char:' + c.id;
-    return `<div class="it${U.hidden.has(k) ? ' off' : ''}${U.sel.has(c.id) ? ' sel' : ''}" data-hide="${k}" role="button" title="Chọn để ⌖ · ${esc(c.take)}">${ic('eye')}<b>${esc(c.id)}${c.walkers > 1 ? ` ×${c.walkers}` : ''}</b><small>${esc(c.step)} ${esc(c.version)} · ${esc(c.status)}</small></div>`; }).join('');
+    return `<div class="it${U.hidden.has(k) ? ' off' : ''}${U.sel.has(c.id) ? ' sel' : ''}" data-hide="${k}" role="button" title="Chọn để ⌖: ${esc(c.take)}">${ic('eye')}<b>${esc(c.id)}${c.walkers > 1 ? ` ×${c.walkers}` : ''}</b><small>${esc(c.step)} ${esc(c.version)} · ${esc(c.status)}</small></div>`; }).join('');
   $('#spveh').innerHTML = vehLabel();
   $('#spcars').innerHTML = s.cars.length > 40 ? `<div class="lab">${s.cars.length} vehicles: use "Hide all" / "Show all".</div>` : `<div class="row">${s.cars.map(c => `<button class="btn chip${U.hidden.has('car:' + c.i) ? ' off' : ' on'}" data-hide="car:${c.i}" title="${esc(KIND[c.kind] || c.kind)}">${esc(c.id)}</button>`).join('')}</div>`;
   const g = $('#spgof'); g.innerHTML = chars.map(c => `<option value="${esc(c.id)}"${c.id === U.ghostOf ? ' selected' : ''}>${esc(c.id)}</option>`).join('');
