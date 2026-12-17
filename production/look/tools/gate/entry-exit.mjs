@@ -1,0 +1,111 @@
+#!/usr/bin/env node
+// Step ENTRY and EXIT gates: G24 (00 EXIT) G26 (01 ENTRY) G42 (01 EXIT) G44 (02 ENTRY) G62 (03 ENTRY) G77 (03 EXIT) G79 (04 ENTRY) G95 (05 ENTRY) G116 (06 ENTRY) G133 (07 ENTRY)
+// G149 (08 ENTRY) G172 (09 ENTRY). Which step and which side a gate id means is read from the "- Gates: ENTRY G.., EXIT G.., planted faults G.." line of each step in the AC.
+// Step table (SOP Input and Output lines; paths are tree.json template keys, never typed paths): STEPS below.
+// ENTRY: every input exists at its tree.json path (a directory input must hold at least one file); every upstream step of the AC dependency table is approved: its frame sheet
+//   review/sheets/<step>-<vNNN>.png exists and the sign-off copy of pins.json holds an entry of this version whose sheet_sha256 equals the sha256 of that sheet.
+// EXIT: every Output exists; the step's own sheet is signed the same way; status.json has the version; and every gate of the step (the AC range of the step, its pyramid gates, its
+//   planted-fault gate) PASSed, for every scope of its kind, in ONE tester run (one qc/<date>-<run>-*), except the deferred checks, which block at a later gate (AC deferred table), and the EXIT itself.
+// Call shape of check.sh: node entry-exit.mjs <film-root> <G-id> film:all <vNNN>.
+import { begin, fail, fs, path, readJsonOpt, sha256 } from './_gate.mjs';
+import { gateTable, acInfo, qcLogs, scopesFor, shotList } from './_steps.mjs';
+
+const b = begin('entry-exit.mjs', ['G24', 'G26', 'G42', 'G44', 'G62', 'G77', 'G79', 'G95', 'G116', 'G133', 'G149', 'G172'], 'Scope film:all. ENTRY: inputs exist and upstream steps are signed. EXIT: outputs exist, the step sheet is signed, every gate of the step PASSed in one run.');
+const { c, gate, version } = b;
+if (b.kind !== 'film') fail(gate, 'scope must be film:all');
+
+// kind: f file, d directory with at least one file, S every shot, A every asset of the handoff, tk = tree.json key
+const f = (key, vars = {}) => ({ type: 'f', key, vars });
+const d = (key, vars) => ({ type: 'd', key, vars });
+const perShot = (key) => ({ type: 'S', key });
+const STEPS = {
+  '00': { needs: [], in: [f('handoff_manifest'), f('sizes'), f('masks_spec')], out: [f('lookdev_scene'), f('lookdev_changes'), perShot('lookdev_grey')] },
+  '01': { needs: ['00'], in: [f('lookdev_scene')], out: [f('style_file', { file: 'refs.json' }), f('style_file', { file: 'visual-bible.md' }), f('style_file', { file: 'looktarget.json' }), f('style_file', { file: 'golden.json' }),
+    f('style_moodboard', { file: 'board.jpg' }), f('style_moodboard', { file: 'sources.md' }), ...['S1', 'S2', 'S4', 'S5'].map((s) => f('style_frame', { shot: s }))] },
+  '02': { needs: ['01'], in: [f('style_file', { file: 'visual-bible.md' }), f('style_file', { file: 'looktarget.json' })], out: [f('color_script', { file: 'strip.png' }), f('color_script', { file: 'shots.json' })] },
+  '03': { needs: ['02'], in: [f('color_script', { file: 'shots.json' }), f('params')], out: [f('pipeline', { file: 'pipeline.json' }), f('pipeline', { file: 'reference-checker.png' })] },
+  '04': { needs: ['01', '03'], in: [f('pipeline', { file: 'pipeline.json' }), f('style_file', { file: 'visual-bible.md' })], out: [d('resource_materials', { rest: 'x.json' }), f('resource_provenance'), f('resource_swatch')] },
+  '05': { needs: ['03', '04'], in: [f('pipeline', { file: 'pipeline.json' }), f('resource_provenance'), f('handoff_manifest')], out: [f('assignment_report'), d('assignment_shot_frames', { rest: 'x.png' })] },
+  '06': { needs: ['00', '01', '04', '05'], in: [f('lookdev_scene'), f('resource_provenance'), f('assignment_report')], out: [{ type: 'A', key: 'lookdev_asset', rest: 'sheet.png' }] },
+  '07': { needs: ['06', '02'], in: [{ type: 'A', key: 'lookdev_asset', rest: 'sheet.png' }, f('color_script', { file: 'shots.json' })], out: [f('lighting_rig'), perShot('lighting_lit')] },
+  '08': { needs: ['07', '01'], in: [f('lighting_rig'), ...['S1', 'S2', 'S4', 'S5'].map((s) => f('style_frame', { shot: s }))], out: [f('toon'), f('toon_test_frame')] },
+  '09': { needs: ['07', '08', '02', '01'], in: [f('lighting_rig'), f('toon'), f('color_script', { file: 'strip.png' })], out: [perShot('grade'), perShot('frame_log')] },
+};
+const DEFERRED = new Set(['G18', 'G19', 'G39', 'G64', 'G65', 'G67', 'G70']); // AC "Deferred checks" table: each is blocked by one later gate
+
+const ac = acInfo(c);
+const stepOf = Object.entries(ac.steps).find(([, s]) => s.entry === gate || s.exit === gate);
+if (!stepOf) fail(gate, `the AC names no step with ENTRY or EXIT ${gate}`);
+const [step, info] = stepOf;
+const isEntry = info.entry === gate;
+const S = STEPS[step] ?? fail(gate, `no step table for step ${step}`);
+const rel = (p) => path.relative(c.filmRoot, p);
+const missing = [];
+const expand = (it) => {
+  const vv = { version };
+  if (it.type === 'S') return shotList(c).map((shot) => ({ p: c.at(it.key, { ...vv, shot, rest: `${shot}.png` }), kind: 'f' }));
+  if (it.type === 'A') {
+    const h = readJsonOpt(c.at('handoff_manifest'));
+    const ids = (h?.assets ?? []).map((x) => (typeof x === 'string' ? x : x.id ?? x.asset)).filter(Boolean);
+    if (!ids.length) { missing.push('handoff.json lists no asset'); return []; }
+    return ids.map((asset) => ({ p: c.at(it.key, { ...vv, asset, rest: it.rest }), kind: 'f' }));
+  }
+  const vars = { ...vv, shot: 'S1', ...(it.vars ?? {}) };
+  const p = c.at(it.key, vars);
+  return [{ p: it.type === 'd' ? path.dirname(p) : p, kind: it.type }];
+};
+const checkItems = (items, label) => {
+  let n = 0;
+  for (const it of items) for (const x of expand(it)) {
+    n++;
+    if (x.kind === 'd') { let names = []; try { names = fs.readdirSync(x.p); } catch { /* missing */ } if (!names.length) missing.push(`${label} folder ${rel(x.p)} is empty or missing`); }
+    else if (!fs.existsSync(x.p)) missing.push(`${label} ${rel(x.p)} is missing`);
+  }
+  return n;
+};
+
+// a step is signed when its sheet exists and the sign-off copy holds an entry of this version bound to the sheet hash
+const signedCopy = (() => {
+  const pins = readJsonOpt(c.at('pins'));
+  const raw = pins?.signoffs_copy ?? pins?.signoffs;
+  const f2 = raw && path.resolve(c.filmRoot, raw);
+  const j = f2 && readJsonOpt(f2);
+  return Array.isArray(j) ? j : (j?.entries ?? null);
+})();
+const signed = (st) => {
+  const sheet = c.at('review_step_sheet', { step: st, version });
+  if (!fs.existsSync(sheet)) return `step ${st} sheet ${rel(sheet)} is missing`;
+  if (!signedCopy) return 'pins.json has no readable sign-off copy';
+  const h = sha256(fs.readFileSync(sheet));
+  const e = signedCopy.find((x) => x.version === version && x.sheet_sha256 === h && (x.step === undefined || String(x.step) === st));
+  return e ? null : `step ${st} sheet (sha256 ${h.slice(0, 12)}) has no sign-off entry for ${version}`;
+};
+
+let msg;
+if (isEntry) {
+  const n = checkItems(S.in, `step ${step} input`);
+  for (const up of S.needs) { const r = signed(up); if (r) missing.push(`upstream ${r}`); }
+  if (missing.length) fail(gate, `step ${step} ENTRY: ${missing.join('; ')}`);
+  msg = `step ${step} ENTRY: ${n} inputs exist, upstream step(s) ${S.needs.join(', ') || 'none (other lanes)'} signed on their sheet hash`;
+} else {
+  const n = checkItems(S.out, `step ${step} output`);
+  const r = signed(step); if (r) missing.push(r);
+  const st = readJsonOpt(c.at('status'))?.versions?.[version];
+  if (!st) missing.push(`status.json has no entry for ${version}`);
+  // every gate of the step in one tester run
+  const table = gateTable(c);
+  const kindOf = Object.fromEntries(table.map((t) => [t.id, t.scope]));
+  const num = (g) => Number(g.slice(1));
+  const required = new Set([...table.map((t) => t.id).filter((g) => num(g) >= info.from && num(g) <= info.to), ...info.pyramid, info.planted]);
+  for (const g of [...required]) if (g === gate || DEFERRED.has(g)) required.delete(g);
+  const pairs = [];
+  for (const g of required) { const k = kindOf[g]; if (!k) { missing.push(`${g} is not in the check.sh table`); continue; } for (const s of scopesFor(c, k)) pairs.push(`${g}|${s}`); }
+  const runs = {};
+  for (const l of qcLogs(c, version)) if (l.pass) (runs[`${l.date}-${l.run}`] ??= new Set()).add(`${l.gate}|${l.scope}`);
+  let best = { key: null, miss: pairs };
+  for (const [k, set] of Object.entries(runs)) { const m = pairs.filter((p) => !set.has(p)); if (m.length < best.miss.length || !best.key) best = { key: k, miss: m }; }
+  if (best.miss.length) missing.push(`${best.miss.length} of ${pairs.length} gate and scope pairs of step ${step} have no PASS in one tester run${best.key ? ` (best run ${best.key})` : ' (no PASS log at all)'}: ${best.miss.slice(0, 6).join(', ')}${best.miss.length > 6 ? ', ...' : ''}`);
+  if (missing.length) fail(gate, `step ${step} EXIT: ${missing.join('; ')}`);
+  msg = `step ${step} EXIT: ${n} outputs exist, step sheet signed, ${pairs.length} gate and scope pairs PASS in run ${best.key}, deferred ${[...DEFERRED].filter((g) => num(g) >= info.from && num(g) <= info.to).join(' ') || 'none'} left to their later gate`;
+}
+console.log(`PASS ${gate} ${msg}`);
