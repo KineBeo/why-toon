@@ -43,22 +43,6 @@ function applyHide() {
   for (const k of S.hidden) if (k.startsWith('car:')) { const g = CARS[+k.slice(4)]; if (g) g.visible = false; }
 }
 
-const ACTING = new URLSearchParams(location.hash.slice(1)).get('acting') === '1';
-function pruneToActing() {
-  const keep = new Set(), add = o => { if (o) keep.add(o); };
-  for (const c of Object.values(G.CASTR?.C || {})) { add(c.rig.root); for (const o of c.body?.parts?.loose || []) add(o); }
-  for (const o of Object.values(G.P || {})) add(o);
-  for (const c of Array.isArray(G.cars) ? G.cars : []) if (c?.g && (c.taxi || c.id === 'Twk')) add(c.g);
-  add(window.TRUCK?.g); add(window.TWK?.g);
-  const has = o => { for (let p = o; p; p = p.parent) if (keep.has(p)) return true; return false; };
-  const holds = o => { let r = false; o.traverse(x => { if (keep.has(x)) r = true; }); return r; };
-  const drop = [];
-  for (const o of G.scene.children) { if (o.isLight || o.isCamera || has(o) || holds(o)) continue; drop.push(o); }
-  for (const o of drop) G.scene.remove(o);
-  G.scene.background = new THREE.Color(0x2b2e33); const fg = G.scene.fog; if (fg) { if ('density' in fg) fg.density = 0; else { fg.near = 1e5; fg.far = 2e5; } }
-  const gp = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshBasicMaterial({ color: 0x3a3e44 })); gp.rotation.x = -Math.PI / 2; gp.position.y = -0.01; gp.name = 'acting-ground'; G.scene.add(gp);
-  SP.pruned = { removed: drop.length, kept: G.scene.children.length };
-}
 let oc = null, controls = null, lastSt = null;
 function orbitFromShot() {
   oc.position.copy(G.camera.position); oc.fov = G.camera.fov; oc.aspect = G.camera.aspect; oc.near = 0.05; oc.far = 2000; oc.updateProjectionMatrix();
@@ -230,7 +214,7 @@ try {
   document.documentElement.style.setProperty('--ar', `${R.domElement.width}/${R.domElement.height}`);
   oc = new THREE.PerspectiveCamera(); controls = new OrbitControls(oc, R.domElement); controls.enableDamping = true; controls.enabled = false;
   controls.addEventListener('change', () => { S.dirty = true; });
-  SP.R = R; SP.G = G; collect(); if (ACTING && !STAGE) pruneToActing(); await setLod(true); cacheDownRays();
+  SP.R = R; SP.G = G; collect(); await setLod(true); cacheDownRays();
   await R.compileAsync?.(G.scene, G.camera);
   SP.ready = true; requestAnimationFrame(tick);
 } catch (e) { SP.error = String(e && e.stack || e); console.error(e); }

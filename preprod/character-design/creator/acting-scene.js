@@ -6,6 +6,7 @@ import { resolveRules } from '../engine/resolve.js';
 import * as KIT from '../../world/kit/craft/index.js';
 import { makeFaceTween } from '../engine/face-tween/face-tween.js';
 import { makeTakePlayer } from '../../production/animation/tools/take-player.js';
+import { makeBgWalk } from './bg-walk.js';
 
 const W = 720, H = 1281;
 const json = u => fetch(u).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
@@ -16,9 +17,8 @@ const toks = s => s.toLowerCase().split(/[-_]/);
 const normSockets = (raw, gaps) => {
   const o = {}; for (const [k, v] of Object.entries(raw)) o[k] = Array.isArray(v) ? { p: v } : v?.p ? v : null;
   for (const k of Object.keys(o)) if (!o[k]) delete o[k];
-  for (let i = 3; i <= 4; i++) { const n = `socket-seat-right-${i}`; if (!o[n] && o['socket-seat-right-2']) { const b = o['socket-seat-right-2'].p; o[n] = { p: [b[0] - 0.52 * (i - 2), b[1], b[2]] }; gaps.push(`${n} missing on model: placed 0.52 m beside right-2`); } }
   const seen = new Set();
-  return new Proxy(o, { get: (t, k) => { if (t[k] || typeof k !== 'string' || !k.startsWith('socket-')) return t[k]; const p = /bed/.test(k) ? [0, 1.1, -1.8] : t['socket-seat-right-1'].p; if (!seen.has(k)) { seen.add(k); gaps.push(`${k} missing on model: stand-in position`); } return { p }; } });
+  return new Proxy(o, { get: (t, k) => { if (t[k] || typeof k !== 'string' || !k.startsWith('socket-')) return t[k]; const row = /^socket-seat-right-([34])$/.exec(k), r2 = t['socket-seat-right-2']; const p = row && r2 ? [r2.p[0] - 0.52 * (+row[1] - 2), r2.p[1], r2.p[2]] : /bed/.test(k) ? [0, 1.1, -1.8] : t['socket-seat-right-1'].p; if (!seen.has(k)) { seen.add(k); gaps.push(`${k} missing on model: stand-in position`); } return { p }; } });
 };
 
 export async function build(film, shotId) {
@@ -44,7 +44,7 @@ export async function build(film, shotId) {
   const cache = new Map(), read = f => { if (!cache.has(f)) cache.set(f, json(IDX.url[f] || new URL(`../${f}`, import.meta.url))); return cache.get(f); };
   const dress = makeDresser({ STYLE, EXPRESSIONS, rules: RL, toon, inked, scene, read });
 
-  const takes = (await Promise.all(cat.acting.filter(a => a.shot === shotId.toLowerCase()).map(async a => ({ a, take: await fj(`${a.dir}/curves.json`).catch(() => null) })))).filter(t => t.take?.format === 'take-v1' && t.take.tracks?.root);
+  const takes = (await Promise.all(cat.acting.filter(a => a.shot === shotId.toLowerCase()).map(async a => ({ a, take: await fj(`${a.dir}/curves.json`).catch(() => null) })))).filter(t => t.take?.format === 'take-v1' && (t.take.tracks?.root || t.take.procedural === 'bg-people-c'));
   if (!takes.length) throw new Error(`shot ${shotId} has no take-v1 acting in the lane`);
   const gaps = [], f0 = sh.f0, f1 = sh.f1;
 
@@ -56,13 +56,14 @@ export async function build(film, shotId) {
     const g = new THREE.Group(); g.name = k; const mdl = await loadGlb(filmUrl(`${m.dir}/${m.lod1 || m.glb}`)); g.add(mdl); scene.add(g);
     vehicles[k] = { g, mdl, ver: m.version, car: carFor(k), sockets: m.sockets ? normSockets(await fj(`${m.dir}/${m.sockets}`), gaps) : null }; cars.push({ g, kind: k });
   }
-  const placeCar = (v, x) => {
-    const c = v.car; if (!c) return;
+  const carAt = (c, x) => {
+    if (!c) return null;
     const at = f => { if (c.frames[f]) return f; for (let d = 1; d < N; d++) { if (c.frames[f - d]) return f - d; if (c.frames[f + d]) return f + d; } return f; };
-    const fl = at(Math.max(0, Math.min(N - 1, Math.floor(x)))), fh = at(Math.min(N - 1, fl + 1)), a = c.frames[fl], b = c.frames[fh]; if (!a) return;
-    const u = fl === fh || !b ? 0 : Math.max(0, Math.min(1, x - fl)), r = b ? lerpA(a, b, u) : a;
-    v.g.position.set(r[0], 0, r[1]); v.g.rotation.y = r[2];
+    const fl = at(Math.max(0, Math.min(N - 1, Math.floor(x)))), fh = at(Math.min(N - 1, fl + 1)), a = c.frames[fl], b = c.frames[fh]; if (!a) return null;
+    const u = fl === fh || !b ? 0 : Math.max(0, Math.min(1, x - fl));
+    return b ? lerpA(a, b, u) : a;
   };
+  const placeCar = (v, x) => { const r = carAt(v.car, x); if (r) { v.g.position.set(r[0], 0, r[1]); v.g.rotation.y = r[2]; } };
 
   const propObjs = new Map(), propInfo = [];
   const propIds = [...new Set(takes.flatMap(({ take }) => Object.entries(take.props || {}).filter(([, p]) => !p.node).map(([id]) => id)))];
@@ -77,11 +78,26 @@ export async function build(film, shotId) {
   }
 
   const TP = makeTakePlayer({ THREE, anchor: n => vehicles[n]?.g || null, sockets: n => vehicles[n]?.sockets || null, prop: id => propObjs.get(id) || null, node: (an, nn) => vehicles[an]?.mdl.getObjectByName(nn) || null });
-  const cast = {};
-  for (const { a, take } of takes) {
+  const cast = {}, walkTakes = takes.filter(t => t.take.procedural === 'bg-people-c'), actTakes = takes.filter(t => !walkTakes.includes(t)), walkers = []; let BGW = null;
+  for (const { a, take } of actTakes) {
     const c = await fj(`production/assets/characters/casts/${a.character}.json`), f = await dress(c); cast[a.character] = f; f.rig.root.name = a.character; TP.add(take);
     if (take.face_tween && take.faces?.length) { const sched = []; for (const q of take.faces) if (!sched.length || sched[sched.length - 1][1] !== q[1]) sched.push([q[0], q[1]]);
       f.ft = makeFaceTween(f.body, THREE, { base: new URL('../engine/face-tween/tex/adult/', import.meta.url).href, schedule: sched }); await f.ft.ready; }
+  }
+  const taxiObj = { visible: false, position: { x: 0, z: 0 } }, taxiCar = carFor('taxi'), walkCast = {};
+  if (walkTakes.length) {
+    const BG = makeBgWalk(THREE, await json(new URL('../acting/moves/walk.json', import.meta.url))), PEDS = (await fj('preprod/previs/v003/locked-1212-t23/dress-peds.json')).peds;
+    walkTakes.sort((x, y) => x.a.character.localeCompare(y.a.character, undefined, { numeric: true }));
+    for (const { take } of walkTakes) TP.add(take);
+    for (const [i, ped] of PEDS.entries()) {
+      const { a } = walkTakes[i % walkTakes.length], f = await dress(await fj(`production/assets/characters/casts/${a.character}.json`)), w = BG.walker(ped, i, f);
+      f.rig.root.name = `${a.character}-${i}`; walkers.push({ id: a.character, w, f }); (walkCast[a.character] ||= []).push(f);
+    }
+    for (const [id, fs] of Object.entries(walkCast)) {
+      const grp = new THREE.Group(); grp.name = id; for (const f of fs) grp.add(f.rig.root); scene.add(grp);
+      cast[id] = { rig: { root: grp }, body: { parts: { loose: fs.flatMap(f => f.body?.parts?.loose || []) } }, walkers: fs.length };
+    }
+    BGW = BG;
   }
 
   function setState(x) {
@@ -91,12 +107,17 @@ export async function build(film, shotId) {
     camera.position.set(...pos); camera.lookAt(...tg); camera.fov = 2 * Math.atan(18 / mm) * 180 / Math.PI; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
     for (const v of Object.values(vehicles)) { placeCar(v, x); v.g.updateMatrixWorld(true); }
     const on = TP.inShot(x, null);
-    for (const id of Object.keys(cast)) { cast[id].rig.root.visible = on.includes(id); if (on.includes(id)) TP.pose(id, cast[id], x, null); }
+    for (const id of Object.keys(cast)) { if (walkCast[id]) continue; cast[id].rig.root.visible = on.includes(id); if (on.includes(id)) TP.pose(id, cast[id], x, null); }
+    if (walkers.length) {
+      const tr = carAt(taxiCar, x); taxiObj.visible = !!tr; if (tr) { taxiObj.position.x = tr[0]; taxiObj.position.z = tr[1]; }
+      for (const { id, w } of walkers) BGW.pose(w, x / FPS, TP.overlay(id, x), taxiObj);
+    }
     TP.poseProps(x);
     return { pos, tg, mm };
   }
   setState(f0);
   const C = Object.fromEntries(Object.entries(cast).map(([id, c]) => [id, { rig: c.rig, body: c.body }]));
-  window.ACT_INFO = { shot: shotId, characters: Object.entries(cast).map(([id]) => ({ id, take: takes.find(t => t.a.character === id).a.dir })), props: propInfo, vehicles: Object.entries(vehicles).map(([k, v]) => ({ kind: k, version: v.ver, car: v.car?.id })), cameraSource, gaps };
+  const info = a => ({ id: a.character, take: a.dir, step: a.step, version: a.version, status: a.status, walkers: cast[a.character]?.walkers || 0 });
+  window.ACT_INFO = { shot: shotId, characters: takes.filter((t, i, all) => all.findIndex(o => o.a.character === t.a.character) === i).map(t => info(t.a)), props: propInfo, vehicles: Object.entries(vehicles).map(([k, v]) => ({ kind: k, version: v.ver, car: v.car?.id })), cameraSource, gaps };
   return { renderer, G: { scene, camera, setState, CASTR: { C, EX: [] }, P: Object.fromEntries(propObjs), cars }, render: () => renderer.render(scene, camera) };
 }
