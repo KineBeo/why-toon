@@ -58,11 +58,18 @@ const rigShot = rig?.shots?.[shot];
 const sunEl = Number.isFinite(rigShot?.sun_elevation_deg) ? rigShot.sun_elevation_deg : Number(sunP.value);
 const kelvin = param(params, 'look.pyr.sun_kelvin', GATE).value;
 const rigKelvin = rigShot?.lights?.find((l) => l.kind === 'sun')?.kelvin ?? null;
-const clipMax = paramOpt(params, 'look.q.clip_frame');
+const frameP = { clipFrame: paramNum(params, 'look.q.clip_frame', GATE), lumaStd: paramRange(params, 'look.pyr.frame_luma_std_band', GATE), lapVarMin: paramNum(params, 'look.pyr.frame_lap_var_min', GATE), roadShareMin: paramNum(params, 'look.pyr.road_share_min', GATE), carsMinRoad: paramNum(params, 'look.pyr.cars_min_road', GATE) };
+const sharpP = { lapVarMin: paramNum(params, 'look.pyr.sharp_lap_var_min', GATE), noiseRatioMin: paramNum(params, 'look.pyr.sharp_noise_ratio_min', GATE) };
+const contactP = { gapCm: paramNum(params, 'look.pyr.contact_gap_cm', GATE), slipCm: paramNum(params, 'look.pyr.foot_slip_cm', GATE) };
+const heroNames = (man?.hero ?? []).map(String), swatchKeys = Object.keys(man?.swatches ?? {});
+// classes the measure tools read (MASK_CLASSES, the manifest masks list, and face accent contact far metal text greycard); the ones the scene never carries go to log.missing_classes
+const NEED_CLASSES = [...new Set([...(man?.masks ?? []), 'face', 'accent', 'contact', 'far', 'metal', 'text', 'greycard'])];
 const rendererSha = sha256(fs.readFileSync(path.join(here, 'render-assert.mjs')));
 const postChain = ['render/mask-pass.mjs'].map((p) => ({ path: p, sha256: sha256(fs.readFileSync(path.join(here, '..', p))) }));
 const maskSrc = fs.readFileSync(path.join(here, 'mask-pass.mjs'), 'utf8');
-const { assertRenderer, frameFacts } = await import('./render-assert.mjs');
+const { assertRenderer, assertFrame, assertSharp, assertContact } = await import('./render-assert.mjs');
+const { lapVar, measureMask } = await import('../tools/measure/sharp.mjs');
+const { paramRange } = await import('../tools/_lib.mjs');
 const { writeMasks, encodePng } = await import('./mask-pass.mjs');
 
 // Workaround (root fix: layout lead): the film cleanup removed previs/v3, so core openDemo cannot be used. Same browser, server, READY wait and fatal-error rules, plus a route that
@@ -118,13 +125,16 @@ const lost = await glLost(page);
 if (lost) { console.error(`the WebGL context (${lost}) was lost before the first frame: ${GL_LOST_HELP}`); await quit(); }
 
 const out = { frames: path.dirname(c.at('frame_file', { version, shot, rest: 'x.png' })), masks: c.at('mask_dir', { version, shot }) };
+// R11: the old frames and masks of this shot go to a hold folder (never deleted), so readers see only this run
+{ const stamp = new Date().toISOString().replace(/[:.]/g, '-'), hold = path.join(filmRoot, 'production/look-hold', stamp);
+  for (const [tag, d] of [['frames', out.frames], ['masks', out.masks]]) if (fs.existsSync(d)) { const to = path.join(hold, `${tag}-${version}-${shot}`); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.renameSync(d, to); console.log(`HOLD ${path.relative(filmRoot, d)} -> ${path.relative(filmRoot, to)}`); } }
 fs.mkdirSync(out.frames, { recursive: true });
 const log = { version, shot, renderer_sha256: rendererSha, pipeline_sha256: sha256(fs.readFileSync(c.at('pipeline', { version, file: 'pipeline.json' }))), fps, size: [480, 854], exit_code: 0, frames_saved: [], frames_stopped: 0, post_chain: postChain, workaround: 'previs-remap (root fix: layout lead)', asserts: [] };
 const writeLog = () => fs.writeFileSync(path.join(out.frames, 'render-log.json'), JSON.stringify(log, null, 1) + '\n');
 const done = async (code) => { writeLog(); try { await browser.close(); } catch {} closeServer(); process.exit(code); };
 
 // page side: hooks. The first jpeg export of a renderFrame call is the clean canvas.
-await page.evaluate(() => {
+await page.evaluate((cfg) => {
   const D = window.DBG; if (!D) throw new Error('window.DBG missing');
   window.__lookR = null;
   const proto = D.THREE.WebGLRenderer.prototype, orig = proto.render;
@@ -139,17 +149,43 @@ await page.evaluate(() => {
       if (!(o.isMesh || o.isSkinnedMesh || o.isInstancedMesh) || o.userData.lookId) return;
       const chain = []; let top = o; for (let p = o; p && p !== sc; p = p.parent) { chain.push(p.name || ''); top = p; }
       const names = chain.join('/'); const mat = [].concat(o.material)[0]; let id, cls;
+      const mn = (mat?.name ?? '') + ' ' + names, key = (top.name || top.uuid.slice(0, 8)), hero = cfg.hero.find((h) => new RegExp(`(^|[^a-z])${h}([^a-z]|$)`, 'i').test(names));
       if (mat?.uniforms?.top && mat?.uniforms?.bot) { id = 'sky'; cls = 'sky'; }
-      else if (o.isSkinnedMesh) { id = 'character:' + (top.name || top.uuid.slice(0, 8)); cls = 'character'; }
-      else if (CAR.test(names)) { const m = names.match(CAR); const k = m[2].toLowerCase(); id = k + '-' + (top.name || top.uuid.slice(0, 8)); cls = k === 'taxi' ? 'hero' : 'near'; }
+      else if (/grey-?card|gray-?card/i.test(mn)) { id = 'greycard'; cls = 'greycard'; }
+      else if (/contact|blob/i.test(mn)) { id = 'contact:' + key; cls = 'contact'; }
+      else if (/(^|[^a-z])(text|label|caption)([^a-z]|$)/i.test(mn)) { id = 'text:' + key; cls = 'text'; }
+      else if (o.isSkinnedMesh || /(^|[^a-z])(face|eye|eyes|mouth|brow)([^a-z]|$)/i.test(names)) {
+        if (/(^|[^a-z])(face|eye|eyes|mouth|brow)([^a-z]|$)/i.test(names)) { id = 'face:' + key; cls = 'face'; } else { id = 'character:' + key; cls = 'character'; } }
+      else if (hero) { const sw = cfg.swatchKeys.find((k) => k === hero || k.startsWith(hero + '-')); id = 'hero:' + (sw ?? hero); cls = 'hero'; if (!sw) window.__lookNoSwatch = (window.__lookNoSwatch ?? new Set()).add(hero); }
+      else if (/accent/i.test(mn)) { id = 'accent:' + key; cls = 'accent'; }
+      else if (CAR.test(names)) { const m = names.match(CAR); id = m[2].toLowerCase() + '-' + key; cls = 'near'; }
       else if (/road|asphalt|street/i.test(names + ' ' + (mat?.name ?? ''))) { id = 'road'; cls = 'road'; }
+      else if ((mat?.metalness ?? 0) >= 0.5 || /(^|[^a-z])(metal|chrome)([^a-z]|$)/i.test(mn)) { id = 'metal:' + key; cls = 'metal'; }
+      else if (/(^|[^a-z])(far|distant|backdrop)([^a-z]|$)/i.test(names)) { id = 'far'; cls = 'far'; }
       else if (o.name === 'block') { id = 'house'; cls = 'house'; }
       else { id = 'set-near'; cls = 'near'; }
       o.userData.lookId = id; o.userData.lookClass = cls; n++;
     });
     return n;
   };
-});
+  // G237 input: standing characters of castProbe(f): lowest foot over the floor (cm), planted-foot slip since f-1 (cm), contact shadow blob in the scene
+  window.__lookContacts = (f) => {
+    if (typeof window.castProbe !== 'function') return null;
+    const D2 = window.DBG, RC = new D2.THREE.Raycaster(), DN = new D2.THREE.Vector3(0, -1, 0), prev = window.castProbe(f - 1), cur = window.castProbe(f);
+    const solids = []; D2.scene.traverse((o) => { if (o.isMesh && !o.isSkinnedMesh && o.visible && o.userData.lookClass !== 'contact') { let v = true; for (let p = o; p; p = p.parent) if (!p.visible) v = false; if (v) solids.push(o); } });
+    D2.scene.updateMatrixWorld(true);
+    let blob = false; D2.scene.traverse((o) => { if (o.userData.lookClass === 'contact') blob = true; });
+    const out = [];
+    for (const [id, w] of Object.entries(cur)) {
+      if (!w || !w.feetY || w.seated || w.air) continue;
+      const q = prev?.[id]; if (!q || !q.root || Math.hypot(w.root[0] - q.root[0], w.root[2] - q.root[2]) >= 0.2) continue;
+      const gaps = w.feetY.map((y, i) => { RC.set(new D2.THREE.Vector3(w.ankles[i][0], y + 0.08, w.ankles[i][2]), DN); RC.far = 1.5; const h = RC.intersectObjects(solids, false)[0]; return (y - (h ? h.point.y : 0)) * 100; });
+      const k = gaps.indexOf(Math.min(...gaps));
+      out.push({ id, gap_cm: Math.max(0, gaps[k]), slip_cm: q.ankles?.[k] ? Math.hypot(w.ankles[k][0] - q.ankles[k][0], w.ankles[k][2] - q.ankles[k][2]) * 100 : 0, shadow: blob });
+    }
+    return out;
+  };
+}, { hero: heroNames, swatchKeys });
 await page.evaluate(() => window.renderFrame(0));   // one draw so the renderer and the scene are live
 const snap = await page.evaluate(() => {
   const r = window.__lookR, sc = window.DBG.scene; if (!r) return null;
@@ -175,12 +211,9 @@ try {
   console.error(e.message); log.exit_code = 3; log.asserts_refused = e.message; await done(3);
 }
 
-const lapVar = (rgba, w, h) => { const L = new Float32Array(w * h); for (let i = 0; i < w * h; i++) L[i] = 0.2126 * rgba[i * 4] + 0.7152 * rgba[i * 4 + 1] + 0.0722 * rgba[i * 4 + 2];
-  let s = 0, s2 = 0, n = 0; for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const v = 4 * L[y * w + x] - L[y * w + x - 1] - L[y * w + x + 1] - L[(y - 1) * w + x] - L[(y + 1) * w + x]; s += v; s2 += v * v; n++; }
-  return s2 / n - (s / n) ** 2; };
 const b64 = (s) => new Uint8Array(Buffer.from(s, 'base64'));
 const CAR_ID = /^(car|taxi|bus|truck|van)([-:]|$)/;
-let stopped = 0;
+let stopped = 0; const presentClasses = new Set(), noSwatch = new Set();
 for (const f of sample) {
   const r = await page.evaluate(async ({ f, maskSrc }) => {
     window.__lookClean = null;
@@ -196,20 +229,32 @@ for (const f of sample) {
       window.__lookMP = mod.createMaskPass(D.THREE, window.__lookR, D.scene, D.camera, { width: 480, height: 854, sunDir: [d.x, d.y, d.z] });
     }
     const p = window.__lookMP.render();
-    return { w: cv.width, h: cv.height, png, rgba: window.__lookB64(new Uint8Array(rgba.buffer)), id: window.__lookB64(p.id), depth: window.__lookB64(p.depth), light: window.__lookB64(p.light), ids: p.ids };
+    return { w: cv.width, h: cv.height, png, rgba: window.__lookB64(new Uint8Array(rgba.buffer)), id: window.__lookB64(p.id), depth: window.__lookB64(p.depth), light: window.__lookB64(p.light), ids: p.ids, contacts: (() => { try { return window.__lookContacts(f); } catch (e) { return { error: String(e.message) }; } })(), noSwatch: [...(window.__lookNoSwatch ?? [])] };
   }, { f, maskSrc });
   if (r.w !== 480 || r.h !== 854) { console.error(`FAIL G233 clean canvas is ${r.w}x${r.h}, review size is 480x854`); log.exit_code = 3; await done(3); }
   const frame = pad(f), data = b64(r.rgba), passes = { id: b64(r.id), depth: b64(r.depth), light: b64(r.light), ids: r.ids };
   try { await writeMasks({ outDir: path.dirname(out.masks), shot, frame, width: 480, height: 854, passes, skyMax }); }
   catch (e) { if (!/^FAIL G7/.test(e.message)) throw e; console.error(e.message); stopped++; log.frames_stopped = stopped; continue; }
   fs.writeFileSync(path.join(out.frames, `${frame}.png`), Buffer.from(r.png, 'base64'));
-  const facts = frameFacts({ data, w: 480, h: 854 });
+  for (const rec of r.ids) presentClasses.add(rec.class);
+  for (const h of r.noSwatch) noSwatch.add(h);
   const count = new Map(); for (let i = 0; i < 480 * 854; i++) { const k = (passes.id[i * 4] << 16) | (passes.id[i * 4 + 1] << 8) | passes.id[i * 4 + 2]; if (k) count.set(k, (count.get(k) ?? 0) + 1); }
-  let road = 0, cars = 0; for (const rec of r.ids) { const k = (rec.rgb[0] << 16) | (rec.rgb[1] << 8) | rec.rgb[2], n = count.get(k) ?? 0; if (rec.class === 'road') road += n; if (n > 0 && CAR_ID.test(rec.id)) cars++; }
-  log.asserts.push({ gate: 'G235', kind: 'frame', frame, clip_pct: facts.clip_pct, luma_std: facts.luma_std, lap_var: lapVar(data, 480, 854), road_pct: (100 * road) / (480 * 854), cars });
+  let road = 0, cars = 0; const px = (rec) => count.get((rec.rgb[0] << 16) | (rec.rgb[1] << 8) | rec.rgb[2]) ?? 0;
+  for (const rec of r.ids) { const n = px(rec); if (rec.class === 'road') road += n; if (n > 0 && (CAR_ID.test(rec.id) || /^hero:(car|taxi|bus|truck|van)/.test(rec.id))) cars++; }
+  const luma = new Float32Array(480 * 854); for (let i = 0; i < luma.length; i++) luma[i] = 0.2126 * data[i * 4] + 0.7152 * data[i * 4 + 1] + 0.0722 * data[i * 4 + 2];
+  const maskOf = (pred) => { const keys = new Set(r.ids.filter(pred).map((x) => (x.rgb[0] << 16) | (x.rgb[1] << 8) | x.rgb[2])), m = new Uint8Array(480 * 854); for (let i = 0; i < m.length; i++) if (keys.has((passes.id[i * 4] << 16) | (passes.id[i * 4 + 1] << 8) | passes.id[i * 4 + 2])) m[i] = 1; return m; };
+  const meas = {}; for (const [k, pred] of [['face', (x) => x.class === 'face' || /^face:/.test(x.id)], ['text', (x) => x.class === 'text' || /^text:/.test(x.id)]]) { const m = maskOf(pred); if (m.some((v) => v)) meas[k] = measureMask(luma, 480, 854, m); }
   log.frames_saved.push(frame);
+  try {
+    log.asserts.push(assertFrame({ data, w: 480, h: 854 }, { roadPct: (100 * road) / (480 * 854), cars, lapVar: lapVar(luma, 480, 854).var }, frameP));
+    log.asserts.push({ ...assertSharp(meas, sharpP), frame });
+    if (Array.isArray(r.contacts)) { const cl = assertContact(r.contacts, contactP); log.asserts.push({ ...cl, frame, contact_list: r.contacts.map((x) => x.id) }); }
+    else log.asserts.push({ gate: 'G237', kind: 'contact', frame, contacts: [], skipped: r.contacts?.error ?? 'window.castProbe missing' });
+  } catch (e) { if (e.code !== 3) throw e; console.error(e.message); log.exit_code = 3; log.asserts_refused = e.message; log.frames_stopped++; stopped++; break; }
   console.log(`frame ${frame} saved (${log.frames_saved.length}/${sample.length})`);
 }
+log.missing_classes = NEED_CLASSES.filter((k) => !presentClasses.has(k));
+if (noSwatch.size) log.hero_without_swatch = [...noSwatch];
 if (log.frames_saved.length === 0) log.exit_code = 1;
-console.log(log.exit_code === 0 ? `PASS ${GATE} ${shot} ${version}: ${log.frames_saved.length} frames, masks in ${out.masks}` : `FAIL ${GATE} ${shot} ${version}: no frame saved (${stopped} stopped)`);
-await done(log.exit_code === 0 ? 0 : 1);
+console.log(log.exit_code === 0 ? `PASS ${GATE} ${shot} ${version}: ${log.frames_saved.length} frames, masks in ${out.masks}` : `FAIL ${GATE} ${shot} ${version}: ${log.asserts_refused ?? `no frame saved (${stopped} stopped)`}`);
+await done(log.exit_code);
