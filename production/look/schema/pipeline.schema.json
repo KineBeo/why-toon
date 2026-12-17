@@ -1,0 +1,192 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "look/pipeline.schema.json",
+ "title": "pipeline/vNNN/pipeline.json: one tone map, one exposure, tagged textures, no curve (G227)",
+ "$defs": {
+  "texture": {
+   "type": "object",
+   "required": [
+    "slot",
+    "kind",
+    "colorSpace"
+   ],
+   "properties": {
+    "slot": {
+     "type": "string",
+     "minLength": 1
+    },
+    "kind": {
+     "enum": [
+      "colour",
+      "data"
+     ]
+    },
+    "colorSpace": {
+     "enum": [
+      "srgb",
+      "linear"
+     ]
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "colour"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "colorSpace": {
+        "const": "srgb"
+       }
+      }
+     },
+     "else": {
+      "properties": {
+       "colorSpace": {
+        "const": "linear"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "type": "object",
+ "required": [
+  "tone_map",
+  "exposure",
+  "textures",
+  "reference_checker",
+  "hdris",
+  "render_scale",
+  "motion_blur_shutter",
+  "dof"
+ ],
+ "not": {
+  "anyOf": [
+   {
+    "required": [
+     "shots"
+    ]
+   },
+   {
+    "required": [
+     "per_shot"
+    ]
+   },
+   {
+    "required": [
+     "exposure_by_shot"
+    ]
+   }
+  ]
+ },
+ "properties": {
+  "tone_map": {
+   "const": {
+    "$param": "look.q.tone_map_enum",
+    "as": "film"
+   }
+  },
+  "exposure": {
+   "type": "number"
+  },
+  "textures": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/texture"
+   }
+  },
+  "curves": {
+   "type": "array",
+   "maxItems": 0
+  },
+  "luts": {
+   "type": "array",
+   "maxItems": 0
+  },
+  "split_tones": {
+   "type": "array",
+   "maxItems": 0
+  },
+  "reference_checker": {
+   "type": "string",
+   "pattern": "\\.png$"
+  },
+  "hdris": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "minItems": {
+    "$param": "look.film.hdris",
+    "as": "num"
+   },
+   "maxItems": {
+    "$param": "look.film.hdris",
+    "as": "num"
+   }
+  },
+  "render_scale": {
+   "type": "number",
+   "minimum": {
+    "$param": "look.pyr.render_scale_min",
+    "as": "num"
+   }
+  },
+  "motion_blur_shutter": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": {
+    "$param": "look.pyr.motion_blur_shutter_max",
+    "as": "num"
+   }
+  },
+  "dof": {
+   "type": "object",
+   "required": [
+    "enabled"
+   ],
+   "properties": {
+    "enabled": {
+     "type": "boolean"
+    },
+    "fstop": {
+     "type": "number"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "enabled": {
+        "const": true
+       }
+      },
+      "required": [
+       "enabled"
+      ]
+     },
+     "then": {
+      "required": [
+       "fstop"
+      ],
+      "properties": {
+       "fstop": {
+        "minimum": {
+         "$param": "look.pyr.dof_fstop_min",
+         "as": "num"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

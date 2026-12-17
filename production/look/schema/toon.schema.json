@@ -1,0 +1,86 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "look/toon.schema.json",
+ "title": "toon.json: bands, line width by distance, light direction linked to the key light (G150 G156 G161)",
+ "type": "object",
+ "required": [
+  "toonBands",
+  "outline",
+  "lightDirection"
+ ],
+ "properties": {
+  "toonBands": {
+   "type": "integer",
+   "minimum": {
+    "$param": "look.s08.k01_quantized_light_ramp_cel_bands.n1",
+    "as": "num"
+   },
+   "maximum": {
+    "$param": "look.s08.k01_quantized_light_ramp_cel_bands.n2",
+    "as": "num"
+   }
+  },
+  "outline": {
+   "type": "object",
+   "required": [
+    "widthBy",
+    "nearPx",
+    "farPx",
+    "minPx"
+   ],
+   "properties": {
+    "widthBy": {
+     "const": "distance"
+    },
+    "nearPx": {
+     "type": "number",
+     "minimum": {
+      "$param": "look.s08.k05_line_weight_by_distance.n3",
+      "as": "num"
+     }
+    },
+    "farPx": {
+     "type": "number",
+     "minimum": {
+      "$param": "look.s08.k05_line_weight_by_distance.n3",
+      "as": "num"
+     }
+    },
+    "minPx": {
+     "type": "number",
+     "minimum": {
+      "$param": "look.s08.k05_line_weight_by_distance.n3",
+      "as": "num"
+     }
+    }
+   }
+  },
+  "lightDirection": {
+   "oneOf": [
+    {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 3,
+     "maxItems": 3
+    },
+    {
+     "type": "object",
+     "minProperties": 1,
+     "propertyNames": {
+      "pattern": "^S(10|[1-9])$"
+     },
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     }
+    }
+   ]
+  }
+ }
+}

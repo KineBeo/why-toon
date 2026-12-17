@@ -1,0 +1,117 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "look/status.schema.json",
+ "title": "status.json: one status per version, a hash chain in history (G231 G207)",
+ "$defs": {
+  "version": {
+   "type": "object",
+   "required": [
+    "status"
+   ],
+   "properties": {
+    "status": {
+     "enum": [
+      "wip",
+      "review",
+      "approved",
+      "stale",
+      "superseded"
+     ]
+    },
+    "approvedBy": {
+     "type": "string",
+     "minLength": 1
+    },
+    "signoffHash": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "status": {
+        "const": "approved"
+       }
+      },
+      "required": [
+       "status"
+      ]
+     },
+     "then": {
+      "required": [
+       "signoffHash",
+       "approvedBy"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "type": "object",
+ "required": [
+  "versions",
+  "history"
+ ],
+ "properties": {
+  "versions": {
+   "type": "object",
+   "minProperties": 1,
+   "propertyNames": {
+    "pattern": "^v[0-9]{3}$"
+   },
+   "additionalProperties": {
+    "$ref": "#/$defs/version"
+   }
+  },
+  "history": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "version",
+     "to",
+     "prev_sha256"
+    ],
+    "properties": {
+     "version": {
+      "pattern": "^v[0-9]{3}$"
+     },
+     "to": {
+      "enum": [
+       "wip",
+       "review",
+       "approved",
+       "stale",
+       "superseded"
+      ]
+     },
+     "prev_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "signoff_hash": {
+      "type": "string"
+     }
+    },
+    "allOf": [
+     {
+      "if": {
+       "properties": {
+        "to": {
+         "const": "approved"
+        }
+       }
+      },
+      "then": {
+       "required": [
+        "signoff_hash"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "look/style-frames.schema.json",
+ "title": "style-frames refs.json and looktarget.json: four frames, four fields each, six board items, pillars (G226)",
+ "$defs": {
+  "frame": {
+   "type": "object",
+   "required": [
+    "place",
+    "light",
+    "traffic_state",
+    "accent"
+   ],
+   "properties": {
+    "place": {
+     "type": "string",
+     "minLength": 1
+    },
+    "light": {
+     "type": "string",
+     "minLength": 1
+    },
+    "traffic_state": {
+     "enum": {
+      "$param": "look.pyr.traffic_states",
+      "as": "enum"
+     }
+    },
+    "accent": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": true
+  }
+ },
+ "type": "object",
+ "required": [
+  "refs",
+  "looktarget"
+ ],
+ "properties": {
+  "refs": {
+   "type": "object",
+   "required": [
+    "frames",
+    "tags"
+   ],
+   "properties": {
+    "frames": {
+     "type": "object",
+     "propertyNames": {
+      "enum": {
+       "$param": "look.film.style_frames",
+       "as": "enum"
+      }
+     },
+     "additionalProperties": {
+      "$ref": "#/$defs/frame"
+     }
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "allOf": [
+      {
+       "contains": {
+        "const": "bridge"
+       }
+      },
+      {
+       "contains": {
+        "const": "houses"
+       }
+      },
+      {
+       "contains": {
+        "const": "taxi"
+       }
+      },
+      {
+       "contains": {
+        "const": "park"
+       }
+      },
+      {
+       "contains": {
+        "const": "cafe"
+       }
+      },
+      {
+       "contains": {
+        "const": "desk with map"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "looktarget": {
+   "type": "object",
+   "minProperties": 1,
+   "required": [
+    "pillars"
+   ],
+   "properties": {
+    "pillars": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "minItems": {
+      "$param": "look.film.pillars",
+      "as": "num"
+     },
+     "maxItems": {
+      "$param": "look.film.pillars",
+      "as": "num"
+     }
+    }
+   }
+  }
+ }
+}

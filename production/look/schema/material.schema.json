@@ -1,0 +1,233 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "look/material.schema.json",
+ "title": "material file: albedo, roughness, layers, maps, provenance (G221)",
+ "$defs": {
+  "map": {
+   "type": "object",
+   "required": [
+    "colorSpace"
+   ],
+   "properties": {
+    "colorSpace": {
+     "enum": [
+      "srgb",
+      "linear"
+     ]
+    },
+    "size": {
+     "type": "integer",
+     "maximum": {
+      "$param": "look.film.map_size",
+      "as": "num"
+     }
+    }
+   }
+  }
+ },
+ "type": "object",
+ "required": [
+  "id",
+  "made_by",
+  "three"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "made_by": {
+   "enum": [
+    "material-make",
+    "hero-material"
+   ]
+  },
+  "three": {
+   "type": "object",
+   "required": [
+    "roughness",
+    "metalness"
+   ],
+   "properties": {
+    "roughness": {
+     "type": "number",
+     "minimum": {
+      "$param": "look.film.rough_min",
+      "as": "num"
+     },
+     "maximum": 1
+    },
+    "metalness": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "specularIntensity": {
+     "type": "number",
+     "maximum": {
+      "$param": "look.pyr.specular_scale_max",
+      "as": "num"
+     }
+    },
+    "dielectric_f0_max": {
+     "type": "number",
+     "maximum": {
+      "$param": "look.pyr.dielectric_f0_max",
+      "as": "num"
+     }
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "metalness": {
+        "minimum": 0.5
+       }
+      },
+      "required": [
+       "metalness"
+      ]
+     },
+     "then": {
+      "properties": {
+       "roughness": {
+        "minimum": {
+         "$param": "look.q.metal_rough_min",
+         "as": "num"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "maps": {
+   "type": "object",
+   "additionalProperties": {
+    "anyOf": [
+     {
+      "type": "null"
+     },
+     {
+      "$ref": "#/$defs/map"
+     }
+    ]
+   }
+  },
+  "layers": {
+   "type": "array"
+  },
+  "layer_count": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "surface": {
+   "type": "object",
+   "properties": {
+    "large": {
+     "type": "boolean"
+    }
+   }
+  },
+  "albedo": {
+   "type": "object",
+   "properties": {
+    "luma_ratio": {
+     "type": "number",
+     "minimum": {
+      "$param": "look.pyr.hero_luma_ratio_min",
+      "as": "num"
+     },
+     "maximum": {
+      "$param": "look.pyr.hero_luma_ratio_max",
+      "as": "num"
+     }
+    },
+    "hue_gap_deg": {
+     "type": "number",
+     "maximum": {
+      "$param": "look.q.hero_hue_shot",
+      "as": "num"
+     }
+    }
+   }
+  },
+  "provenance": {
+   "type": "object",
+   "required": [
+    "source"
+   ],
+   "properties": {
+    "source": {
+     "const": "Poly Haven"
+    }
+   }
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "made_by": {
+      "const": "material-make"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "provenance",
+     "layer_count",
+     "surface"
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "surface": {
+      "properties": {
+       "large": {
+        "const": true
+       }
+      },
+      "required": [
+       "large"
+      ]
+     }
+    },
+    "required": [
+     "surface"
+    ]
+   },
+   "then": {
+    "required": [
+     "layer_count"
+    ],
+    "properties": {
+     "layer_count": {
+      "minimum": {
+       "$param": "look.film.large_surface_min_layers",
+       "as": "num"
+      }
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "made_by": {
+      "const": "hero-material"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "albedo",
+     "swatch"
+    ]
+   }
+  }
+ ]
+}

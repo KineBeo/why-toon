@@ -1,0 +1,296 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "look/rig.schema.json",
+ "title": "rig.json: sun, strength, exposure, key fill rim, every colour in its band, every light motivated (G220 G229 G135)",
+ "$defs": {
+  "light": {
+   "type": "object",
+   "required": [
+    "id",
+    "kind",
+    "intensity",
+    "sig",
+    "motivation"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "kind": {
+     "enum": [
+      "sun",
+      "sky",
+      "fill",
+      "rim",
+      "lamp",
+      "point",
+      "spot"
+     ]
+    },
+    "kelvin": {
+     "type": "number"
+    },
+    "intensity": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "motivation": {
+     "type": "string",
+     "minLength": 1
+    },
+    "sig": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "direction": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 3,
+     "maxItems": 3
+    },
+    "position": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 3,
+     "maxItems": 3
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "sun"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "required": [
+       "kelvin",
+       "direction"
+      ],
+      "properties": {
+       "kelvin": {
+        "minimum": {
+         "$param": "look.pyr.sun_kelvin",
+         "as": "min"
+        },
+        "maximum": {
+         "$param": "look.pyr.sun_kelvin",
+         "as": "max"
+        }
+       },
+       "intensity": {
+        "maximum": {
+         "$param": "look.pyr.sun_strength_max",
+         "as": "num"
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "enum": [
+         "fill",
+         "rim"
+        ]
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "required": [
+       "kelvin"
+      ],
+      "properties": {
+       "kelvin": {
+        "minimum": {
+         "$param": "look.pyr.fill_rim_kelvin",
+         "as": "min"
+        },
+        "maximum": {
+         "$param": "look.pyr.fill_rim_kelvin",
+         "as": "max"
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "lamp"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "required": [
+       "kelvin"
+      ],
+      "properties": {
+       "kelvin": {
+        "minimum": {
+         "$param": "look.pyr.lamp_kelvin",
+         "as": "min"
+        },
+        "maximum": {
+         "$param": "look.pyr.lamp_kelvin",
+         "as": "max"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "shot": {
+   "type": "object",
+   "required": [
+    "sun_elevation_deg",
+    "sun_azimuth_deg",
+    "ao",
+    "lights",
+    "character_key"
+   ],
+   "properties": {
+    "sun_elevation_deg": {
+     "type": "number",
+     "minimum": {
+      "$param": "look.film.sun_elevation",
+      "as": "lo_tol"
+     },
+     "maximum": {
+      "$param": "look.film.sun_elevation",
+      "as": "hi_tol"
+     }
+    },
+    "sun_azimuth_deg": {
+     "type": "number"
+    },
+    "ao": {
+     "const": true
+    },
+    "character_key": {
+     "type": "object",
+     "required": [
+      "direction",
+      "kelvin"
+     ],
+     "properties": {
+      "direction": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 3,
+       "maxItems": 3
+      },
+      "kelvin": {
+       "type": "number"
+      }
+     }
+    },
+    "lights": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/light"
+     },
+     "allOf": [
+      {
+       "contains": {
+        "type": "object",
+        "required": [
+         "kind"
+        ],
+        "properties": {
+         "kind": {
+          "const": "sun"
+         }
+        }
+       }
+      },
+      {
+       "contains": {
+        "type": "object",
+        "required": [
+         "kind"
+        ],
+        "properties": {
+         "kind": {
+          "const": "fill"
+         }
+        }
+       }
+      },
+      {
+       "contains": {
+        "type": "object",
+        "required": [
+         "kind"
+        ],
+        "properties": {
+         "kind": {
+          "const": "rim"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ "type": "object",
+ "required": [
+  "version",
+  "tone",
+  "exposure_delta_ev",
+  "shots"
+ ],
+ "properties": {
+  "version": {
+   "pattern": "^v[0-9]{3}$"
+  },
+  "tone": {
+   "const": {
+    "$param": "look.q.tone_map_enum",
+    "as": "film"
+   }
+  },
+  "exposure_delta_ev": {
+   "const": {
+    "$param": "look.pyr.rig_exposure_delta",
+    "as": "num"
+   }
+  },
+  "shots": {
+   "type": "object",
+   "minProperties": 1,
+   "propertyNames": {
+    "pattern": "^S(10|[1-9])$"
+   },
+   "additionalProperties": {
+    "$ref": "#/$defs/shot"
+   }
+  }
+ }
+}
