@@ -14,21 +14,21 @@ const b = begin('entry-exit.mjs', ['G24', 'G26', 'G42', 'G44', 'G62', 'G77', 'G7
 const { c, gate, version } = b;
 if (b.kind !== 'film') fail(gate, 'scope must be film:all');
 
-// kind: f file, d directory with at least one file, S every shot, A every asset of the handoff, tk = tree.json key
+// kind: f file, d directory with at least one file, S every shot, A every asset of the handoff, SF every style-frame shot of params look.film.style_frames, GV every golden_id video, tk = tree.json key
 const f = (key, vars = {}) => ({ type: 'f', key, vars });
 const d = (key, vars) => ({ type: 'd', key, vars });
 const perShot = (key) => ({ type: 'S', key });
 const STEPS = {
   '00': { needs: [], in: [f('handoff_manifest'), f('sizes'), f('masks_spec')], out: [f('lookdev_scene'), f('lookdev_changes'), perShot('lookdev_grey')] },
   '01': { needs: ['00'], in: [f('lookdev_scene')], out: [f('style_refs'), f('style_visual_bible'), f('style_looktarget'), f('style_golden'),
-    f('style_moodboard_image'), f('style_moodboard_sources'), ...['S1', 'S2', 'S4', 'S5'].map((s) => f('style_frame', { shot: s }))] },
+    f('style_moodboard_image'), f('style_moodboard_sources'), { type: 'SF', key: 'style_frame' }, { type: 'GV', key: 'style_golden_video' }] },
   '02': { needs: ['01'], in: [f('style_visual_bible'), f('style_looktarget')], out: [f('color_script_strip'), f('color_script_shots')] },
   '03': { needs: ['02'], in: [f('color_script_shots'), f('params')], out: [f('pipeline_json'), f('pipeline_checker')] },
   '04': { needs: ['01', '03'], in: [f('pipeline_json'), f('style_visual_bible')], out: [{ type: 'd', key: 'material_file', firstMaterial: true }, f('resource_provenance'), f('resource_swatch')] },
   '05': { needs: ['03', '04'], in: [f('pipeline_json'), f('resource_provenance'), f('handoff_manifest')], out: [f('assignment_report'), d('assignment_shot_frame')] },
   '06': { needs: ['00', '01', '04', '05'], in: [f('lookdev_scene'), f('resource_provenance'), f('assignment_report')], out: [{ type: 'A', key: 'lookdev_asset_sheet' }] },
   '07': { needs: ['06', '02'], in: [{ type: 'A', key: 'lookdev_asset_sheet' }, f('color_script_shots')], out: [f('lighting_rig'), perShot('lighting_lit')] },
-  '08': { needs: ['07', '01'], in: [f('lighting_rig'), ...['S1', 'S2', 'S4', 'S5'].map((s) => f('style_frame', { shot: s }))], out: [f('toon'), f('toon_test_frame')] },
+  '08': { needs: ['07', '01'], in: [f('lighting_rig'), { type: 'SF', key: 'style_frame' }], out: [f('toon'), f('toon_test_frame')] },
   '09': { needs: ['07', '08', '02', '01'], in: [f('lighting_rig'), f('toon'), f('color_script_strip')], out: [perShot('grade'), perShot('frame_log')] },
 };
 const DEFERRED = new Set(['G18', 'G19', 'G39', 'G64', 'G65', 'G67', 'G70']); // AC "Deferred checks" table: each is blocked by one later gate
@@ -44,6 +44,17 @@ const missing = [];
 const expand = (it) => {
   const vv = { version };
   if (it.type === 'S') return shotList(c).map((shot) => ({ p: c.at(it.key, { ...vv, shot }), kind: 'f' }));
+  if (it.type === 'SF') { // the film's style-frame shots: params look.film.style_frames (a film value, never typed in core)
+    const e = readJsonOpt(c.at('params'))?.look?.['film.style_frames'];
+    const shots = [...new Set(String(e?.value_text ?? e?.value ?? '').match(/\bS\d+\b/g) ?? [])];
+    if (!shots.length) { missing.push('params look.film.style_frames names no shot'); return []; }
+    return shots.map((shot) => ({ p: c.at(it.key, { ...vv, shot }), kind: 'f' }));
+  }
+  if (it.type === 'GV') { // every golden reference video of the film tree's golden_id list (SOP 01 K5, G32)
+    const ids = c.tree.variables.golden_id;
+    if (!Array.isArray(ids) || !ids.length) { missing.push('tree.json variables.golden_id lists no golden reference'); return []; }
+    return ids.map((golden_id) => ({ p: c.at(it.key, { ...vv, golden_id }), kind: 'f' }));
+  }
   if (it.type === 'A') {
     const h = readJsonOpt(c.at('handoff_manifest'));
     const ids = (h?.assets ?? []).map((x) => (typeof x === 'string' ? x : x.id ?? x.asset)).filter(Boolean);
