@@ -10,7 +10,7 @@
 // (tree key lookdev_asset_record) and lookdev/<v>/scene.json (tree key lookdev_scene). Prints every page console error. Exit 1 with "FAIL G118 <reason>".
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseArgs, context, fail, readJson, writeFileMk, toolCall } from '../tools/_lib.mjs';
+import { parseArgs, context, fail, readJson, writeFileMk, toolCall, loadParams } from '../tools/_lib.mjs';
 import { decodePng } from '../tools/measure/_img.mjs';
 
 const G = 'G118';
@@ -21,6 +21,7 @@ if (!a.version || !a.assets) fail(G, 'needs --version and --assets');
 const rigShot = a.rig ?? 'S4';
 const list = a.assets.split(',').map((s) => { const [id, f] = s.split('@'); if (!id || !/^\d+$/.test(f ?? '')) fail(G, `bad --assets entry ${s}: <id>@<frame>`); return { id, frame: Number(f) }; });
 const c = context(a, G);
+{ const p = loadParams(c).lookdevScene; if (p?.id) NEUTRAL.id = p.id; }   // the scene id is the film's (G117: params lookdevScene.id equals scene.json id)
 const rig = readJson(c.at('lighting_rig', { version: a.version }), G, 'rig.json').shots?.[rigShot] ?? fail(G, `rig.json has no shot ${rigShot}`);
 const L = (k) => rig.lights.find((l) => l.kind === k) ?? fail(G, `rig ${rigShot} has no ${k} light`);
 const RIG = { id: `rig-${rigShot}`, sun: { color: L('sun').color, intensity: L('sun').intensity }, fill: { color: L('fill').color, intensity: L('fill').intensity }, grade: true };
