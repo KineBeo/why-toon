@@ -20,7 +20,7 @@ const VDIR = /^v\d+$/;
 const UNPUBLISHED = new Set(['work', 'clay']);
 
 // Hashes only published version folders (any path segment vNNN); work/ and clay/ are other sessions' scratch and are never entered outside a vNNN folder.
-function walk(dir, rel, out, inV, vcount, links, vroot) {
+function walk(dir, rel, out, inV, vcount, links, vroot, vroots) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (SKIP.has(e.name)) continue;
     const r = rel ? `${rel}/${e.name}` : e.name;
@@ -29,9 +29,10 @@ function walk(dir, rel, out, inV, vcount, links, vroot) {
       const v = VDIR.test(e.name);
       if (!inV && !v && UNPUBLISHED.has(e.name)) continue;
       if (v && !inV) vcount.n++;
-      walk(p, r, out, inV || v, vcount, links, inV ? vroot : v ? r : null);
+      if (v && !inV) vroots.add(r);
+      walk(p, r, out, inV || v, vcount, links, inV ? vroot : v ? r : null, vroots);
     } else if (e.isSymbolicLink()) { if (inV) links.push(r); }
-    else if (e.isFile() && inV) { out[r] = sha256(fs.readFileSync(p)); vroot_of[r] = vroot; }
+    else if (e.isFile() && inV) { out[r] = sha256(fs.readFileSync(p)); }
   }
   return out;
 }
@@ -44,18 +45,22 @@ function main() {
   const root = path.join(c.filmRoot, 'production', 'assets');
   if (!fs.existsSync(root)) fail(G, `no asset lane at ${root}`);
   const manifest = c.at('qc_asset_manifest');
-  const vcount = { n: 0 };
-  const now = walk(root, '', {}, false, vcount);
+  const vcount = { n: 0 }, links = [], vroots = new Set();
+  const now = walk(root, '', {}, false, vcount, links, null, vroots);
+  if (links.length) fail(G, `symlink in published version: ${links[0]}`);
   if (mode === 'snap') {
-    writeFileMk(manifest, JSON.stringify({ root: 'production/assets', files: now }, null, 1) + '\n');
+    writeFileMk(manifest, JSON.stringify({ root: 'production/assets', versions: [...vroots].sort(), files: now }, null, 1) + '\n');
     toolCall('asset-immutable', process.argv.slice(2));
     console.log(`PASS ${G} snapped ${Object.keys(now).length} files in ${vcount.n} published version folders`);
     return;
   }
   if (!fs.existsSync(manifest)) fail(G, `no snapshot at ${manifest}: run snap first`);
-  let before;
-  try { before = JSON.parse(fs.readFileSync(manifest, 'utf8')).files; } catch (e) { fail(G, `cannot read ${manifest}: ${e.message}`); }
-  const bad = [...new Set([...Object.keys(before), ...Object.keys(now)])].filter((k) => before[k] !== now[k]).sort();
+  let before, oldV;
+  try { const m = JSON.parse(fs.readFileSync(manifest, 'utf8')); before = m.files; oldV = new Set(m.versions ?? []); } catch (e) { fail(G, `cannot read ${manifest}: ${e.message}`); }
+  const newV = [...vroots].filter((v) => !oldV.has(v)).sort();
+  const inNewV = (k) => newV.some((v) => k.startsWith(v + '/'));
+  for (const v of newV) console.log(`NOTE new published version: ${v}`);
+  const bad = [...new Set([...Object.keys(before), ...Object.keys(now)])].filter((k) => before[k] !== now[k] && !(before[k] === undefined && inNewV(k))).sort();
   if (bad.length) fail(G, `asset lane file changed: ${bad[0]}${bad.length > 1 ? ` (+${bad.length - 1} more: ${bad.slice(1, 6).join(', ')})` : ''}`);
   toolCall('asset-immutable', process.argv.slice(2));
   console.log(`PASS ${G} ${Object.keys(now).length} files in ${vcount.n} published version folders unchanged`);
