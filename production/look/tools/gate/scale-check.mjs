@@ -13,8 +13,12 @@ if (gate === 'G16') {
   if (kind !== 'asset') fail(gate, 'takes scope asset:<id>');
   const tol = paramNum(params, 'look.s00.k06_scale_check.n1', gate);
   const scaleWant = paramNum(params, 'look.s00.k06_scale_check.n2', gate);
-  const row = need(c, 'sizes', {}, 'size table').assets?.[val];
-  if (!row?.size_m || row.size_m.length < 1) fail(gate, `sizes.json has no row for ${val}`);
+  const table = need(c, 'sizes', {}, 'size table').assets ?? {};
+  if (!Object.values(table).some((r) => /^asset lane/.test(String(r?.source ?? '')))) fail(gate, 'no asset-lane size table: sizes.json has no row taken from the asset lane meta.json (tools/handoff-write.mjs writes only those); a size measured from the same glb proves nothing');
+  const row = table[val];
+  if (!row) fail(gate, `sizes.json has no row for ${val}`);
+  if (!/^asset lane/.test(String(row.source ?? ''))) fail(gate, `sizes.json row of ${val} is not from the asset lane (source: ${row.source ?? 'none'})`);
+  if (!Array.isArray(row.size_m) || row.size_m.length !== 3 || !row.size_m.every((v) => typeof v === 'number' && Number.isFinite(v) && v > 0)) fail(gate, `sizes.json row of ${val} needs exactly 3 finite positive numbers in size_m, got ${JSON.stringify(row.size_m)}`);
   const { asset } = openAsset(c, val);
   const dirty = dirtyTransforms(asset);
   if (scaleWant === 1 && dirty.length) fail(gate, `${val}: applied scale is not 1 on ${dirty.slice(0, 3).join(', ')}`);

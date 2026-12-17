@@ -32,7 +32,6 @@ if (!/^v\d{3}$/.test(handoff)) fail('G8', `handoff version "${handoff}" is not v
 const dm = baseline.match(/\d{4}-\d{2}-\d{2}/);
 const date = dm ? dm[0] : null;
 if (a.date !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(a.date)) fail(G, `--date ${a.date} is not YYYY-MM-DD`);
-const today = a.date ?? (dm ? dm[0] : fail(G, 'no date: pass --date YYYY-MM-DD (the baseline key carries none)'));
 
 if (a.check) { // every log header under qc/ must carry the baseline of params and the measurement script id
   const qc = path.dirname(path.dirname(c.at('qc_log', { date: QC_DATE_SENTINEL, run: 'x', gate: 'x' })));
@@ -47,6 +46,7 @@ if (a.check) { // every log header under qc/ must carry the baseline of params a
   console.log(`PASS ${G} baseline "${baseline}" valid, ${n} log headers match params`);
   process.exit(0);
 }
+const today = a.date ?? (dm ? dm[0] : fail(G, 'no date: pass --date YYYY-MM-DD (the baseline key carries none)'));
 const frames = a.frames ? fs.readFileSync(a.frames, 'utf8').split('\n').filter(Boolean) : [];
 if (a.frames && !frames.length) fail('G3', 'frame list is empty');
 const header = {

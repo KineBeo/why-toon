@@ -17,17 +17,19 @@ if (gate === 'G65') {
   const max = paramNum(params, 'look.s03.k03_texture_colorspace.n1', gate);
   const m = need(c, 'material_file', { version, material: val }, 'material file');
   const maps = m.maps;
-  if (!maps || typeof maps !== 'object' || !Object.keys(maps).length) fail(gate, `${val} lists no map`);
+  if (!maps || typeof maps !== 'object' || !Object.values(maps).some((e) => e)) fail(gate, `${val} lists no map`);
   const DATA = new Set(['roughness', 'metallic', 'metalness', 'normal', 'ao', 'occlusion', 'height', 'displacement', 'mask', 'orm', 'packed', 'opacity']);
-  const NOCT = new Set(['non-color', 'noncolor', 'raw', 'linear-data', 'data']);
+  const NOCT = new Set(['linear', 'non-color', 'noncolor', 'raw', 'linear-data', 'data']); // agreed tag for data maps: linear (material-make, G64)
   let bad = [];
   for (const [name, e] of Object.entries(maps)) {
+    if (e === null || e === undefined) continue; // a map the material does not have
+    const cs = String(e.colorSpace ?? e.colorspace ?? '').toLowerCase();
     const isData = e.role ? e.role === 'data' : DATA.has(name.toLowerCase());
-    if (isData && !NOCT.has(String(e.colorspace ?? '').toLowerCase())) bad.push(`${name} (${e.colorspace ?? 'no colorspace'})`);
-    if (!isData && !e.colorspace) bad.push(`${name} (no colorspace)`);
+    if (isData && !NOCT.has(cs)) bad.push(`${name} (${cs || 'no colour space'})`);
+    if (!isData && cs !== 'srgb') bad.push(`${name} (${cs || 'no colour space'}, colour maps are srgb)`);
   }
   if (bad.length > max) fail(gate, `${bad.length} map colour-space violations in ${val}: ${bad.slice(0, 3).join(', ')}`);
-  pass(gate, `${val}: ${Object.keys(maps).length} maps, ${bad.length} violations (ceiling ${max})`);
+  pass(gate, `${val}: ${Object.values(maps).filter(Boolean).length} maps, ${bad.length} violations (ceiling ${max})`);
 }
 
 const pipe = need(c, 'pipeline', { version, file: 'pipeline.json' }, 'pipeline.json');

@@ -73,16 +73,19 @@ const imageSize = (file) => { // longest side in px, read from the PNG or JPEG h
   return fail(G, `map ${file} is not a readable PNG or JPEG`);
 };
 const tex = (file, space) => file ? { file: path.basename(file), colorSpace: space, size: imageSize(file) } : null;
-const provFile = readJsonOpt(c.at('resource_provenance', { version: a.version }));
-if (!provFile) fail('G91', `no provenance.json for ${a.version}: every source map needs an entry`);
-const provList = Array.isArray(provFile) ? provFile : (provFile.entries ?? Object.entries(provFile).map(([file, e]) => ({ file, ...e })));
+const givenMaps = [['albedo', a.albedo], ['normal', a.normal], ['roughness', a['roughness-map']], ['detail', a.detail]].filter(([, f]) => f);
 const provMaps = {};
-for (const [slot, f] of [['albedo', a.albedo], ['normal', a.normal], ['roughness', a['roughness-map']], ['detail', a.detail]]) {
-  if (!f) continue;
-  const e = provList.find((x) => x.file === path.basename(f));
-  if (!e) fail('G91', `provenance.json has no entry for ${path.basename(f)}`);
-  if (e.source !== 'Poly Haven') fail('G91', `${path.basename(f)} source is "${e.source}", not Poly Haven`);
-  provMaps[slot] = { file: e.file, source: e.source, author: e.author ?? null, licence: e.licence ?? null, url: e.url ?? null };
+if (givenMaps.length) { // provenance is needed only for a map that is given
+  const provFile = readJsonOpt(c.at('resource_provenance', { version: a.version }));
+  if (!provFile) fail('G91', `no provenance.json for ${a.version}: every source map needs an entry`);
+  const provList = Array.isArray(provFile) ? provFile : (provFile.maps ?? provFile.entries ?? Object.entries(provFile).map(([file, e]) => ({ file, ...e })));
+  const provArr = Array.isArray(provList) ? provList : Object.entries(provList).map(([file, e]) => ({ file, ...e }));
+  for (const [slot, f] of givenMaps) {
+    const e = provArr.find((x) => (x.file ?? x.name) === path.basename(f));
+    if (!e) fail('G91', `provenance.json has no entry for ${path.basename(f)}`);
+    if (e.source !== 'Poly Haven') fail('G91', `${path.basename(f)} source is "${e.source}", not Poly Haven`);
+    provMaps[slot] = { file: path.basename(f), source: e.source, author: e.author ?? null, licence: e.licence ?? e.license ?? null, url: e.url ?? null };
+  }
 }
 const stack = [{ type: 'macro-variation', scale_m: tileM * 8 }, { type: 'detail-map', map: tex(a.detail ?? a.normal, 'linear'), scale_m: tileM / 4 }, { type: 'triplanar', blend: 4, uv_free: true }, { type: 'grime-mask', scale_m: tileM * 2, strength: 0.15 }].slice(0, layers);
 const mat = {
