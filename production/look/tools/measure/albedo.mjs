@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import { setup, pn, fail, done, wrongGate, readJsonOpt, readImage, linLuma, mean, pct, f3 } from './_img2.mjs';
 
 const USAGE = `usage: node measure/albedo.mjs <film-root> G80|G81|G122 material:<id> <vNNN>   |   --film <root> --material <id> --version <vNNN> --gate <G>
-Exit 0 + "PASS <G> ..." or exit 1 + "FAIL <G> <reason>". SKIP-as-pass for G81 and G122 on an emissive material.`;
+Exit 0 + "PASS <G> ..." or exit 1 + "FAIL <G> <reason>". SKIP-as-pass for G81 and G122 when the emissive colour is not #000000 or its intensity is above 0.`;
 const S = setup('G81', USAGE);
 wrongGate(S.G, 'albedo', ['G80', 'G81', 'G122']);
 if (S.kind !== 'material') fail(S.G, `scope must be material:<id>, got ${S.kind}`);
@@ -43,10 +43,13 @@ if (G === 'G80') {
   if (typeof meanRough === 'number') {
     lines.push(`mean roughness ${f3(meanRough)}`);
     if (meanRough < rMin) bad.push(`${id} mean roughness ${f3(meanRough)} is under ${rMin} (look.film.rough_min)`);
-    if (m.kind === 'metal') { const mr = pn(params, 'look.q.metal_rough_min', G); if (meanRough < mr) bad.push(`${id} metal mean roughness ${f3(meanRough)} is under ${mr} (look.q.metal_rough_min)`); }
+    if (typeof metal === 'number' && metal >= 0.5) { const mr = pn(params, 'look.q.metal_rough_min', G); if (meanRough < mr) bad.push(`${id} metal mean roughness ${f3(meanRough)} is under ${mr} (look.q.metal_rough_min)`); }
   }
 } else {
-  if (m.emissive || m.three?.emissive) { toolSkip(); }
+  const em = m.three?.emissive ?? m.emissive, inten = m.three?.emissiveIntensity ?? m.emissiveIntensity ?? (em && typeof em === 'object' && !Array.isArray(em) ? em.intensity : undefined);
+  const col = em && typeof em === 'object' && !Array.isArray(em) ? (em.color ?? em.colour) : em;
+  const colOn = typeof col === 'string' ? !/^#?0{6}$/.test(col) && col !== '' : Array.isArray(col) ? col.some((v) => v > 0) : typeof col === 'number' ? col !== 0 : false;
+  if (colOn || inten > 0) toolSkip();
   const al = tex('albedo') ?? fail(G, `${id} has no albedo map`);
   const lum = al.map(([r, g, b]) => linLuma(r, g, b));
   if (G === 'G81') {
