@@ -1,6 +1,10 @@
 #!/usr/bin/env node
 // Look render driver (G6 sample, G7 masks, G233-G236 render asserts): renders the review frames and mask passes of ONE shot from the film's world runner. Read-only on layout and world.
-//   node look-render.mjs --film <film-root> --shot S4 --version v001 [--every 12 | --frame <n>] [--fps 30]   (--frame: one review frame only, inside the shot)
+//   node look-render.mjs --film <film-root> --shot S4 --version v001 [--every 12 | --frame <n>] [--fps 30] [--greycard]   (--frame: one review frame only, inside the shot)
+// --greycard (SOP 03 K7): a separate review pass with an 18% grey card quad in the lower-left corner, out of the hero area; it writes only to
+//   frames/<v>/<shot>/greycard/ and masks/<v>/<shot>/greycard/, so the card never lands in the delivery frames.
+// Accent and hero tags (G48, G53, G67): the hero comes from the shot manifest hero list, else from the colour script accent object of the shot
+//   (color-script/<v>/shots.json, accent.name minus colour words); the accent object is tagged id hero:<name> class accent, so both the hero:* and the accent masks select it.
 // Opens <film>/production/world exactly like layout/v001/render.mjs (core/render/page.mjs openDemo, 480x854; LEMO_FILM and LEMO_LIB come from <film>/pipeline/env.sh, derived here when unset).
 // Look code only touches the page through addInitScript and page.evaluate: it captures the renderer (wrapping THREE.WebGLRenderer.prototype.render of window.DBG.THREE), the clean canvas
 // (the first toDataURL('image/jpeg') of each renderFrame call, re-read lossless as PNG), tags scene objects with userData.lookId / lookClass in the page only, and runs mask-pass.mjs createMaskPass there.
@@ -14,9 +18,9 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs, context, fail, readJsonOpt, paramNum, paramRange, param, paramOpt, loadParams, sha256, toolCall } from '../tools/_lib.mjs';
 
 const GATE = 'G7';
-const USAGE = `usage: node look-render.mjs --film <film-root> --shot S<n> --version vNNN [--every 12 | --frame <n>] [--fps 30]
+const USAGE = `usage: node look-render.mjs --film <film-root> --shot S<n> --version vNNN [--every 12 | --frame <n>] [--fps 30] [--greycard]
 Renders the sampled frames of one shot with their id, depth and light passes, and writes render-log.json. Exit 0 pass, 3 on a render assert refusal, 1 on any other FAIL.`;
-const args = parseArgs(process.argv.slice(2), { value: ['film', 'shot', 'version', 'every', 'frame', 'fps'] }, GATE, USAGE);
+const args = parseArgs(process.argv.slice(2), { value: ['film', 'shot', 'version', 'every', 'frame', 'fps'], bool: ['greycard'] }, GATE, USAGE);
 toolCall('look-render.mjs', process.argv.slice(2));
 const { shot, version } = args;
 if (!shot || !version) fail(GATE, 'needs --shot and --version');
@@ -62,9 +66,12 @@ const rigKelvin = rigShot?.lights?.find((l) => l.kind === 'sun')?.kelvin ?? null
 const frameP = { clipFrame: paramNum(params, 'look.q.clip_frame', GATE), lumaStd: paramRange(params, 'look.pyr.frame_luma_std_band', GATE), lapVarMin: paramNum(params, 'look.pyr.frame_lap_var_min', GATE), roadShareMin: paramNum(params, 'look.pyr.road_share_min', GATE), carsMinRoad: paramNum(params, 'look.pyr.cars_min_road', GATE) };
 const sharpP = { lapVarMin: paramNum(params, 'look.pyr.sharp_lap_var_min', GATE), noiseRatioMin: paramNum(params, 'look.pyr.sharp_noise_ratio_min', GATE) };
 const contactP = { gapCm: paramNum(params, 'look.pyr.contact_gap_cm', GATE), slipCm: paramNum(params, 'look.pyr.foot_slip_cm', GATE) };
-const heroNames = (man?.hero ?? []).map(String), swatchKeys = Object.keys(man?.swatches ?? {});
+// the accent object of the shot from the colour script: the words of accent.name that are not colours or numbers ("yellow taxi" -> taxi, "orange barrier" -> barrier)
+const { accentWordsOf } = await import('./mask-pass.mjs');
+const accentWords = accentWordsOf(readJsonOpt(c.at('color_script_shots', { version }))?.shots?.[shot]?.accent?.name ?? '');
+const heroNames = (man?.hero?.length ? man.hero : accentWords).map(String), swatchKeys = Object.keys(man?.swatches ?? {});
 // classes the measure tools read (MASK_CLASSES, the manifest masks list, and face accent contact far metal text greycard); the ones the scene never carries go to log.missing_classes
-const NEED_CLASSES = [...new Set([...(man?.masks ?? []), 'face', 'accent', 'contact', 'far', 'metal', 'text', 'greycard'])];
+const NEED_CLASSES = [...new Set([...(man?.masks ?? []), 'face', 'accent', 'contact', 'far', 'metal', 'text', ...(args.greycard ? ['greycard'] : [])])];
 const rendererSha = sha256(fs.readFileSync(path.join(here, 'render-assert.mjs')));
 const postChain = ['render/mask-pass.mjs'].map((p) => ({ path: p, sha256: sha256(fs.readFileSync(path.join(here, '..', p))) }));
 const maskSrc = fs.readFileSync(path.join(here, 'mask-pass.mjs'), 'utf8');
@@ -122,12 +129,13 @@ catch (e) { if (quitting) await quit(); console.error(`window.READY never became
 const lost = await glLost(page);
 if (lost) { console.error(`the WebGL context (${lost}) was lost before the first frame: ${GL_LOST_HELP}`); await quit(); }
 
-const out = { frames: path.dirname(c.at('frame_png', { version, shot, frame: '00000' })), masks: path.dirname(c.at('mask', { version, shot, frame: '00000' })) };
+const GC = args.greycard ? '_greycard' : '';   // the grey card pass writes only to its own folders (SOP 03 K7: review render only)
+const out = { frames: path.dirname(c.at('frame_png' + GC, { version, shot, frame: '00000' })), masks: path.dirname(c.at('mask' + GC, { version, shot, frame: '00000' })) };
 // R11: the old frames and masks of this shot go to a hold folder (never deleted), so readers see only this run
 { const stamp = new Date().toISOString().replace(/[:.]/g, '-'), hold = path.join(filmRoot, 'production/look/hold', stamp);
   for (const [tag, d] of [['frames', out.frames], ['masks', out.masks]]) if (fs.existsSync(d)) { const to = path.join(hold, `${tag}-${version}-${shot}`); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.renameSync(d, to); console.log(`HOLD ${path.relative(filmRoot, d)} -> ${path.relative(filmRoot, to)}`); } }
 fs.mkdirSync(out.frames, { recursive: true });
-const log = { version, shot, renderer_sha256: rendererSha, pipeline_sha256: sha256(fs.readFileSync(c.at('pipeline_json', { version }))), fps, size: [480, 854], exit_code: 0, frames_saved: [], frames_stopped: 0, post_chain: postChain, workaround: 'previs-remap (root fix: layout lead)', asserts: [] };
+const log = { version, shot, ...(GC ? { pass: 'greycard' } : {}), renderer_sha256: rendererSha, pipeline_sha256: sha256(fs.readFileSync(c.at('pipeline_json', { version }))), fps, size: [480, 854], exit_code: 0, frames_saved: [], frames_stopped: 0, post_chain: postChain, workaround: 'previs-remap (root fix: layout lead)', asserts: [] };
 const writeLog = () => fs.writeFileSync(path.join(out.frames, 'render-log.json'), JSON.stringify(log, null, 1) + '\n');
 const done = async (code) => { writeLog(); try { await browser.close(); } catch {} closeServer(); process.exit(code); };
 
@@ -155,8 +163,8 @@ await page.evaluate((cfg) => {
       else if (/(^|[^a-z])(text|label|caption)([^a-z]|$)/i.test(mn)) { id = 'text:' + key; cls = 'text'; }
       else if (o.isSkinnedMesh || /(^|[^a-z])(face|eye|eyes|mouth|brow)([^a-z]|$)/i.test(names)) {
         if (/(^|[^a-z])(face|eye|eyes|mouth|brow)([^a-z]|$)/i.test(names)) { id = 'face:' + key; cls = 'face'; } else { id = 'character:' + key; cls = 'character'; } }
-      else if (hero) { const sw = cfg.swatchKeys.find((k) => k === hero || k.startsWith(hero + '-')); id = 'hero:' + (sw ?? hero); cls = 'hero'; if (!sw) window.__lookNoSwatch = (window.__lookNoSwatch ?? new Set()).add(hero); }
-      else if (/accent/i.test(mn)) { id = 'accent:' + key; cls = 'accent'; }
+      else if (hero) { const sw = cfg.swatchKeys.find((k) => k === hero || k.startsWith(hero + '-')); id = 'hero:' + (sw ?? hero); cls = cfg.accent.includes(hero.toLowerCase()) ? 'accent' : 'hero'; if (!sw) window.__lookNoSwatch = (window.__lookNoSwatch ?? new Set()).add(hero); }
+      else if (/accent/i.test(mn) || cfg.accent.some((w) => new RegExp(`(^|[^a-z])${w}s?([^a-z]|$)`, 'i').test(names))) { id = 'accent:' + key; cls = 'accent'; }
       else if (CAR.test(names)) { const m = names.match(CAR); id = m[2].toLowerCase() + '-' + key; cls = 'near'; }
       else if (/road|asphalt|street/i.test(names + ' ' + (mat?.name ?? ''))) { id = 'road'; cls = 'road'; }
       else if ((mat?.metalness ?? 0) >= 0.5 || /(^|[^a-z])(metal|chrome)([^a-z]|$)/i.test(mn)) { id = 'metal:' + key; cls = 'metal'; }
@@ -184,7 +192,28 @@ await page.evaluate((cfg) => {
     }
     return out;
   };
-}, { hero: heroNames, swatchKeys });
+  // SOP 03 K7 grey card: an 18% reflectance quad (linear albedo 0.18, matte), child of the camera in the lower-left corner, turned toward the bisector of camera and sun so it reads the key light
+  window.__lookGreycard = () => {
+    const D3 = window.DBG, T = D3.THREE, cam = D3.camera;
+    if (!cam.parent) D3.scene.add(cam);
+    const d = 3, hh = d * Math.tan((cam.fov * Math.PI) / 360), hw = hh * cam.aspect, s = 0.12 * hh;
+    const q = new T.Mesh(new T.PlaneGeometry(s, s), new T.MeshStandardMaterial({ color: new T.Color(0.18, 0.18, 0.18), roughness: 1, metalness: 0 }));
+    q.name = 'greycard'; q.castShadow = false; q.receiveShadow = false; q.frustumCulled = false; q.position.set(-hw + 0.9 * s, -hh + 1.6 * s, -d); cam.add(q);
+    const prev = D3.scene.onBeforeRender;
+    D3.scene.onBeforeRender = function (r, sc, c2, ...a) {
+      let sun; sc.traverse((o) => { if (o.isDirectionalLight && (!sun || o.userData?.lookKind === 'sun')) sun = o; });
+      if (sun && q.parent) {
+        cam.updateMatrixWorld(true); const wp = new T.Vector3().setFromMatrixPosition(q.matrixWorld), toCam = new T.Vector3().setFromMatrixPosition(cam.matrixWorld).sub(wp).normalize();
+        const toSun = sun.position.clone().sub(sun.target.position).normalize(), n = toCam.add(toSun).normalize();
+        const wq = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 0, 1), n), cq = new T.Quaternion(); cam.getWorldQuaternion(cq);
+        q.quaternion.copy(cq.invert().multiply(wq)); q.updateMatrixWorld(true);
+      }
+      return prev?.call(this, r, sc, c2, ...a);
+    };
+    return true;
+  };
+}, { hero: heroNames, swatchKeys, accent: accentWords });
+if (args.greycard) await page.evaluate(() => window.__lookGreycard());
 await page.evaluate((f0) => window.renderFrame(f0), snapshotFrame(man));   // one draw at the shot's first frame (G234 reads the sun there; frame 0 is S1); awaited because the world wraps renderFrame as async
 const snap = await page.evaluate(() => {
   const r = window.__lookR, sc = window.DBG.scene; if (!r) return null;
@@ -232,7 +261,7 @@ for (const f of sample) {
   }, { f, maskSrc, maskClear });
   if (r.w !== 480 || r.h !== 854) { console.error(`FAIL G233 clean canvas is ${r.w}x${r.h}, review size is 480x854`); log.exit_code = 3; await done(3); }
   const frame = pad(f), data = b64(r.rgba), passes = { id: b64(r.id), depth: b64(r.depth), light: b64(r.light), ids: r.ids };
-  try { await writeMasks({ outDir: path.dirname(out.masks), shot, frame, width: 480, height: 854, passes, skyMax }); }
+  try { await writeMasks({ outDir: path.dirname(out.masks), shot: path.basename(out.masks), frame, width: 480, height: 854, passes, skyMax }); }
   catch (e) { if (!/^FAIL G7/.test(e.message)) throw e; console.error(e.message); stopped++; log.frames_stopped = stopped; continue; }
   fs.writeFileSync(path.join(out.frames, `${frame}.png`), Buffer.from(r.png, 'base64'));
   for (const rec of r.ids) presentClasses.add(rec.class);

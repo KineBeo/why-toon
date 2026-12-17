@@ -68,8 +68,9 @@ export function decodePng(file, gate = 'G?') {
 }
 
 // ---- frames and masks ----
-export function loadFrames(b, shot) {
-  const dir = path.dirname(b.c.at('frame_png', { version: b.version, shot, frame: '00000' }));
+// pass '' = the delivery frames; pass 'greycard' = the SOP 03 K7 grey card review pass (frames/<v>/<shot>/greycard/, never delivered)
+export function loadFrames(b, shot, pass = '') {
+  const dir = path.dirname(b.c.at(pass ? `frame_png_${pass}` : 'frame_png', { version: b.version, shot, frame: '00000' }));
   let names = [];
   try { names = fs.readdirSync(dir); } catch { return fail(b.gate, `no rendered frames folder ${path.relative(b.c.filmRoot, dir)} for ${shot}`); }
   const fr = names.map((n) => n.match(/^(\d+)\.png$/)).filter(Boolean).map((m) => ({ digits: m[1], file: path.join(dir, m[0]) }))
@@ -78,25 +79,25 @@ export function loadFrames(b, shot) {
   return fr.map((f) => ({ ...f, img: decodePng(f.file, b.gate) }));
 }
 const MASK_KEY = { '.png': 'mask', '.ids.json': 'mask_frame_ids', '.depth.png': 'mask_depth', '.light.png': 'mask_light' };
-export function maskFile(b, shot, digits, suffix) {
-  const p = b.c.at(MASK_KEY[suffix], { version: b.version, shot, frame: String(digits).padStart(5, '0') });
+export function maskFile(b, shot, digits, suffix, pass = '') {
+  const p = b.c.at(pass ? `${MASK_KEY[suffix]}_${pass}` : MASK_KEY[suffix], { version: b.version, shot, frame: String(digits).padStart(5, '0') });
   if (fs.existsSync(p)) return p;
   return fail(b.gate, `no mask ${digits}${suffix} under ${path.relative(b.c.filmRoot, path.dirname(p))}`);
 }
 // { id: Uint8Array index per pixel (0 = none), ids: [{id, class, rgb}], depthB: third per pixel, lit: Uint8Array 0/1, any: Uint8Array 0/1 }
-export function loadPasses(b, shot, fr, want = ['id']) {
+export function loadPasses(b, shot, fr, want = ['id'], pass = '') {
   const out = {};
   if (want.includes('id')) {
-    const png = decodePng(maskFile(b, shot, fr.digits, '.png'), b.gate);
+    const png = decodePng(maskFile(b, shot, fr.digits, '.png', pass), b.gate);
     const n = png.w * png.h, idx = new Int32Array(n);
     for (let i = 0; i < n; i++) idx[i] = (png.data[i * 4] << 16) | (png.data[i * 4 + 1] << 8) | png.data[i * 4 + 2];
-    const j = readJsonOpt(maskFile(b, shot, fr.digits, '.ids.json'));
+    const j = readJsonOpt(maskFile(b, shot, fr.digits, '.ids.json', pass));
     if (!j?.ids) fail(b.gate, `ids.json of ${shot} frame ${fr.digits} has no ids`);
     out.idx = idx;
     out.ids = j.ids.map((e) => ({ ...e, index: Array.isArray(e.rgb) ? (e.rgb[0] << 16) | (e.rgb[1] << 8) | e.rgb[2] : Number(e.rgb ?? e.index) }));
   }
-  if (want.includes('depth')) { const d = decodePng(maskFile(b, shot, fr.digits, '.depth.png'), b.gate); out.third = Uint8Array.from({ length: d.w * d.h }, (_, i) => d.data[i * 4 + 2]); out.depthRaw = d; }
-  if (want.includes('light')) { const d = decodePng(maskFile(b, shot, fr.digits, '.light.png'), b.gate); out.lit = Uint8Array.from({ length: d.w * d.h }, (_, i) => (d.data[i * 4 + 1] > 127 ? 1 : 0)); out.any = Uint8Array.from({ length: d.w * d.h }, (_, i) => (d.data[i * 4] > 127 ? 1 : 0)); }
+  if (want.includes('depth')) { const d = decodePng(maskFile(b, shot, fr.digits, '.depth.png', pass), b.gate); out.third = Uint8Array.from({ length: d.w * d.h }, (_, i) => d.data[i * 4 + 2]); out.depthRaw = d; }
+  if (want.includes('light')) { const d = decodePng(maskFile(b, shot, fr.digits, '.light.png', pass), b.gate); out.lit = Uint8Array.from({ length: d.w * d.h }, (_, i) => (d.data[i * 4 + 1] > 127 ? 1 : 0)); out.any = Uint8Array.from({ length: d.w * d.h }, (_, i) => (d.data[i * 4] > 127 ? 1 : 0)); }
   return out;
 }
 export const idMatches = (e, name) => e.class === name || e.id === name || String(e.id).startsWith(`${name}:`);

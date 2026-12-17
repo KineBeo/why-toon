@@ -971,6 +971,51 @@
     "gates": [
      "G71"
     ]
+   },
+   "frame_png_greycard": {
+    "path": "frames/{version}/{shot}/greycard/{frame}.png",
+    "step": "03",
+    "gates": [
+     "G69",
+     "G68"
+    ]
+   },
+   "frame_log_greycard": {
+    "path": "frames/{version}/{shot}/greycard/render-log.json",
+    "step": "03",
+    "gates": [
+     "G69"
+    ]
+   },
+   "mask_greycard": {
+    "path": "masks/{version}/{shot}/greycard/{frame}.png",
+    "step": "03",
+    "gates": [
+     "G69",
+     "G68"
+    ]
+   },
+   "mask_depth_greycard": {
+    "path": "masks/{version}/{shot}/greycard/{frame}.depth.png",
+    "step": "03",
+    "gates": [
+     "G69"
+    ]
+   },
+   "mask_light_greycard": {
+    "path": "masks/{version}/{shot}/greycard/{frame}.light.png",
+    "step": "03",
+    "gates": [
+     "G69"
+    ]
+   },
+   "mask_frame_ids_greycard": {
+    "path": "masks/{version}/{shot}/greycard/{frame}.ids.json",
+    "step": "03",
+    "gates": [
+     "G69",
+     "G68"
+    ]
    }
   }
  },
