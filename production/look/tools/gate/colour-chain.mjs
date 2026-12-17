@@ -73,7 +73,7 @@ if (gate === 'G72') {
   for (const s of shots) { const sv = pipe.shots?.[s]?.displayTransform; if (sv !== undefined) vals.push(sv); const l = logOf(s); if (l?.display_transform !== undefined) vals.push(l.display_transform); }
   if (distinct(vals).length !== 1) fail(gate, `displayTransform has ${distinct(vals).length} values: ${distinct(vals).join(', ')}`);
   if (!pipe.chain_doc) fail(gate, 'pipeline.json names no chain_doc');
-  const doc = path.resolve(c.laneDir, pipe.chain_doc);
+  const doc = [path.resolve(c.filmRoot, pipe.chain_doc), path.resolve(c.laneDir, pipe.chain_doc)].find((f) => fs.existsSync(f)) ?? path.resolve(c.filmRoot, pipe.chain_doc);
   if (!fs.existsSync(doc) || !fs.statSync(doc).size) fail(gate, `chain document ${doc} is missing or empty`);
   pass(gate, `displayTransform ${pipe.displayTransform} on all shots, chain in ${pipe.chain_doc}`);
 }
