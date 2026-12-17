@@ -82,6 +82,7 @@ ${VERT_SHAPE}
         return mats.get(key);
       }, clear); // only the ID pass clears to the spec colour; depth and light stay black
       const hasId = (i) => id[i * 4] !== clear[0] || id[i * 4 + 1] !== clear[1] || id[i * 4 + 2] !== clear[2];
+      depthMat.uniforms.nearD.value = camera.near; depthMat.uniforms.farD.value = camera.far;   // the camera near plane moves per shot (Layout nearFor)
       const depth = draw(() => depthMat);
       const light = draw(() => lightMat);
       for (let i = 0; i < width * height; i++) { if (hasId(i)) light[i * 4] = 255; else { light[i * 4] = 0; light[i * 4 + 1] = 0; } }
@@ -90,7 +91,7 @@ ${VERT_SHAPE}
       for (let i = 0; i < width * height; i++) { if (!hasId(i)) continue; const d = depth[i * 4] * 256 + depth[i * 4 + 1]; if (d < lo) lo = d; if (d > hi) hi = d; }
       for (let i = 0; i < width * height; i++) { const d = depth[i * 4] * 256 + depth[i * 4 + 1]; const t = hi > lo ? (d - lo) / (hi - lo) : 0; depth[i * 4 + 2] = t < 1 / 3 ? 0 : t < 2 / 3 ? 127 : 255; }
       for (const m of mats.values()) m.dispose();
-      return { id, depth, light, ids };
+      return { id, depth, light, ids, depthRange: { near: camera.near, far: camera.far } };
     },
     dispose() { rt.dispose(); depthMat.dispose(); lightMat.dispose(); },
   };
@@ -122,7 +123,7 @@ export async function writeMasks({ outDir, shot, frame, width, height, passes, s
   fs.writeFileSync(path.join(dir, `${frame}.png`), await encodePng(width, height, passes.id));
   fs.writeFileSync(path.join(dir, `${frame}.depth.png`), await encodePng(width, height, passes.depth));
   fs.writeFileSync(path.join(dir, `${frame}.light.png`), await encodePng(width, height, passes.light));
-  fs.writeFileSync(path.join(dir, `${frame}.ids.json`), JSON.stringify({ shot, frame, width, height, ids: passes.ids }, null, 1) + '\n');
+  fs.writeFileSync(path.join(dir, `${frame}.ids.json`), JSON.stringify({ shot, frame, width, height, ...(passes.depthRange ? { depth: passes.depthRange } : {}), ids: passes.ids }, null, 1) + '\n');
 }
 
 const { pathToFileURL } = await import('node:url').catch(() => ({}));

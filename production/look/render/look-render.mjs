@@ -273,10 +273,10 @@ for (const f of sample) {
       for (const [o] of hide) Object.defineProperty(o, 'visible', { configurable: true, get: () => false, set: () => {} });
       try { window.__lookClean = null; await window.renderFrame(f); const pc = window.__lookClean; if (!pc) throw new Error('no plate canvas captured'); plate = pc.toDataURL('image/png').split(',')[1]; }
       finally { for (const [o, v] of hide) { delete o.visible; o.visible = v; } await window.renderFrame(f); } }
-    return { plate, w: cv.width, h: cv.height, png, rgba: window.__lookB64(new Uint8Array(rgba.buffer)), id: window.__lookB64(p.id), depth: window.__lookB64(p.depth), light: window.__lookB64(p.light), ids: p.ids, contacts: (() => { try { return window.__lookContacts(f); } catch (e) { return { error: String(e.message) }; } })(), noSwatch: [...(window.__lookNoSwatch ?? [])] };
+    return { plate, w: cv.width, h: cv.height, png, rgba: window.__lookB64(new Uint8Array(rgba.buffer)), id: window.__lookB64(p.id), depth: window.__lookB64(p.depth), light: window.__lookB64(p.light), ids: p.ids, depthRange: p.depthRange, contacts: (() => { try { return window.__lookContacts(f); } catch (e) { return { error: String(e.message) }; } })(), noSwatch: [...(window.__lookNoSwatch ?? [])] };
   }, { f, maskSrc, maskClear, rigSunDir, wantPlate: !!args.plate });
   if (r.w !== 480 || r.h !== 854) { console.error(`FAIL G233 clean canvas is ${r.w}x${r.h}, review size is 480x854`); log.exit_code = 3; await done(3); }
-  const frame = pad(f), data = b64(r.rgba), passes = { id: b64(r.id), depth: b64(r.depth), light: b64(r.light), ids: r.ids };
+  const frame = pad(f), data = b64(r.rgba), passes = { id: b64(r.id), depth: b64(r.depth), light: b64(r.light), ids: r.ids, depthRange: r.depthRange };
   try { await writeMasks({ outDir: path.dirname(out.masks), shot: path.basename(out.masks), frame, width: 480, height: 854, passes, skyMax }); }
   catch (e) { if (!/^FAIL G7/.test(e.message)) throw e; console.error(e.message); stopped++; log.frames_stopped = stopped; continue; }
   fs.writeFileSync(path.join(out.frames, `${frame}.png`), Buffer.from(r.png, 'base64'));
