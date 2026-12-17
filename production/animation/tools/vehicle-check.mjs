@@ -9,12 +9,23 @@ import { pathToFileURL } from 'node:url';
 import { FailClosed, pget, len, gateMain, openTake, segSeg, sphereBoxDepth } from './limb-check.mjs';
 import { propAt, propBox, propIds, boxSd, holders, bodySpheres, capsules } from './grip-check.mjs';
 
-const SHELL_PARTS = ['proxy-cab', 'proxy-hood', 'proxy-box', 'proxy-pod'];   // truck v012 split proxies (Kai/orchestrator 17/12); chassis and mirrors are not shell parts of the seat check
+const SHELL_PARTS = ['proxy-cab', 'proxy-hood', 'proxy-box', 'proxy-pod'];   // truck v012 split proxies (Kai/orchestrator 17/12); chassis and mirrors are not shell parts of the seat check. A vehicle with lane params proxies (params.proxies.<name>.boxes) uses all its boxes.
 const inside = (p, b) => [0, 1, 2].every((i) => Math.abs(p[i] - b.c[i]) <= b.h[i]);
-function shell(C, skipTorso) { // worst depth of body spheres into the vehicle proxy boxes, skipping the box the seat is inside
-  const seat = C.take.anchor.socket && C.veh.sockets && C.veh.sockets[C.take.anchor.socket], boxes = Object.entries(C.veh.proxies).filter(([n, b]) => SHELL_PARTS.includes(n) && !(seat && inside(seat.p, b))), skipped = SHELL_PARTS.filter((k) => C.veh.proxies[k] && !boxes.find(([n]) => n === k));
-  let worst = { d: -9 }; const bad = [];
-  for (const fr of C.frames) for (const s of bodySpheres(C, fr)) { if (skipTorso && s.part === 'torso') continue; for (const [n, b] of boxes) { const d = sphereBoxDepth(s.c, s.r, b.c, b.h); if (d > worst.d) worst = { d, at: `f${fr.f} ${s.part} in ${n}` }; bad.push([d, fr.f, s.part, n]); } }
+const SEAT_NEAR = { xz: 0.3, y: 0.4 };   // hips within this of a seat socket: a character anchored to the vehicle itself still sits there
+// the rig draws each leg as a curved tube (rig.CV.leg_*, radius D.legR): spheres along that curve, not only at the joints
+function legSpheres(C, fr) { const out = []; (fr.legPts || []).forEach((pts, i) => { if (pts) for (const p of pts) out.push({ part: 'leg' + 'RL'[i], c: p, r: C.D.legR }); }); return out; }
+function hatSpheres(fr) { const out = []; for (const h of fr.hat || []) for (let i = 0; i <= 6; i++) out.push({ part: 'head', c: [0, 1, 2].map((k) => h.a[k] + (h.b[k] - h.a[k]) * i / 6), r: h.r }); return out; }   // the worn cap or hat: capsules from the headwear part, sampled along their length
+function seatOf(C) { // the seat socket the character sits at: the anchor socket, else the nearest seat socket to the hips on any frame
+  const a = C.take.anchor, S = C.veh && C.veh.sockets; if (!S) return null; if (/seat/.test(a.socket || '') && S[a.socket]) return { name: a.socket, p: S[a.socket].p };
+  let best = null; for (const [n, v] of Object.entries(S)) { if (!/seat/.test(n)) continue; for (const fr of C.frames) { const dxz = Math.hypot(fr.hips[0] - v.p[0], fr.hips[2] - v.p[2]), dy = Math.abs(fr.hips[1] - v.p[1]); if (dxz <= SEAT_NEAR.xz && dy <= SEAT_NEAR.y && (!best || dxz < best.dxz)) best = { name: n, p: v.p, dxz }; } }
+  return best; }
+function shell(C, skipTorso, seatP) { // worst depth of body spheres and leg tube samples into the vehicle proxy boxes, skipping the box the seat is inside
+  const names = C.veh.fromParams ? Object.keys(C.veh.proxies) : SHELL_PARTS, boxes = Object.entries(C.veh.proxies).filter(([n, b]) => names.includes(n) && !(seatP && inside(seatP, b))), skipped = names.filter((k) => C.veh.proxies[k] && !boxes.find(([n]) => n === k));
+  let worst = { d: -9 }; const bad = [], byPart = {};
+  // the worn cap counts only for a vehicle whose proxies come from the lane params (the truck's stay as they were)
+  const floorBox = (n) => /floor|sill/.test(n);   // floor and sills judge the leg tubes only (a seated pelvis sphere is bigger than the pelvis); every other box judges the body spheres
+  for (const fr of C.frames) for (const s of [...bodySpheres(C, fr), ...legSpheres(C, fr), ...(C.veh.fromParams ? hatSpheres(fr) : [])]) { if (skipTorso && s.part === 'torso') continue; const isLeg = /^leg/.test(s.part); for (const [n, b] of boxes) { if (isLeg !== floorBox(n)) continue; const d = sphereBoxDepth(s.c, s.r, b.c, b.h); if (d > worst.d) worst = { d, at: `f${fr.f} ${s.part} in ${n}` }; const k = s.part.replace(/[RL]$/, ''); if (!byPart[k] || d > byPart[k].d) byPart[k] = { d, at: `f${fr.f} ${s.part} in ${n}` }; bad.push([d, fr.f, s.part, n]); } }
+  worst.byPart = Object.entries(byPart).filter(([, v]) => v.d > -9).sort((a, b) => b[1].d - a[1].d).slice(0, 5).map(([k, v]) => `${k} ${(v.d * 100).toFixed(1)} cm (${v.at})`).join('; ');
   return { worst, bad, skipped, boxes: boxes.map(([n]) => n) };
 }
 export async function penetration(T) {
@@ -30,18 +41,18 @@ export async function penetration(T) {
     const d = a.r + b.r - segSeg(a.a, a.b, b.a, b.b); if (d > wS.d) wS = { d, at: `f${fr.f} ${a.part}/${b.part}` }; if (d > tolSelf) bad.push(`f${fr.f} own ${a.part} in ${b.part} ${(d * 100).toFixed(1)} cm`); } }
   let sh = '';
   if (C.take.anchor.object !== 'world') { if (!Object.keys(C.veh.proxies).length) throw new FailClosed(`${C.take.anchor.object} has no proxy boxes in the model: its shell cannot be measured`);
-    const s = shell(C, true); sh = `, vehicle ${C.take.anchor.object} proxies [${s.boxes.join(' ')}] (skipped ${s.skipped.join(' ') || 'none'}) worst ${(s.worst.d * 100).toFixed(1)} cm (${s.worst.at || '-'}) limit ${tolS * 100} cm`; for (const [d, f, p, n] of s.bad) if (d > tolS) bad.push(`f${f} ${p} in ${n} ${(d * 100).toFixed(1)} cm`); }
+    const st = seatOf(C), s = shell(C, true, st && st.p); sh = `, vehicle ${C.take.anchor.object} proxies [${s.boxes.join(' ')}] (skipped ${s.skipped.join(' ') || 'none'}) worst ${(s.worst.d * 100).toFixed(1)} cm (${s.worst.at || '-'}) limit ${tolS * 100} cm; worst per part: ${s.worst.byPart}`; for (const [d, f, p, n] of s.bad) if (d > tolS) bad.push(`f${f} ${p} in ${n} ${(d * 100).toFixed(1)} cm`); }
   const text = `${C.frames.length} frames, props worst ${(wP.d * 100).toFixed(1)} cm (${wP.at || '-'}) limit ${tolP * 100} cm, grip (hand centre inside the prop) worst ${(wG.d * 100).toFixed(1)} cm (${wG.at || '-'}) limit ${tolG * 100} cm, own capsules worst ${(wS.d * 100).toFixed(1)} cm (${wS.at || '-'}) limit ${tolSelf * 100} cm${sh}, faults ${bad.length}${bad[0] ? ' first ' + bad[0] : ''}`;
   if (C.take.anchor.object === 'world') return { ok: false, closed: true, text: `set meshes need the scene geometry (browser), not available in node; measured: ${text}` };
   return { ok: !bad.length, text };
 }
 export async function seated(T) {
-  const C = await openTake(T), P = C.P, tol = pget(P, 'checks.2_sceneSdf.tol_m'), a = C.take.anchor;
-  if (a.object === 'world' || !/seat/.test(a.socket || '')) return { ok: true, text: `${C.frames.length} frames, 0 seated characters (anchor ${a.object}${a.socket ? ' ' + a.socket : ''})` };
-  if (!Object.keys(C.veh.proxies).length) throw new FailClosed(`${a.object} has no proxy boxes in the model: its shell cannot be measured`);
-  const s = shell(C, false), seat = C.veh.sockets[a.socket].p, side = Math.abs(seat[0]) < 0.01 ? 0 : Math.sign(seat[0]); let cross = null, worstX = 0;
+  const C = await openTake(T), P = C.P, tol = pget(P, 'checks.2_sceneSdf.tol_m'), a = C.take.anchor, st = a.object === 'world' ? null : seatOf(C);
+  if (!st) return { ok: true, text: `${C.frames.length} frames, 0 seated characters (anchor ${a.object}${a.socket ? ' ' + a.socket : ''}, hips never near a seat socket)` };
+  if (!Object.keys(C.veh.proxies).length) throw new FailClosed(`${a.object} has no proxy boxes in the model or in params proxies.${a.object}: its shell cannot be measured`);
+  const s = shell(C, false, st.p), seat = st.p, side = Math.abs(seat[0]) < 0.01 ? 0 : Math.sign(seat[0]); let cross = null, worstX = 0;
   if (side) for (const fr of C.frames) for (const sp of bodySpheres(C, fr)) { if (sp.part !== 'torso') continue; const x = -side * sp.c[0]; if (x > worstX) { worstX = x; } if (x > 0 && !cross) cross = `f${fr.f} torso centre x ${sp.c[0].toFixed(2)} across the centre line`; }
   const bad = s.bad.filter(([d]) => d > tol);
-  return { ok: !bad.length && !cross, text: `${C.frames.length} frames, seated at ${a.socket}, shell parts [${s.boxes.join(' ')}] (skipped ${s.skipped.join(' ') || 'none'}), worst depth ${(s.worst.d * 100).toFixed(1)} cm (${s.worst.at || '-'}) limit ${tol * 100} cm, over ${bad.length}${bad[0] ? ' first f' + bad[0][1] + ' ' + bad[0][2] + ' in ' + bad[0][3] : ''}, centre line ${cross || 'not crossed'}; seat, dash, wheel and door meshes are not in the model: only proxy boxes` };
+  return { ok: !bad.length && !cross, text: `${C.frames.length} frames, seated at ${st.name}, shell parts [${s.boxes.join(' ')}] (skipped ${s.skipped.join(' ') || 'none'}), worst depth ${(s.worst.d * 100).toFixed(1)} cm (${s.worst.at || '-'}) limit ${tol * 100} cm; worst per part: ${s.worst.byPart}, over ${bad.length}${bad[0] ? ' first f' + bad[0][1] + ' ' + bad[0][2] + ' in ' + bad[0][3] + ' ' + (bad[0][0] * 100).toFixed(1) + ' cm' : ''}, centre line ${cross || 'not crossed'}; seat, dash, wheel and door meshes are not in the model: only proxy boxes` };
 }
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) await gateMain({ penetration, seated });
