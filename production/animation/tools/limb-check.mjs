@@ -73,8 +73,15 @@ export async function openTake(T, opts = {}) {
   if (!fs.existsSync(castFile)) throw new FailClosed(`cast file missing: ${castFile}`);
   const cast = J(castFile), STYLE = { body: J(path.join(T.core, 'characters/style/body.json')) };
   const rig = makeRig(resolveBody(STYLE, cast).params);
-  let veh = null; const anchorName = take.anchor && take.anchor.object;
-  if (anchorName && anchorName !== 'world') { try { veh = vehicleProxies(T, anchorName); } catch (e) { if (anchorName === 'truck') throw e; veh = { dir: null, proxies: {}, sockets: null }; } }
+  let hatShapes = [], hatRefs = 0;   // the cap or hat's own collision capsules, in head radii about the head centre; a cast with headwear whose shapes do not load fails closed
+  { const { castRefs, partFile } = await eng('costume.js'), { headwearShapes } = await eng('headwear.js'), refs = castRefs(cast).filter((r) => r.kind === 'headwear'); hatRefs = refs.length;
+    hatShapes = refs.flatMap((r) => headwearShapes(J(path.join(T.core, 'characters', partFile(r.kind, r.id))), r.sizes));
+    if (hatRefs && !hatShapes.length) throw new FailClosed(`cast ${take.character} has ${hatRefs} headwear part(s) but 0 cap shapes loaded: the worn cap cannot be measured`); }
+  let veh = null; const anchorName = take.anchor && take.anchor.object, lp = anchorName && anchorName !== 'world' && P.proxies && P.proxies[anchorName], lanePx = lp && lp.boxes;   // lane params proxies for this vehicle (any name): c = centre, h = half sizes
+  if (anchorName && anchorName !== 'world') { let modelN = 0; try { veh = vehicleProxies(T, anchorName); modelN = Object.keys(veh.proxies).length; } catch (e) { if (anchorName === 'truck' && !lanePx) throw e; let sockets = null; try { sockets = J(path.join(vehicleDir(T, anchorName), 'sockets.json')); } catch (e2) { /* no sockets: nothing is seated */ } veh = { dir: null, proxies: {}, sockets }; }
+    // the model's own proxy nodes win; lane params proxies replace them only when the model has none, or the params entry says replaceModel: true (the taxi model's proxy nodes are whole-car bounds)
+    if (lanePx && (!modelN || lp.replaceModel === true)) { veh.proxies = Object.fromEntries(Object.entries(lanePx).map(([n, b]) => [n, { c: b.c, h: b.h }])); veh.fromParams = true; veh.source = `lane params proxies.${anchorName}${modelN ? ` (replaceModel true, ${modelN} model.glb proxy nodes not used)` : ' (model has no proxy nodes)'}`; }
+    else veh.source = modelN ? `model.glb proxy nodes${lanePx ? ` (lane params proxies.${anchorName} ignored: no replaceModel true)` : ''}` : 'none'; }
   const TP = makeTakePlayer({ THREE, anchor: () => new THREE.Group(), sockets: () => (veh && veh.sockets) });
   TP.add(take);
   const v = new THREE.Vector3(), arr = (o) => [o.x, o.y, o.z], wp = (o) => arr(o.getWorldPosition(v));
@@ -91,10 +98,10 @@ export async function openTake(T, opts = {}) {
     const j = {}; for (const k of Object.keys(rig.P)) j[k] = arr(rig.P[k]);
     const cv = {}; for (const k of Object.keys(rig.CV)) cv[k] = [rig.CV[k].v0, rig.CV[k].v1, rig.CV[k].v2].map(arr);
     frames.push({ f, s, j, cv, hipFwd: arr(new THREE.Vector3(0, 0, 1).applyQuaternion(rig.J.hips.getWorldQuaternion(new THREE.Quaternion()))), root: arr(s.root), yaw: s.yaw, footYaw: s.footYaw, hips: wp(rig.J.hips), chest: wp(rig.J.chest), hc: wp(rig.J.headCenter), headTop: wp(rig.S.head_top),
-      headFwd: arr(new THREE.Vector3(0, 0, 1).applyQuaternion(rig.J.head.getWorldQuaternion(new THREE.Quaternion()))), handT: s.hands.map((h) => h && arr(h)), footT: s.feet.map((q) => q && arr(q)) });
+      headFwd: arr(new THREE.Vector3(0, 0, 1).applyQuaternion(rig.J.head.getWorldQuaternion(new THREE.Quaternion()))), hat: hatShapes.map((h) => ({ a: arr(rig.J.headCenter.localToWorld(new THREE.Vector3(...h.a.map((q) => q * rig.D.R)))), b: arr(rig.J.headCenter.localToWorld(new THREE.Vector3(...h.b.map((q) => q * rig.D.R)))), r: h.r * rig.D.R })), legPts: ['R', 'L'].map((k) => { const c = rig.CV['leg_' + k]; return c ? Array.from({ length: 9 }, (_, i) => arr(c.getPoint(i / 8))) : null; }), handT: s.hands.map((h) => h && arr(h)), footT: s.feet.map((q) => q && arr(q)) });
   }
   if (!frames.length) throw new FailClosed('take has 0 visible frames');
-  return { T, P, take, rig, D: rig.D, frames, veh, tier: TIER_A.has(take.character) ? 'A' : 'B', takeFile: tp, TP, THREE, castFile };
+  return { T, P, take, rig, hatRefs, hatCount: hatShapes.length, D: rig.D, frames, veh, tier: TIER_A.has(take.character) ? 'A' : 'B', takeFile: tp, TP, THREE, castFile };
 }
 export const rootSpeeds = (frames) => frames.map((fr, i) => (i && frames[i - 1].f === fr.f - 1 ? Math.hypot(fr.root[0] - frames[i - 1].root[0], fr.root[2] - frames[i - 1].root[2]) * 30 : 0));
 
