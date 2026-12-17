@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Look render driver (G6 sample, G7 masks, G233-G236 render asserts): renders the review frames and mask passes of ONE shot from the film's world runner. Read-only on layout and world.
-//   node look-render.mjs --film <film-root> --shot S4 --version v001 [--every 12] [--fps 30]
+//   node look-render.mjs --film <film-root> --shot S4 --version v001 [--every 12 | --frame <n>] [--fps 30]   (--frame: one review frame only, inside the shot)
 // Opens <film>/production/world exactly like layout/v001/render.mjs (core/render/page.mjs openDemo, 480x854; LEMO_FILM and LEMO_LIB come from <film>/pipeline/env.sh, derived here when unset).
 // Look code only touches the page through addInitScript and page.evaluate: it captures the renderer (wrapping THREE.WebGLRenderer.prototype.render of window.DBG.THREE), the clean canvas
 // (the first toDataURL('image/jpeg') of each renderFrame call, re-read lossless as PNG), tags scene objects with userData.lookId / lookClass in the page only, and runs mask-pass.mjs createMaskPass there.
@@ -14,9 +14,9 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs, context, fail, readJsonOpt, paramNum, paramRange, param, paramOpt, loadParams, sha256, toolCall } from '../tools/_lib.mjs';
 
 const GATE = 'G7';
-const USAGE = `usage: node look-render.mjs --film <film-root> --shot S<n> --version vNNN [--every 12] [--fps 30]
+const USAGE = `usage: node look-render.mjs --film <film-root> --shot S<n> --version vNNN [--every 12 | --frame <n>] [--fps 30]
 Renders the sampled frames of one shot with their id, depth and light passes, and writes render-log.json. Exit 0 pass, 3 on a render assert refusal, 1 on any other FAIL.`;
-const args = parseArgs(process.argv.slice(2), { value: ['film', 'shot', 'version', 'every', 'fps'] }, GATE, USAGE);
+const args = parseArgs(process.argv.slice(2), { value: ['film', 'shot', 'version', 'every', 'frame', 'fps'] }, GATE, USAGE);
 toolCall('look-render.mjs', process.argv.slice(2));
 const { shot, version } = args;
 if (!shot || !version) fail(GATE, 'needs --shot and --version');
@@ -38,6 +38,12 @@ const man = readJsonOpt(c.at('shot_manifest', { shot }));
 let first = man?.camera?.frame_first, last = man?.camera?.frame_last;
 if (!Number.isFinite(first) || !Number.isFinite(last)) fail(GATE, `${shot} manifest has no camera.frame_first/frame_last`);
 const sample = [...new Set([...Array.from({ length: Math.floor((last - first) / every) + 1 }, (_, k) => first + k * every), first, Math.round((first + last) / 2), last])].filter((f) => f >= first && f <= last).sort((a, b) => a - b);
+if (args.frame !== undefined) {   // one review frame: it must sit inside the shot, and it replaces the sample
+  const one = Number(args.frame);
+  if (!Number.isInteger(one) || one < first || one > last) fail(GATE, `--frame ${args.frame} is not a whole frame inside ${shot} (${first} to ${last})`);
+  if (args.every !== undefined) fail(GATE, '--frame and --every cannot be used together');
+  sample.splice(0, sample.length, one);
+}
 const pad = (f) => String(f).padStart(5, '0');
 
 // asserts inputs
@@ -45,6 +51,8 @@ const pipeline = JSON.parse(fs.readFileSync(c.at('pipeline_json', { version }), 
 const rig = readJsonOpt(c.at('lighting_rig', { version }));
 const toneEnum = String(param(params, 'look.q.tone_map_enum', GATE).text).match(/film:\s*(\w+)/)?.[1] ?? fail(GATE, 'look.q.tone_map_enum has no "film: <name>" value');
 const skyMax = paramNum(params, 'look.mask.sky_max', GATE);
+const maskClear = readJsonOpt(c.at('masks_spec'))?.clear;   // createMaskPass needs the ID-pass clear colour of masks-spec.json
+if (!Array.isArray(maskClear) || maskClear.length !== 3) fail(GATE, 'masks-spec.json has no clear: [r,g,b]');
 const sunP = param(params, 'look.film.sun_elevation', GATE);
 const tol = Number(String(sunP.text).match(/\+-\s*(\d+(?:\.\d+)?)/)?.[1] ?? fail(GATE, 'look.film.sun_elevation text has no "+-<tol>"'));
 const rigShot = rig?.shots?.[shot];
@@ -206,7 +214,7 @@ const b64 = (s) => new Uint8Array(Buffer.from(s, 'base64'));
 const CAR_ID = /^(car|taxi|bus|truck|van)([-:]|$)/;
 let stopped = 0; const presentClasses = new Set(), noSwatch = new Set();
 for (const f of sample) {
-  const r = await page.evaluate(async ({ f, maskSrc }) => {
+  const r = await page.evaluate(async ({ f, maskSrc, maskClear }) => {
     window.__lookClean = null;
     await window.renderFrame(f);   // the Stuttgart world wraps renderFrame as async (film.js: await W.prepare, then the original): the jpeg export only happens after the await
     const cv = window.__lookClean; if (!cv) throw new Error('no clean canvas captured');
@@ -217,11 +225,11 @@ for (const f of sample) {
       const mod = await import(URL.createObjectURL(new Blob([maskSrc], { type: 'text/javascript' })));
       const D = window.DBG, sun = (() => { let s; D.scene.traverse((o) => { if (o.isDirectionalLight && (!s || o.userData?.lookKind === 'sun')) s = o; }); return s; })();
       const d = sun.position.clone().sub(sun.target.position).normalize();
-      window.__lookMP = mod.createMaskPass(D.THREE, window.__lookR, D.scene, D.camera, { width: 480, height: 854, sunDir: [d.x, d.y, d.z] });
+      window.__lookMP = mod.createMaskPass(D.THREE, window.__lookR, D.scene, D.camera, { width: 480, height: 854, sunDir: [d.x, d.y, d.z], clear: maskClear });
     }
     const p = window.__lookMP.render();
     return { w: cv.width, h: cv.height, png, rgba: window.__lookB64(new Uint8Array(rgba.buffer)), id: window.__lookB64(p.id), depth: window.__lookB64(p.depth), light: window.__lookB64(p.light), ids: p.ids, contacts: (() => { try { return window.__lookContacts(f); } catch (e) { return { error: String(e.message) }; } })(), noSwatch: [...(window.__lookNoSwatch ?? [])] };
-  }, { f, maskSrc });
+  }, { f, maskSrc, maskClear });
   if (r.w !== 480 || r.h !== 854) { console.error(`FAIL G233 clean canvas is ${r.w}x${r.h}, review size is 480x854`); log.exit_code = 3; await done(3); }
   const frame = pad(f), data = b64(r.rgba), passes = { id: b64(r.id), depth: b64(r.depth), light: b64(r.light), ids: r.ids };
   try { await writeMasks({ outDir: path.dirname(out.masks), shot, frame, width: 480, height: 854, passes, skyMax }); }
