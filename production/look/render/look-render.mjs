@@ -126,7 +126,7 @@ if (lost) { console.error(`the WebGL context (${lost}) was lost before the first
 
 const out = { frames: path.dirname(c.at('frame_file', { version, shot, rest: 'x.png' })), masks: c.at('mask_dir', { version, shot }) };
 // R11: the old frames and masks of this shot go to a hold folder (never deleted), so readers see only this run
-{ const stamp = new Date().toISOString().replace(/[:.]/g, '-'), hold = path.join(filmRoot, 'production/look-hold', stamp);
+{ const stamp = new Date().toISOString().replace(/[:.]/g, '-'), hold = path.join(filmRoot, 'production/look/hold', stamp);
   for (const [tag, d] of [['frames', out.frames], ['masks', out.masks]]) if (fs.existsSync(d)) { const to = path.join(hold, `${tag}-${version}-${shot}`); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.renameSync(d, to); console.log(`HOLD ${path.relative(filmRoot, d)} -> ${path.relative(filmRoot, to)}`); } }
 fs.mkdirSync(out.frames, { recursive: true });
 const log = { version, shot, renderer_sha256: rendererSha, pipeline_sha256: sha256(fs.readFileSync(c.at('pipeline', { version, file: 'pipeline.json' }))), fps, size: [480, 854], exit_code: 0, frames_saved: [], frames_stopped: 0, post_chain: postChain, workaround: 'previs-remap (root fix: layout lead)', asserts: [] };
