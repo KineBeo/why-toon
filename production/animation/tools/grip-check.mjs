@@ -35,11 +35,12 @@ export function propAt(C, id, f) {
   return { p: v.slice(0, 3), q: v.slice(3).map((x) => x / ql) };
 }
 export const propIds = (C) => Object.entries(allProps(C)).filter(([, o]) => o.pr && !o.pr.node).map(([k]) => k);
-// load the props of the other characters' takes of the same shot and the same anchor object (current version in their step status), so a body is tested against props it does not own
+// load the props of the other characters' takes of the same shot and the same anchor object (newest version folder, or SIBLING_VERSIONS), so a body is tested against props it does not own
 export async function attachSiblings(C, T) {
   const dir = path.join(T.film, 'production/animation/acting', T.shot), mine = C.take.anchor && C.take.anchor.object, loaded = [], sib = {};
   for (const ch of fs.existsSync(dir) ? fs.readdirSync(dir).sort() : []) { if (ch === T.character) continue;
-    const sf = path.join(dir, ch, T.step, 'status.json'); if (!fs.existsSync(sf)) continue; const ver = J(sf).version, cf = path.join(dir, ch, T.step, ver, 'curves.json'); if (!ver || !fs.existsSync(cf)) continue;
+    const stepDir = path.join(dir, ch, T.step), pin = Object.fromEntries((process.env.SIBLING_VERSIONS || '').split(',').filter(Boolean).map((x) => x.split('='))),   // SIBLING_VERSIONS=worker-d=v011,worker-c=v007 pins a version; else the newest vNNN folder (what the Creator shows as latest)
+      vers = fs.existsSync(stepDir) ? fs.readdirSync(stepDir).filter((x) => /^v\d+$/.test(x) && fs.existsSync(path.join(stepDir, x, 'curves.json'))).sort() : [], ver = pin[ch] || vers[vers.length - 1]; if (!ver) continue; const cf = path.join(stepDir, ver, 'curves.json'); if (!fs.existsSync(cf)) continue;
     const t = J(cf); if (!t.props || !Object.keys(t.props).length || !t.anchor || t.anchor.object !== mine) continue;
     if (t.frame_range[1] < C.take.frame_range[0] || t.frame_range[0] > C.take.frame_range[1]) continue;
     for (const [id, pr] of Object.entries(t.props)) if (!(C.take.props || {})[id]) sib[id] = { pr, owner: `${ch} ${ver}` };
@@ -69,19 +70,23 @@ export function bodySpheres(C, fr) {
 }
 // which hand holds a prop at frame f: the nearest hand within 0.1 m of the prop origin on the first visible frame, else null (a scene prop)
 export function holders(C) {
-  const out = {};
-  for (const id of propIds(C)) { const fr0 = C.frames.find((fr) => propAt(C, id, fr.f)); if (!fr0) continue; const pr = propAt(C, id, fr0.f), box = propBox(C.T, id);
-    const hs = [0, 1].filter((i) => { const w = fr0.handT[i] || fr0.j['wrist_' + 'RL'[i]]; return boxSd(pr, box, w) < 0.1; }); if (hs.length) out[id] = hs; }
+  const out = {}; C.holdFrom = {};
+  for (const id of propIds(C)) { const frs = C.frames.filter((fr) => propAt(C, id, fr.f)); if (!frs.length) continue; const sibling = !(C.take.props || {})[id], from = {};
+    const tolC = pget(C.P, 'checks.5_contact.tol_m'), wr = (fr, i) => fr.handT[i] || fr.j['wrist_' + 'RL'[i]], near = (fr, i) => boxSd(propAt(C, id, fr.f), propBox(C.T, id), wr(fr, i)) < 0.1, touch = (fr, i) => boxSd(propAt(C, id, fr.f), propBox(C.T, id), wr(fr, i)) - C.D.handR <= tolC;
+    for (const i of [0, 1]) { if (sibling) { const a = frs.find((x) => touch(x, i)), b = [...frs].reverse().find((x) => touch(x, i)); if (a) from[i] = [a.f, b.f]; } else if (near(frs[0], i)) from[i] = [frs[0].f, Infinity]; }   // own prop: held from its first frame; a sibling's prop: held by a hand from its first to its last frame within the contact tolerance of the prop (a carry; the approach and the let-go are not judged)
+    const hs = Object.keys(from).map(Number); if (hs.length) { out[id] = hs; C.holdFrom[id] = from; } }
   return out;
 }
 const gap = (pr, box, w, r) => Math.max(0, boxSd(pr, box, w) - r);
 
-export async function grip(T) {
-  const C = await openTake(T), P = C.P, tol = pget(P, 'checks.5_contact.tol_m'), dropTol = pget(P, 'checks.9_simDisplacement.tol_m'), jumpMax = pget(P, 'lane.switch_jump_max_m'), H = holders(C);
+export async function grip(T, hook) {
+  const C = await openTake(T); await attachSiblings(C, T); if (hook) hook(C);   // hook: plant a fault in memory (tests)
+  const P = C.P, tol = pget(P, 'checks.5_contact.tol_m'), dropTol = pget(P, 'checks.9_simDisplacement.tol_m'), jumpMax = pget(P, 'lane.switch_jump_max_m'), H = holders(C);
   let worst = { g: 0 }, bad = [], maxDrop = 0, dropAt = '', jumps = [], n = 0;
   for (const [id, hands] of Object.entries(H)) { const box = propBox(C.T, id); let run = 0, prevOff = null, prevHand = null;
     for (const fr of C.frames) { const pr = propAt(C, id, fr.f); if (!pr) { run = 0; prevOff = null; continue; }
-      const gs = hands.map((i) => [gap(pr, box, fr.handT[i] || fr.j['wrist_' + 'RL'[i]], C.D.handR), i]), [g, hi] = gs.reduce((a, b) => (b[0] < a[0] ? b : a)); n++;
+      const live = hands.filter((i) => fr.f >= C.holdFrom[id][i][0] && fr.f <= C.holdFrom[id][i][1]); if (!live.length) { run = 0; prevOff = null; continue; }
+      const gs = live.map((i) => [gap(pr, box, fr.handT[i] || fr.j['wrist_' + 'RL'[i]], C.D.handR), i]), [g, hi] = gs.reduce((a, b) => (b[0] < a[0] ? b : a)); n++;
       if (g > worst.g) worst = { g, at: `f${fr.f} ${id}` }; if (g > tol) bad.push(`f${fr.f} ${id} gap ${g.toFixed(3)}`);
       if (g > tol) run++; else run = 0; const drop = 0.5 * 9.81 * (run / 30) ** 2; if (drop > maxDrop) { maxDrop = drop; dropAt = `f${fr.f} ${id}`; }
       const w = fr.handT[hi] || fr.j['wrist_' + 'RL'[hi]], off = sub(pr.p, w);
