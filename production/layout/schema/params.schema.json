@@ -1,0 +1,27 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "layout/params.schema.json",
+ "title": "params.json of the layout lane: every key needs value, unit, bound and source (G29)",
+ "type": "object",
+ "required": ["keys"],
+ "properties": {
+  "made_from": { "type": "string" },
+  "keys": {
+   "type": "object",
+   "minProperties": 1,
+   "additionalProperties": {
+    "type": "object",
+    "required": ["value", "unit", "bound", "source"],
+    "properties": {
+     "value": { "not": { "const": "" } },
+     "unit": { "type": "string", "minLength": 1 },
+     "bound": { "type": "string", "minLength": 1 },
+     "source": { "type": "string", "minLength": 1 },
+     "open": { "type": "string", "minLength": 1 }
+    },
+    "if": { "properties": { "value": { "const": null } } },
+    "then": { "required": ["open"] }
+   }
+  }
+ }
+}
