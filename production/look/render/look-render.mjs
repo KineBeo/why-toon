@@ -78,18 +78,20 @@ const { port } = await server();
 const browser = await chromium.launch({ executablePath: EXE, args: ARGS });
 const browserCtx = await browser.newContext({ viewport: { width: 480, height: 854 }, deviceScaleFactor: 1 });
 // remap table: a request under /films/<film>/<from>/<rest> that is missing on disk is served from <film>/<to>/<rest>. One line per moved folder.
+// url prefix (under the static root) -> folder on disk; used only when the requested file is missing (read-only workaround, root fix: layout lead)
 const REMAPS = [
-  { from: 'previs/v3', to: 'preprod/previs/v3' },
-  { from: 'world-pv', to: 'production/assets/world-pv' },
+  { from: `films/${path.basename(filmRoot)}/previs/v3`, to: path.join(filmRoot, 'preprod/previs/v3') },
+  { from: `films/${path.basename(filmRoot)}/world-pv`, to: path.join(filmRoot, 'production/assets/world-pv') },
+  { from: 'my-styles/why-toon/characters', to: path.join(filmRoot, 'production/assets/characters') },
 ];
-const filmName = path.basename(filmRoot), remapped = new Set();
-await browserCtx.route(`**/films/${filmName}/**`, async (route) => {
+const remapped = new Set();
+await browserCtx.route('**/*', async (route) => {
   const u = new URL(route.request().url()); let rel;
-  try { rel = decodeURIComponent(u.pathname.split(`/films/${filmName}/`)[1] ?? ''); } catch { return route.continue(); }
+  try { rel = decodeURIComponent(u.pathname).replace(/^\/+/, ''); } catch { return route.continue(); }
   for (const { from, to } of REMAPS) {
     if (!rel.startsWith(from + '/')) continue;
-    const own = path.join(filmRoot, rel), alt = path.join(filmRoot, to, rel.slice(from.length + 1));
-    if (fs.existsSync(own) || !alt.startsWith(path.join(filmRoot, to) + path.sep) || !fs.existsSync(alt)) break;
+    const own = path.join(process.env.LEMO_LIB, rel), alt = path.join(to, rel.slice(from.length + 1));
+    if (fs.existsSync(own) || !alt.startsWith(to + path.sep) || !fs.existsSync(alt)) break;
     if (!remapped.has(u.pathname)) { remapped.add(u.pathname); console.log(`REMAP ${u.pathname}`); }
     return route.fulfill({ path: alt });
   }
