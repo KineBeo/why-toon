@@ -317,3 +317,67 @@ test('G104 material-make refuses a decal map with no alpha and a decal kind outs
 test('G215 material-make refuses --orm and --roughness-map together', withFilm((t, f) => {
   const x = mmFilm(f); refused(t, mm(f, x, ['--orm', x.orm, '--roughness-map', x.orm]), 'G215', 'both');
 }));
+// G215 + G221 material-make --macro (SOP 04 K7 macro variation) and --place (one world rectangle decal); --add on a made material
+const macroPng = (f, name, fn) => f.write(`../../${name}`, png(8, 8, fn));
+const withProv = (f, files) => f.write(`resource-pack/${V}/provenance.json`, ['mm_plain-albedo.png', 'mm_plain-roughness.png', ...files].map((file) => ({ file, id: 'aerial_asphalt_01', source: 'Poly Haven', author: 'x', licence: 'CC0', url: 'https://polyhaven.com/a/aerial_asphalt_01' })));
+const readMat = (f) => JSON.parse(fsMM.readFileSync(path.join(f.root, `production/look/resource-pack/${V}/materials/mm_plain.json`), 'utf8'));
+const schemaOk = (t, f) => passed(t, run('tools/schema-check.mjs', ['--film', f.root, '--schema', 'material', '--version', V, '--material', 'mm_plain']), 'G221');
+test('G215 material-make --macro writes maps.macro at the resource_map path with tile and strength, provenance, and passes G221 and --check', withFilm((t, f) => {
+  const x = mmFilm(f), mac = macroPng(f, 'ph-macro.png', (u, v) => { const g = (u + v) % 2 ? 100 : 155; return [g, g, g]; });
+  withProv(f, ['ph-macro.png']);
+  passed(t, mm(f, x, ['--orm', x.orm, '--macro', mac, '--macro-m', '30', '--macro-strength', '0.4']), 'G215');
+  const m = readMat(f);
+  t.assert.deepStrictEqual({ ...m.maps.macro, size: undefined }, { file: 'mm_plain-macro.png', path: `resource-pack/${V}/textures/mm_plain-macro.png`, colorSpace: 'linear', role: 'macro', size: undefined, metresPerTile: 30, strength: 0.4 });
+  passed(t, run('tools/gate/material-check.mjs', [f.root, 'G90', 'material:mm_plain', V]), 'G90');
+  t.assert.ok(fsMM.existsSync(path.join(f.root, 'production/look', m.maps.macro.path)));
+  t.assert.strictEqual(m.provenance.maps.macro.id, 'aerial_asphalt_01');
+  schemaOk(t, f);
+  passed(t, run('tools/material-make.mjs', ['--film', f.root, '--material', 'mm_plain', '--version', V, '--check']), 'G215');
+}));
+test('G215 material-make --macro defaults to 23 m and 0.35 (Layout defaults)', withFilm((t, f) => {
+  const x = mmFilm(f), mac = macroPng(f, 'ph-macro.png', () => [128, 128, 128]); withProv(f, ['ph-macro.png']);
+  passed(t, mm(f, x, ['--macro', mac]), 'G215');
+  const m = readMat(f); t.assert.deepStrictEqual([m.maps.macro.metresPerTile, m.maps.macro.strength], [23, 0.35]);
+}));
+test('G215 material-make refuses a macro map that is not grey, off mean 0.5, a tile outside 10 to 60 m, a strength over 1, or no provenance (planted faults)', withFilm((t, f) => {
+  const x = mmFilm(f);
+  const tinted = macroPng(f, 'tinted.png', () => [140, 128, 116]), dark = macroPng(f, 'dark.png', () => [60, 60, 60]), ok = macroPng(f, 'ok.png', () => [128, 128, 128]);
+  withProv(f, ['tinted.png', 'dark.png', 'ok.png']);
+  refused(t, mm(f, x, ['--macro', tinted]), 'G215', 'not grey');
+  refused(t, mm(f, x, ['--macro', dark]), 'G215', 'mean');
+  refused(t, mm(f, x, ['--macro', ok, '--macro-m', '3']), 'G215', '10 to 60');
+  refused(t, mm(f, x, ['--macro', ok, '--macro-strength', '1.5']), 'G215', '0 to 1');
+  refused(t, mm(f, x, ['--macro-m', '30']), 'G215', 'need --macro');
+  t.assert.ok(!fsMM.existsSync(path.join(f.root, `production/look/resource-pack/${V}/materials/mm_plain.json`)), 'a refused run writes no material');
+  const noProv = macroPng(f, 'noprov.png', () => [128, 128, 128]);
+  refused(t, mm(f, x, ['--macro', noProv]), 'G91', 'no entry');
+}));
+test('G221 schema refuses a macro map with no albedo map and a macro tile under 10 m (planted faults)', withFilm((t, f) => {
+  const x = mmFilm(f), mac = macroPng(f, 'ph-macro.png', () => [128, 128, 128]); withProv(f, ['ph-macro.png']);
+  passed(t, mm(f, x, ['--macro', mac]), 'G215');
+  const file = path.join(f.root, `production/look/resource-pack/${V}/materials/mm_plain.json`), m = readMat(f);
+  fsMM.writeFileSync(file, JSON.stringify({ ...m, maps: { ...m.maps, macro: { ...m.maps.macro, metresPerTile: 3 } } }));
+  refused(t, run('tools/schema-check.mjs', ['--film', f.root, '--schema', 'material', '--version', V, '--material', 'mm_plain']), 'G221');
+  refused(t, run('tools/material-make.mjs', ['--film', f.root, '--material', 'mm_plain', '--version', V, '--check']), 'G215', '10 to 60');
+  const { albedo, ...rest } = m.maps;
+  fsMM.writeFileSync(file, JSON.stringify({ ...m, maps: rest }));
+  refused(t, run('tools/schema-check.mjs', ['--film', f.root, '--schema', 'material', '--version', V, '--material', 'mm_plain']), 'G221');
+}));
+test('G104 material-make --add puts a macro map and a placed decal on a made material and keeps its other fields; bad placements are refused', withFilm((t, f) => {
+  const x = mmFilm(f), mac = macroPng(f, 'ph-macro.png', () => [128, 128, 128]), d = f.write('../../tar.png', png(8, 8, () => [20, 20, 22, 200], true));
+  withProv(f, ['ph-macro.png']);
+  passed(t, mm(f, x, ['--orm', x.orm]), 'G215');
+  const before = readMat(f);
+  const add = (extra) => run('tools/material-make.mjs', ['--film', f.root, '--material', 'mm_plain', '--version', V, '--add', ...extra]);
+  refused(t, add([]), 'G215', 'needs --macro');
+  refused(t, add(['--place', 'tar_seam=1,2,3']), 'G104', 'not id=');
+  refused(t, add(['--place', 'ghost=1,2,3,4']), 'G104', 'does not have');
+  refused(t, add(['--decals', `tar_seam:wear:${d}`, '--place', 'tar_seam=1,2,0,4']), 'G104', 'over 0');
+  passed(t, add(['--macro', mac, '--macro-m', '30', '--decals', `tar_seam:wear:${d}:0.8`, '--place', 'tar_seam=4.5,-12,0.4,9,15']), 'G215');
+  const m = readMat(f);
+  t.assert.deepStrictEqual([m.baseColor, m.maps.roughness, m.layers], [before.baseColor, before.maps.roughness, before.layers], 'other fields kept');
+  t.assert.deepStrictEqual(m.decals[0].placement, { center: [4.5, -12], size: [0.4, 9], rotationDeg: 15 });
+  t.assert.strictEqual(m.maps.macro.metresPerTile, 30);
+  schemaOk(t, f);
+  refused(t, add(['--decals', `tar_seam:wear:${d}`]), 'G104', 'already has');
+}));

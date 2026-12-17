@@ -192,6 +192,55 @@
        }
       }
      }
+    },
+    "macro": {
+     "type": "object",
+     "required": [
+      "path",
+      "colorSpace",
+      "metresPerTile",
+      "strength"
+     ],
+     "additionalProperties": false,
+     "description": "SOP 04 K7 macro variation (Layout look-apply.js): one grey map laid from above in world xz; albedo *= mix(1, macro * 2, strength). Needs an albedo map.",
+     "properties": {
+      "path": {
+       "type": "string",
+       "pattern": "^resource-pack/v\\d{3}/textures/[a-z0-9_]+-macro\\.png$",
+       "description": "tree key resource_map (mapkind macro), relative to production/look"
+      },
+      "colorSpace": {
+       "const": "linear",
+       "description": "SOP 03 K3: a data map, read raw (0.5 = no change)."
+      },
+      "size": {
+       "type": "integer",
+       "maximum": {
+        "$param": "look.film.map_size",
+        "as": "num"
+       }
+      },
+      "metresPerTile": {
+       "type": "number",
+       "minimum": 10,
+       "maximum": 60,
+       "description": "real size of one macro tile in metres (Layout clamps 10 to 60, default 23)"
+      },
+      "strength": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1,
+       "description": "0 = no change, 1 = albedo x 0..2 (Layout default 0.35)"
+      },
+      "file": {
+       "type": "string",
+       "pattern": "^[a-z0-9_]+-macro\\.png$"
+      },
+      "role": {
+       "const": "macro",
+       "description": "SOP 04 K10: a world-scale grey map; it cannot share the UV-tiled ORM, so G90 does not count it as a loose data map"
+      }
+     }
     }
    }
   },
@@ -469,6 +518,29 @@
      "albedo",
      "swatch"
     ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "maps": {
+      "required": [
+       "macro"
+      ]
+     }
+    },
+    "required": [
+     "maps"
+    ]
+   },
+   "then": {
+    "properties": {
+     "maps": {
+      "required": [
+       "albedo"
+      ]
+     }
+    }
    }
   }
  ]

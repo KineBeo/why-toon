@@ -164,7 +164,7 @@
    "mutant-gen.mjs"
   ],
   "ac_version": "v[0-9]{1,2}",
-  "mapkind": "(albedo|normal|roughness|metalness|wear|grime|curvature|ao)",
+  "mapkind": "(albedo|normal|roughness|metalness|wear|grime|curvature|ao|macro)",
   "decal": "[a-z][a-z0-9_]{1,23}",
   "golden_id": [
    "rick-VS1Z_Q-Klt8",
