@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { parseArgs, context, fail, readJsonOpt, paramNum, param, paramOpt, loadParams, sha256, toolCall } from '../tools/_lib.mjs';
+import { parseArgs, context, fail, readJsonOpt, paramNum, paramRange, param, paramOpt, loadParams, sha256, toolCall } from '../tools/_lib.mjs';
 
 const GATE = 'G7';
 const USAGE = `usage: node look-render.mjs --film <film-root> --shot S<n> --version vNNN [--every 12] [--fps 30]
@@ -62,7 +62,6 @@ const postChain = ['render/mask-pass.mjs'].map((p) => ({ path: p, sha256: sha256
 const maskSrc = fs.readFileSync(path.join(here, 'mask-pass.mjs'), 'utf8');
 const { assertRenderer, assertFrame, assertSharp, assertContact } = await import('./render-assert.mjs');
 const { lapVar, measureMask } = await import('../tools/measure/sharp.mjs');
-const { paramRange } = await import('../tools/_lib.mjs');
 const { writeMasks, encodePng } = await import('./mask-pass.mjs');
 
 // Workaround (root fix: layout lead): the film cleanup removed previs/v3, so core openDemo cannot be used. Same browser, server, READY wait and fatal-error rules, plus a route that
@@ -130,6 +129,7 @@ await page.evaluate((cfg) => {
   window.__lookR = null;
   const proto = D.THREE.WebGLRenderer.prototype, orig = proto.render;
   proto.render = function (...a) { window.__lookR = this; return orig.apply(this, a); };
+  { const prev = D.scene.onBeforeRender; D.scene.onBeforeRender = function (r, ...a) { window.__lookR = r; return prev?.call(this, r, ...a); }; }   // three defines render() per instance, so the prototype patch alone never fires
   const td = HTMLCanvasElement.prototype.toDataURL; window.__lookClean = null;
   HTMLCanvasElement.prototype.toDataURL = function (t, ...r) { if (t === 'image/jpeg' && !window.__lookClean) window.__lookClean = this; return td.call(this, t, ...r); };
   window.__lookB64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
@@ -181,14 +181,14 @@ await page.evaluate(() => window.renderFrame(0));   // one draw so the renderer 
 const snap = await page.evaluate(() => {
   const r = window.__lookR, sc = window.DBG.scene; if (!r) return null;
   const mats = new Map();
-  sc.traverse((o) => { for (const m of [].concat(o.material ?? [])) if (m && !mats.has(m)) { const t = {}; for (const s of ['map', 'emissiveMap', 'sheenColorMap', 'specularColorMap', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'bumpMap', 'displacementMap']) if (m[s]) t[s] = m[s].colorSpace; if (Object.keys(t).length) mats.set(m, { name: m.name ?? '', t }); } });
+  sc.traverse((o) => { for (const m of [].concat(o.material ?? [])) if (m && !mats.has(m)) { const t = {}; for (const s of ['map', 'emissiveMap', 'sheenColorMap', 'specularColorMap', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'bumpMap', 'displacementMap']) if (m[s]) t[s] = m[s].colorSpace; if (Object.keys(t).length) mats.set(m, { name: m.name || `${m.type}@${o.name || o.parent?.name || o.type}[${Object.entries(t).map(([k]) => `${k}:${m[k].constructor.name}${m[k].image?.width ? ` ${m[k].image.width}x${m[k].image.height}` : ''}${m[k].name ? ` ${m[k].name}` : ''}`).join(',')}]`, t }); } });
   const dirs = []; sc.traverse((o) => { if (o.isDirectionalLight) dirs.push(o); });
   const sun = dirs.find((o) => o.userData?.lookKind === 'sun') ?? dirs[0];
-  const sz = r.getSize({ set(a, b) { this.x = a; this.y = b; } , x: 0, y: 0 });
+  const sz = r.getSize(new window.DBG.THREE.Vector2());
   return { toneMapping: r.toneMapping, exposure: r.toneMappingExposure, cs: r.outputColorSpace, w: sz.x, h: sz.y, pr: r.getPixelRatio(), mats: [...mats.values()],
     sun: sun ? { pos: sun.position.toArray(), tg: sun.target.position.toArray(), kelvin: sun.userData?.kelvin ?? null } : null };
 });
-if (!snap) { log.exit_code = 1; await done(1); }
+if (!snap) { console.error(`FAIL ${GATE} ${shot}: renderer not captured after renderFrame(0)`); log.exit_code = 1; await done(1); }
 const sunObj = snap.sun && { isDirectionalLight: true, position: { x: snap.sun.pos[0], y: snap.sun.pos[1], z: snap.sun.pos[2] }, target: { position: { x: snap.sun.tg[0], y: snap.sun.tg[1], z: snap.sun.tg[2] } }, userData: { lookKind: 'sun', kelvin: snap.sun.kelvin ?? rigKelvin } };
 const objs = [...snap.mats.map((m) => ({ material: Object.assign({ name: m.name }, Object.fromEntries(Object.entries(m.t).map(([k, v]) => [k, { colorSpace: v }]))) })), ...(sunObj ? [sunObj] : [])];
 const mock = { toneMapping: snap.toneMapping, toneMappingExposure: snap.exposure, outputColorSpace: snap.cs, getSize: () => ({ x: snap.w, y: snap.h }), getPixelRatio: () => snap.pr };
