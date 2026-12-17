@@ -255,3 +255,7 @@ test('schema-check refuses an unknown schema name', withFilm((t, f) => {
 test('schema-check refuses an unknown flag', withFilm((t, f) => {
   refused(t, run('tools/schema-check.mjs', ['--film', f.root, '--schema', 'rig', '--loose']), ['G2', 'G220']);
 }));
+test('G221 ramp default with no toon file yet passes (Layout default ramp); a named ramp with no toon file fails', withFilm((t, f) => {
+  matFile(f, toonMat()); passed(t, matCheck(f), 'G221');
+  matFile(f, toonMat({ ramp: 'glass' })); const r = matCheck(f); refused(t, r, 'G221'); names(t, r, /ramp/);
+}));

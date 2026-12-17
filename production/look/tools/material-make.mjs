@@ -5,15 +5,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs, context, loadParams, param, paramNum, fail, sha256, writeFileMk, unsignedRecord, toolCall, readJsonOpt } from './_lib.mjs';
 import { loadAsset, meshArea } from './look-load.mjs';
+import { readImage, lin1 } from './measure/_img2.mjs';
 
 const G = 'G215';
 const USAGE = `usage: node material-make.mjs [--film <film-root>] --material <id> --kind asphalt|concrete|brick|plaster|metal|other --version v001 --glb <handoff.glb>
-       --albedo <file> [--normal <file>] [--roughness-map <file>] [--detail <file>] [--scale-m <m per tile>] [--layers 2..4] [--roughness 0.8] [--lods LOD0,LOD1,LOD2 material ids, all equal]
+       --albedo <file> [--normal <file>] [--roughness-map <file>] [--orm <file>] [--detail <file>] [--scale-m <m per tile>] [--layers 2..4] [--roughness 0.8] [--lods LOD0,LOD1,LOD2 material ids, all equal]
+       [--uv-mode triplanar|uv] [--ramp default|<toon ramp>] [--ink] [--distance near|mid|far] [--anisotropy 4..16] [--source-row <PBR database row> | --source-photo <ref id>]
+There is no colour argument: baseColor is the measured mean of the albedo map (SOP 04 K3), so the colour lives in the map (Layout: an albedo map turns baseColor white).
+--orm is one packed map, glTF order r occlusion, g roughness, b metallic (SOP 04 K10); it is written to the roughness slot with packed: true.
 The surface area is measured on the handoff mesh (--glb), never read from a manifest field.
 Over 1 m2: macro variation, detail map and triplanar node are all written (look.film.large_surface_layers = 3). Fewer than look.film.large_surface_min_layers layers: refused.
 With --check (needs only --material --version): re-reads the made material file against the same rules.
 Writes resource-pack/<version>/materials/<material>.json. Exit 0 on pass; exit 1 with "FAIL G215 <reason>".`;
-const a = parseArgs(process.argv.slice(2), { value: ['film', 'material', 'kind', 'version', 'glb', 'albedo', 'normal', 'roughness-map', 'detail', 'scale-m', 'layers', 'roughness', 'lods'], bool: ['check'] }, G, USAGE);
+const a = parseArgs(process.argv.slice(2), { value: ['film', 'material', 'kind', 'version', 'glb', 'albedo', 'normal', 'roughness-map', 'orm', 'detail', 'scale-m', 'layers', 'roughness', 'lods', 'uv-mode', 'ramp', 'distance', 'anisotropy', 'source-row', 'source-photo'], bool: ['check', 'ink'] }, G, USAGE);
 for (const k of a.check ? ['material', 'version'] : ['material', 'kind', 'version', 'glb', 'albedo']) if (!a[k]) fail(G, `needs --${k}`);
 const c = context(a, G);
 const params = loadParams(c);
@@ -79,9 +83,24 @@ const mapTex = (file, space, mapkind) => {
   const size = imageSize(file);
   const dest = c.at('resource_map', { version: a.version, material: a.material, mapkind });
   if (path.resolve(file) !== path.resolve(dest)) { fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.copyFileSync(file, dest); }
-  return { file: path.basename(dest), colorSpace: space, size };
+  return { file: path.basename(dest), path: path.relative(c.laneDir, dest).split(path.sep).join('/'), colorSpace: space, size };
 };
-const givenMaps = [['albedo', a.albedo], ['normal', a.normal], ['roughness', a['roughness-map']], ['detail', a.detail]].filter(([, f]) => f);
+const meanHex = (file) => { // SOP 04 K3: base colour = linear mean of the albedo texels, back to sRGB hex
+  const img = readImage(file, c, G), acc = [0, 0, 0]; let n = 0;
+  for (let i = 0; i < img.rgba.length; i += 4) { for (let k = 0; k < 3; k++) acc[k] += lin1(img.rgba[i + k]); n++; }
+  const srgb = (v) => Math.round(255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055));
+  return '#' + acc.map((v) => srgb(v / n).toString(16).padStart(2, '0')).join('').toUpperCase();
+};
+if (a.orm && a['roughness-map']) fail(G, '--orm and --roughness-map both fill the roughness slot; pass one');
+const uvMode = a['uv-mode'] ?? 'triplanar';
+if (!['triplanar', 'uv'].includes(uvMode)) fail(G, `--uv-mode must be triplanar or uv, got ${uvMode}`);
+const aniso = a.anisotropy === undefined ? 8 : Number(a.anisotropy);
+const anisoLo = paramNum(params, 'look.s04.k08_mipmaps_and_filtering.n1', G), anisoHi = paramNum(params, 'look.s04.k08_mipmaps_and_filtering.n2', G);
+if (!(aniso >= anisoLo && aniso <= anisoHi)) fail(G, `anisotropy ${aniso} is outside ${anisoLo} to ${anisoHi} (SOP 04 K8)`);
+const distance = a.distance ?? 'mid';
+if (!['near', 'mid', 'far'].includes(distance)) fail(G, `--distance must be near, mid or far, got ${distance}`);
+if (a.kind === 'metal' && !a['source-row'] && !a['source-photo']) fail('G82', `metal material ${a.material} needs --source-row or --source-photo (SOP 04 K3)`);
+const givenMaps = [['albedo', a.albedo], ['normal', a.normal], ['roughness', a['roughness-map'] ?? a.orm], ['detail', a.detail]].filter(([, f]) => f);
 const provMaps = {};
 if (givenMaps.length) { // provenance is needed only for a map that is given
   const provFile = readJsonOpt(c.at('resource_provenance', { version: a.version }));
@@ -92,7 +111,7 @@ if (givenMaps.length) { // provenance is needed only for a map that is given
     const e = provArr.find((x) => (x.file ?? x.name) === path.basename(f));
     if (!e) fail('G91', `provenance.json has no entry for ${path.basename(f)}`);
     if (e.source !== 'Poly Haven') fail('G91', `${path.basename(f)} source is "${e.source}", not Poly Haven`);
-    provMaps[slot] = { file: path.basename(f), source: e.source, author: e.author ?? null, licence: e.licence ?? e.license ?? null, url: e.url ?? null };
+    provMaps[slot] = { file: path.basename(f), id: e.id ?? null, source: e.source, author: e.author ?? null, licence: e.licence ?? e.license ?? null, url: e.url ?? null };
   }
 }
 const stack = [{ type: 'macro-variation', scale_m: tileM * 8 }, { type: 'detail-map', map: tex(a.detail ?? a.normal, 'linear'), scale_m: tileM / 4 }, { type: 'triplanar', blend: 4, uv_free: true }, { type: 'grime-mask', scale_m: tileM * 2, strength: 0.15 }].slice(0, layers);
@@ -100,8 +119,11 @@ const mat = {
   id: a.material, made_by: 'material-make', kind: a.kind, version: a.version,
   surface: { area_m2: Number(area.toFixed(3)), measured_on: asset.handoffHash, large },
   layers: stack, layer_count: stack.length,
-  maps: { albedo: mapTex(a.albedo, 'srgb', 'albedo'), normal: mapTex(a.normal, 'linear', 'normal'), roughness: mapTex(a['roughness-map'], 'linear', 'roughness') },
-  tile_m: tileM,
+  baseColor: meanHex(a.albedo), ramp: a.ramp ?? 'default', ink: a.ink === true,
+  maps: Object.fromEntries(Object.entries({ albedo: mapTex(a.albedo, 'srgb', 'albedo'), normal: mapTex(a.normal, 'linear', 'normal'), roughness: a.orm ? { ...mapTex(a.orm, 'linear', 'roughness'), role: 'data', packed: true, channels: { r: 'occlusion', g: 'roughness', b: 'metallic' } } : mapTex(a['roughness-map'], 'linear', 'roughness') }).filter(([, v]) => v)),
+  uv: { mode: uvMode, metresPerTile: tileM },
+  tile_m: tileM, distance, mipmaps: true, anisotropy: aniso,
+  source: a['source-row'] ? { database_row: a['source-row'] } : a['source-photo'] ? { photo: a['source-photo'] } : undefined,
   provenance: { source: 'Poly Haven', maps: provMaps },
   three: { type: 'MeshStandardMaterial', roughness: rough, metalness: a.kind === 'metal' ? 1 : 0, specularIntensity: specMax, dielectric_f0_max: f0Max },
   lods: { LOD0: lods[0], LOD1: lods[1], LOD2: lods[2] },

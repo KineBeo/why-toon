@@ -262,3 +262,38 @@ test('G216 sun-rig with no camera track warns with the shot name and uses the ma
   const c = sunRig(f, 'S4', '--check');
   passed(t, c, 'G216'); t.assert.match(c.out, /WARN G216 S4 has no camera track/);
 }));
+
+// G215 + G221 material-make (step 04 v001): base colour measured from the albedo, map paths, ramp, ink, uv, packed ORM, mipmaps; no null maps
+import fsMM from 'node:fs';
+const mmFilm = (f, name = 'mm_plain') => {
+  const g = f.write('../../m.glb', glb(10));
+  const al = f.write(`../../${name}-albedo.png`, png(8, 8, () => [83, 84, 84]));
+  const orm = f.write(`../../${name}-roughness.png`, png(8, 8, () => [255, 230, 0]));
+  f.write(`resource-pack/${V}/provenance.json`, [`${name}-albedo.png`, `${name}-roughness.png`].map((file) => ({ file, id: 'asphalt_02', source: 'Poly Haven', author: 'x', licence: 'CC0', url: 'https://polyhaven.com/a/asphalt_02' })));
+  return { g, al, orm };
+};
+const mm = (f, x, extra = []) => run('tools/material-make.mjs', ['--film', f.root, '--material', x.name ?? 'mm_plain', '--kind', x.kind ?? 'other', '--version', V, '--glb', x.g, '--albedo', x.al, '--scale-m', '2', ...extra]);
+test('G215 material-make writes the measured base colour, map paths, ramp default, ink false, triplanar uv and a packed ORM; G221 passes with no toon file', withFilm((t, f) => {
+  const x = mmFilm(f);
+  passed(t, mm(f, x, ['--orm', x.orm]), 'G215');
+  const m = JSON.parse(fsMM.readFileSync(path.join(f.root, `production/look/resource-pack/${V}/materials/mm_plain.json`), 'utf8'));
+  t.assert.strictEqual(m.baseColor, '#535454'); t.assert.strictEqual(m.ramp, 'default'); t.assert.strictEqual(m.ink, false);
+  t.assert.deepStrictEqual(m.uv, { mode: 'triplanar', metresPerTile: 2 });
+  t.assert.strictEqual(m.maps.albedo.path, `resource-pack/${V}/textures/mm_plain-albedo.png`);
+  t.assert.strictEqual(m.maps.normal, undefined, 'a map not given is left out, never null');
+  t.assert.deepStrictEqual([m.maps.roughness.packed, m.maps.roughness.channels.g, m.mipmaps, m.anisotropy], [true, 'roughness', true, 8]);
+  passed(t, run('tools/schema-check.mjs', ['--film', f.root, '--schema', 'material', '--version', V, '--material', 'mm_plain']), 'G221');
+  passed(t, run('tools/gate/material-check.mjs', [f.root, 'G90', 'material:mm_plain', V]), 'G90');
+  const r80 = run('tools/measure/albedo.mjs', [f.root, 'G80', 'material:mm_plain', V]);
+  t.assert.match(r80.out, /mean roughness 0\.902/, 'G80 reads the g channel of a packed ORM map (230/255), not occlusion');
+}));
+test('G82 material-make refuses a metal with no database row or photo (SOP 04 K3)', withFilm((t, f) => {
+  const x = mmFilm(f, 'mm_metal');
+  refused(t, mm(f, { ...x, name: 'mm_metal', kind: 'metal' }, ['--scale-m', '1']), 'G82', 'source-row');
+}));
+test('G215 material-make refuses anisotropy outside the SOP 04 K8 band', withFilm((t, f) => {
+  refused(t, mm(f, mmFilm(f), ['--anisotropy', '32']), 'G215', 'anisotropy');
+}));
+test('G215 material-make refuses --orm and --roughness-map together', withFilm((t, f) => {
+  const x = mmFilm(f); refused(t, mm(f, x, ['--orm', x.orm, '--roughness-map', x.orm]), 'G215', 'both');
+}));

@@ -25,6 +25,7 @@ export function findFilmSource() {
 }
 
 // mutate(params) may edit the copied params.json in place before it is written.
+export const TEST_MATERIALS = ['asphalt_02', 'brick_wall_001', 'concrete_pavement', 'metal_plate', 'painted_plaster_wall', 'wall', 'mm_metal', 'mm_plain'];
 export function mkFilm({ mutate } = {}) {
   const src = findFilmSource();
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'look-test-film-'));
@@ -34,6 +35,8 @@ export function mkFilm({ mutate } = {}) {
   const filmTree = JSON.parse(fs.readFileSync(path.join(src, 'production/look/tree.json'), 'utf8'));
   const canon = JSON.parse(fs.readFileSync(TEMPLATE_PATH, 'utf8'));
   const enums = Object.fromEntries(Object.entries(filmTree.variables).filter(([k, v]) => ['asset', 'shot', 'material'].includes(k) && Array.isArray(v)));
+  // the material ids the tests write stay valid whatever the film lists (the film enum changed at step 04 v001)
+  enums.material = [...new Set([...(enums.material ?? []), ...TEST_MATERIALS])];
   fs.writeFileSync(path.join(lane, 'tree.json'), JSON.stringify(buildFilmTree(canon, enums)));
   const params = JSON.parse(fs.readFileSync(path.join(src, 'production/look/params.json'), 'utf8'));
   mutate?.(params);

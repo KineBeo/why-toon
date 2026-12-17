@@ -39,7 +39,8 @@ if (G === 'G80') {
     lines.push(`metalness ${metal}`);
     if (Math.min(Math.abs(metal), Math.abs(1 - metal)) > tol) bad.push(`${id} metalness ${metal} is not within ${tol} of 0 or 1`);
   }
-  const rm = tex('roughness'), meanRough = rm ? mean(rm.map(([r]) => r / 255)) : rough;
+  const rm = tex('roughness'), rch = m.maps?.roughness?.packed ? Math.max(0, ['r', 'g', 'b'].findIndex((k) => m.maps.roughness.channels?.[k] === 'roughness')) : 0; // packed ORM: read the roughness channel
+  const meanRough = rm ? mean(rm.map((px) => px[rch] / 255)) : rough;
   if (typeof meanRough === 'number') {
     lines.push(`mean roughness ${f3(meanRough)}`);
     if (meanRough < rMin) bad.push(`${id} mean roughness ${f3(meanRough)} is under ${rMin} (look.film.rough_min)`);
