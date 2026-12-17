@@ -18,9 +18,9 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs, context, fail, readJsonOpt, paramNum, paramRange, param, paramOpt, loadParams, sha256, toolCall } from '../tools/_lib.mjs';
 
 const GATE = 'G7';
-const USAGE = `usage: node look-render.mjs --film <film-root> --shot S<n> --version vNNN [--every 12 | --frame <n>] [--fps 30] [--greycard]
+const USAGE = `usage: node look-render.mjs --film <film-root> --shot S<n> --version vNNN [--every 12 | --frame <n>] [--fps 30] [--greycard] [--plate]
 Renders the sampled frames of one shot with their id, depth and light passes, and writes render-log.json. Exit 0 pass, 3 on a render assert refusal, 1 on any other FAIL.`;
-const args = parseArgs(process.argv.slice(2), { value: ['film', 'shot', 'version', 'every', 'frame', 'fps'], bool: ['greycard'] }, GATE, USAGE);
+const args = parseArgs(process.argv.slice(2), { value: ['film', 'shot', 'version', 'every', 'frame', 'fps'], bool: ['greycard', 'plate'] }, GATE, USAGE);
 toolCall('look-render.mjs', process.argv.slice(2));
 const { shot, version } = args;
 if (!shot || !version) fail(GATE, 'needs --shot and --version');
@@ -90,6 +90,8 @@ const { pageURL } = await import(pathToFileURL(path.join(process.env.LEMO_LIB, '
 const { createRequire } = await import('node:module');
 const { chromium } = await import(pathToFileURL(createRequire(libPage).resolve('playwright-core')).href).then((m) => m.default ?? m);
 requireDemo(worldDir);
+// one render at a time on the machine (run-lock.mjs): taken before the browser starts and before the hold move, so a second run never moves this run's frames
+{ const { acquireRunLock } = await import('./run-lock.mjs'); if (!acquireRunLock()) fail(GATE, 'another look-render held the machine lock for 10 minutes'); }
 const { port } = await server();
 const browser = await chromium.launch({ executablePath: EXE, args: ARGS });
 const browserCtx = await browser.newContext({ viewport: { width: 480, height: 854 }, deviceScaleFactor: 1 });
@@ -158,6 +160,7 @@ await page.evaluate((cfg) => {
       if (!(o.isMesh || o.isSkinnedMesh || o.isInstancedMesh) || o.userData.lookId) return;
       const chain = []; let top = o; for (let p = o; p && p !== sc; p = p.parent) { chain.push(p.name || ''); top = p; }
       const names = chain.join('/'); const mat = [].concat(o.material)[0]; let id, cls;
+      let layChar = null; for (let p = o; p && p !== sc && !layChar; p = p.parent) if (p.userData?.lookClass === 'character' && !p.userData.lookId) layChar = p;
       const mn = (mat?.name ?? '') + ' ' + names, key = (top.name || top.uuid.slice(0, 8)), hero = cfg.hero.find((h) => new RegExp(`(^|[^a-z])${h}([^a-z]|$)`, 'i').test(names));
       if (mat?.uniforms?.top && mat?.uniforms?.bot) { id = 'sky'; cls = 'sky'; }
       else if (/grey-?card|gray-?card/i.test(mn)) { id = 'greycard'; cls = 'greycard'; }
@@ -165,6 +168,7 @@ await page.evaluate((cfg) => {
       else if (/(^|[^a-z])(text|label|caption)([^a-z]|$)/i.test(mn)) { id = 'text:' + key; cls = 'text'; }
       else if (o.isSkinnedMesh || /(^|[^a-z])(face|eye|eyes|mouth|brow)([^a-z]|$)/i.test(names)) {
         if (/(^|[^a-z])(face|eye|eyes|mouth|brow)([^a-z]|$)/i.test(names)) { id = 'face:' + key; cls = 'face'; } else { id = 'character:' + key; cls = 'character'; } }
+      else if (layChar) { id = 'character:' + (layChar.name || layChar.uuid.slice(0, 8)); cls = 'character'; }   // a cast rig root Layout's look-apply tagged character (take-posed rigs are not skinned meshes)
       else if (hero) { const sw = cfg.swatchKeys.find((k) => k === hero || k.startsWith(hero + '-')); id = 'hero:' + (sw ?? hero); cls = cfg.accent.includes(hero.toLowerCase()) ? 'accent' : 'hero'; if (!sw) window.__lookNoSwatch = (window.__lookNoSwatch ?? new Set()).add(hero); }
       else if (/accent/i.test(mn) || cfg.accent.some((w) => new RegExp(`(^|[^a-z])${w}s?([^a-z]|$)`, 'i').test(names))) { id = 'accent:' + key; cls = 'accent'; }
       else if (CAR.test(names)) { const m = names.match(CAR); id = m[2].toLowerCase() + '-' + key; cls = 'near'; }
@@ -246,7 +250,7 @@ const b64 = (s) => new Uint8Array(Buffer.from(s, 'base64'));
 const CAR_ID = /^(car|taxi|bus|truck|van)([-:]|$)/;
 let stopped = 0; const presentClasses = new Set(), noSwatch = new Set();
 for (const f of sample) {
-  const r = await page.evaluate(async ({ f, maskSrc, maskClear, rigSunDir }) => {
+  const r = await page.evaluate(async ({ f, maskSrc, maskClear, rigSunDir, wantPlate }) => {
     window.__lookClean = null;
     await window.renderFrame(f);   // the Stuttgart world wraps renderFrame as async (film.js: await W.prepare, then the original): the jpeg export only happens after the await
     const cv = window.__lookClean; if (!cv) throw new Error('no clean canvas captured');
@@ -260,13 +264,21 @@ for (const f of sample) {
       window.__lookMP = mod.createMaskPass(D.THREE, window.__lookR, D.scene, D.camera, { width: 480, height: 854, sunDir: [d.x, d.y, d.z], clear: maskClear });
     }
     const p = window.__lookMP.render();
-    return { w: cv.width, h: cv.height, png, rgba: window.__lookB64(new Uint8Array(rgba.buffer)), id: window.__lookB64(p.id), depth: window.__lookB64(p.depth), light: window.__lookB64(p.light), ids: p.ids, contacts: (() => { try { return window.__lookContacts(f); } catch (e) { return { error: String(e.message) }; } })(), noSwatch: [...(window.__lookNoSwatch ?? [])] };
-  }, { f, maskSrc, maskClear, rigSunDir });
+    // --plate (G247 halo.mjs): the same frame again with every character, face and contact-blob object hidden, the post chain unchanged. visible is pinned to
+    // false with a property for the whole plate render, because renderFrame poses the cast again and post passes (fixp face key) read the rig visibility first.
+    let plate = null;
+    if (wantPlate) { const hide = []; window.DBG.scene.traverse((o) => { if (['character', 'face', 'contact'].includes(o.userData.lookClass)) hide.push([o, o.visible]); });
+      for (const [o] of hide) Object.defineProperty(o, 'visible', { configurable: true, get: () => false, set: () => {} });
+      try { window.__lookClean = null; await window.renderFrame(f); const pc = window.__lookClean; if (!pc) throw new Error('no plate canvas captured'); plate = pc.toDataURL('image/png').split(',')[1]; }
+      finally { for (const [o, v] of hide) { delete o.visible; o.visible = v; } await window.renderFrame(f); } }
+    return { plate, w: cv.width, h: cv.height, png, rgba: window.__lookB64(new Uint8Array(rgba.buffer)), id: window.__lookB64(p.id), depth: window.__lookB64(p.depth), light: window.__lookB64(p.light), ids: p.ids, contacts: (() => { try { return window.__lookContacts(f); } catch (e) { return { error: String(e.message) }; } })(), noSwatch: [...(window.__lookNoSwatch ?? [])] };
+  }, { f, maskSrc, maskClear, rigSunDir, wantPlate: !!args.plate });
   if (r.w !== 480 || r.h !== 854) { console.error(`FAIL G233 clean canvas is ${r.w}x${r.h}, review size is 480x854`); log.exit_code = 3; await done(3); }
   const frame = pad(f), data = b64(r.rgba), passes = { id: b64(r.id), depth: b64(r.depth), light: b64(r.light), ids: r.ids };
   try { await writeMasks({ outDir: path.dirname(out.masks), shot: path.basename(out.masks), frame, width: 480, height: 854, passes, skyMax }); }
   catch (e) { if (!/^FAIL G7/.test(e.message)) throw e; console.error(e.message); stopped++; log.frames_stopped = stopped; continue; }
   fs.writeFileSync(path.join(out.frames, `${frame}.png`), Buffer.from(r.png, 'base64'));
+  if (r.plate) { const pp = c.at('frame_png_plate', { version, shot, frame }); fs.mkdirSync(path.dirname(pp), { recursive: true }); fs.writeFileSync(pp, Buffer.from(r.plate, 'base64')); }
   for (const rec of r.ids) presentClasses.add(rec.class);
   for (const h of r.noSwatch) noSwatch.add(h);
   const count = new Map(); for (let i = 0; i < 480 * 854; i++) { const k = (passes.id[i * 4] << 16) | (passes.id[i * 4 + 1] << 8) | passes.id[i * 4 + 2]; if (k) count.set(k, (count.get(k) ?? 0) + 1); }

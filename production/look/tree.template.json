@@ -10,7 +10,7 @@
   "gate": "G[0-9]{1,4}",
   "date": "[0-9]{4}-[0-9]{2}-[0-9]{2}",
   "run": "run[0-9]{2}",
-  "step": "(0[0-9]|10)",
+  "step": "(0[0-9]|10|halo)",
   "lightmode": "(camera|world|neutral|rig)",
   "tex": "(albedo|normal|rough)",
   "timestamp": "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}-[0-9]{2}-[0-9]{2}-[0-9]{3}Z",
@@ -107,6 +107,7 @@
    "saturation.mjs",
    "set-match.mjs",
    "shadow-hue.mjs",
+   "halo.mjs",
    "shadow.mjs",
    "sharp.mjs",
    "texel.mjs",
@@ -785,6 +786,13 @@
      "G193"
     ]
    },
+   "frame_png_plate": {
+    "path": "frames/{version}/{shot}/plate/{frame}.png",
+    "step": "09",
+    "gates": [
+     "G247"
+    ]
+   },
    "frame_png_grade_off": {
     "path": "frames/{version}/{shot}/grade-off/{frame}.png",
     "step": "09",
@@ -866,6 +874,13 @@
     "gates": [
      "G6",
      "G7"
+    ]
+   },
+   "hold_frame_png_plate": {
+    "path": "hold/{timestamp}/frames-{version}-{shot}/plate/{frame}.png",
+    "step": "09",
+    "gates": [
+     "G247"
     ]
    },
    "hold_frame_png_greycard": {
