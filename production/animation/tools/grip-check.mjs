@@ -11,8 +11,12 @@ export const qrot = (q, v) => { const [x, y, z, w] = q, t = mul(cross([x, y, z],
 export const qinv = (q) => [-q[0], -q[1], -q[2], q[3]];
 const PROP_FILE = { clip: 'clipboard', pen_e: 'pen', pen_b: 'pen' };
 // local box of a prop: lo, hi in the prop frame (clipboard: origin at the right grip, board toward +x, +z out of the paper; pen: +z along the pen)
+// props built as production models: the size the model report measured (glTF frame, origin at the base centre)
+const PROP_MODEL = { barrier_1: 'production/assets/models/road/barrier-1/v001/report.json', barrier_2: 'production/assets/models/road/barrier-2/v001/report.json' };
 export function propBox(T, id) {
-  const name = PROP_FILE[id]; if (!name) throw new FailClosed(`no box known for prop ${id} (add it to PROP_FILE)`);
+  if (PROP_MODEL[id]) { const fp = path.join(T.film, PROP_MODEL[id]); if (!fs.existsSync(fp)) throw new FailClosed(`prop model report missing: ${fp}`); const s = J(fp).size_m;
+    if (!s || !(s.width_x > 0 && s.height_y > 0 && s.depth_z > 0)) throw new FailClosed(`prop model report has no size_m: ${fp}`); return { lo: [-s.width_x / 2, 0, -s.depth_z / 2], hi: [s.width_x / 2, s.height_y, s.depth_z / 2] }; }
+  const name = PROP_FILE[id]; if (!name) throw new FailClosed(`no box known for prop ${id} (add it to PROP_FILE or PROP_MODEL)`);
   const fp = path.join(T.film, 'preprod/previs/stage/props', `${name}.json`); if (!fs.existsSync(fp)) throw new FailClosed(`prop asset missing: ${fp}`);
   const d = J(fp).dims;
   if (name === 'clipboard') return { lo: [0, -d.height.m / 2, 0], hi: [d.width.m, d.height.m / 2, d.thickness.m] };
