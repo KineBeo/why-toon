@@ -32,7 +32,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (!img) fail(gate, `cannot read board image ${board}`);
   const s = warmShare(img.rgb, img.w * img.h);
   if (s > max) fail(gate, `board warm share ${s.toFixed(2)} % is above ${max} % (look.pyr.moodboard_warm_share_max)`);
-  const bad = Object.entries(readJsonOpt(c.at('style_refs', { version }))?.photos ?? {}).filter(([, p]) => (p.tags ?? []).some((t) => /^(evening|sunset)$/i.test(t))).map(([id]) => id);
+  const refsFile = c.at('style_refs', { version }), refs = readJsonOpt(refsFile);
+  if (!refs || typeof refs !== 'object' || Array.isArray(refs)) fail(gate, `missing or unreadable refs.json ${refsFile}`);
+  const bad = Object.entries(refs.photos ?? {}).filter(([, p]) => (p.tags ?? []).some((t) => /^(evening|sunset)$/i.test(t))).map(([id]) => id);
   if (bad.length) fail(gate, `photos tagged evening or sunset: ${bad.join(' ')}`);
   pass(gate, `board warm share ${s.toFixed(2)} % <= ${max} %, 0 photos tagged evening or sunset`);
 }

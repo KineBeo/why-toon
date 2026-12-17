@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Golden reference measure (SOP 01 K5 K6, G32). One method for the golden videos and for our own frames, so the numbers compare.
-// Method id GOLDEN-M1: video -> 1 frame per second -> scaled to 480x854 (bicubic) -> 8-bit encoded RGB. Per frame:
+// Method id GOLDEN-M1: video -> 1 frame per second -> scaled to cover 480x854 (scale=480:854:force_original_aspect_ratio=increase, bicubic) and centre-cropped to 480x854 -> 8-bit encoded RGB. Per frame:
 //   lumaStd   std of 8-bit Rec.709 luma (0.2126 R + 0.7152 G + 0.0722 B) over the frame
 //   lapVar    variance of the 3x3 Laplacian [0 1 0; 1 -4 1; 0 1 0] of 8-bit luma, interior pixels
 //   meanSat   mean HSV saturation (0..1) over all pixels
@@ -9,7 +9,7 @@
 // A frame with lumaStd < 5 (black or fade) is skipped. Per video and over all videos: min, median, max of each scalar; hue bins give the median per bin.
 // Usage:
 //   node golden.mjs measure --film <film-root> --version vNNN        writes golden.json at tree key style_golden from the videos at style_golden_video
-//   node golden.mjs frames <a.png> [b.png ...]                       prints the same numbers for our PNG frames (any size is scaled by the caller; our frames are 480x854)
+//   node golden.mjs frames <a.png> [b.png ...]                       prints the same numbers for our PNG frames (a PNG that is not 480x854 is refused, never scaled)
 // Library: import { measureRgb, summarize, METHOD } from './golden.mjs'.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,7 +19,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs, context, fail } from '../_lib.mjs';
 import { decodePng } from './_img.mjs';
 
-export const METHOD = { id: 'GOLDEN-M1', tool: 'tools/measure/golden.mjs', sample: '1 frame per second', size: '480x854', encoding: '8-bit encoded RGB, Rec.709 luma weights', skip: 'frame with luma std < 5', edge_floor: 5, hue_bins: 12 };
+export const METHOD = { id: 'GOLDEN-M1', tool: 'tools/measure/golden.mjs', sample: '1 frame per second', size: '480x854', scale: 'scale=480:854:force_original_aspect_ratio=increase,crop=480:854 (cover, centre crop, no stretch)', encoding: '8-bit encoded RGB, Rec.709 luma weights', skip: 'frame with luma std < 5', edge_floor: 5, hue_bins: 12 };
 const W = 480, H = 854, SKIP_STD = 5, EDGE_FLOOR = 5;
 
 export function measureRgb(rgb, w, h) {
@@ -58,7 +58,7 @@ export function summarize(frames) {
 }
 
 export function videoFrames(file, gate = 'G32') {
-  const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', `fps=1,scale=${W}:${H}:flags=bicubic`, '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 30 });
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', `fps=1,scale=${W}:${H}:force_original_aspect_ratio=increase:flags=bicubic,crop=${W}:${H}`, '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 30 });
   if (r.status !== 0) fail(gate, `ffmpeg failed on ${file}: ${String(r.stderr).slice(0, 200)}`);
   const sz = W * H * 3, out = [];
   for (let o = 0; o + sz <= r.stdout.length; o += sz) out.push(measureRgb(r.stdout.subarray(o, o + sz), W, H));
@@ -71,7 +71,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const cmd = process.argv[2];
   if (cmd === 'frames') {
     if (!a._.length) fail('G32', 'frames needs at least one PNG');
-    const m = a._.map((f) => { const img = decodePng(f, 'G32'); const rgb = Buffer.alloc(img.w * img.h * 3); for (let i = 0; i < img.w * img.h; i++) { rgb[i * 3] = img.data[i * 4]; rgb[i * 3 + 1] = img.data[i * 4 + 1]; rgb[i * 3 + 2] = img.data[i * 4 + 2]; } return measureRgb(rgb, img.w, img.h); });
+    const m = a._.map((f) => { const img = decodePng(f, 'G32'); if (img.w !== W || img.h !== H) fail('G32', `${f} is ${img.w}x${img.h}, frames mode needs ${W}x${H}; it is not scaled`); const rgb = Buffer.alloc(img.w * img.h * 3); for (let i = 0; i < img.w * img.h; i++) { rgb[i * 3] = img.data[i * 4]; rgb[i * 3 + 1] = img.data[i * 4 + 1]; rgb[i * 3 + 2] = img.data[i * 4 + 2]; } return measureRgb(rgb, img.w, img.h); });
     console.log(JSON.stringify({ method: METHOD, frames: m.map((x, i) => ({ file: a._[i], ...x })) }, null, 1));
   } else if (cmd === 'measure') {
     if (!/^v\d{3}$/.test(a.version ?? '')) fail('G32', 'needs --version vNNN');

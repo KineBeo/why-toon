@@ -2,13 +2,15 @@
 // Run: node --test tests/ref-gates.test.mjs
 import { test } from 'node:test';
 import fs from 'node:fs';
-import { mkFilm, run, refused, passed, findFilmSource } from './fixtures/scratch.mjs';
+import { mkFilm, run, refused, passed, findFilmSource, LOOK } from './fixtures/scratch.mjs';
 import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
+const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 
 const REAL = `${findFilmSource()}/production/look/style-frames/v001`;
 const have = fs.existsSync(`${REAL}/refs.json`);
-const mk = (edit = {}) => {
-  const film = mkFilm();
+const mk = (edit = {}, mutate) => {
+  const film = mkFilm({ mutate });
   const refs = JSON.parse(fs.readFileSync(`${REAL}/refs.json`, 'utf8')), lt = JSON.parse(fs.readFileSync(`${REAL}/looktarget.json`, 'utf8')), g = JSON.parse(fs.readFileSync(`${REAL}/golden.json`, 'utf8'));
   let bible = fs.readFileSync(`${REAL}/visual-bible.md`, 'utf8'), src = fs.readFileSync(`${REAL}/moodboard/sources.md`, 'utf8');
   edit.refs?.(refs); edit.lt?.(lt); edit.g?.(g); if (edit.bible) bible = edit.bible(bible); if (edit.src) src = edit.src(src);
@@ -62,7 +64,13 @@ test('G40 no status entry, a review status and an approval with no hash are refu
   refused(t, gate(f, 'G40'), 'G40', 'NOT APPROVED: status.json has no entry for v001');
   f.write('status.json', { versions: { v001: { status: 'review' } }, history: [] }); refused(t, gate(f, 'G40'), 'G40', 'v001 is review');
   f.write('status.json', { versions: { v001: { status: 'approved' } }, history: [] }); refused(t, gate(f, 'G40'), 'G40', 'without a signoffHash');
-  f.write('status.json', { versions: { v001: { status: 'approved', approvedBy: 'kai', signoffHash: 'a'.repeat(64) } }, history: [] }); passed(t, gate(f, 'G40'), 'G40');
+  f.write('status.json', { versions: { v001: { status: 'approved', approvedBy: 'kai', signoffHash: 'a'.repeat(64) } }, history: [] });
+  refused(t, gate(f, 'G40'), 'G40', 'no readable sign-off copy'); // a hand-written hash with no sign-off copy
+  const sheet = 'sheet bytes', entry = { message_id: 'm1', version: 'v001', quote: 'ok', at: '2026-12-17T10:00:00Z', sheet_sha256: sha(sheet) };
+  f.write('pins.json', { signoffs_copy: f.p('signoffs.json') }); f.write('signoffs.json', { entries: [entry] }); f.write('review/sheets/10-v001.png', sheet);
+  refused(t, gate(f, 'G40'), 'G40', 'matches no sign-off entry'); // a hand-written hash beside a real copy
+  f.write('status.json', { versions: { v001: { status: 'approved', approvedBy: 'kai', signoffHash: sha(JSON.stringify(entry)) } }, history: [] }); passed(t, gate(f, 'G40'), 'G40');
+  f.write('review/sheets/10-v001.png', 'another sheet'); refused(t, gate(f, 'G40'), 'G40', 'matches no sheet');
   f.cleanup();
 });
 test('G230 a warm board and an evening tag are refused; the real board passes', skip, (t) => {
@@ -82,4 +90,53 @@ test('golden measure: one PNG measured twice gives equal numbers, and the number
   t.assert.ok(m.lumaStd > 40 && m.lumaStd < 70, `luma std ${m.lumaStd}`);
   t.assert.ok(m.meanSat < 0.01);
   f.cleanup();
+});
+
+// review findings of PR #35
+const mkWith = (mutate, edit = {}) => mk(edit, mutate);
+test('G34 reads the nominal sun from value and the tolerance from the marker; a params text with no number fails', skip, (t) => {
+  const near = mk({ lt: (l) => { l.sunElevation = 29.5; } });
+  passed(t, gate(near, 'G34', 'material:asphalt_02'), 'G34'); near.cleanup();
+  const far = mk({ lt: (l) => { l.sunElevation = 31; } });
+  refused(t, gate(far, 'G34', 'material:asphalt_02'), 'G34', 'sunElevation 31 is more than 2 deg from look.film.sun_elevation 28'); far.cleanup();
+  const wide = mkWith((p) => { p.look['film.sun_elevation'].value_text = '28 deg, tolerance +-5'; }, { lt: (l) => { l.sunElevation = 32; } });
+  passed(t, gate(wide, 'G34', 'material:asphalt_02'), 'G34'); wide.cleanup();
+  const nothing = mkWith((p) => { p.look['film.sun_elevation'] = { value: 'sunny', value_text: 'sunny' }; });
+  refused(t, gate(nothing, 'G34', 'material:asphalt_02'), 'G34', 'look.film.sun_elevation is not a number'); nothing.cleanup();
+});
+test('G27 and G31 a missing sources.md or visual-bible.md is a FAIL, not a stack trace', skip, (t) => {
+  const a = mk(); fs.rmSync(a.p('style-frames/v001/moodboard/sources.md'));
+  const ra = gate(a, 'G27'); refused(t, ra, 'G27', 'missing sources.md'); t.assert.doesNotMatch(ra.out, /at .*\(node:/); a.cleanup();
+  const b = mk(); fs.rmSync(b.p('style-frames/v001/visual-bible.md'));
+  const rb = gate(b, 'G31'); refused(t, rb, 'G31', 'missing visual-bible.md'); t.assert.doesNotMatch(rb.out, /at .*\(node:/); b.cleanup();
+});
+test('G230 a missing or corrupt refs.json is a FAIL', skip, (t) => {
+  const a = mk(); fs.rmSync(a.p('style-frames/v001/refs.json'));
+  refused(t, run('tools/measure/moodboard-warm.mjs', [a.root, 'G230', 'film:all', 'v001']), 'G230', 'missing or unreadable refs.json'); a.cleanup();
+  const b = mk(); fs.writeFileSync(b.p('style-frames/v001/refs.json'), '{ not json');
+  refused(t, run('tools/measure/moodboard-warm.mjs', [b.root, 'G230', 'film:all', 'v001']), 'G230', 'missing or unreadable refs.json'); b.cleanup();
+});
+test('G31 a pillar ends at the next heading of level 1 to 3, and the error names the real P number', skip, (t) => {
+  const g = mk({ bible: (b) => b.replace(/(### P3\b[^\n]*\n)[\s\S]*?(?=### P4)/, '$1\n## Notes\nTest: this test line belongs to a later section, not to the pillar\n\n') });
+  refused(t, gate(g, 'G31'), 'G31', 'pillar P3 has no "Test:" line'); g.cleanup();
+  const h = mk({ bible: (b) => b.replace(/### P2\b/, '### P7').replace(/^(### P7\b[^\n]*\n)[\s\S]*?(?=### P3)/m, '$1\nno test here\n\n') });
+  refused(t, gate(h, 'G31'), 'G31', 'pillar P7 has no "Test:" line'); h.cleanup();
+});
+test('golden frames refuses a PNG that is not 480x854', (t) => {
+  const f = mkFilm(), png = f.p('small.png');
+  execFileSync('magick', ['-size', '100x100', 'gradient:#202020-#e0e0e0', png]);
+  refused(t, run('tools/measure/golden.mjs', ['frames', png]), 'G32', 'is 100x100, frames mode needs 480x854'); f.cleanup();
+});
+test('golden video scale covers 480x854 and crops; METHOD says so', (t) => {
+  const f = mkFilm(), v = f.p('wide.mp4');
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc=size=608x1080:rate=1:duration=2', '-pix_fmt', 'yuv420p', v]);
+  const out = execFileSync(process.execPath, ['--input-type=module', '-e', `import { videoFrames, METHOD } from '${LOOK}/tools/measure/golden.mjs'; const fr = videoFrames('${v}'); console.log(JSON.stringify({ n: fr.length, scale: METHOD.scale }));`], { encoding: 'utf8' });
+  const j = JSON.parse(out); t.assert.ok(j.n >= 1); t.assert.match(j.scale, /force_original_aspect_ratio=increase,crop=480:854/); f.cleanup();
+});
+test('G27 counts table rows past the header and separator rows, whatever the cell text', skip, (t) => {
+  const n = Object.keys(JSON.parse(fs.readFileSync(`${REAL}/refs.json`, 'utf8')).photos).length;
+  const f = mk({ src: () => ['| image | source |', '|:--|--:|', ...Array.from({ length: n }, (_, i) => `| file-${i} | x |`)].join('\n') });
+  passed(t, gate(f, 'G27'), 'G27'); f.cleanup();
+  const g = mk({ src: () => ['| image | source |', '| --- | --- |', ...Array.from({ length: n + 1 }, (_, i) => `| file-${i} | x |`)].join('\n') });
+  refused(t, gate(g, 'G27'), 'G27', `sources.md has ${n + 1} rows for ${n} images`); g.cleanup();
 });
