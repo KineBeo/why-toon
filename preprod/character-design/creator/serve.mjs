@@ -93,6 +93,13 @@ export function shotsOf(filmId, sceneOverride = null) {
     const versions = vers.filter(v => file(v, 'model.glb') && file(v, 'lod-1.glb')).map(v => ({ ver: v, status: st(v)?.status || null, passed: passed(st(v)), lod1: file(v, 'lod-1.glb'), sockets: file(v, 'sockets.json') }));
     vehicles[name] = { versions, newest, newestStatus: st(newest)?.status || null, passed: ok ? { ver: ok, glb: file(ok, 'model.glb'), lod2: file(ok, 'lod-2.glb'), sockets: file(ok, 'sockets.json') } : null };
   }
+  const models = [], md = path.join(F.root, 'production/assets/models');
+  const dirsOf = d => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name).sort() : [];
+  for (const g of dirsOf(md)) for (const a of dirsOf(path.join(md, g))) {
+    const dir = path.join(md, g, a), v = dirsOf(dir).filter(x => /^v\d+$/.test(x) && fs.existsSync(path.join(dir, x, 'lod-1.glb'))).sort().pop(); if (!v) continue;
+    let h = 0; try { h = readJson(path.join(dir, v, 'report.json')).size_m?.height_y || 0; } catch {}
+    models.push({ group: g, name: a, ver: v, lod1: `production/assets/models/${g}/${a}/${v}/lod-1.glb`, height: h });
+  }
   const shots = [];
   for (const [id, scene] of Object.keys(sceneCars(F, MAP.data, MAP.fallback).ranges).map(id => [id, sceneOf(id)])) {
     const C = sceneCars(F, MAP.data, scene), [f0, f1] = C.ranges[id], L = laneOf(scene), sid = id.toLowerCase(), cl = L.lists[sid] && fs.existsSync(path.join(F.root, L.lists[sid])) ? readJson(path.join(F.root, L.lists[sid])) : null;
@@ -102,7 +109,7 @@ export function shotsOf(filmId, sceneOverride = null) {
     for (const r of cl?.recast || []) if (r && r.character && chars.has(r.character)) chars.get(r.character).recast = r;
     shots.push({ id, f0, f1, scene, sceneUrl: url && `${url}${scene}/`, chars: [...chars.values()], extras: (cl?.extras || []).length, cars: C.inShot[id], hero: heroOf(scene) });
   }
-  return { film: F.id, url, map: fs.existsSync(mf) ? PLAYER_MAP : null, scenePolicy: sceneOverride ? 'override' : one ? 'prefer' : 'per-shot', fps: sceneCars(F, MAP.data, MAP.fallback).fps, shots, vehicles };
+  return { film: F.id, url, data: MAP.data, models, map: fs.existsSync(mf) ? PLAYER_MAP : null, scenePolicy: sceneOverride ? 'override' : one ? 'prefer' : 'per-shot', fps: sceneCars(F, MAP.data, MAP.fallback).fps, shots, vehicles };
 }
 export function exportCast(filmId, cast, base, view = null) {   // filmId: the selected film; none = the core's casts/creator as before the picker
   const F = filmId ? filmOf(filmId) : null, dir = F ? F.exportDir : path.join(CHAR, 'casts/creator'), viewDir = F ? path.join(dir, 'views') : path.join(HERE, 'views'); fs.mkdirSync(dir, { recursive: true });

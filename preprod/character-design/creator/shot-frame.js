@@ -3,7 +3,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-const SP = window.SP = { ready: false, error: null, stat: { fps: 0, ms: 0, x: 0, playing: false }, onFrame: null,
+const SP = window.SP = { ready: false, error: null, shot: new URLSearchParams(location.hash.slice(1)).get('shot'), stat: { fps: 0, ms: 0, x: 0, playing: false }, onFrame: null,
   snapshot(w = 192) { if (!R) return null; draw(S.x); const src = R.domElement, h = Math.round(w * src.height / src.width), c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(src, 0, 0, w, h); return c.toDataURL('image/jpeg', 0.72); } };
 let R = null, G = null, WR = null;
 const S = { light: true, x: 0, f0: 0, f1: 1, fps: 30, playing: false, speed: 1, loop: true, cam: 'shot', hidden: new Set(), onion: { on: false, n: 3, id: null }, dirty: true, resetOrbit: false };
@@ -188,7 +188,7 @@ function tick(now) {
 }
 
 SP.api = {
-  info: () => ({ chars: Object.keys(CHARS), extras: EXTRAS.length, cars: CARS.length, glbs: GLBS.map(g => g.url.replace(/^.*\/production\//, 'production/')), w: R.domElement.width, h: R.domElement.height, pixelRatio: R.getPixelRatio() }),
+  info: () => ({ chars: Object.keys(CHARS), extras: EXTRAS.length, cars: CARS.length, carKinds: CARS.map(g => g.name), glbs: GLBS.map(g => g.url.replace(/^.*\/production\//, 'production/')), w: R.domElement.width, h: R.domElement.height, pixelRatio: R.getPixelRatio() }),
   setShot(f0, f1, fps) { RAYS.clear(); S.f0 = f0; S.f1 = f1; S.fps = fps || 30; if (S.frozen !== f0 + '-' + f1 && new URLSearchParams(location.search).get('freeze') === '1') { S.frozen = f0 + '-' + f1; SP.frozen = freezeStatic(f0, f1); } S.x = f0; S.dirty = true; if (S.cam === 'orbit') S.resetOrbit = true; },
   seek(x) { S.x = Math.max(S.f0, Math.min(S.f1 - 1, x)); S.dirty = true; },
   step(d) { S.playing = false; this.seek(Math.round(S.x) + d); },
@@ -218,14 +218,19 @@ SP.api = {
 };
 
 try {
-  if (!window.SP_SCENE) throw new Error('no scene: shot-frame.html#scene=<scene folder url>');
-  await import(new URL('scene.js', window.SP_SCENE).href);
-  if (!window.READY || !window.DBG || !window.WORLD_RENDER || !R) throw new Error('the scene did not expose DBG / WORLD_RENDER / READY, or has no post chain');
-  G = window.DBG; WR = window.WORLD_RENDER; R.setPixelRatio(1);
+  const HP = new URLSearchParams(location.hash.slice(1)), STAGE = HP.get('shot') ? await (await import('./acting-scene.js')).build(HP.get('film'), HP.get('shot')) : null;
+  if (STAGE) { R = STAGE.renderer; G = STAGE.G; WR = STAGE.render; }
+  else {
+    if (!window.SP_SCENE) throw new Error('no scene: shot-frame.html#scene=<scene folder url> or #film=<id>&shot=<S1>');
+    await import(new URL('scene.js', window.SP_SCENE).href);
+    if (!window.READY || !window.DBG || !window.WORLD_RENDER || !R) throw new Error('the scene did not expose DBG / WORLD_RENDER / READY, or has no post chain');
+    G = window.DBG; WR = window.WORLD_RENDER;
+  }
+  R.setPixelRatio(1);
   document.documentElement.style.setProperty('--ar', `${R.domElement.width}/${R.domElement.height}`);
   oc = new THREE.PerspectiveCamera(); controls = new OrbitControls(oc, R.domElement); controls.enableDamping = true; controls.enabled = false;
   controls.addEventListener('change', () => { S.dirty = true; });
-  SP.R = R; SP.G = G; collect(); if (ACTING) pruneToActing(); await setLod(true); cacheDownRays();
+  SP.R = R; SP.G = G; collect(); if (ACTING && !STAGE) pruneToActing(); await setLod(true); cacheDownRays();
   await R.compileAsync?.(G.scene, G.camera);
   SP.ready = true; requestAnimationFrame(tick);
 } catch (e) { SP.error = String(e && e.stack || e); console.error(e); }
