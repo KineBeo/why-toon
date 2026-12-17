@@ -184,13 +184,16 @@ SP.api = {
   resetCam() { if (S.cam === 'orbit') S.resetOrbit = true; S.dirty = true; },
   onion(o) { Object.assign(S.onion, o); S.dirty = true; },
   async light(on) { S.light = on; await setLod(on); S.dirty = true; },
-  frameActing(id, view = '3/4') {
-    const c = CHARS[id] || Object.values(CHARS)[0]; if (!c || !controls) return false;
-    G.setState(S.x); c.root.updateMatrixWorld(true);
-    const b = new THREE.Box3().setFromObject(c.root); if (b.isEmpty()) return false;
-    const ctr = b.getCenter(new THREE.Vector3()), r = Math.max(0.35, b.getBoundingSphere(new THREE.Sphere()).radius);
+  frameActing(ids, view = '3/4') {
+    if (!controls) return false;
+    ids = (Array.isArray(ids) ? ids : ids ? [ids] : []).filter(i => CHARS[i]); if (!ids.length) ids = Object.keys(CHARS);
+    if (!ids.length) return false;
+    G.setState(S.x); const box = new THREE.Box3(), bb = new THREE.Box3();
+    for (const i of ids) { CHARS[i].root.updateMatrixWorld(true); bb.setFromObject(CHARS[i].root); if (!bb.isEmpty()) box.union(bb); }
+    if (box.isEmpty()) return false;
+    const ctr = box.getCenter(new THREE.Vector3()), r = Math.max(0.35, box.getBoundingSphere(new THREE.Sphere()).radius);
     const yaw = { front: 0, side: Math.PI / 2, '3/4': Math.PI / 5, top: 0 }[view] ?? Math.PI / 5, pitch = view === 'top' ? 1.35 : view === '3/4' ? 0.22 : 0.12;
-    const f = new THREE.Vector3(0, 0, 1).applyQuaternion(c.root.getWorldQuaternion(new THREE.Quaternion())).setY(0).normalize().applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+    const f = new THREE.Vector3(0, 0, 1).applyQuaternion(CHARS[ids[0]].root.getWorldQuaternion(new THREE.Quaternion())).setY(0).normalize().applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
     f.y = Math.tan(pitch); f.normalize();
     oc.fov = G.camera.fov; oc.aspect = G.camera.aspect; oc.near = 0.05; oc.far = 2000; oc.updateProjectionMatrix();
     const vf = THREE.MathUtils.degToRad(oc.fov) / 2, hf = Math.atan(Math.tan(vf) * oc.aspect), d = r / Math.sin(Math.min(vf, hf)) * 1.08;
