@@ -3,8 +3,7 @@
 // Built set: the folders of the Asset publish area that hold a vNNN folder with a model.glb (id = the folder name above vNNN). Visible set: the union of shots of the visible list file.
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseArgs, context, fail, readJson, paramNum } from './_lib.mjs';
-import { verdict } from './_t2.mjs';
+import { parseArgs, context, fail, readJson, paramNum, verdict } from './_lib.mjs';
 
 const G = 'G63';
 const USAGE = `usage: node built-list-diff.mjs [--film <root>] [--tree <rel>] --version v001 [--visible <rel>] [--assets <rel>]

@@ -6,15 +6,26 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { parseArgs, context, fail, readJson, paramNum, sha256 } from './_lib.mjs';
-import { collectPins, acKeyTableSha, gateCount, validateParams, hashOfPin } from './_t2.mjs';
+import { parseArgs, context, fail, readJson, paramNum, sha256, collectPins, acKeyTableSha, gateCount, validateParams, hashOfPin, receiptsDigest } from './_lib.mjs';
 
 const G = 'G29';
 const USAGE = `usage: node sign-verify.mjs [--film <root>] [--tree <rel>] [--pins <file>] [--draft]
+       node sign-verify.mjs [--film <root>] [--tree <rel>] --receipts <receipts file>
 Verifies the signed pins file (tree key pins). --draft verifies an unsigned draft (a --pins file written by pins-propose) for equality only and prints DRAFT.
+--receipts verifies a render-entry receipts file: its signature equals the digest of its receipts and signoffs.jsonl holds {"receipts_sha256":"<signature>"} (render-entry --check calls this).
 Exit 0 and "PASS G29 ..." on pass; exit 1 and "FAIL G29 <path> <reason>" on a difference with no later signoff, an unsigned pins file, a params.json off schema or a failing AC check.`;
-const a = parseArgs(process.argv.slice(2), { value: ['film', 'tree', 'pins'], bool: ['draft'] }, G, USAGE);
+const a = parseArgs(process.argv.slice(2), { value: ['film', 'tree', 'pins', 'receipts'], bool: ['draft'] }, G, USAGE);
 const c = context(a, G);
+if (a.receipts) {
+  const r = readJson(a.receipts, G, 'receipts file');
+  const sig = receiptsDigest(r);
+  if (r.signature !== sig) fail(G, `receipts signature ${r.signature} is not the digest ${sig} of their content`);
+  const sf = c.at('signoffs');
+  const lines = fs.existsSync(sf) ? fs.readFileSync(sf, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
+  if (!lines.some((s) => s.receipts_sha256 === sig)) fail(G, 'signoffs.jsonl has no tester entry for these receipts');
+  console.log(`PASS ${G} receipts signed by the tester, ${(r.receipts ?? []).length} receipts`);
+  process.exit(0);
+}
 const coreLayout = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const params = readJson(c.at('params'), G, 'params.json');
 const allowed = paramNum(params, 'layout.t2.pins', G);

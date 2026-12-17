@@ -3,8 +3,7 @@
 // Adapted from the animation turnover check. The allowed finding count is params key layout.s00.k03_deps_pinned.
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseArgs, context, fail, readJson, paramNum, sha256 } from './_lib.mjs';
-import { verdict } from './_t2.mjs';
+import { parseArgs, context, fail, readJson, paramNum, sha256, verdict } from './_lib.mjs';
 
 const USAGE = `usage: node deps-pin.mjs [--film <root>] [--tree <rel>] --gate G14 --version v001 [--need-status wip|review|approved]
 Pins come from deps.json ("pins" array: role, path, sha256, optional approval_ref). --need-status makes the lane status of --version equal that state.

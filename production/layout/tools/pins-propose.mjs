@@ -3,8 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseArgs, context, fail, sha256 } from './_lib.mjs';
-import { collectPins, acKeyTableSha, gateCount } from './_t2.mjs';
+import { parseArgs, context, fail, sha256, collectPins, acKeyTableSha, gateCount } from './_lib.mjs';
 
 const G = 'G29';
 const USAGE = `usage: node pins-propose.mjs [--film <root>] [--tree <rel>] [--out <file>]  (default out: tree key pins_unsigned)

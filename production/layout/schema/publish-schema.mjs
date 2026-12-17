@@ -2,8 +2,7 @@
 // G159 (G16 G154 read the same file): schema over the published manifest: required keys, every input hash equals its file, frame in/out of each shot equals the locked cut frames. Tier 2, static.
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseArgs, context, fail, readJson, paramNum, sha256 } from '../tools/_lib.mjs';
-import { previsShots, verdict } from '../tools/_t2.mjs';
+import { parseArgs, context, fail, readJson, paramNum, sha256, previsShots, verdict } from '../tools/_lib.mjs';
 
 const G = 'G159';
 const USAGE = `usage: node publish-schema.mjs [--film <root>] [--tree <rel>] --version v001

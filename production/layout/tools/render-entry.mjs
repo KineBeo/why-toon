@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // G87: the only render entry point. It loads the asserts module named by tree key render_asserts and runs it on every frame, always: there is no flag,
 // env var or option that skips it (an unknown flag is refused, no env var is read). Each frame gets a receipt (frame, assert ids, frame sha256).
-// A receipt written here is unsigned; --check passes only when the tester signature verifies (sign-verify.mjs, tier 2, not built yet: until it exists --check never passes) and there is one receipt per frame of the shot in the locked previs.
+// A receipt written here is unsigned; --check passes only when the tester signature verifies (sign-verify.mjs --receipts: the signature is the digest of the receipts and signoffs.jsonl holds it) and there is one receipt per frame of the shot in the locked previs.
 // asserts module: export const assertIds = [...]; export function run({ shot, frame, png }) -> { failures: [{ id, message }] }
 // renderer module: export async function renderFrame({ shot, frame }) -> Buffer (png bytes)
 import fs from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 import { parseArgs, context, fail, sha256, writeFileMk, readJson, toolCall, lockedPrevis, shotFrames } from './_lib.mjs';
 
 const G = 'G87';
@@ -30,10 +31,8 @@ if (a.check) {
   for (const x of list) if (!x.assert_ids?.length || !x.frame_sha256) fail(G, `frame ${x.frame} has no assert ids or hash`);
   if (list.length !== want.length || list.some((x, i) => x.frame !== want[i])) fail(G, `${list.length} receipts for ${want.length} frames of ${a.shot}: every frame needs one receipt`);
   if (!r.signed || !r.signature) fail(G, 'receipts are unsigned: the tester must re-render a sample and sign (a builder receipt never passes)');
-  const verifier = new URL('./sign-verify.mjs', import.meta.url);
-  if (!fs.existsSync(verifier)) fail(G, 'the tester signature cannot be verified: the signature tool (sign-verify.mjs, tier 2) does not exist yet, so receipts are refused');
-  const mod = await import(verifier.href);
-  if (typeof mod.verifyReceipts !== 'function' || !mod.verifyReceipts(r)) fail(G, 'the tester signature does not verify');
+  const v = spawnSync('node', [fileURLToPath(new URL('./sign-verify.mjs', import.meta.url)), '--film', c.filmRoot, ...(a.tree ? ['--tree', a.tree] : []), '--receipts', receiptPath], { encoding: 'utf8' });
+  if (v.status !== 0) fail(G, `the tester signature does not verify: ${(v.stderr || v.stdout).trim().split('\n').pop()}`);
   console.log(`PASS ${G} ${list.length} receipts signed`);
   process.exit(0);
 }

@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { makeFilm, CAMS } from '../fixture.mjs';
 
 const RENDERER = "export async function renderFrame({ frame }) { return Buffer.from('png' + frame); }\n";
@@ -51,5 +52,11 @@ test('render-entry: a run() that returns nothing is refused; --check needs one r
   assert.equal(run('render-entry.mjs', args(FRAMES_S1.join(','))).status, 0);
   r = check(); assert.equal(r.status, 1); assert.match(r.stderr, /FAIL G87 receipts are unsigned/);
   sign({ signed: true, signature: 'any-non-empty-string' });
-  r = check(); assert.equal(r.status, 1); assert.match(r.stderr, /FAIL G87 .*sign-verify.mjs.*does not exist yet/);
+  r = check(); assert.equal(r.status, 1); assert.match(r.stderr, /FAIL G87 the tester signature does not verify: .*receipts signature any-non-empty-string is not the digest/);
+  const x = JSON.parse(fs.readFileSync(rp, 'utf8'));
+  const digest = crypto.createHash('sha256').update(JSON.stringify({ version: x.version, shot: x.shot, receipts: x.receipts })).digest('hex');
+  sign({ signed: true, signature: digest });
+  r = check(); assert.equal(r.status, 1); assert.match(r.stderr, /FAIL G87 the tester signature does not verify: .*no tester entry/);
+  w('production/layout/signoffs.jsonl', JSON.stringify({ receipts_sha256: digest }) + '\n');
+  r = check(); assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /PASS G87 7 receipts signed/);
 });

@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 // G83 (G71 G72 G73 G79 G80 G147 read the same file): schema over the published cameras file: one camera per shot, keys position, target, fov, height, pitch only; a noise, breath or pan key is named. Tier 2, static.
 import fs from 'node:fs';
-import { parseArgs, context, fail, readJson, paramNum } from '../tools/_lib.mjs';
-import { previsShots, isVec3, verdict } from '../tools/_t2.mjs';
+import { parseArgs, context, fail, readJson, paramNum, previsShots, isVec3, verdict } from '../tools/_lib.mjs';
 
 const G = 'G83';
 const USAGE = `usage: node camera-schema.mjs [--film <root>] [--tree <rel>] --version v001 [--shots S1,S2,...]

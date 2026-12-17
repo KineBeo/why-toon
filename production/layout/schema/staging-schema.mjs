@@ -2,8 +2,7 @@
 // G105: schema over the published staging file: every mark has start, end, reach and speed; reach and speed stay under their caps. Tier 2, static.
 // Caps come from params: layout.t1.reach_envelope (times rest limb length) and layout.t1.root_speed_cap (m/s); an unset cap fails closed.
 import fs from 'node:fs';
-import { parseArgs, context, fail, readJson, paramNum } from '../tools/_lib.mjs';
-import { verdict } from '../tools/_t2.mjs';
+import { parseArgs, context, fail, readJson, paramNum, verdict } from '../tools/_lib.mjs';
 
 const G = 'G105';
 const USAGE = `usage: node staging-schema.mjs [--film <root>] [--tree <rel>] --version v001

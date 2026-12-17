@@ -4,8 +4,9 @@
 // node params-from-ac.mjs <AC.md> <params.json> --write|--check
 // node params-from-ac.mjs <AC.md> --expect <key prefix> [--got N]   prints "expected N, got M"; N = keys under the prefix that hold a value
 import fs from 'node:fs';
+import { fail } from './_lib.mjs';
 
-const fail = (why) => { console.error(`FAIL G2 ${why}`); process.exit(1); };
+const G = 'G2';
 const MADE = 'acceptance-criteria/AC-layout.md lane-keys table by tools/params-from-ac.py; never hand-edit; value null = unset, FAILs its gate closed';
 
 // A number keeps its Python spelling (1.0, 1e-09) so the bytes equal the stand-in's.
@@ -40,7 +41,7 @@ const plain = (v) => (v instanceof Num ? v.n : v);
 export function keysFromAc(text) {
   const lines = text.split('\n');
   const start = lines.findIndex((l) => l.startsWith('| Key | Value | Unit | Bound | Source |'));
-  if (start < 0) fail('key table header not found');
+  if (start < 0) fail(G, 'key table header not found');
   const opens = {};
   for (const l of lines) {
     const m = l.match(/^- Open (S\d\d\.Q\d+)/);
@@ -50,7 +51,7 @@ export function keysFromAc(text) {
   for (const l of lines.slice(start + 2)) {
     if (!l.startsWith('|')) break;
     const cells = l.trim().replace(/^\||\|$/g, '').split('|').map((x) => x.trim());
-    if (cells.length !== 5) fail(`row with ${cells.length} cells: ${l.slice(0, 60)}`);
+    if (cells.length !== 5) fail(G, `row with ${cells.length} cells: ${l.slice(0, 60)}`);
     const key = cells[0].replace(/^`|`$/g, '');
     const e = { value: parseValue(cells[1]), unit: cells[2], bound: cells[3], source: cells[4] };
     if (e.value === null) e.open = (opens[key] ?? []).join(', ') || (cells[4].includes('Open item') ? 'Kai (Open item)' : 'measured by G28');
@@ -66,22 +67,22 @@ const take = (k) => { const i = argv.indexOf(k); if (i < 0) return undefined; co
 const expect = take('--expect'), got = take('--got');
 const write = argv.includes('--write'), check = argv.includes('--check');
 const [acPath, paramsPath] = argv.filter((x) => !x.startsWith('--'));
-if (!acPath || (expect === undefined && (!paramsPath || write === check))) fail('usage: params-from-ac.mjs <AC.md> <params.json> --write|--check, or <AC.md> --expect <prefix> [--got N]');
-if (!fs.existsSync(acPath)) fail(`AC file missing: ${acPath}`);
+if (!acPath || (expect === undefined && (!paramsPath || write === check))) fail(G, 'usage: params-from-ac.mjs <AC.md> <params.json> --write|--check, or <AC.md> --expect <prefix> [--got N]');
+if (!fs.existsSync(acPath)) fail(G, `AC file missing: ${acPath}`);
 const keys = keysFromAc(fs.readFileSync(acPath, 'utf8'));
 const n = Object.keys(keys).length;
-if (!n) fail('the AC holds 0 keys');
+if (!n) fail(G, 'the AC holds 0 keys');
 const noSource = Object.entries(keys).filter(([, v]) => !v.source).map(([k]) => k);
-if (noSource.length) fail(`keys without source: ${noSource.join(', ')}`);
+if (noSource.length) fail(G, `keys without source: ${noSource.join(', ')}`);
 if (expect !== undefined) {
   const N = Object.entries(keys).filter(([k, v]) => k.startsWith(expect) && v.value !== null).length;
-  if (!N) fail(`expected 0 keys under ${expect}: an empty set FAILs`);
+  if (!N) fail(G, `expected 0 keys under ${expect}: an empty set FAILs`);
   console.log(`expected ${N}${got !== undefined ? `, got ${got}` : ''}`);
-  if (got !== undefined && Number(got) !== N) fail(`expected ${N}, got ${got}`);
+  if (got !== undefined && Number(got) !== N) fail(G, `expected ${N}, got ${got}`);
   process.exit(0);
 }
 if (check) {
-  if (!fs.existsSync(paramsPath)) fail(`params file missing: ${paramsPath}`);
+  if (!fs.existsSync(paramsPath)) fail(G, `params file missing: ${paramsPath}`);
   const have = JSON.parse(fs.readFileSync(paramsPath, 'utf8')).keys ?? {};
   const bad = [];
   for (const [k, v] of Object.entries(keys)) {
@@ -89,7 +90,7 @@ if (check) {
     else if (JSON.stringify([plain(v.value), v.unit, v.bound, v.source, v.open ?? null]) !== JSON.stringify([have[k].value, have[k].unit, have[k].bound, have[k].source, have[k].open ?? null])) bad.push(`${k} differs from the AC`);
   }
   for (const k of Object.keys(have)) if (!(k in keys)) bad.push(`extra ${k} not in the AC`);
-  if (bad.length) { for (const b of bad.slice(0, 40)) console.error(`MISMATCH ${b}`); fail(`${bad.length} params keys differ from the AC`); }
+  if (bad.length) { for (const b of bad.slice(0, 40)) console.error(`MISMATCH ${b}`); fail(G, `${bad.length} params keys differ from the AC`); }
   console.log(`PASS G2 ${n} keys equal the AC`);
   process.exit(0);
 }

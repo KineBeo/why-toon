@@ -21,7 +21,7 @@ export function makeFilm() {
     core: { root: L, templates: { tool: 'tools/{tool_file}' } },
   });
   w(`${L}/params.json`, { keys: Object.fromEntries(Object.entries(KEYS).map(([k, v]) => [k, { value: v, unit: 'count', bound: 'ceiling', source: 'house rule' }])) });
-  w('preprod/previs.json', { W: 480, H: 854, A: { cam: [0, 1, 2, 3].map((i) => ({ pos: [i, 2, 3], target: [0, 0, 0], focalMm: 35 })), segs: [0, 0, 1, 1], segIds: ['S1', 'S2'] } });
+  w('preprod/previs.json', { FPS: 30, W: 480, H: 854, A: { cam: [0, 1, 2, 3].map((i) => ({ pos: [i, 2, 3], target: [0, 0, 0], focalMm: 35 })), segs: [0, 0, 1, 1], segIds: ['S1', 'S2'] } });
   w('production/assets/models/car/v001/model.glb', 'glb');
   const prev = fs.readFileSync(path.join(film, 'preprod/previs.json'));
   w(`${L}/deps.json`, { pins: [{ role: 'previs, camera contract', path: 'preprod/previs.json', sha256: sha(prev) }, { role: 'car', path: 'production/assets/models/car/v001/model.glb', sha256: sha('glb'), approval_ref: 'production/assets/approvals/car.json' }] });
