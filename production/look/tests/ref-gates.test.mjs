@@ -32,11 +32,11 @@ test('G27 a photo with no licence is refused', skip, (t) => {
   refused(t, gate(f, 'G27'), 'G27', 'has no licence'); f.cleanup();
 });
 test('G30 one photo for a material fails the floor of 2; nine fails the ceiling of 8', skip, (t) => {
-  const one = mk({ refs: (r) => { r.materials.metal_plate = r.materials.metal_plate.slice(0, 1); } });
-  passed(t, gate(mk(), 'G30', 'material:metal_plate'), 'G30');
-  refused(t, gate(one, 'G30', 'material:metal_plate'), 'G30', 'metal_plate has 1 reference photos, needs 2 to 8'); one.cleanup();
-  const nine = mk({ refs: (r) => { const ids = Object.keys(r.photos); r.materials.metal_plate = ids.slice(0, 9); } });
-  refused(t, gate(nine, 'G30', 'material:metal_plate'), 'G30', 'has 9 reference photos'); nine.cleanup();
+  const one = mk({ refs: (r) => { r.materials.metal = r.materials.metal.slice(0, 1); } });
+  passed(t, gate(mk(), 'G30', 'material:metal'), 'G30');
+  refused(t, gate(one, 'G30', 'material:metal'), 'G30', 'metal has 1 reference photos, needs 2 to 8'); one.cleanup();
+  const nine = mk({ refs: (r) => { const ids = Object.keys(r.photos); r.materials.metal = ids.slice(0, 9); } });
+  refused(t, gate(nine, 'G30', 'material:metal'), 'G30', 'has 9 reference photos'); nine.cleanup();
 });
 test('G31 two pillars and a pillar with no Test line are refused', skip, (t) => {
   const two = mk({ bible: (b) => b.replace(/### P3[\s\S]*?(?=### P4)/, '').replace(/### P4[\s\S]*?(?=## Where)/, '') });
@@ -53,11 +53,11 @@ test('G32 one golden source and a median above the max are refused', skip, (t) =
   passed(t, gate(mk(), 'G32'), 'G32');
 });
 test('G34 a missing hex, a roughness min above max, an unknown photo id and a wrong sun are refused', skip, (t) => {
-  passed(t, gate(mk(), 'G34', 'material:asphalt_02'), 'G34');
-  const a = mk({ lt: (l) => { delete l.materials.asphalt_02.hex; } }); refused(t, gate(a, 'G34', 'material:asphalt_02'), 'G34', 'asphalt_02 has no colour hex'); a.cleanup();
-  const b = mk({ lt: (l) => { l.materials.asphalt_02.roughness = { min: 0.9, max: 0.5 }; } }); refused(t, gate(b, 'G34', 'material:asphalt_02'), 'G34', 'roughness needs min and max'); b.cleanup();
-  const c = mk({ lt: (l) => { l.materials.asphalt_02.photos = ['no-such-photo']; } }); refused(t, gate(c, 'G34', 'material:asphalt_02'), 'G34', 'photo id no-such-photo'); c.cleanup();
-  const d = mk({ lt: (l) => { l.sunElevation = 45; } }); refused(t, gate(d, 'G34', 'material:asphalt_02'), 'G34', 'sunElevation 45 is more than 2 deg'); d.cleanup();
+  passed(t, gate(mk(), 'G34', 'material:asphalt'), 'G34');
+  const a = mk({ lt: (l) => { delete l.materials.asphalt.hex; } }); refused(t, gate(a, 'G34', 'material:asphalt'), 'G34', 'asphalt has no colour hex'); a.cleanup();
+  const b = mk({ lt: (l) => { l.materials.asphalt.roughness = { min: 0.9, max: 0.5 }; } }); refused(t, gate(b, 'G34', 'material:asphalt'), 'G34', 'roughness needs min and max'); b.cleanup();
+  const c = mk({ lt: (l) => { l.materials.asphalt.photos = ['no-such-photo']; } }); refused(t, gate(c, 'G34', 'material:asphalt'), 'G34', 'photo id no-such-photo'); c.cleanup();
+  const d = mk({ lt: (l) => { l.sunElevation = 45; } }); refused(t, gate(d, 'G34', 'material:asphalt'), 'G34', 'sunElevation 45 is more than 2 deg'); d.cleanup();
 });
 test('G40 a version with no reviewer verdict of the step 01 sheet is NOT APPROVED (AC-look v8; valid and planted verdicts in verdict.test.mjs)', skip, (t) => {
   const f = mk();
@@ -89,13 +89,13 @@ test('golden measure: one PNG measured twice gives equal numbers, and the number
 const mkWith = (mutate, edit = {}) => mk(edit, mutate);
 test('G34 reads the nominal sun from value and the tolerance from the marker; a params text with no number fails', skip, (t) => {
   const near = mk({ lt: (l) => { l.sunElevation = 29.5; } });
-  passed(t, gate(near, 'G34', 'material:asphalt_02'), 'G34'); near.cleanup();
+  passed(t, gate(near, 'G34', 'material:asphalt'), 'G34'); near.cleanup();
   const far = mk({ lt: (l) => { l.sunElevation = 31; } });
-  refused(t, gate(far, 'G34', 'material:asphalt_02'), 'G34', 'sunElevation 31 is more than 2 deg from look.film.sun_elevation 28'); far.cleanup();
+  refused(t, gate(far, 'G34', 'material:asphalt'), 'G34', 'sunElevation 31 is more than 2 deg from look.film.sun_elevation 28'); far.cleanup();
   const wide = mkWith((p) => { p.look['film.sun_elevation'].value_text = '28 deg, tolerance +-5'; }, { lt: (l) => { l.sunElevation = 32; } });
-  passed(t, gate(wide, 'G34', 'material:asphalt_02'), 'G34'); wide.cleanup();
+  passed(t, gate(wide, 'G34', 'material:asphalt'), 'G34'); wide.cleanup();
   const nothing = mkWith((p) => { p.look['film.sun_elevation'] = { value: 'sunny', value_text: 'sunny' }; });
-  refused(t, gate(nothing, 'G34', 'material:asphalt_02'), 'G34', 'look.film.sun_elevation is not a number'); nothing.cleanup();
+  refused(t, gate(nothing, 'G34', 'material:asphalt'), 'G34', 'look.film.sun_elevation is not a number'); nothing.cleanup();
 });
 test('G27 and G31 a missing sources.md or visual-bible.md is a FAIL, not a stack trace', skip, (t) => {
   const a = mk(); fs.rmSync(a.p('style-frames/v001/moodboard/sources.md'));

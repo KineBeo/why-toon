@@ -289,7 +289,7 @@ test('G215 material-make writes the measured base colour, map paths, ramp defaul
 }));
 test('G82 material-make refuses a metal with no database row or photo (SOP 04 K3)', withFilm((t, f) => {
   const x = mmFilm(f, 'mm_metal');
-  refused(t, mm(f, { ...x, name: 'mm_metal', kind: 'metal' }, ['--scale-m', '1']), 'G82', 'source-row');
+  refused(t, mm(f, { ...x, name: 'mm_metal', kind: 'metal' }, ['--scale-m', '0.5']), 'G82', 'source-row');
 }));
 test('G215 material-make refuses anisotropy outside the SOP 04 K8 band', withFilm((t, f) => {
   refused(t, mm(f, mmFilm(f), ['--anisotropy', '32']), 'G215', 'anisotropy');

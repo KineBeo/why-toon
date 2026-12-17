@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Mean saturation (HSV, 0 to 1) of mask regions. G53: accent mean >= n1 x set mean, set mean inside n2 to n3 (shot). G163: character mean within n1 x to n2 x of the set mean (shot).
 // The set is every identified pixel that is not sky, not character and not accent.
-import { measureBegin, pn, loadFrames, loadPasses, classMask, idMask, count, hueSat, f2, shotOf, verdict, sizeCheck, mean } from './_img.mjs';
+import { fail, measureBegin, pn, loadFrames, loadPasses, classMask, idMask, count, hueSat, f2, shotOf, verdict, sizeCheck, mean } from './_img.mjs';
 
 const b = measureBegin('saturation.mjs', ['G53', 'G163'], 'scope shot:S1.');
 const shot = shotOf(b.val, b.gate), fails = [];

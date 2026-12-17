@@ -221,6 +221,21 @@ test('G221 more decals than film.decal_max fails on decals (SOP 05 K7)', withFil
   const r = matCheck(f); refused(t, r, 'G221'); names(t, r, /decals/);
 }));
 
+test('G221 a decal with a world placement passes (one rectangle, no repeat)', withFilm((t, f) => {
+  const d = { ...toonMat().decals[0], placement: { center: [12.5, -4], size: [6, 4], rotationDeg: 90 } };
+  f.write(`toon/${V}/toon.json`, toon()); matFile(f, toonMat({ decals: [d] })); passed(t, matCheck(f), 'G221');
+}));
+test('G221 a decal placement with a zero size fails on placement', withFilm((t, f) => {
+  const d = { ...toonMat().decals[0], placement: { center: [0, 0], size: [0, 4] } };
+  f.write(`toon/${V}/toon.json`, toon()); matFile(f, toonMat({ decals: [d] }));
+  const r = matCheck(f); refused(t, r, 'G221'); names(t, r, /placement/);
+}));
+test('G221 a decal placement with no center fails on placement', withFilm((t, f) => {
+  const d = { ...toonMat().decals[0], placement: { size: [2, 2] } };
+  f.write(`toon/${V}/toon.json`, toon()); matFile(f, toonMat({ decals: [d] }));
+  const r = matCheck(f); refused(t, r, 'G221'); names(t, r, /placement|center/);
+}));
+
 // G212 assignment: asset id, mesh name or Stuttgart zone to material id, per-shot overrides
 const assign = (over = {}) => ({ version: V, default: { assets: { taxi: 'metal_plate' }, meshes: { 'facade-north': 'painted_plaster_wall' }, zones: { asphalt: 'asphalt_02', brick: 'brick_wall_001' } }, shots: { S4: { zones: { asphalt: 'concrete_pavement' } } }, ...over });
 const assignCheck = (f) => check(f, 'assignment');

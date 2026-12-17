@@ -369,6 +369,39 @@
       "minimum": 0,
       "maximum": 1,
       "description": "SOP 05 K7: decal opacity 0 to 1."
+     },
+     "placement": {
+      "type": "object",
+      "description": "Optional: one world rectangle, no repeat (Layout wires it). center [x, z] and size [w, d] in metres, rotationDeg about the up axis.",
+      "required": [
+       "center",
+       "size"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "center": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+       },
+       "size": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       },
+       "rotationDeg": {
+        "type": "number",
+        "minimum": -360,
+        "maximum": 360
+       }
+      }
      }
     }
    }
