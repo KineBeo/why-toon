@@ -1,0 +1,155 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "look/assignment.schema.json",
+ "title": "assignment/<version>/assignment.json (tree key assignment_map, step 05): asset id, mesh name or Stuttgart world zone to material id, with optional per-shot overrides (G212)",
+ "$defs": {
+  "material": {
+   "type": "string",
+   "pattern": "^[a-z0-9_]+$",
+   "description": "material id: resource-pack/<version>/materials/<id>.json (tree key material_file); schema-check tests that it is a film material"
+  },
+  "target": {
+   "type": "object",
+   "minProperties": 1,
+   "additionalProperties": false,
+   "properties": {
+    "assets": {
+     "type": "object",
+     "description": "SOP 05 K1: asset id (tree variable asset) to material id",
+     "propertyNames": {
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+     },
+     "additionalProperties": {
+      "$ref": "#/$defs/material"
+     }
+    },
+    "meshes": {
+     "type": "object",
+     "description": "SOP 05 K1: glTF mesh or slot name to material id; wins over assets",
+     "propertyNames": {
+      "minLength": 1
+     },
+     "additionalProperties": {
+      "$ref": "#/$defs/material"
+     }
+    },
+    "zones": {
+     "type": "object",
+     "description": "SOP 05 K1 + K2: Stuttgart world ZONE name (production/assets/places/stuttgart/v001/film.js ZONE) to material id",
+     "propertyNames": {
+      "enum": [
+       "wall",
+       "plaster",
+       "stone",
+       "brick",
+       "roof",
+       "frame",
+       "wood",
+       "metal",
+       "leaf",
+       "bark",
+       "asphalt",
+       "paving",
+       "kerb",
+       "ground",
+       "grass",
+       "water",
+       "fabric",
+       "concrete",
+       "sign",
+       "marking",
+       "rubber",
+       "gravel"
+      ]
+     },
+     "additionalProperties": {
+      "$ref": "#/$defs/material"
+     }
+    }
+   }
+  }
+ },
+ "type": "object",
+ "required": [
+  "version",
+  "default"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "version": {
+   "type": "string",
+   "pattern": "^v\\d{3}$"
+  },
+  "default": {
+   "type": "object",
+   "minProperties": 1,
+   "additionalProperties": false,
+   "properties": {
+    "assets": {
+     "type": "object",
+     "description": "SOP 05 K1: asset id (tree variable asset) to material id",
+     "propertyNames": {
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+     },
+     "additionalProperties": {
+      "$ref": "#/$defs/material"
+     }
+    },
+    "meshes": {
+     "type": "object",
+     "description": "SOP 05 K1: glTF mesh or slot name to material id; wins over assets",
+     "propertyNames": {
+      "minLength": 1
+     },
+     "additionalProperties": {
+      "$ref": "#/$defs/material"
+     }
+    },
+    "zones": {
+     "type": "object",
+     "description": "SOP 05 K1 + K2: Stuttgart world ZONE name (production/assets/places/stuttgart/v001/film.js ZONE) to material id",
+     "propertyNames": {
+      "enum": [
+       "wall",
+       "plaster",
+       "stone",
+       "brick",
+       "roof",
+       "frame",
+       "wood",
+       "metal",
+       "leaf",
+       "bark",
+       "asphalt",
+       "paving",
+       "kerb",
+       "ground",
+       "grass",
+       "water",
+       "fabric",
+       "concrete",
+       "sign",
+       "marking",
+       "rubber",
+       "gravel"
+      ]
+     },
+     "additionalProperties": {
+      "$ref": "#/$defs/material"
+     }
+    }
+   },
+   "description": "SOP 05 K1 K2: the film-wide map. Lookup order: meshes, then assets, then zones."
+  },
+  "shots": {
+   "type": "object",
+   "description": "SOP 05 K1 + SOP 09: per-shot overrides, same shape, merged over default for that shot only",
+   "propertyNames": {
+    "pattern": "^S(10|[1-9])$"
+   },
+   "additionalProperties": {
+    "$ref": "#/$defs/target"
+   }
+  }
+ }
+}

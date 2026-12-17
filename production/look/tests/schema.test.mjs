@@ -2,7 +2,7 @@
 // Each fault is planted in a copy of an otherwise plausible file; the refusal output must name the planted field, so a refusal for another reason does not count.
 // Run: node --test tests/schema.test.mjs   (writes only into os.tmpdir())
 import { test } from 'node:test';
-import { mkFilm, run, refused } from './fixtures/scratch.mjs';
+import { mkFilm, run, refused, passed } from './fixtures/scratch.mjs';
 
 const V = 'v001';
 const withFilm = (fn) => async (t) => { const f = mkFilm(); try { await fn(t, f); } finally { f.cleanup(); } };
@@ -132,6 +132,120 @@ test('G217 a grade entry that carries a vignette fails', withFilm((t, f) => {
 test('G231 an approved status with no sign-off hash fails the status schema', withFilm((t, f) => {
   f.write('status.json', { versions: { [V]: { status: 'approved' } }, history: [] });
   refused(t, run('tools/schema-check.mjs', ['--film', f.root, '--schema', 'status']), 'G231');
+}));
+
+// G150 toon (Layout hooks 17/12): named ramps, ink per class, rim, back light, specular. Every field cites SOP 08 K1 to K12.
+const toon = (over = {}) => ({
+  toonBands: 3, outline: { widthBy: 'distance', nearPx: 3, farPx: 1.5, minPx: 1 }, lightDirection: [0.4, 0.5, 0.3],
+  ramps: { default: { bands: 3, shadowTint: '#6f86b8', midTint: '#c9d3e6', shadowHue: 210, terminator: { position: 0.05, softness: 0.04 } } },
+  ink: { character: true, set: false, prop: false, vehicle: false, face: true },
+  rim: { colour: '#fff4e0', strength: 0.6, widthPx: 2 }, backLight: { colour: '#e8f0ff', strength: 0.4, kelvin: 6500 },
+  specular: { size: 0.08, strength: 0.8, step: 0.02 }, ...over,
+});
+const toonCheck = (f) => check(f, 'toon');
+test('G150 a full toon file (example) passes the toon schema', withFilm((t, f) => {
+  f.write(`toon/${V}/toon.json`, toon()); passed(t, toonCheck(f), 'G150');
+}));
+test('G150 a ramp with a warm shadow hue (40 deg) fails on shadowHue', withFilm((t, f) => {
+  const j = toon(); j.ramps.default.shadowHue = 40; f.write(`toon/${V}/toon.json`, j);
+  const r = toonCheck(f); refused(t, r, 'G150'); names(t, r, /shadowHue/);
+}));
+test('G150 a toon file with no default ramp fails on ramps', withFilm((t, f) => {
+  f.write(`toon/${V}/toon.json`, toon({ ramps: { warm: toon().ramps.default } }));
+  const r = toonCheck(f); refused(t, r, 'G150'); names(t, r, /ramps/);
+}));
+test('G150 a ramp with no terminator softness fails on softness', withFilm((t, f) => {
+  const j = toon(); delete j.ramps.default.terminator.softness; f.write(`toon/${V}/toon.json`, j);
+  const r = toonCheck(f); refused(t, r, 'G150'); names(t, r, /softness/);
+}));
+test('G150 ink on the set fails (SOP 08 K12)', withFilm((t, f) => {
+  f.write(`toon/${V}/toon.json`, toon({ ink: { character: true, set: true } }));
+  const r = toonCheck(f); refused(t, r, 'G150'); names(t, r, /ink\.set/);
+}));
+test('G150 ink on an unknown class fails on the class name', withFilm((t, f) => {
+  f.write(`toon/${V}/toon.json`, toon({ ink: { character: true, building: false } }));
+  const r = toonCheck(f); refused(t, r, 'G150'); names(t, r, /building/);
+}));
+test('G150 a 10 px rim fails on widthPx', withFilm((t, f) => {
+  f.write(`toon/${V}/toon.json`, toon({ rim: { colour: '#ffffff', strength: 0.5, widthPx: 10 } }));
+  const r = toonCheck(f); refused(t, r, 'G150'); names(t, r, /widthPx/);
+}));
+test('G150 a back light stronger than the key fails on strength', withFilm((t, f) => {
+  f.write(`toon/${V}/toon.json`, toon({ backLight: { colour: '#ffffff', strength: 1.6 } }));
+  const r = toonCheck(f); refused(t, r, 'G150'); names(t, r, /backLight\.strength/);
+}));
+test('G150 a soft specular step fails on step', withFilm((t, f) => {
+  f.write(`toon/${V}/toon.json`, toon({ specular: { size: 0.1, strength: 0.5, step: 0.6 } }));
+  const r = toonCheck(f); refused(t, r, 'G150'); names(t, r, /specular\.step/);
+}));
+
+// G221 material: Look fields MeshToonMaterial reads (SOP 04 K1 K2 K4, SOP 03 K2 K3, SOP 05 K7 K8, SOP 08 K1 K12)
+const mpath = (kind) => `resource-pack/${V}/textures/asphalt_02-${kind}.png`;
+const toonMat = (rest = {}) => mat({}, { id: 'asphalt_02', baseColor: '#646a72', ramp: 'default', ink: false,
+  maps: { albedo: { path: mpath('albedo'), colorSpace: 'srgb' }, normal: { path: mpath('normal'), colorSpace: 'linear' } },
+  uv: { mode: 'triplanar', metresPerTile: 2, blend: 0.5 },
+  decals: [{ id: 'lane-line', kind: 'marking', map: { path: `resource-pack/${V}/textures/asphalt_02-lane-line.png`, colorSpace: 'srgb' }, opacity: 0.9 }],
+  provenance: { source: 'Poly Haven' }, layer_count: 2, surface: { large: true }, ...rest });
+const matFile = (f, j) => f.write(`resource-pack/${V}/materials/asphalt_02.json`, j);
+const matCheck = (f) => check(f, 'material', ['--material', 'asphalt_02']);
+test('G221 a full toon material (example) passes, its ramp found in toon.json', withFilm((t, f) => {
+  f.write(`toon/${V}/toon.json`, toon()); matFile(f, toonMat()); passed(t, matCheck(f), 'G221');
+}));
+test('G221 a pure black base colour fails the albedo range (SOP 04 K2)', withFilm((t, f) => {
+  f.write(`toon/${V}/toon.json`, toon()); matFile(f, toonMat({ baseColor: '#000000' }));
+  const r = matCheck(f); refused(t, r, 'G221'); names(t, r, /baseColor/);
+}));
+test('G221 a base colour that is not hex fails', withFilm((t, f) => {
+  f.write(`toon/${V}/toon.json`, toon()); matFile(f, toonMat({ baseColor: 'grey' }));
+  const r = matCheck(f); refused(t, r, 'G221'); names(t, r, /baseColor/);
+}));
+test('G221 an albedo map tagged linear fails (SOP 03 K2)', withFilm((t, f) => {
+  f.write(`toon/${V}/toon.json`, toon()); matFile(f, toonMat({ maps: { albedo: { path: mpath('albedo'), colorSpace: 'linear' } } }));
+  const r = matCheck(f); refused(t, r, 'G221'); names(t, r, /albedo\.colorSpace/);
+}));
+test('G221 a normal map tagged sRGB fails (SOP 03 K3)', withFilm((t, f) => {
+  f.write(`toon/${V}/toon.json`, toon()); matFile(f, toonMat({ maps: { normal: { path: mpath('normal'), colorSpace: 'srgb' } } }));
+  const r = matCheck(f); refused(t, r, 'G221'); names(t, r, /normal\.colorSpace/);
+}));
+test('G221 a ramp ref missing from toon.json fails on ramp', withFilm((t, f) => {
+  f.write(`toon/${V}/toon.json`, toon()); matFile(f, toonMat({ ramp: 'neon' }));
+  const r = matCheck(f); refused(t, r, 'G221'); names(t, r, /ramp/);
+}));
+test('G221 triplanar with no tile size fails on metresPerTile (SOP 05 K8)', withFilm((t, f) => {
+  f.write(`toon/${V}/toon.json`, toon()); matFile(f, toonMat({ uv: { mode: 'triplanar' } }));
+  const r = matCheck(f); refused(t, r, 'G221'); names(t, r, /metresPerTile/);
+}));
+test('G221 more decals than film.decal_max fails on decals (SOP 05 K7)', withFilm((t, f) => {
+  const d = toonMat().decals[0]; const n = Number(f.params.look['film.decal_max'].value) + 1;
+  f.write(`toon/${V}/toon.json`, toon()); matFile(f, toonMat({ decals: Array.from({ length: n }, (_, i) => ({ ...d, id: `d${i}` })) }));
+  const r = matCheck(f); refused(t, r, 'G221'); names(t, r, /decals/);
+}));
+
+// G212 assignment: asset id, mesh name or Stuttgart zone to material id, per-shot overrides
+const assign = (over = {}) => ({ version: V, default: { assets: { taxi: 'metal_plate' }, meshes: { 'facade-north': 'painted_plaster_wall' }, zones: { asphalt: 'asphalt_02', brick: 'brick_wall_001' } }, shots: { S4: { zones: { asphalt: 'concrete_pavement' } } }, ...over });
+const assignCheck = (f) => check(f, 'assignment');
+test('G212 a full assignment file (example) passes', withFilm((t, f) => {
+  f.write(`assignment/${V}/assignment.json`, assign()); passed(t, assignCheck(f), 'G212');
+}));
+test('G212 a zone that is not a Stuttgart ZONE name fails on the zone', withFilm((t, f) => {
+  f.write(`assignment/${V}/assignment.json`, assign({ default: { zones: { lava: 'asphalt_02' } } }));
+  const r = assignCheck(f); refused(t, r, 'G212'); names(t, r, /lava/);
+}));
+test('G212 a material id that is not a film material fails', withFilm((t, f) => {
+  f.write(`assignment/${V}/assignment.json`, assign({ default: { assets: { taxi: 'gold_leaf' } } }));
+  const r = assignCheck(f); refused(t, r, 'G212'); names(t, r, /gold_leaf/);
+}));
+test('G212 an asset that is not a film asset fails', withFilm((t, f) => {
+  f.write(`assignment/${V}/assignment.json`, assign({ default: { assets: { spaceship: 'metal_plate' } } }));
+  const r = assignCheck(f); refused(t, r, 'G212'); names(t, r, /spaceship/);
+}));
+test('G212 an override for shot S11 fails on the shot key', withFilm((t, f) => {
+  f.write(`assignment/${V}/assignment.json`, assign({ shots: { S11: { zones: { asphalt: 'asphalt_02' } } } }));
+  const r = assignCheck(f); refused(t, r, 'G212'); names(t, r, /S11/);
+}));
+test('G212 an assignment with no default map fails', withFilm((t, f) => {
+  f.write(`assignment/${V}/assignment.json`, { version: V });
+  const r = assignCheck(f); refused(t, r, 'G212'); names(t, r, /default/);
 }));
 
 // the checker itself: an unknown schema name and an unknown flag are refused

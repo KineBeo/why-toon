@@ -125,7 +125,8 @@
    "shot-manifest.schema.json",
    "status.schema.json",
    "style-frames.schema.json",
-   "toon.schema.json"
+   "toon.schema.json",
+   "assignment.schema.json"
   ],
   "lint_file": [
    "lint-lib.mjs",
@@ -595,6 +596,13 @@
      "G212",
      "G213",
      "G96"
+    ]
+   },
+   "assignment_map": {
+    "path": "assignment/{version}/assignment.json",
+    "step": "05",
+    "gates": [
+     "G212"
     ]
    },
    "assignment_report": {
