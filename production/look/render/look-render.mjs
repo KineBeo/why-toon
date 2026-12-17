@@ -63,6 +63,8 @@ const rigShot = rig?.shots?.[shot];
 const sunEl = Number.isFinite(rigShot?.sun_elevation_deg) ? rigShot.sun_elevation_deg : Number(sunP.value);
 const kelvin = param(params, 'look.pyr.sun_kelvin', GATE).value;
 const rigKelvin = rigShot?.lights?.find((l) => l.kind === 'sun')?.kelvin ?? null;
+// the light pass uses the rig sun (world direction to the sun, lighting/<v>/rig.json): scene.js aims the shadow key from it; a scene-light pick can land on a hidden rig light (light pass all 0, 17/12)
+const rigSunDir = (() => { const d = rigShot?.lights?.find((l) => l.kind === 'sun')?.direction; return Array.isArray(d) && d.length === 3 && d.every(Number.isFinite) && Math.hypot(...d) > 1e-6 ? d : null; })();
 const frameP = { clipFrame: paramNum(params, 'look.q.clip_frame', GATE), lumaStd: paramRange(params, 'look.pyr.frame_luma_std_band', GATE), lapVarMin: paramNum(params, 'look.pyr.frame_lap_var_min', GATE), roadShareMin: paramNum(params, 'look.pyr.road_share_min', GATE), carsMinRoad: paramNum(params, 'look.pyr.cars_min_road', GATE) };
 const sharpP = { lapVarMin: paramNum(params, 'look.pyr.sharp_lap_var_min', GATE), noiseRatioMin: paramNum(params, 'look.pyr.sharp_noise_ratio_min', GATE) };
 const contactP = { gapCm: paramNum(params, 'look.pyr.contact_gap_cm', GATE), slipCm: paramNum(params, 'look.pyr.foot_slip_cm', GATE) };
@@ -234,6 +236,7 @@ try {
     sun: { elevation: sunEl, tol, kelvin }, passes: ['beauty', 'id', 'depth', 'light'].map((n) => ({ name: n, scope: n })) });
   log.asserts.push(...lines);
   if (snap.sun && snap.sun.kelvin == null) log.kelvin_source = `lighting/${version}/rig.json sun kelvin ${rigKelvin} (the scene sun carries no userData.kelvin)`;
+  log.light_pass_sun = rigSunDir ? `lighting/${version}/rig.json shots.${shot} sun direction` : `scene directional light (no rig sun for ${shot})`;
 } catch (e) {
   if (e.code !== 3) throw e;
   console.error(e.message); log.exit_code = 3; log.asserts_refused = e.message; await done(3);
@@ -243,7 +246,7 @@ const b64 = (s) => new Uint8Array(Buffer.from(s, 'base64'));
 const CAR_ID = /^(car|taxi|bus|truck|van)([-:]|$)/;
 let stopped = 0; const presentClasses = new Set(), noSwatch = new Set();
 for (const f of sample) {
-  const r = await page.evaluate(async ({ f, maskSrc, maskClear }) => {
+  const r = await page.evaluate(async ({ f, maskSrc, maskClear, rigSunDir }) => {
     window.__lookClean = null;
     await window.renderFrame(f);   // the Stuttgart world wraps renderFrame as async (film.js: await W.prepare, then the original): the jpeg export only happens after the await
     const cv = window.__lookClean; if (!cv) throw new Error('no clean canvas captured');
@@ -253,12 +256,12 @@ for (const f of sample) {
     if (!window.__lookMP) {
       const mod = await import(URL.createObjectURL(new Blob([maskSrc], { type: 'text/javascript' })));
       const D = window.DBG, sun = (() => { let s; D.scene.traverse((o) => { if (o.isDirectionalLight && (!s || o.userData?.lookKind === 'sun')) s = o; }); return s; })();
-      const d = sun.position.clone().sub(sun.target.position).normalize();
+      const d = rigSunDir ? new D.THREE.Vector3(...rigSunDir).normalize() : sun.position.clone().sub(sun.target.position).normalize();
       window.__lookMP = mod.createMaskPass(D.THREE, window.__lookR, D.scene, D.camera, { width: 480, height: 854, sunDir: [d.x, d.y, d.z], clear: maskClear });
     }
     const p = window.__lookMP.render();
     return { w: cv.width, h: cv.height, png, rgba: window.__lookB64(new Uint8Array(rgba.buffer)), id: window.__lookB64(p.id), depth: window.__lookB64(p.depth), light: window.__lookB64(p.light), ids: p.ids, contacts: (() => { try { return window.__lookContacts(f); } catch (e) { return { error: String(e.message) }; } })(), noSwatch: [...(window.__lookNoSwatch ?? [])] };
-  }, { f, maskSrc, maskClear });
+  }, { f, maskSrc, maskClear, rigSunDir });
   if (r.w !== 480 || r.h !== 854) { console.error(`FAIL G233 clean canvas is ${r.w}x${r.h}, review size is 480x854`); log.exit_code = 3; await done(3); }
   const frame = pad(f), data = b64(r.rgba), passes = { id: b64(r.id), depth: b64(r.depth), light: b64(r.light), ids: r.ids };
   try { await writeMasks({ outDir: path.dirname(out.masks), shot: path.basename(out.masks), frame, width: 480, height: 854, passes, skyMax }); }

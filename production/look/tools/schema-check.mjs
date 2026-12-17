@@ -125,7 +125,7 @@ function postChecks(name, inst, ctx) { // returns [{ gate, msg }]
       const sun = r.lights.find((l) => l.kind === 'sun'), fill = r.lights.find((l) => l.kind === 'fill');
       const sd = sunDir(r.sun_elevation_deg, r.sun_azimuth_deg);
       for (const l of r.lights) {
-        const natural = ['sun', 'sky', 'fill', 'rim'].includes(l.kind) && (!l.motivation || ['sun', 'sky'].includes(l.motivation)); // sun, sky, fill and rim name no manifest object
+        const natural = (['sun', 'sky', 'fill', 'rim'].includes(l.kind) || (l.id === 'bounce' && l.kind === 'point')) && (!l.motivation || ['sun', 'sky'].includes(l.motivation)); // sun, sky, fill and rim name no manifest object
         if (l.kind === 'sun' && Array.isArray(l.direction) && angle(l.direction, sd) > dirTol) out.push({ gate: 'G229', msg: `${s} sun direction is ${angle(l.direction, sd).toFixed(1)} deg off the set sun (tolerance ${dirTol})` });
         if (natural) continue;
         if (!l.motivation) { out.push({ gate: 'G229', msg: `${s} light ${l.id} has no motivation id` }); continue; }

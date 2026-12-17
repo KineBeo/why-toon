@@ -84,6 +84,13 @@ const trimOf = (sceneAz, side) => {
 };
 const backlit = (shot, ka, scene) => `BACKLIT ${shot} key angle ${Math.round(ka)} deg (scene ${scene}): needs Layout staging (SOP 04, 05) or a viewer decision`;
 const shadowPxPerDeg = paramNum(params, 'look.film.shadow_px_per_deg', G);
+// shots backlit by design (Kai 17/12, key look.film.backlit_intended): --check accepts their key angle when they carry a fill and a rim (SOP 07 K1 rule 3, SOP 08 K6)
+const backlitIntended = new Set(String(paramOpt(params, 'look.film.backlit_intended')?.text ?? paramOpt(params, 'look.film.backlit_intended')?.value ?? '').match(/\bS\d+\b/g) ?? []);
+// the fill is the morning sky (SOP 07 K4 K7): its hue is look.film.sky_fill_hue when the key is set, else the fill kelvin colour
+const skyFillHue = (() => { const p = paramOpt(params, 'look.film.sky_fill_hue'); const v = p ? Number(Array.isArray(p.value) ? p.value[0] : p.value) : NaN; return Number.isFinite(v) ? v : null; })();
+const hslHex = (h, s, l) => { const a = s * Math.min(l, 1 - l), f = (n) => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); }; return '#' + [f(0), f(8), f(4)].map((x) => x.toString(16).padStart(2, '0')).join('').toUpperCase(); };
+const hueOfHex = (h) => { const n = parseInt(h.slice(1), 16), r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; if (!d) return null; const x = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return (x * 60 + 360) % 360; };
+const SUN_NORMAL_BIAS = 0.04;   // Look lead 17/12: the value Layout scene.js:34 runs with (SOP 07 K8, no peter-panning gap)
 
 if (a.check) { // re-read the rig of one shot (or all shots): elevation, kelvin bands, strengths, one signature slot per light
   const rigFile = readJsonOpt(c.at('lighting_rig', { version: a.version }));
@@ -105,11 +112,16 @@ if (a.check) { // re-read the rig of one shot (or all shots): elevation, kelvin 
     const { az: cam, track: tr } = camAzForShot(s);
     if (cam === null || !Number.isFinite(r.sun_azimuth_deg)) fail(G, `${s} key angle cannot be measured: ${cam === null ? 'the shot manifest has no camera azimuth' : 'rig.json has no sun_azimuth_deg'}`);
     const ka = Math.abs(wrap180(r.sun_azimuth_deg - (cam + 180)));
-    if (ka < kaLo || ka > kaHi) backlitLines.push({ line: backlit(s, ka, sceneOf(s)), msg: `${s} key angle ${ka.toFixed(0)} deg from the camera side is outside ${kaLo} to ${kaHi}${ka > 90 ? ' (the sun is behind the subject, backlight)' : ''}${tr ? ` at hero frame ${tr.hero_frame}` : ''}` });
+    const intended = backlitIntended.has(s) && L.fill && L.rim && L.fill.intensity > 0 && L.rim.intensity > 0;
+    if ((ka < kaLo || ka > kaHi) && intended) console.log(`BACKLIT-INTENDED ${s} key angle ${Math.round(ka)} deg (look.film.backlit_intended): fill ${L.fill.intensity} and rim ${L.rim.intensity} present`);
+    else if (ka < kaLo || ka > kaHi) backlitLines.push({ line: backlit(s, ka, sceneOf(s)), msg: `${s} key angle ${ka.toFixed(0)} deg from the camera side is outside ${kaLo} to ${kaHi}${ka > 90 ? ' (the sun is behind the subject, backlight)' : ''}${tr ? ` at hero frame ${tr.hero_frame}` : ''}` });
     const sh = bandShare(tr, r.sun_azimuth_deg); if (sh !== null) console.log(`${s} ${Math.round(sh * 100)}% of ${tr.frames.length} tracked frames in the key band`);
     const sky = r.lights.find((l) => l.kind === 'sky');
     if (sky && Math.abs(wrap180(sky.azimuth_deg - r.sun_azimuth_deg)) > 5) fail(G, `${s} sun azimuth ${r.sun_azimuth_deg} and sky azimuth ${sky.azimuth_deg} differ by more than 5 deg (SOP 07 K4)`);
     for (const l of r.lights) if (!('sig' in l)) fail(G, `${s} light ${l.id} has no signature slot (hand-set light)`);
+    if (skyFillHue !== null && L.fill.color) { const h = hueOfHex(L.fill.color); if (h === null || Math.abs(wrap180(h - skyFillHue)) > 15) fail('G140', `${s} fill colour ${L.fill.color} hue ${h === null ? 'none' : h.toFixed(0)} is not the sky hue ${skyFillHue} +-15 (look.film.sky_fill_hue)`); }
+    const bounce = r.lights.find((l) => l.id === 'bounce');
+    if (bounce && !(bounce.kelvin < L.sun.kelvin && bounce.intensity <= L.fill.intensity)) fail('G144', `${s} bounce must be warmer than the sun and no brighter than the fill (SOP 07 K11)`);
   }
   for (const b of backlitLines) console.log(b.line);
   if (backlitLines.length) fail(G, backlitLines.map((b) => b.msg).join('; '));
@@ -141,10 +153,12 @@ const dir = [Math.cos(rad(elevation)) * Math.sin(rad(az)), Math.sin(rad(elevatio
 const sunAngularDeg = 0.53;
 
 const lights = [
-  { id: 'sun', kind: 'sun', kelvin: kelvin.sun, color: kelvinToRgb(kelvin.sun), intensity: key, direction: dir, shadow: { radius: Number((sunAngularDeg * shadowPxPerDeg).toFixed(3)), bias: -0.0005 } },
+  { id: 'sun', kind: 'sun', kelvin: kelvin.sun, color: kelvinToRgb(kelvin.sun), intensity: key, direction: dir, shadow: { radius: Number((sunAngularDeg * shadowPxPerDeg).toFixed(3)), bias: -0.0005, normalBias: SUN_NORMAL_BIAS } },
   { id: 'sky', kind: 'sky', hdri: 'morning', azimuth_deg: az, intensity: 1 },
-  { id: 'fill', kind: 'fill', kelvin: kelvin.fill, color: kelvinToRgb(kelvin.fill), intensity: Number((0.35 * key).toFixed(3)) },
+  { id: 'fill', kind: 'fill', kelvin: kelvin.fill, color: skyFillHue === null ? kelvinToRgb(kelvin.fill) : hslHex(skyFillHue, 0.6, 0.86), intensity: Number((0.35 * key).toFixed(3)) },
   { id: 'rim', kind: 'rim', kelvin: kelvin.rim, color: kelvinToRgb(kelvin.rim), intensity: Number((0.6 * key).toFixed(3)) },
+  // SOP 07 K11: a weak warm bounce from the sunlit ground, the warm end of the sun band, a third of the fill
+  { id: 'bounce', kind: 'point', kelvin: sunLo, color: kelvinToRgb(sunLo), intensity: Number((0.35 * key / 3).toFixed(3)) },
 ];
 if (key > sunMax) fail(G, `sun strength ${key} is over ${sunMax}`);
 const lampable = new Set((manifest.objects ?? []).filter((o) => ['lamp', 'window'].includes(o.kind)).map((o) => o.id));
@@ -152,11 +166,12 @@ for (const id of a.lamps ? a.lamps.split(',') : []) {
   if (!lampable.has(id)) fail(G, `${id} is not a lamp or window in the manifest of ${a.shot}`);
   lights.push({ id: `lamp:${id}`, kind: 'lamp', object: id, kelvin: kelvin.lamp, color: kelvinToRgb(kelvin.lamp), intensity: Number((lampRatio * key).toFixed(3)) });
 }
-const motive = { sun: 'sun', sky: 'sky', fill: 'sky', rim: 'sun' };
+const motive = { sun: 'sun', sky: 'sky', fill: 'sky', rim: 'sun', point: 'sun' };   // the bounce is the sun reflected by the lit ground
 for (const l of lights) { l.sig = null; l.motivation = l.kind === 'lamp' ? l.object : motive[l.kind]; }
 
 const keyAngle = Math.abs(wrap180(az - camSide));
-if (keyAngle < kaLo || keyAngle > kaHi) console.log(backlit(a.shot, keyAngle, scene));
+if ((keyAngle < kaLo || keyAngle > kaHi) && backlitIntended.has(a.shot)) console.log(`BACKLIT-INTENDED ${a.shot} key angle ${keyAngle.toFixed(0)} deg (look.film.backlit_intended): rim and fill written`);
+else if (keyAngle < kaLo || keyAngle > kaHi) console.log(backlit(a.shot, keyAngle, scene));
 const myTrack = camAzForShot(a.shot).track, share = bandShare(myTrack, az);
 if (share !== null) console.log(`${a.shot} hero frame ${myTrack.hero_frame} heading ${myTrack.hero_heading_deg} (start ${myTrack.start_heading_deg}) scene ${scene} sun ${az} trim ${trim} key angle ${keyAngle.toFixed(0)}: ${Math.round(share * 100)}% of ${myTrack.frames.length} tracked frames in band`);
 
