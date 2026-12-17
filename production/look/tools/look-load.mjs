@@ -120,8 +120,9 @@ async function main() {
     // discovery: every model.glb at the latest version of each asset under the assets lane models/ folder
     const root = path.join(film, 'production', 'assets', 'models');
     const found = [];
-    for (const g of fs.existsSync(root) ? fs.readdirSync(root) : []) for (const id of fs.existsSync(path.join(root, g)) ? fs.readdirSync(path.join(root, g)) : []) {
-      const vs = (fs.existsSync(path.join(root, g, id)) ? fs.readdirSync(path.join(root, g, id)) : []).filter((v) => /^v\d{3}$/.test(v)).sort();
+    const dirs = (d) => { try { return fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name); } catch { return []; } };
+    for (const g of dirs(root)) for (const id of dirs(path.join(root, g))) {
+      const vs = dirs(path.join(root, g, id)).filter((v) => /^v\d{3}$/.test(v)).sort();
       const f = vs.length && path.join(root, g, id, vs[vs.length - 1], 'model.glb');
       if (f && fs.existsSync(f) && (a.all || id === a.asset)) found.push(f);
     }

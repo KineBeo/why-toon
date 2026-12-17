@@ -48,7 +48,7 @@ def main(argv):
     if not files:
         usage_fail(gate, "no mp4 given")
     if lo is None or hi is None:
-        import json, os
+        import os
         pp = params_path or os.path.join("production", "look", "params.json")
         try:
             blk = json.load(open(pp))
