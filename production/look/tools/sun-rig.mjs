@@ -5,12 +5,12 @@ import fs from 'node:fs';
 import { parseArgs, context, loadParams, param, paramNum, paramRange, fail, sha256, writeFileMk, unsignedRecord, toolCall, readJson, readJsonOpt, paramOpt, kelvinToRgb } from './_lib.mjs';
 
 const G = 'G216';
-const USAGE = `usage: node sun-rig.mjs [--film <film-root>] --shot S4 --version v001 [--elevation 28] [--hdri-azimuth <deg>] [--lamps id,id] [--fill-ratio 0.2..0.6, default 0.35] [--fill-sat 0.2..0.8, default 0.6]
+const USAGE = `usage: node sun-rig.mjs [--film <film-root>] --shot S4 --version v001 [--elevation 28] [--hdri-azimuth <deg>] [--lamps id,id] [--fill-ratio 0.2..0.6, default 0.35] [--fill-sat 0.2..0.8, default 0.6] [--fill-hue <deg within look.film.sky_fill_hue +-15>] [--sun-kelvin <K within look.pyr.sun_kelvin, default its middle>]
 With --check [--shot S]: re-reads rig.json (all shots without --shot) against the bands.
 Merges one shot into lighting/<version>/rig.json: sun, sky, fill, rim and each named lamp. --elevation defaults to look.film.sun_elevation and is refused outside its tolerance.
 One sun azimuth per scene (key look.film.sun_scenes, SOP 07 K4): it is the azimuth that puts most shots of the scene inside the key band after the allowed trim look.film.key_angle (30 to 60 deg from the camera side), and the sky/HDRI azimuth equals the shot's (trimmed) sun azimuth, within 5 deg (K4). --hdri-azimuth or key look.film.hdri_sun_azimuth_deg overrides the scene pick. A shot outside the band trims its sun toward the band by at most look.film.sun_trim_max_deg (SOP 07 K12); still outside, it prints BACKLIT and --check fails (needs Layout staging or a viewer decision). The camera is never changed. Key angles are judged at each shot's hero frame (style-frame frame, else the middle frame) from the camera track lighting/<version>/camera-track/<shot>.json (key lighting_camera_track: per-frame camera heading read from the film page); a shot with no track falls back to the manifest camera (first frame) and prints WARN. Each shot also reports the share of tracked frames inside the band.
 A lamp is written only for an object the shot manifest lists as lamp or window. There is no colour argument. Exit 0 on pass; exit 1 with "FAIL G216 <reason>".`;
-const a = parseArgs(process.argv.slice(2), { value: ['film', 'shot', 'version', 'elevation', 'hdri-azimuth', 'lamps', 'fill-ratio', 'fill-sat'], bool: ['check'] }, G, USAGE);
+const a = parseArgs(process.argv.slice(2), { value: ['film', 'shot', 'version', 'elevation', 'hdri-azimuth', 'lamps', 'fill-ratio', 'fill-sat', 'fill-hue', 'sun-kelvin'], bool: ['check'] }, G, USAGE);
 // SOP 07 K7 (fill ratio) + K4 (sky fill): the fill strength as a share of the key and the HSL saturation of the sky fill colour. Step 08 tunes them toward
 // the measured cool shadow (look-match.mjs); the bands keep a fill that cannot flatten the key or turn the shadows navy.
 const FILL_RATIO = [0.2, 0.6], FILL_SAT = [0.2, 0.8];
@@ -167,7 +167,18 @@ if (az === null) az = pickSceneAz(Object.entries(sidesOf));   // no azimuth give
 const sceneAz = az;
 const trim = trimOf(sceneAz, camSide, scenes[scene].length > 1 ? Math.min(trimMax, SCENE_STEP_DEG / 2) : trimMax);
 az = ((sceneAz + trim) % 360 + 360) % 360;
-const kelvin = { sun: sunLo + 0.5 * (sunHi - sunLo), fill: frLo + 0.75 * (frHi - frLo), rim: frLo + 0.5 * (frHi - frLo), lamp: lampLo + 0.5 * (lampHi - lampLo) };
+// SOP 07 K5 K7 (Gemini A/B 17/12): a warmer key inside the sun band and a bluer sky fill inside the sky-hue tolerance; outside either band: refused
+const sunK = a['sun-kelvin'] === undefined ? sunLo + 0.5 * (sunHi - sunLo) : Number(a['sun-kelvin']);
+if (!(sunK >= sunLo && sunK <= sunHi)) fail('G140', `--sun-kelvin ${a['sun-kelvin']} is outside ${sunLo} to ${sunHi} K (look.pyr.sun_kelvin)`);
+const FILL_HUE_TOL = 15;
+let fillHue = skyFillHue;
+if (a['fill-hue'] !== undefined) {
+  const h = Number(a['fill-hue']);
+  if (skyFillHue === null) fail('G140', '--fill-hue needs look.film.sky_fill_hue in params');
+  if (!Number.isFinite(h) || Math.abs(wrap180(h - skyFillHue)) > FILL_HUE_TOL) fail('G140', `--fill-hue ${a['fill-hue']} is outside look.film.sky_fill_hue ${skyFillHue} +-${FILL_HUE_TOL}`);
+  fillHue = h;
+}
+const kelvin = { sun: sunK, fill: frLo + 0.75 * (frHi - frLo), rim: frLo + 0.5 * (frHi - frLo), lamp: lampLo + 0.5 * (lampHi - lampLo) };
 const key = 0.6 * sunMax;
 const rad = (d) => (d * Math.PI) / 180;
 const dir = [Math.cos(rad(elevation)) * Math.sin(rad(az)), Math.sin(rad(elevation)), Math.cos(rad(elevation)) * Math.cos(rad(az))].map((v) => Number(v.toFixed(5)));
@@ -176,7 +187,7 @@ const sunAngularDeg = 0.53;
 const lights = [
   { id: 'sun', kind: 'sun', kelvin: kelvin.sun, color: kelvinToRgb(kelvin.sun), intensity: key, direction: dir, shadow: { radius: Number((sunAngularDeg * shadowPxPerDeg).toFixed(3)), bias: -0.0005, normalBias: SUN_NORMAL_BIAS } },
   { id: 'sky', kind: 'sky', hdri: 'morning', azimuth_deg: az, intensity: 1 },
-  { id: 'fill', kind: 'fill', kelvin: kelvin.fill, color: skyFillHue === null ? kelvinToRgb(kelvin.fill) : hslHex(skyFillHue, fillSat, 0.86), intensity: Number((fillRatio * key).toFixed(3)) },
+  { id: 'fill', kind: 'fill', kelvin: kelvin.fill, color: fillHue === null ? kelvinToRgb(kelvin.fill) : hslHex(fillHue, fillSat, 0.86), intensity: Number((fillRatio * key).toFixed(3)) },
   { id: 'rim', kind: 'rim', kelvin: kelvin.rim, color: kelvinToRgb(kelvin.rim), intensity: Number((0.6 * key).toFixed(3)), direction: rimDirOf(camAz, az, elevation) },
   // SOP 07 K11: a weak warm bounce from the sunlit ground, the warm end of the sun band, a third of the fill
   { id: 'bounce', kind: 'point', kelvin: sunLo, color: kelvinToRgb(sunLo), intensity: Number((fillRatio * key / 3).toFixed(3)) },

@@ -431,3 +431,37 @@ test('G139 sun-rig --fill-ratio and --fill-sat set the fill strength and the sky
   refused(t, sunRig(f, 'S4', '--fill-ratio', '0.9'), 'G139', 'outside');
   refused(t, sunRig(f, 'S4', '--fill-sat', '1'), 'G140', 'outside');
 }));
+// G140 sun-rig --sun-kelvin / --fill-hue (SOP 07 K5 K7, Gemini A/B 17/12): a warmer key inside the sun band, a bluer fill inside the sky-hue tolerance; out of band refused
+test('G140 sun-rig --sun-kelvin and --fill-hue set the key kelvin and the fill hue; out-of-band values are refused (planted faults)', withFilm((t, f) => {
+  f.write('shots/S4.json', manifest('S4', { camera: camAt(0) }));
+  passed(t, sunRig(f, 'S4', '--hdri-azimuth', '135', '--sun-kelvin', '5300', '--fill-hue', '222', '--fill-sat', '0.75'), 'G216');
+  const L = JSON.parse(fs.readFileSync(sunPath(f), 'utf8')).shots.S4.lights, sun = L.find((l) => l.kind === 'sun'), fill = L.find((l) => l.kind === 'fill');
+  t.assert.strictEqual(sun.kelvin, 5300);
+  const n = parseInt(fill.color.slice(1), 16), [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  t.assert.ok(b > g && g > r, `fill ${fill.color} is a blue sky colour`);
+  passed(t, sunRig(f, 'S4', '--check'), 'G216');
+  refused(t, sunRig(f, 'S4', '--sun-kelvin', '3000'), 'G140', 'outside');
+  refused(t, sunRig(f, 'S4', '--fill-hue', '260'), 'G140', 'outside');
+}));
+// G215 material-make --add --albedo / --replace-decals (Gemini A/B 17/12): a re-derived albedo swaps the map and re-measures baseColor; a faded decal replaces its old self
+test('G215 material-make --add --albedo swaps the map and re-measures baseColor; --replace-decals replaces a decal of the same id (planted faults)', withFilm((t, f) => {
+  const x = mmFilm(f), d = f.write('../../tar.png', png(8, 8, () => [20, 20, 22, 200], true)), d2 = f.write('../../tar2.png', png(8, 8, () => [60, 60, 62, 120], true));
+  const alb = f.write('../../re-albedo.png', png(8, 8, () => [100, 110, 120]));
+  withProv(f, ['re-albedo.png']);
+  passed(t, mm(f, x, ['--orm', x.orm, '--decals', `tar_seam:wear:${d}:0.8`]), 'G215');
+  const before = readMat(f);
+  const add = (extra) => run('tools/material-make.mjs', ['--film', f.root, '--material', 'mm_plain', '--version', V, '--add', ...extra]);
+  passed(t, add(['--albedo', alb]), 'G215');
+  const m = readMat(f);
+  t.assert.strictEqual(m.baseColor, '#646E78');
+  t.assert.notStrictEqual(m.baseColor, before.baseColor);
+  t.assert.deepStrictEqual([m.maps.roughness, m.layers], [before.maps.roughness, before.layers], 'other fields kept');
+  t.assert.strictEqual(m.provenance.maps.albedo.file, 're-albedo.png');
+  schemaOk(t, f);
+  refused(t, add(['--decals', `tar_seam:wear:${d2}:0.5`]), 'G104', 'already has');
+  passed(t, add(['--decals', `tar_seam:wear:${d2}:0.5`, '--replace-decals']), 'G215');
+  const m2 = readMat(f);
+  t.assert.deepStrictEqual(m2.decals.map((q) => [q.id, q.opacity]), [['tar_seam', 0.5]]);
+  const noProv = f.write('../../noprov-albedo.png', png(8, 8, () => [1, 2, 3]));
+  refused(t, add(['--albedo', noProv]), 'G91', 'no entry');
+}));
