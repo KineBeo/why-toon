@@ -31,9 +31,9 @@ process.env.LEMO_LIB ??= path.resolve(c.filmRoot, '../..');
 const worldDir = path.join(process.env.LEMO_FILM, 'production/world');
 const { openDemo, closeServer } = await import(path.join(process.env.LEMO_LIB, 'core/render/page.mjs'));
 const errors = [];
-const lumaStats = (png) => { const img = decodePng(png); let s = 0, s2 = 0, clip = 0, crush = 0; const n = img.width * img.height;
+const lumaStats = (png) => { const img = decodePng(png, G); let s = 0, s2 = 0, clip = 0, crush = 0; const n = img.w * img.h;
   for (let i = 0; i < n; i++) { const y = 0.2126 * img.data[i * 4] + 0.7152 * img.data[i * 4 + 1] + 0.0722 * img.data[i * 4 + 2]; s += y; s2 += y * y; if (y >= 254) clip++; if (y <= 2) crush++; }
-  const m = s / n; return { size: [img.width, img.height], mean_luma: +m.toFixed(2), luma_std: +Math.sqrt(s2 / n - m * m).toFixed(2), clipped_pct: +((100 * clip) / n).toFixed(3), crushed_pct: +((100 * crush) / n).toFixed(3) }; };
+  const m = s / n; return { size: [img.w, img.h], mean_luma: +m.toFixed(2), luma_std: +Math.sqrt(s2 / n - m * m).toFixed(2), clipped_pct: +((100 * clip) / n).toFixed(3), crushed_pct: +((100 * crush) / n).toFixed(3) }; };
 
 async function pass(mode) {
   const R = mode === 'neutral' ? NEUTRAL : RIG;
@@ -46,25 +46,27 @@ async function pass(mode) {
       const sc = window.__LD_SCENE; if (!sc) return;
       sc.traverse((o) => { if (o.visible && o.isDirectionalLight && o.castShadow) { o.color.set(R.sun.color); o.intensity = R.sun.intensity; } if (o.visible && o.isHemisphereLight) { o.color.set(R.fill.color); o.intensity = R.fill.intensity; } }); } };
   }, R);
-  await page.evaluate(() => { const T = window.DBG?.THREE; let s = null; const P = (T || window.THREE)?.WebGLRenderer?.prototype; if (!P) return; const r0 = P.render; P.render = function (scene, cam) { if (scene?.isScene && !window.__LD_SCENE && scene.children.length > 20) window.__LD_SCENE = scene; return r0.call(this, scene, cam); }; });
+  await page.evaluate(() => {   // the scene root: climb from any placed object of the world (window.SWPL, scene.js) to its Scene
+    for (const o of Object.values(window.SWPL || {})) { let p = o; while (p?.parent) p = p.parent; if (p?.isScene) { window.__LD_SCENE = p; return; } } });
   const out = {};
   for (const it of list) {
-    await page.evaluate((f) => window.renderFrame(f), it.frame);   // first call finds the scene (render wrapper), the second is lit by the hook
+    await page.evaluate((f) => window.renderFrame(f), it.frame);   // the first call settles the frame state, the second is the one kept
     const r = await page.evaluate((f) => window.renderFrame(f), it.frame);
     const file = c.at('lookdev_turntable_frame', { asset: it.id, version: a.version, lightmode: mode, frame: String(it.frame).padStart(5, '0') });
     const png = await page.evaluate(async (b64) => { const im = new Image(); im.src = 'data:image/jpeg;base64,' + b64; await im.decode(); const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; cv.getContext('2d').drawImage(im, 0, 0); return cv.toDataURL('image/png').split(',')[1]; }, r.clean);
     fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, Buffer.from(png, 'base64'));
-    out[it.id] = { file: path.relative(c.laneDir, file), ...lumaStats(fs.readFileSync(file)) };
+    out[it.id] = { file: path.relative(c.laneDir, file), ...lumaStats(file) };
     console.log(`${mode} ${it.id} f${it.frame} -> ${out[it.id].file} mean ${out[it.id].mean_luma} std ${out[it.id].luma_std}`);
   }
   const hooked = await page.evaluate(() => !!window.__LD_SCENE);
-  await browser.close(); closeServer();
-  if (!hooked) fail(G, `${mode}: the scene was never captured, the light hook did not run (window.DBG.THREE missing)`);
+  await browser.close();
+  if (!hooked) fail(G, `${mode}: the scene was never captured, the light hook did not run (no placed object under a Scene in window.SWPL)`);
   return out;
 }
 
 const neutral = await pass('neutral');
 const lit = await pass('rig');
+closeServer();
 const scene = { id: NEUTRAL.id, rig: { neutral: true, ...NEUTRAL }, exposure_ev: NEUTRAL.exposure_ev, compare_rig: RIG, hdris: ['world sky dome (film)'], made_by: 'render/lookdev-render.mjs', assets: {} };
 for (const it of list) {
   const rec = { asset: it.id, lookdev_scene_id: NEUTRAL.id, exposure_ev: NEUTRAL.exposure_ev, frame: it.frame, size: [480, 854], passes: { neutral: neutral[it.id], [RIG.id]: lit[it.id] },
