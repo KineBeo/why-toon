@@ -65,12 +65,59 @@ const maskSrc = fs.readFileSync(path.join(here, 'mask-pass.mjs'), 'utf8');
 const { assertRenderer, frameFacts } = await import('./render-assert.mjs');
 const { writeMasks, encodePng } = await import('./mask-pass.mjs');
 
-const { openDemo, closeServer } = await import(pathToFileURL(path.join(process.env.LEMO_LIB, 'core/render/page.mjs')).href);
-const { browser, page } = await openDemo(worldDir, { w: 480, h: 854, q: '' });
+// Workaround (root fix: layout lead): the film cleanup removed previs/v3, so core openDemo cannot be used. Same browser, server, READY wait and fatal-error rules, plus a route that
+// serves a missing /films/<film>/previs/v3/<rest> from <film>/preprod/previs/v3/<rest>. Read-only.
+const libPage = path.join(process.env.LEMO_LIB, 'core/render/page.mjs');
+const { server, requireDemo, ROOT, closeServer, glLost, GL_LOST_HELP } = await import(pathToFileURL(libPage).href);
+const { EXE, ARGS, WATCH_GL_LOST } = await import(pathToFileURL(path.join(process.env.LEMO_LIB, 'core/render/browser.mjs')).href);
+const { pageURL } = await import(pathToFileURL(path.join(process.env.LEMO_LIB, 'core/render/serve.mjs')).href);
+const { createRequire } = await import('node:module');
+const { chromium } = await import(pathToFileURL(createRequire(libPage).resolve('playwright-core')).href).then((m) => m.default ?? m);
+requireDemo(worldDir);
+const { port } = await server();
+const browser = await chromium.launch({ executablePath: EXE, args: ARGS });
+const browserCtx = await browser.newContext({ viewport: { width: 480, height: 854 }, deviceScaleFactor: 1 });
+// remap table: a request under /films/<film>/<from>/<rest> that is missing on disk is served from <film>/<to>/<rest>. One line per moved folder.
+const REMAPS = [
+  { from: 'previs/v3', to: 'preprod/previs/v3' },
+  { from: 'world-pv', to: 'production/assets/world-pv' },
+];
+const filmName = path.basename(filmRoot), remapped = new Set();
+await browserCtx.route(`**/films/${filmName}/**`, async (route) => {
+  const u = new URL(route.request().url()); let rel;
+  try { rel = decodeURIComponent(u.pathname.split(`/films/${filmName}/`)[1] ?? ''); } catch { return route.continue(); }
+  for (const { from, to } of REMAPS) {
+    if (!rel.startsWith(from + '/')) continue;
+    const own = path.join(filmRoot, rel), alt = path.join(filmRoot, to, rel.slice(from.length + 1));
+    if (fs.existsSync(own) || !alt.startsWith(path.join(filmRoot, to) + path.sep) || !fs.existsSync(alt)) break;
+    if (!remapped.has(u.pathname)) { remapped.add(u.pathname); console.log(`REMAP ${u.pathname}`); }
+    return route.fulfill({ path: alt });
+  }
+  return route.continue();
+});
+const page = await browserCtx.newPage();
+await page.addInitScript(WATCH_GL_LOST);
+let quitting = false;
+const quit = async () => { if (quitting) return new Promise(() => {}); quitting = true; await Promise.race([browser.close().catch(() => {}), new Promise((r) => setTimeout(r, 5000))]); closeServer(); process.exit(1); };
+const FATAL = new Set(['script', 'document']), seen = new Set();
+page.on('console', (m) => { const t = m.text(); if (m.type() === 'error' && /^Failed to load resource/.test(t)) return; if (m.type() === 'error') console.error('[page] ' + t.slice(0, 300)); });
+page.on('pageerror', (e) => { console.error('[pageerror]', e.message); quit(); });
+page.on('response', (r) => {
+  if (r.status() < 400) return;
+  const u = r.url(), p = new URL(u).pathname, type = r.request().resourceType();
+  if (p === '/favicon.ico') return;
+  if (FATAL.has(type)) { if (quitting) return; console.error(`[page] ${r.status()} ${u}\nthe page needs ${p} (a ${type}) but the server answered ${r.status()}`); quit(); return; }
+  if (!seen.has(u)) { seen.add(u); console.error(`[page] optional file missing: ${u} (${r.status()})`); }
+});
+try { await page.goto(pageURL(ROOT, port, worldDir)); } catch (e) { if (quitting) await quit(); console.error(`the page didn't load: ${e.message.split('\n')[0]}`); await quit(); }
+try { await page.waitForFunction(() => window.READY === true, null, { timeout: 180000 }); }
+catch (e) { if (quitting) await quit(); console.error(`window.READY never became true (limit 180 s): ${e.message.split('\n')[0]}`); await quit(); }
+const lost = await glLost(page);
+if (lost) { console.error(`the WebGL context (${lost}) was lost before the first frame: ${GL_LOST_HELP}`); await quit(); }
 
 const out = { frames: path.dirname(c.at('frame_file', { version, shot, rest: 'x.png' })), masks: c.at('mask_dir', { version, shot }) };
 fs.mkdirSync(out.frames, { recursive: true });
-const log = { version, shot, renderer_sha256: rendererSha, pipeline_sha256: sha256(fs.readFileSync(c.at('pipeline', { version, file: 'pipeline.json' }))), fps, size: [480, 854], exit_code: 0, frames_saved: [], frames_stopped: 0, post_chain: postChain, asserts: [] };
+const log = { version, shot, renderer_sha256: rendererSha, pipeline_sha256: sha256(fs.readFileSync(c.at('pipeline', { version, file: 'pipeline.json' }))), fps, size: [480, 854], exit_code: 0, frames_saved: [], frames_stopped: 0, post_chain: postChain, workaround: 'previs-remap (root fix: layout lead)', asserts: [] };
 const writeLog = () => fs.writeFileSync(path.join(out.frames, 'render-log.json'), JSON.stringify(log, null, 1) + '\n');
 const done = async (code) => { writeLog(); try { await browser.close(); } catch {} closeServer(); process.exit(code); };
 
